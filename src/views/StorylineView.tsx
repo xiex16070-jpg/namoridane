@@ -611,16 +611,19 @@ function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
               })()
             ) : (
               <div className="storyline-note-block">
-                <textarea
-                  className="textarea"
-                  value={block.text ?? ''}
-                  readOnly={IS_PUBLIC}
-                  onChange={(e) => {
-                    const next = blocks.map((b) => (b.id === block.id ? { ...b, text: e.target.value } : b))
-                    reorderStorylineBlocks(story.id, next)
-                  }}
-                  placeholder={t('storylines.block.notePlaceholder')}
-                />
+                {IS_PUBLIC ? (
+                  <div className="storyline-note-prose">{block.text ?? ''}</div>
+                ) : (
+                  <textarea
+                    className="textarea"
+                    value={block.text ?? ''}
+                    onChange={(e) => {
+                      const next = blocks.map((b) => (b.id === block.id ? { ...b, text: e.target.value } : b))
+                      reorderStorylineBlocks(story.id, next)
+                    }}
+                    placeholder={t('storylines.block.notePlaceholder')}
+                  />
+                )}
               </div>
             )}
             {!IS_PUBLIC && (

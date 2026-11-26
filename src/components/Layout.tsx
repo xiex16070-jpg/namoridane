@@ -7,6 +7,7 @@ import { effectiveDate, parseDateQuery, dayQueryOf } from '../lib/dates'
 import { IS_PUBLIC } from '../lib/appMode'
 import { restoreFilesFromTrash } from '../lib/trash'
 import { useI18n, type MessageKey } from '../i18n'
+import { siteFooterLinks } from '../site-config'
 
 const PUBLIC_PATHS = new Set(['/', '/calendar', '/gallery', '/storylines', '/reader', '/search', '/characters', '/stats', '/about'])
 const SIDEBAR_KEY = 'namori.sidebar.collapsed'
@@ -33,7 +34,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
     undoDelete,
     notify,
   } = useStore()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const searchRef = useRef<HTMLInputElement>(null)
   const [term, setTerm] = useState(route.query.get('q') ?? '')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -329,27 +330,18 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           {children}
           <footer className="site-footer">
             <span className="site-footer-copy">{t('shell.footerCopy')}</span>
-            <a className="site-footer-link" href="https://github.com/payayakamo" target="_blank" rel="noopener noreferrer">
-              {t('shell.footer.githubProfile')}
-              <Icon name="share" size={12} />
-            </a>
-            <a
-              className="site-footer-link"
-              href="https://github.com/PayayaKamo/namoridane"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('shell.footer.repository')}
-              <Icon name="share" size={12} />
-            </a>
-            <a className="site-footer-link" href="https://xhslink.cn/o/AmThiRAG07o" target="_blank" rel="noopener noreferrer">
-              {t('shell.footer.xiaohongshu')}
-              <Icon name="share" size={12} />
-            </a>
-            <a className="site-footer-link" href="https://xhslink.cn/o/22fet2ONRIv" target="_blank" rel="noopener noreferrer">
-              {t('shell.footer.xiaohongshuAlt')}
-              <Icon name="share" size={12} />
-            </a>
+            {siteFooterLinks(locale).map((link) => (
+              <a
+                key={link.href}
+                className="site-footer-link"
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                {link.label}
+                <Icon name={link.external ? 'share' : 'mail'} size={12} />
+              </a>
+            ))}
           </footer>
         </div>
       </div>

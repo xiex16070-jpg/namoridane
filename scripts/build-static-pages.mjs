@@ -53,7 +53,7 @@ const ROUTES = [
   {
     dir: 'about',
     title: '关于 · 水母绘日记 Namori Diary',
-    description: '水母绘日记的联系方式与站点信息：GitHub、小红书、微信公众号，以及版本号、构建时间与数据规模。',
+    description: '水母绘日记的联系方式与站点信息：GitHub 主页、站点仓库、联系邮箱，以及版本号、构建时间与数据规模。',
   },
 ]
 
@@ -268,6 +268,10 @@ ${urls.join('\n')}
 </urlset>
 `
   writeFile(path.join(DIST, 'sitemap.xml'), sitemap)
+  writeFile(
+    path.join(DIST, 'robots.txt'),
+    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`,
+  )
 
   // GitHub Pages 的未知路径回退：返回应用外壳，由客户端路由接管
   fs.copyFileSync(templatePath, path.join(DIST, '404.html'))

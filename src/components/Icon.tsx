@@ -246,6 +246,12 @@ const PATHS: Record<string, JSX.Element> = {
       <path d="M14 14h2.8v2.8H14zM20.5 14v2.8M14 20.5h2.8M20.5 20.5h.1" />
     </>
   ),
+  mail: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.2" />
+      <path d="m4.5 7 7.5 5.5L19.5 7" />
+    </>
+  ),
 }
 
 export type IconName = keyof typeof PATHS

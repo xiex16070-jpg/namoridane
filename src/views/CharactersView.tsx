@@ -12,7 +12,7 @@ import { Icon } from '../components/Icon'
 import { Empty, Modal } from '../components/Modal'
 import { effectiveDate } from '../lib/dates'
 import { navigate } from '../lib/router'
-import { CHARACTER_PRESETS, presetAvatarPath, sortCharacterTags } from '../lib/constants'
+import { CHARACTER_PRESETS, presetAvatarPath, presetCharacterProfile, sortCharacterTags } from '../lib/constants'
 import { IS_PUBLIC } from '../lib/appMode'
 import type { Character, Tag } from '../types'
 import type { Route } from '../lib/router'
@@ -143,6 +143,8 @@ export function CharactersView({ route }: { route: Route }) {
               ? `${Math.round(character.avatarCrop.cx * 100)}% ${Math.round(character.avatarCrop.cy * 100)}%`
               : '50% 50%'
             const coverStyle = { objectPosition: legacyPosition, transformOrigin: legacyPosition }
+            const profile = character?.profile ?? presetCharacterProfile(tag.id)
+            const hasProfile = Boolean(profile && (profile.cv || profile.role || profile.traits))
             return (
               <div
                 key={tag.id}
@@ -185,6 +187,17 @@ export function CharactersView({ route }: { route: Route }) {
                       </button>
                     )}
                   </div>
+                  {hasProfile && profile && (
+                    <div className="character-profile">
+                      {(profile.cv || profile.role) && (
+                        <div className="character-profile-line">
+                          {profile.cv && <span className="character-cv">CV：{profile.cv}</span>}
+                          {profile.role && <span className="character-role">{profile.role}</span>}
+                        </div>
+                      )}
+                      {profile.traits && <p className="character-traits">{profile.traits}</p>}
+                    </div>
+                  )}
                 </div>
               </div>
             )

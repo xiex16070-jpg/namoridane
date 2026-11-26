@@ -1,37 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo } from 'react'
 import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { localeTag } from '../i18n/core'
 import { Icon } from '../components/Icon'
-
-const BASE = import.meta.env.BASE_URL
-const GITHUB_PROFILE = 'https://github.com/payayakamo'
-const GITHUB_REPOSITORY = 'https://github.com/PayayaKamo/namoridane'
-const XIAOHONGSHU = 'https://xhslink.cn/o/AmThiRAG07o'
-const XIAOHONGSHU_ALT = 'https://xhslink.cn/o/22fet2ONRIv'
+import { SITE_CONFIG, siteAttributionNote, siteContactLinks } from '../site-config'
 
 export function AboutView() {
   const { items, tags, getDate } = useStore()
   const { t, locale } = useI18n()
-  const [qrOpen, setQrOpen] = useState(false)
-  const qrRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!qrOpen) return
-    const onPointerDown = (event: PointerEvent) => {
-      if (qrRef.current?.contains(event.target as Node)) return
-      setQrOpen(false)
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setQrOpen(false)
-    }
-    window.addEventListener('pointerdown', onPointerDown)
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      window.removeEventListener('pointerdown', onPointerDown)
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [qrOpen])
 
   const numberFormat = useMemo(() => new Intl.NumberFormat(localeTag(locale)), [locale])
 
@@ -84,6 +60,9 @@ export function AboutView() {
     { label: t('about.site.tags'), value: numberFormat.format(summary.tags) },
   ]
 
+  const contactLinks = useMemo(() => siteContactLinks(locale), [locale])
+  const attribution = useMemo(() => siteAttributionNote(locale), [locale])
+
   return (
     <div className="about">
       <header className="about-head">
@@ -95,58 +74,16 @@ export function AboutView() {
       <section className="about-section">
         <h2 className="about-section-title">{t('about.findMe')}</h2>
         <div className="about-links">
-          <AboutLink
-            href={GITHUB_PROFILE}
-            icon="share"
-            label={t('about.links.github.label')}
-            desc={t('about.links.github.desc')}
-          />
-          <AboutLink
-            href={GITHUB_REPOSITORY}
-            icon="layers"
-            label={t('about.links.repository.label')}
-            desc={t('about.links.repository.desc')}
-          />
-          <AboutLink
-            href={XIAOHONGSHU}
-            icon="spark"
-            label={t('about.links.xiaohongshu.label')}
-            desc={t('about.links.xiaohongshu.desc')}
-          />
-          <AboutLink
-            href={XIAOHONGSHU_ALT}
-            icon="spark"
-            label={t('about.links.xiaohongshuAlt.label')}
-            desc={t('about.links.xiaohongshuAlt.desc')}
-          />
-          <div
-            className="about-link about-link-wechat"
-            ref={qrRef}
-            onMouseEnter={() => setQrOpen(true)}
-            onMouseLeave={() => setQrOpen(false)}
-          >
-            <button
-              type="button"
-              className="about-link-main"
-              aria-expanded={qrOpen}
-              onClick={() => setQrOpen((value) => !value)}
-            >
-              <span className="about-link-icon">
-                <Icon name="qr" size={17} />
-              </span>
-              <span className="about-link-body">
-                <span className="about-link-label">{t('about.links.wechat.label')}</span>
-                <span className="about-link-desc">{t('about.links.wechat.desc')}</span>
-              </span>
-              <span className="about-link-hint">{t('about.links.wechat.hint')}</span>
-            </button>
-            {qrOpen && (
-              <div className="about-qr">
-                <img src={`${BASE}wechat-qr.webp`} alt={t('about.links.wechat.qrAlt')} width={180} height={180} />
-                <span>{t('about.links.wechat.label')}</span>
-              </div>
-            )}
-          </div>
+          {contactLinks.map((link) => (
+            <AboutLink
+              key={link.id}
+              href={link.href}
+              icon={link.icon}
+              label={link.label}
+              desc={link.desc}
+              external={link.external}
+            />
+          ))}
         </div>
       </section>
 
@@ -160,15 +97,42 @@ export function AboutView() {
             </div>
           ))}
         </dl>
-        <p className="about-note">{t('about.site.note')}</p>
+        <p className="about-note">
+          {attribution.prefix}
+          <a href={SITE_CONFIG.namoriInstagram} target="_blank" rel="noopener noreferrer">
+            {attribution.namoriLabel}
+          </a>
+          {attribution.middle}
+          <a href={SITE_CONFIG.upstreamRepository} target="_blank" rel="noopener noreferrer">
+            {attribution.upstreamLabel}
+          </a>
+          {attribution.suffix}
+        </p>
       </section>
     </div>
   )
 }
 
-function AboutLink({ href, icon, label, desc }: { href: string; icon: string; label: string; desc: string }) {
+function AboutLink({
+  href,
+  icon,
+  label,
+  desc,
+  external = true,
+}: {
+  href: string
+  icon: string
+  label: string
+  desc: string
+  external?: boolean
+}) {
   return (
-    <a className="about-link" href={href} target="_blank" rel="noopener noreferrer">
+    <a
+      className="about-link"
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
       <span className="about-link-icon">
         <Icon name={icon} size={17} />
       </span>
@@ -176,7 +140,7 @@ function AboutLink({ href, icon, label, desc }: { href: string; icon: string; la
         <span className="about-link-label">{label}</span>
         <span className="about-link-desc">{desc}</span>
       </span>
-      <Icon name="share" size={14} className="about-link-arrow" />
+      <Icon name={external ? 'share' : 'mail'} size={14} className="about-link-arrow" />
     </a>
   )
 }

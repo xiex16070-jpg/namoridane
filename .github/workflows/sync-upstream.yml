@@ -61,15 +61,23 @@ jobs:
             exit 0
           fi
 
-          # 3. 合并上游更新到 main（保留独立温柔亮色主题层 src/styles-gentle.css）
+          # 3. 合并上游更新到 main（保留独立温柔亮色主题层、个人站点配置与数据补全叠加层）
           MERGE_OK=true
           if ! git merge --no-edit --no-ff upstream/main -m "chore(sync): sync upstream PayayaKamo/namoridane (${UPSTREAM_SHA})"; then
-            # 媒体、数据与静态资源优先采用上游最新内容
+            # 媒体、原始数据与文档优先采用上游最新内容
             git checkout --theirs -- images data public docs 2>/dev/null || true
             git add images data public docs 2>/dev/null || true
-            # 本仓库专属主题与同步脚本始终保留本地版本
-            git checkout --ours -- src/styles-gentle.css .github/workflows/sync-upstream.yml 2>/dev/null || true
-            git add src/styles-gentle.css .github/workflows/sync-upstream.yml 2>/dev/null || true
+            # 本仓库专属主题、个人联系方式、数据补全叠加层、测试与同步脚本始终保留本地版本
+            OWNED_FILES=(
+              data/overlay.json
+              scripts/lib/overlay.mjs
+              src/site-config.ts
+              src/styles-gentle.css
+              tests/overlay.test.mjs
+              .github/workflows/sync-upstream.yml
+            )
+            git checkout --ours -- "${OWNED_FILES[@]}" 2>/dev/null || true
+            git add "${OWNED_FILES[@]}" 2>/dev/null || true
 
             CONFLICTS=$(git diff --name-only --diff-filter=U || true)
             if [ -z "$CONFLICTS" ]; then

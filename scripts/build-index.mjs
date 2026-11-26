@@ -21,6 +21,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { inferDiaryDate, parseName } from './lib/index-dates.mjs'
+import { applyPublicOverlay, overlayFingerprint } from './lib/overlay.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -50,6 +51,7 @@ const OCR_FILE = path.join(ROOT, 'data', 'ocr.json')
 const SOURCE_NAMES_FILE = path.join(ROOT, 'data', 'source-names.json')
 const POST_META_FILE = path.join(ROOT, 'data', 'post-meta.json')
 const PUBLIC_DATA_FILE = path.join(ROOT, 'data', 'public.json')
+const OVERLAY_FILE = path.join(ROOT, 'data', 'overlay.json')
 
 const MODE =
   (process.argv.find((arg) => arg.startsWith('--mode='))?.split('=')[1] ||
@@ -276,6 +278,17 @@ async function loadPostMeta() {
   }
 }
 
+/** 本地同步安全叠加层：故事线、角色资料、维度标签、译文与日期修正 */
+async function loadOverlay() {
+  if (!fs.existsSync(OVERLAY_FILE)) return null
+  try {
+    return JSON.parse(await fsp.readFile(OVERLAY_FILE, 'utf8'))
+  } catch (err) {
+    log(`data/overlay.json 读取失败：${err.message}`)
+    return null
+  }
+}
+
 /**
  * 审核结论：确认非绘日记的 id 集合。
  * 公开构建只认 data/public.json（发布口径）；管理端优先本地完整审核数据。
@@ -409,6 +422,7 @@ async function main() {
 
   const classification = await loadClassification(MODE)
   const excludedIds = new Set(classification.ids)
+  const overlay = MODE === 'public' ? await loadOverlay() : null
   let publicData = null
   if (MODE === 'public') {
     if (!fs.existsSync(PUBLIC_DATA_FILE)) {
@@ -416,6 +430,16 @@ async function main() {
       process.exit(1)
     }
     publicData = JSON.parse(await fsp.readFile(PUBLIC_DATA_FILE, 'utf8'))
+    if (overlay) {
+      publicData = applyPublicOverlay(publicData, overlay)
+      log(
+        `本地补全叠加层：${overlay.storylines?.length ?? 0} 条故事线、` +
+          `${Object.keys(overlay.characters ?? {}).length} 位角色资料、` +
+          `${overlay.tags?.length ?? 0} 个维度标签、` +
+          `${Object.keys(overlay.translations ?? {}).length} 条翻译、` +
+          `${Object.keys(overlay.dateFixes ?? {}).length} 处日期修正`,
+      )
+    }
     for (const [id, ann] of Object.entries(publicData.items ?? {})) {
       if (ann?.excluded || ann?.deleted) excludedIds.add(id)
     }
@@ -542,6 +566,7 @@ async function main() {
   const datasetId = crypto
     .createHash('sha1')
     .update(items.map((item) => `${item.file}:${item.bytes}`).join('|'))
+    .update(overlay ? `|overlay:${overlayFingerprint(overlay)}` : '')
     .digest('hex')
     .slice(0, 12)
 
@@ -568,10 +593,10 @@ async function main() {
     }
   }
 
-  // 种子标注数据：公开模式用 data/public.json 的裁剪版；管理端优先 data/userdata.json
+  // 种子标注数据：公开模式用 data/public.json（叠加本地补全）的裁剪版；管理端优先 data/userdata.json
   if (MODE === 'public') {
     await fsp.writeFile(path.join(OUT_DATA, 'userdata.seed.json'), JSON.stringify(prunePublicData(publicData)))
-    log('种子标注：data/public.json（已裁剪公开内容）')
+    log(overlay ? '种子标注：data/public.json + data/overlay.json（已裁剪公开内容）' : '种子标注：data/public.json（已裁剪公开内容）')
   } else {
     const seedCandidates = [
       path.join(ROOT, 'data', 'userdata.json'),
