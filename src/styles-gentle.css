@@ -1,0 +1,1167 @@
+/* ============================================================
+   水母绘日记 · 温柔亮色手账主题 (Gentle Sketchbook Light Theme)
+   独立覆写层：保持上游结构清晰，便于每日自动同步更新。
+   灵感来自 Namori 绘日记本身的纯白画纸、暖棕线稿与水彩粉紫日期条。
+   ============================================================ */
+
+:root {
+  /* 纸张与空气感底色：温润奶白画纸 + 纯白插画卡片 */
+  --bg: #fbf8f4;
+  --bg-deep: #f4eee7;
+  --surface: #ffffff;
+  --surface-2: #f9f5f0;
+  --surface-3: #f2ebe4;
+  --panel: #ffffff;
+
+  /* 暖棕钢笔墨水色：贴合绘日记暖褐色手绘线稿 */
+  --ink: #463a37;
+  --ink-2: #6f615d;
+  --muted: #938681;
+  --faint: #bcb0ab;
+
+  /* 细腻纸页分隔线 */
+  --line: #eee6de;
+  --line-strong: #e1d6cc;
+
+  /* 温柔水彩樱花粉主色 + 绣球紫 / 嫩芽绿 / 奶油黄辅色 */
+  --accent: #c96c82;
+  --accent-deep: #a94e64;
+  --accent-soft: #fdf0f3;
+  --washi-lavender: #e8ecfa;
+  --washi-lavender-ink: #5f6aa3;
+  --washi-butter: #fcf2d8;
+  --washi-sky: #e9f2fc;
+  --sage: #6f9978;
+  --sage-soft: #ebf4ec;
+  --gold: #cf9e56;
+  --gold-soft: #fbf3df;
+  --danger: #c8646a;
+  --danger-soft: #fceeed;
+
+  /* 轻盈暖纸阴影 */
+  --shadow-sm: 0 2px 10px rgba(104, 78, 68, 0.045), 0 1px 2px rgba(104, 78, 68, 0.03);
+  --shadow-md: 0 10px 28px rgba(104, 78, 68, 0.085), 0 3px 8px rgba(104, 78, 68, 0.04);
+  --shadow-lg: 0 24px 56px rgba(88, 64, 56, 0.13), 0 6px 18px rgba(88, 64, 56, 0.05);
+
+  /* 更柔和圆润的手账圆角 */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+
+  /* 本地优先的温柔日系/中文排版栈 */
+  --font-serif:
+    'Hiragino Mincho ProN', 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'STSong', Georgia,
+    serif;
+  --font-sans:
+    'Hiragino Maru Gothic ProN', 'Yuanti SC', 'PingFang SC', 'Microsoft YaHei UI', 'Hiragino Sans GB', 'Noto Sans SC',
+    system-ui, -apple-system, sans-serif;
+  --font-hand: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Hiragino Mincho ProN', serif;
+  --sidebar-w: 242px;
+}
+
+/* 可选夜间模式：柔和暖可可暮色，不再是刺眼死黑 */
+[data-theme='dark'] {
+  --bg: #211d1c;
+  --bg-deep: #1a1716;
+  --surface: #2a2524;
+  --surface-2: #322c2a;
+  --surface-3: #3b3432;
+  --panel: #2a2524;
+  --ink: #f1e9e4;
+  --ink-2: #cfc2bc;
+  --muted: #9f918b;
+  --faint: #756863;
+  --line: #3e3634;
+  --line-strong: #514744;
+  --accent: #e092a3;
+  --accent-deep: #edb0be;
+  --accent-soft: #3d2b30;
+  --washi-lavender: #313448;
+  --washi-lavender-ink: #c1c9f0;
+  --washi-butter: #3d3629;
+  --washi-sky: #2b3542;
+  --sage: #98bc9f;
+  --sage-soft: #29362c;
+  --gold: #ddb574;
+  --gold-soft: #3b3326;
+  --danger: #e48a8f;
+  --danger-soft: #40292b;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------------------------------------
+   画布氛围：去掉机械点阵噪点，换成极淡的晨光水彩柔晕
+   ------------------------------------------------------------ */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.72;
+}
+
+body::before {
+  opacity: 1;
+  background-image:
+    radial-gradient(62% 46% at 14% 0%, rgba(252, 228, 235, 0.52), transparent 68%),
+    radial-gradient(56% 42% at 88% 4%, rgba(232, 236, 250, 0.55), transparent 66%),
+    radial-gradient(48% 36% at 50% 100%, rgba(252, 242, 216, 0.32), transparent 72%);
+  background-size: auto;
+  background-position: 0 0;
+}
+
+[data-theme='dark'] body::before {
+  opacity: 0.65;
+  background-image:
+    radial-gradient(60% 44% at 15% 0%, rgba(224, 146, 163, 0.08), transparent 68%),
+    radial-gradient(55% 40% at 88% 6%, rgba(154, 165, 224, 0.08), transparent 66%);
+  background-size: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ------------------------------------------------------------
+   侧栏与顶栏：轻盈书页边栏，告别厚重后台感
+   ------------------------------------------------------------ */
+.sidebar {
+  background: color-mix(in srgb, var(--surface) 84%, var(--bg));
+  border-right: 1px solid var(--line);
+  padding: 24px 16px 16px;
+  gap: 16px;
+}
+
+.brand {
+  padding: 2px 6px 16px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+  box-shadow: 0 4px 12px rgba(180, 108, 126, 0.12);
+}
+
+.brand-title {
+  font-size: 19px;
+  letter-spacing: 0.09em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.nav-label {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+  padding: 4px 12px 4px;
+}
+
+.nav-item {
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.nav-item:hover {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-2));
+  color: var(--ink);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* 去掉生硬的后台左侧竖条 */
+.nav-item.active::before {
+  display: none;
+}
+
+.nav-badge {
+  background: var(--surface-3);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nav-item.active .nav-badge {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.sidebar-foot {
+  border-top: 1px dashed var(--line-strong);
+  padding-top: 12px;
+}
+
+.topbar {
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.top-search input {
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+
+.top-search input:focus {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.top-search kbd {
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: var(--surface-2);
+}
+
+/* ------------------------------------------------------------
+   按钮、标签、表单与通用卡片：温柔细腻质感
+   ------------------------------------------------------------ */
+.btn {
+  border-radius: 12px;
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(104, 78, 68, 0.03);
+}
+
+.btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line-strong));
+  background: color-mix(in srgb, var(--accent-soft) 30%, var(--surface));
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(201, 108, 130, 0.26);
+}
+
+.btn-primary:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(169, 78, 100, 0.3);
+}
+
+.btn-soft {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink-2);
+  box-shadow: none;
+}
+
+.btn-soft:hover {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--line));
+  color: var(--accent-deep);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface-2));
+  border-color: transparent;
+  color: var(--accent-deep);
+  box-shadow: none;
+}
+
+.btn-sm {
+  border-radius: 10px;
+}
+
+.btn-lg {
+  border-radius: 14px;
+  height: 44px;
+  padding: 0 22px;
+}
+
+.icon-btn {
+  border-radius: 10px;
+}
+
+.icon-btn:hover {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-2));
+  color: var(--accent-deep);
+}
+
+.input,
+.select,
+.textarea {
+  border-radius: 11px;
+  border-color: var(--line-strong);
+  background-color: var(--surface);
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  padding: 0 32px 0 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23938681' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
+}
+
+.select-mini {
+  padding: 0 24px 0 8px;
+  background-position: right 7px center;
+  background-size: 10px 10px;
+}
+
+@media (min-width: 761px) {
+  .gallery-toolbar > .select,
+  .cal-controls > .select {
+    width: auto !important;
+    min-width: 96px;
+  }
+
+  .gallery-toolbar > .select {
+    border-radius: 999px;
+    padding: 0 32px 0 14px;
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.segmented {
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.segmented button {
+  border-radius: 9px;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  color: var(--accent-deep);
+  box-shadow: var(--shadow-sm);
+}
+
+.chip {
+  border-radius: 999px;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+  color: var(--accent-deep);
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.chip-accent.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.card,
+.panel {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel {
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+}
+
+.divider {
+  background: none;
+  border-top: 1px dashed var(--line-strong);
+  height: 0;
+}
+
+/* 页面眉标：呼应 Namori 绘日记左上角水彩纸胶带日期条 */
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 7px;
+  background: var(--washi-lavender);
+  color: var(--washi-lavender-ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.page-title {
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.locale-switch {
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.locale-switch button {
+  border-radius: 8px;
+}
+
+.locale-switch button.active {
+  background: var(--surface);
+  color: var(--accent-deep);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ------------------------------------------------------------
+   首页：去除 AI 仪表盘与巨大水印，重塑为温柔手绘日历扉页
+   ------------------------------------------------------------ */
+.hero {
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 36px;
+  padding: 36px 40px;
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  background:
+    radial-gradient(85% 95% at 0% 0%, rgba(253, 234, 240, 0.72), transparent 60%),
+    radial-gradient(75% 90% at 100% 100%, rgba(232, 236, 250, 0.56), transparent 62%),
+    var(--surface);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+}
+
+[data-theme='dark'] .hero {
+  background:
+    radial-gradient(80% 90% at 0% 0%, rgba(224, 146, 163, 0.1), transparent 60%),
+    radial-gradient(70% 85% at 100% 100%, rgba(150, 165, 224, 0.09), transparent 62%),
+    var(--surface);
+}
+
+/* 移除生硬的“绘”字巨型水印 */
+.hero::after {
+  display: none;
+}
+
+.hero-title {
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.32;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin: 4px 0 14px;
+}
+
+.hero-lead {
+  color: var(--ink-2);
+  max-width: 540px;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+/* 每日一图：纸胶带轻贴的手绘便签画纸 */
+.daily {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  box-shadow: 0 12px 30px rgba(104, 78, 68, 0.1), 0 2px 6px rgba(104, 78, 68, 0.05);
+  transform: rotate(-0.9deg);
+  transition:
+    transform 0.32s var(--ease),
+    box-shadow 0.32s var(--ease);
+}
+
+[data-theme='dark'] .daily {
+  background: var(--surface-2);
+}
+
+/* 顶部半透明绣球紫纸胶带装饰 */
+.daily::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1.6deg);
+  width: 78px;
+  height: 19px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--washi-lavender) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--washi-lavender-ink) 12%, transparent);
+  box-shadow: 0 1px 3px rgba(92, 74, 96, 0.08);
+  pointer-events: none;
+}
+
+.daily:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 18px 38px rgba(104, 78, 68, 0.13), 0 4px 10px rgba(104, 78, 68, 0.06);
+}
+
+.daily-label {
+  padding: 2px 2px 0;
+  color: var(--muted);
+}
+
+.daily-label .hand {
+  font-size: 16px;
+  color: var(--accent-deep);
+}
+
+.daily-image {
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.daily-foot .faint {
+  color: var(--muted);
+}
+
+/* 统计条：融合为一条安静的画集扉页信息带，告别零散 KPI 仪表盘方块 */
+.stat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0;
+  margin-bottom: 22px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.stat-card {
+  padding: 18px 24px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: background 0.2s var(--ease);
+}
+
+.stat-card + .stat-card {
+  border-left: 1px dashed var(--line-strong);
+}
+
+.stat-card:hover {
+  background: color-mix(in srgb, var(--accent-soft) 26%, transparent);
+}
+
+.stat-card.accent {
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+
+.stat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.stat-card:nth-child(2) .stat-icon {
+  background: var(--washi-lavender);
+  color: var(--washi-lavender-ink);
+}
+
+.stat-card:nth-child(3) .stat-icon {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.stat-card:nth-child(4) .stat-icon {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.stat-card:nth-child(5) .stat-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stat-card:nth-child(6) .stat-icon {
+  background: var(--washi-sky);
+  color: #5b82ab;
+}
+
+.stat-value {
+  font-size: 28px;
+  color: var(--ink);
+  margin-top: 10px;
+}
+
+.year-track {
+  height: 10px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.year-fill {
+  background: linear-gradient(90deg, #df8fa2, #b8bfe8);
+}
+
+.quick-grid {
+  gap: 10px;
+}
+
+.quick-card {
+  padding: 13px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.quick-card:hover {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.quick-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.quick-card:nth-child(2) .quick-icon {
+  background: var(--washi-lavender);
+  color: var(--washi-lavender-ink);
+}
+
+.quick-card:nth-child(3) .quick-icon {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.quick-card:nth-child(4) .quick-icon {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.quick-card:nth-child(5) .quick-icon {
+  background: var(--washi-sky);
+  color: #5b82ab;
+}
+
+/* ------------------------------------------------------------
+   图库与插画卡片：画纸主角化，去掉覆盖在画作上的黑灰遮罩
+   ------------------------------------------------------------ */
+.gallery-toolbar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  padding: 10px 0 14px;
+}
+
+.group-head {
+  border-bottom: 1px dashed var(--line-strong);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.masonry {
+  column-gap: 18px;
+}
+
+.item-card {
+  margin: 0 0 18px;
+}
+
+.item-media {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 82%, transparent);
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(104, 78, 68, 0.065), 0 1px 2px rgba(104, 78, 68, 0.035);
+  transition:
+    transform 0.24s var(--ease),
+    box-shadow 0.26s var(--ease),
+    border-color 0.22s var(--ease);
+}
+
+.item-card:hover .item-media {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: 0 14px 30px rgba(181, 90, 111, 0.12), 0 3px 10px rgba(104, 78, 68, 0.06);
+}
+
+/* 用奶白磨砂轻纱替代黑色渐变压暗 */
+.item-caption {
+  padding: 26px 10px 8px;
+  color: var(--ink);
+  background: linear-gradient(transparent, rgba(255, 252, 249, 0.92) 42%, rgba(255, 252, 249, 0.97));
+}
+
+.item-caption .hand {
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.item-year {
+  color: var(--muted);
+  opacity: 1;
+}
+
+[data-theme='dark'] .item-caption {
+  color: #fff6f2;
+  background: linear-gradient(transparent, rgba(28, 22, 21, 0.72));
+}
+
+[data-theme='dark'] .item-caption .hand {
+  color: #f6c3cf;
+}
+
+[data-theme='dark'] .item-year {
+  color: rgba(255, 246, 242, 0.76);
+}
+
+/* 卡片角标：奶白柔雾小徽章 */
+.flag {
+  color: var(--ink-2);
+  background: rgba(255, 253, 250, 0.9);
+  border: 1px solid rgba(232, 222, 214, 0.85);
+  box-shadow: 0 2px 6px rgba(96, 72, 62, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.flag.fav {
+  color: #d66882;
+}
+
+[data-theme='dark'] .flag {
+  color: #f4ece8;
+  background: rgba(34, 28, 27, 0.72);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .flag.fav {
+  color: #f3a6b7;
+}
+
+.select-check {
+  border: 1.5px solid color-mix(in srgb, var(--ink-2) 55%, #ffffff);
+  background: rgba(255, 253, 250, 0.88);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(96, 72, 62, 0.12);
+}
+
+.select-check.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   画历（日历）：日系绘本挂历感，周日樱花粉 / 周六绣球蓝
+   ------------------------------------------------------------ */
+.cal-sticky {
+  margin-inline: -10px;
+  padding: 4px 10px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.year-month {
+  border-radius: 11px;
+  padding: 7px 3px 6px;
+}
+
+.year-month:hover {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.year-month.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.cal-grid {
+  border-radius: 18px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.cal-weekday {
+  background: var(--surface-2);
+  padding: 10px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* 传统日历周日柔红、周六柔蓝 */
+.cal-weekday:nth-child(1) {
+  color: #c26a7d;
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-2));
+}
+
+.cal-weekday:nth-child(7) {
+  color: var(--washi-lavender-ink);
+  background: color-mix(in srgb, var(--washi-lavender) 55%, var(--surface-2));
+}
+
+.cal-cell {
+  background: var(--surface);
+  padding: 7px 8px;
+}
+
+.cal-cell:hover {
+  background: color-mix(in srgb, var(--accent-soft) 36%, var(--surface));
+}
+
+.cal-cell.is-blank {
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--bg));
+  opacity: 0.65;
+}
+
+.cal-cell.is-today {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface));
+}
+
+.cal-thumb {
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  background: #ffffff;
+}
+
+.cal-more,
+.character-count,
+.collection-count,
+.storyline-count,
+.similar-badge {
+  background: rgba(255, 253, 250, 0.92);
+  color: var(--ink);
+  border: 1px solid rgba(230, 220, 212, 0.88);
+  box-shadow: 0 2px 6px rgba(92, 68, 58, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+[data-theme='dark'] .cal-more,
+[data-theme='dark'] .character-count,
+[data-theme='dark'] .collection-count,
+[data-theme='dark'] .storyline-count,
+[data-theme='dark'] .similar-badge {
+  background: rgba(30, 25, 24, 0.78);
+  color: #f4ece8;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ------------------------------------------------------------
+   作品详情弹窗：日光画廊装裱感，去除沉闷黑框
+   ------------------------------------------------------------ */
+.overlay {
+  background: rgba(114, 92, 84, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme='dark'] .overlay {
+  background: rgba(16, 13, 12, 0.62);
+}
+
+.detail-overlay {
+  background: rgba(244, 238, 231, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+[data-theme='dark'] .detail-overlay {
+  background: rgba(18, 15, 14, 0.78);
+}
+
+.detail-shell {
+  border-radius: 22px;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.detail-media {
+  background:
+    radial-gradient(80% 70% at 50% 45%, rgba(255, 255, 255, 0.45), transparent 72%),
+    var(--bg-deep);
+}
+
+[data-theme='dark'] .detail-media {
+  background: var(--bg-deep);
+}
+
+.media-toolbar {
+  background: rgba(255, 253, 250, 0.9);
+  border-color: var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme='dark'] .media-toolbar {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+
+.media-stage {
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  box-shadow: 0 16px 42px rgba(96, 72, 62, 0.12), 0 3px 10px rgba(96, 72, 62, 0.05);
+}
+
+[data-theme='dark'] .media-stage {
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.48);
+}
+
+.detail-day i {
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------
+   沉浸翻阅页：明亮平和的晨间绘本阅读台
+   ------------------------------------------------------------ */
+.reader {
+  --reader-bg: #f6f0ea;
+  --reader-ink: #463a37;
+  --reader-ink-strong: #2f2523;
+  --reader-ink-soft: rgba(70, 58, 55, 0.72);
+  --reader-ink-dim: rgba(70, 58, 55, 0.6);
+  --reader-ink-faint: rgba(70, 58, 55, 0.48);
+  --reader-date-ink: #463a37;
+  --reader-control-ink: rgba(70, 58, 55, 0.78);
+  --reader-hover-bg: rgba(201, 108, 130, 0.1);
+  --reader-track: rgba(169, 78, 100, 0.14);
+  --reader-scope-bg: rgba(255, 255, 255, 0.62);
+  --reader-scope-ink: rgba(70, 58, 55, 0.72);
+  --reader-scope-active-bg: #ffffff;
+  --reader-scope-active-ink: #a94e64;
+  --reader-progress-fill: #c96c82;
+  --reader-nav-ink: rgba(70, 58, 55, 0.75);
+  --reader-nav-ink-hover: #a94e64;
+  --reader-nav-bg: rgba(255, 253, 250, 0.8);
+  --reader-nav-hover-bg: rgba(255, 253, 250, 0.98);
+  --reader-top-scrim: linear-gradient(rgba(246, 240, 234, 0.94), rgba(246, 240, 234, 0));
+  --reader-bottom-scrim: linear-gradient(rgba(246, 240, 234, 0), rgba(246, 240, 234, 0.96));
+  --reader-frame-shadow: 0 18px 46px rgba(96, 72, 62, 0.14), 0 3px 10px rgba(96, 72, 62, 0.06);
+  border: 1px solid var(--line);
+}
+
+[data-theme='dark'] .reader {
+  --reader-bg: #221e1d;
+  --reader-ink: #f1e9e4;
+  --reader-ink-strong: #ffffff;
+  --reader-ink-soft: rgba(241, 233, 228, 0.72);
+  --reader-ink-dim: rgba(241, 233, 228, 0.6);
+  --reader-ink-faint: rgba(241, 233, 228, 0.45);
+  --reader-date-ink: #f6ede8;
+  --reader-control-ink: #d9cdc7;
+  --reader-hover-bg: rgba(224, 146, 163, 0.14);
+  --reader-track: rgba(241, 233, 228, 0.16);
+  --reader-scope-bg: rgba(255, 248, 244, 0.12);
+  --reader-scope-ink: rgba(241, 233, 228, 0.74);
+  --reader-scope-active-bg: rgba(255, 250, 247, 0.92);
+  --reader-scope-active-ink: #2c2422;
+  --reader-progress-fill: #e092a3;
+  --reader-nav-ink: rgba(241, 233, 228, 0.78);
+  --reader-nav-ink-hover: #ffffff;
+  --reader-nav-bg: rgba(34, 28, 27, 0.45);
+  --reader-nav-hover-bg: rgba(34, 28, 27, 0.72);
+  --reader-top-scrim: linear-gradient(rgba(26, 22, 21, 0.78), transparent);
+  --reader-bottom-scrim: linear-gradient(transparent, rgba(26, 22, 21, 0.84));
+  --reader-frame-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.reader-frame {
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+
+.reader-nav {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+
+/* ------------------------------------------------------------
+   角色图鉴、统计、搜索与关于页细节调和
+   ------------------------------------------------------------ */
+.character-card,
+.collection-card,
+.storyline-card {
+  border-radius: 18px;
+  border-color: color-mix(in srgb, var(--line) 90%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.character-card:hover,
+.collection-card:hover,
+.storyline-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  box-shadow: var(--shadow-md);
+}
+
+.character-cover {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar-fill {
+  background: linear-gradient(180deg, #df8fa2, #b8bfe8);
+  border-radius: 6px 6px 0 0;
+}
+
+.weekday-fill {
+  background: linear-gradient(180deg, #8ab896, #b8bfe8);
+  border-radius: 6px 6px 0 0;
+}
+
+.length-fill {
+  background: linear-gradient(90deg, #8ab896, #df8fa2);
+}
+
+.cast-pair-fill {
+  background: linear-gradient(90deg, #df8fa2, #c2a7d8);
+}
+
+.search-box {
+  border-radius: 16px;
+  border-color: var(--line-strong);
+}
+
+.search-mark {
+  background: var(--washi-butter);
+  color: var(--ink);
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+.search-hit {
+  border-radius: 14px;
+}
+
+.search-hit:hover {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 28%, var(--surface));
+}
+
+.about-link,
+.about-fact {
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-link:hover,
+.about-link:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  box-shadow: var(--shadow-md);
+}
+
+.about-link-icon {
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.site-footer {
+  border-top: 1px dashed var(--line-strong);
+}
+
+.toast {
+  background: var(--ink);
+  color: #fffaf7;
+  border-radius: 12px;
+}
+
+.mobile-nav-backdrop {
+  background: rgba(114, 92, 84, 0.3);
+}
+
+.mobile-bottom-nav {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: 0 -6px 24px rgba(104, 78, 68, 0.08);
+}
+
+/* 响应式细节保持一致 */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 26px 24px;
+    gap: 24px;
+  }
+
+  .daily {
+    max-width: 320px;
+    margin: 0 auto;
+    transform: rotate(0deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border-radius: 16px;
+  }
+
+  .stat-card {
+    padding: 14px;
+    background: var(--surface);
+  }
+
+  .stat-card + .stat-card {
+    border-left: 0;
+  }
+}

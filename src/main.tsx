@@ -5,6 +5,7 @@ import { StoreProvider } from './state/store'
 import { I18nProvider } from './i18n'
 import './styles.css'
 import './styles-views.css'
+import './styles-gentle.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

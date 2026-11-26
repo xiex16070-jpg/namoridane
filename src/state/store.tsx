@@ -167,7 +167,7 @@ export function useStore(): StoreValue {
 function currentTheme(): Theme {
   const stored = localStorage.getItem(THEME_KEY)
   if (stored === 'light' || stored === 'dark') return stored
-  return 'dark'
+  return 'light'
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -262,6 +262,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem(THEME_KEY, theme)
+    document
+      .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#211d1c' : '#fbf8f4')
   }, [theme])
 
   const notify = useCallback((text: string, tone: Tone = 'default') => {

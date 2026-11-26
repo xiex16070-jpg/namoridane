@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const DIST = path.join(ROOT, 'dist')
-const SITE_URL = 'https://payayakamo.github.io/namoridane/'
+const SITE_URL = 'https://xiex16070-jpg.github.io/namoridane/'
 const COVER = `${SITE_URL}og-cover.jpg`
 
 const ROUTES = [

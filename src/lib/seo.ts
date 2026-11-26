@@ -2,7 +2,7 @@ import type { DiaryItem, EffectiveDate } from '../types'
 import type { Route as AppRoute, RouteName } from './router'
 import { translate } from '../i18n/core'
 
-export const SITE_URL = 'https://payayakamo.github.io/namoridane/'
+export const SITE_URL = 'https://xiex16070-jpg.github.io/namoridane/'
 export const SITE_NAME = '水母绘日记 · Namori Diary'
 export const OG_COVER = `${SITE_URL}og-cover.jpg`
 
