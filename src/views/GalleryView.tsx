@@ -5,6 +5,7 @@ import { useStore } from '../state/store'
 import { applyFilters, DEFAULT_FILTER, groupByMonth } from '../lib/filtering'
 import { monthNames } from '../lib/dates'
 import { Icon } from '../components/Icon'
+import { Select } from '../components/Select'
 import { Masonry } from '../components/ItemCard'
 import { Empty, Modal } from '../components/Modal'
 import { TagPicker } from '../components/TagPicker'
@@ -341,54 +342,46 @@ export function GalleryView({ route }: { route: Route }) {
             onChange={(e) => setFilter((f) => ({ ...f, keyword: e.target.value }))}
           />
         </div>
-        <select
-          className="select"
-          style={{ width: 106 }}
+        <Select
+          className="select-toolbar"
           value={filter.year}
-          onChange={(e) => setFilter((f) => ({ ...f, year: e.target.value }))}
-        >
-          <option value="">{t('browse.gallery.allYears')}</option>
-          {years.map((y) => (
-            <option key={y} value={y}>
-              {t('common.yearLabel', { year: y })}
-            </option>
-          ))}
-        </select>
-        <select
-          className="select"
-          style={{ width: 92 }}
+          onChange={(year) => setFilter((f) => ({ ...f, year }))}
+          options={[
+            { value: '', label: t('browse.gallery.allYears') },
+            ...years.map((y) => ({ value: y, label: t('common.yearLabel', { year: y }) })),
+          ]}
+        />
+        <Select
+          className="select-toolbar"
           value={filter.month}
-          onChange={(e) => setFilter((f) => ({ ...f, month: e.target.value }))}
-        >
-          <option value="">{t('browse.gallery.allMonths')}</option>
-          {months.map((name, idx) => (
-            <option key={name} value={idx + 1}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <select
-          className="select"
-          style={{ width: 132 }}
+          onChange={(month) => setFilter((f) => ({ ...f, month }))}
+          options={[
+            { value: '', label: t('browse.gallery.allMonths') },
+            ...months.map((name, idx) => ({ value: String(idx + 1), label: name })),
+          ]}
+        />
+        <Select
+          className="select-toolbar"
           value={filter.sort}
-          onChange={(e) => setFilter((f) => ({ ...f, sort: e.target.value as FilterState['sort'] }))}
-        >
-          <option value="publishedAsc">{t('browse.gallery.sortPublishedAsc')}</option>
-          <option value="publishedDesc">{t('browse.gallery.sortPublishedDesc')}</option>
-          <option value="diaryAsc">{t('browse.gallery.sortDiaryAsc')}</option>
-          <option value="diaryDesc">{t('browse.gallery.sortDiaryDesc')}</option>
-          <option value="updatedDesc">{t('browse.gallery.sortUpdatedDesc')}</option>
-        </select>
-        <select
-          className="select"
-          style={{ width: 112 }}
+          onChange={(sort) => setFilter((f) => ({ ...f, sort }))}
+          options={[
+            { value: 'publishedAsc', label: t('browse.gallery.sortPublishedAsc') },
+            { value: 'publishedDesc', label: t('browse.gallery.sortPublishedDesc') },
+            { value: 'diaryAsc', label: t('browse.gallery.sortDiaryAsc') },
+            { value: 'diaryDesc', label: t('browse.gallery.sortDiaryDesc') },
+            { value: 'updatedDesc', label: t('browse.gallery.sortUpdatedDesc') },
+          ]}
+        />
+        <Select
+          className="select-toolbar"
           value={filter.translation}
-          onChange={(e) => setFilter((f) => ({ ...f, translation: e.target.value as FilterState['translation'] }))}
-        >
-          <option value="any">{t('browse.gallery.translationAny')}</option>
-          <option value="none">{t('browse.gallery.translationNone')}</option>
-          <option value="translated">{t('browse.gallery.translationTranslated')}</option>
-        </select>
+          onChange={(translation) => setFilter((f) => ({ ...f, translation }))}
+          options={[
+            { value: 'any', label: t('browse.gallery.translationAny') },
+            { value: 'none', label: t('browse.gallery.translationNone') },
+            { value: 'translated', label: t('browse.gallery.translationTranslated') },
+          ]}
+        />
         <div className="row" style={{ gap: 6 }}>
           {!IS_PUBLIC && (
             <>

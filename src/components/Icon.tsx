@@ -252,6 +252,7 @@ const PATHS: Record<string, JSX.Element> = {
       <path d="m4.5 7 7.5 5.5L19.5 7" />
     </>
   ),
+  tick: <path d="M5 12.8 9.8 17.5 19 7.5" />,
 }
 
 export type IconName = keyof typeof PATHS

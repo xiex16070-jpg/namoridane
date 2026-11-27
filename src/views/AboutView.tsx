@@ -3,7 +3,7 @@ import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { localeTag } from '../i18n/core'
 import { Icon } from '../components/Icon'
-import { SITE_CONFIG, siteAttributionNote, siteContactLinks } from '../site-config'
+import { SITE_CONFIG, siteAttributionNote, siteContactLinks, sitePositioning } from '../site-config'
 
 export function AboutView() {
   const { items, tags, getDate } = useStore()
@@ -61,6 +61,7 @@ export function AboutView() {
   ]
 
   const contactLinks = useMemo(() => siteContactLinks(locale), [locale])
+  const positioning = useMemo(() => sitePositioning(locale), [locale])
   const attribution = useMemo(() => siteAttributionNote(locale), [locale])
 
   return (
@@ -70,6 +71,35 @@ export function AboutView() {
         <h1 className="about-title">{t('about.title')}</h1>
         <p className="about-lead">{t('about.lead')}</p>
       </header>
+
+      <section className="about-section">
+        <h2 className="about-section-title">{positioning.sectionTitle}</h2>
+        <div className="about-policy-grid">
+          {positioning.cards.map((card) => (
+            <article className="about-policy-card" key={card.id}>
+              <div className="about-policy-head">
+                <span className="about-policy-icon">
+                  <Icon name={card.icon} size={16} />
+                </span>
+                <span className="about-policy-badge">{card.badge}</span>
+              </div>
+              <h3 className="about-policy-title">{card.title}</h3>
+              <p className="about-policy-body">{card.body}</p>
+              {card.linkHref && card.linkLabel && (
+                <a
+                  className="about-policy-link"
+                  href={card.linkHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{card.linkLabel}</span>
+                  <Icon name="share" size={12} />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="about-section">
         <h2 className="about-section-title">{t('about.findMe')}</h2>

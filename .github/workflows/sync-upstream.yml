@@ -71,6 +71,7 @@ jobs:
             OWNED_FILES=(
               data/overlay.json
               scripts/lib/overlay.mjs
+              src/components/Select.tsx
               src/site-config.ts
               src/styles-gentle.css
               tests/overlay.test.mjs

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { Icon } from '../components/Icon'
+import { Select } from '../components/Select'
 import { Modal } from '../components/Modal'
 import { TAG_COLORS } from '../lib/constants'
 import { navigate } from '../lib/router'
@@ -100,13 +101,11 @@ export function TagsView() {
                 onChange={(e) => setName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && create()}
               />
-              <select className="select" value={dimId} onChange={(e) => setDimId(e.target.value)}>
-                {dimensions.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name}
-                  </option>
-                ))}
-              </select>
+              <Select
+                value={dimId}
+                onChange={setDimId}
+                options={dimensions.map((d) => ({ value: d.id, label: d.name }))}
+              />
               <div className="color-row">
                 {TAG_COLORS.map((c) => (
                   <button
@@ -220,18 +219,13 @@ export function TagsView() {
                       <span className="tag-usage num">
                         {t('common.itemCount', { count: tagUsage[tag.id] ?? 0 })}
                       </span>
-                      <select
-                        className="select select-mini"
+                      <Select
+                        size="mini"
                         value={tag.dimensionId}
-                        onChange={(e) => updateTag(tag.id, { dimensionId: e.target.value })}
+                        onChange={(dimensionId) => updateTag(tag.id, { dimensionId })}
                         title={t('adminOrg.tags.moveDimension')}
-                      >
-                        {dimensions.map((d) => (
-                          <option key={d.id} value={d.id}>
-                            {d.name}
-                          </option>
-                        ))}
-                      </select>
+                        options={dimensions.map((d) => ({ value: d.id, label: d.name }))}
+                      />
                       <button
                         className="icon-btn"
                         onClick={() => {

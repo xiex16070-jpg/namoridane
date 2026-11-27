@@ -109,7 +109,9 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
       const typing =
-        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName) || target?.isContentEditable
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName) ||
+        target?.isContentEditable ||
+        Boolean(target?.closest?.('[role="combobox"], [role="listbox"]'))
       if (e.key === '/' && !typing) {
         e.preventDefault()
         document.querySelector<HTMLInputElement>('.top-search input')?.focus()

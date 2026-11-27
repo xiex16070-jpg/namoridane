@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
+import { Select } from '../components/Select'
 import { CharacterAvatar } from '../components/CharacterAvatar'
 import { formatFullDate, formatShortDate, monthNames, weekdayNames, effectiveDate } from '../lib/dates'
 import { IS_PUBLIC } from '../lib/appMode'
@@ -841,13 +842,12 @@ export function StatsView() {
         <section className="panel">
           <div className="panel-head">
             <h3>{t('stats.monthly.title')}</h3>
-            <select className="select select-mini" value={year} onChange={(e) => setYear(Number(e.target.value))}>
-              {yearCounts.map(([y]) => (
-                <option key={y} value={y}>
-                  {t('common.yearLabel', { year: y })}
-                </option>
-              ))}
-            </select>
+            <Select
+              size="mini"
+              value={String(year)}
+              onChange={(v) => setYear(Number(v))}
+              options={yearCounts.map(([y]) => ({ value: String(y), label: t('common.yearLabel', { year: y }) }))}
+            />
           </div>
           <div className="bar-chart">
             {monthCounts.map((count, idx) => (

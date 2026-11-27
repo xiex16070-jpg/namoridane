@@ -327,7 +327,9 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             </h1>
           )}
 
-          {children}
+          <div key={route.name === 'item' ? 'gallery' : `${route.name}:${route.param ?? ''}`} className="view-stage">
+            {children}
+          </div>
           <footer className="site-footer">
             <span className="site-footer-copy">{t('shell.footerCopy')}</span>
             {siteFooterLinks(locale).map((link) => (

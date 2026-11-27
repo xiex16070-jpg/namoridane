@@ -12,6 +12,7 @@ import {
   weekdayNames,
 } from '../lib/dates'
 import { Icon } from '../components/Icon'
+import { Select } from '../components/Select'
 import { IS_PUBLIC } from '../lib/appMode'
 import { useI18n } from '../i18n'
 import type { DiaryItem, EffectiveDate } from '../types'
@@ -183,7 +184,8 @@ export function CalendarView({ route }: { route: Route }) {
         (target.tagName === 'INPUT' ||
           target.tagName === 'SELECT' ||
           target.tagName === 'TEXTAREA' ||
-          target.isContentEditable)
+          target.isContentEditable ||
+          Boolean(target.closest('[role="combobox"], [role="listbox"]')))
       ) {
         return
       }
@@ -232,20 +234,16 @@ export function CalendarView({ route }: { route: Route }) {
         </div>
       </div>
       <div className="cal-controls">
-        <select className="select" style={{ width: 104 }} value={year} onChange={(e) => selectMonth(Number(e.target.value), month)}>
-          {yearOptions.map((y) => (
-            <option key={y} value={y}>
-              {t('common.yearLabel', { year: y })}
-            </option>
-          ))}
-        </select>
-        <select className="select" style={{ width: 96 }} value={month} onChange={(e) => selectMonth(year, Number(e.target.value))}>
-          {months.map((name, idx) => (
-            <option key={name} value={idx + 1}>
-              {name}
-            </option>
-          ))}
-        </select>
+        <Select
+          value={String(year)}
+          onChange={(v) => selectMonth(Number(v), month)}
+          options={yearOptions.map((y) => ({ value: String(y), label: t('common.yearLabel', { year: y }) }))}
+        />
+        <Select
+          value={String(month)}
+          onChange={(v) => selectMonth(year, Number(v))}
+          options={months.map((name, idx) => ({ value: String(idx + 1), label: name }))}
+        />
         <button
           className="btn btn-sm"
           onClick={() => {

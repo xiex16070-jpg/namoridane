@@ -12,6 +12,7 @@ import {
   searchDocs,
 } from '../lib/search'
 import { Icon } from '../components/Icon'
+import { Select } from '../components/Select'
 import { Masonry } from '../components/ItemCard'
 import { Empty } from '../components/Modal'
 import { SearchBar, SearchHitRow } from '../components/SearchBar'
@@ -151,33 +152,27 @@ export function SearchView({ route }: { route: Route }) {
           <div className="filter-row">
             <div className="field">
               <div className="field-label">{t('browse.search.yearLabel')}</div>
-              <select
-                className="select"
+              <Select
+                ariaLabel={t('browse.search.yearLabel')}
                 value={filter.year}
-                onChange={(e) => setFilter((f) => ({ ...f, year: e.target.value }))}
-              >
-                <option value="">{t('common.all')}</option>
-                {years.map((y) => (
-                  <option key={y} value={y}>
-                    {t('common.yearLabel', { year: y })}
-                  </option>
-                ))}
-              </select>
+                onChange={(year) => setFilter((f) => ({ ...f, year }))}
+                options={[
+                  { value: '', label: t('common.all') },
+                  ...years.map((y) => ({ value: y, label: t('common.yearLabel', { year: y }) })),
+                ]}
+              />
             </div>
             <div className="field">
               <div className="field-label">{t('browse.search.monthLabel')}</div>
-              <select
-                className="select"
+              <Select
+                ariaLabel={t('browse.search.monthLabel')}
                 value={filter.month}
-                onChange={(e) => setFilter((f) => ({ ...f, month: e.target.value }))}
-              >
-                <option value="">{t('common.all')}</option>
-                {months.map((name, idx) => (
-                  <option key={name} value={idx + 1}>
-                    {name}
-                  </option>
-                ))}
-              </select>
+                onChange={(month) => setFilter((f) => ({ ...f, month }))}
+                options={[
+                  { value: '', label: t('common.all') },
+                  ...months.map((name, idx) => ({ value: String(idx + 1), label: name })),
+                ]}
+              />
             </div>
           </div>
 
@@ -204,18 +199,18 @@ export function SearchView({ route }: { route: Route }) {
 
           <div className="field">
             <div className="field-label">{t('common.collections')}</div>
-            <select
-              className="select"
+            <Select
+              ariaLabel={t('common.collections')}
               value={filter.collectionId}
-              onChange={(e) => setFilter((f) => ({ ...f, collectionId: e.target.value }))}
-            >
-              <option value="">{t('browse.search.allWorks')}</option>
-              {collections.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {t('browse.search.collectionOption', { name: c.name, count: c.itemIds.length })}
-                </option>
-              ))}
-            </select>
+              onChange={(collectionId) => setFilter((f) => ({ ...f, collectionId }))}
+              options={[
+                { value: '', label: t('browse.search.allWorks') },
+                ...collections.map((c) => ({
+                  value: c.id,
+                  label: t('browse.search.collectionOption', { name: c.name, count: c.itemIds.length }),
+                })),
+              ]}
+            />
           </div>
 
           <div className="row row-wrap" style={{ gap: 6 }}>
@@ -303,17 +298,18 @@ export function SearchView({ route }: { route: Route }) {
           <div className="divider" />
           <div className="field">
             <div className="field-label">{t('browse.search.sortLabel')}</div>
-            <select
-              className="select"
+            <Select
+              ariaLabel={t('browse.search.sortLabel')}
               value={filter.sort}
-              onChange={(e) => setFilter((f) => ({ ...f, sort: e.target.value as FilterState['sort'] }))}
-            >
-              <option value="publishedAsc">{t('browse.search.sortPublishedAsc')}</option>
-              <option value="publishedDesc">{t('browse.search.sortPublishedDesc')}</option>
-              <option value="diaryAsc">{t('browse.search.sortDiaryAsc')}</option>
-              <option value="diaryDesc">{t('browse.search.sortDiaryDesc')}</option>
-              <option value="updatedDesc">{t('browse.search.sortUpdatedDesc')}</option>
-            </select>
+              onChange={(sort) => setFilter((f) => ({ ...f, sort }))}
+              options={[
+                { value: 'publishedAsc', label: t('browse.search.sortPublishedAsc') },
+                { value: 'publishedDesc', label: t('browse.search.sortPublishedDesc') },
+                { value: 'diaryAsc', label: t('browse.search.sortDiaryAsc') },
+                { value: 'diaryDesc', label: t('browse.search.sortDiaryDesc') },
+                { value: 'updatedDesc', label: t('browse.search.sortUpdatedDesc') },
+              ]}
+            />
           </div>
         </aside>
 

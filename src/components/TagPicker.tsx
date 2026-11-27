@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../state/store'
 import { Icon } from './Icon'
+import { Select } from './Select'
 import { TAG_COLORS } from '../lib/constants'
 import type { Tag } from '../types'
 import { readableInk } from '../lib/colors'
@@ -128,13 +129,11 @@ export function TagPicker({
             onKeyDown={(e) => e.key === 'Enter' && submitCreate()}
             autoFocus
           />
-          <select className="select" value={newDim} onChange={(e) => setNewDim(e.target.value)}>
-            {dimensions.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name}
-              </option>
-            ))}
-          </select>
+          <Select
+            value={newDim}
+            onChange={setNewDim}
+            options={dimensions.map((d) => ({ value: d.id, label: d.name }))}
+          />
           <div className="color-row">
             {TAG_COLORS.map((c) => (
               <button

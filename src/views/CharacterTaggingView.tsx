@@ -3,6 +3,7 @@ import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { CharacterPicker } from '../components/CharacterPicker'
 import { Icon } from '../components/Icon'
+import { Select } from '../components/Select'
 import { sortCharacterTags } from '../lib/constants'
 
 const BASE = import.meta.env.BASE_URL
@@ -196,14 +197,17 @@ export function CharacterTaggingView() {
               {t('common.all')}
             </button>
           </div>
-          <select className="select" value={charFilter} onChange={(event) => setCharFilter(event.target.value)}>
-            <option value="">{t('characters.tagging.filterPlaceholder')}</option>
-            {characterTags.map((tag) => (
-              <option key={tag.id} value={tag.id}>
-                {t('characters.tagging.option', { name: tag.name, count: charCounts.get(tag.id) ?? 0 })}
-              </option>
-            ))}
-          </select>
+          <Select
+            value={charFilter}
+            onChange={setCharFilter}
+            options={[
+              { value: '', label: t('characters.tagging.filterPlaceholder') },
+              ...characterTags.map((tag) => ({
+                value: tag.id,
+                label: t('characters.tagging.option', { name: tag.name, count: charCounts.get(tag.id) ?? 0 }),
+              })),
+            ]}
+          />
         </div>
       </div>
 
