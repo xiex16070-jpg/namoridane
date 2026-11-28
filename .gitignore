@@ -5,8 +5,10 @@ dist/
 
 # 图片衍生结果与索引（由 npm run data 生成，不入库）
 public/images/
+public/extras/ig/
 public/data/index.json
 public/data/userdata.seed.json
+public/data/extras.json
 .cache/
 
 # 本地个人标注（导入导出的 JSON 可以放在这里，但默认忽略）

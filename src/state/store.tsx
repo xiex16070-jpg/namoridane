@@ -30,6 +30,7 @@ import type {
 } from '../types'
 import { effectiveDate, isValidYmd, publishedDate, suggestedDate } from '../lib/dates'
 import { defaultCharacterTags } from '../lib/constants'
+import { IS_PUBLIC } from '../lib/appMode'
 import {
   THEME_KEY,
   downloadJson,
@@ -199,49 +200,41 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     storageBlockedRef.current = false
   }, [])
 
-  // 加载索引
+  // 并行加载索引与公开种子：避免公开站首屏在 seed 返回前出现空标注与角色头像二次切换闪屏
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${import.meta.env.BASE_URL}data/index.json`, { signal: controller.signal, cache: 'no-cache' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.json() as Promise<LibraryIndex>
-      })
-      .then((json) => {
+    const indexPromise = fetch(`${import.meta.env.BASE_URL}data/index.json`, {
+      signal: controller.signal,
+      cache: 'no-cache',
+    }).then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      return res.json() as Promise<LibraryIndex>
+    })
+    const seedPromise = loadSeedUserData(controller.signal)
+
+    Promise.all([indexPromise, seedPromise])
+      .then(([json, seed]) => {
+        if (controller.signal.aborted) return
+        if (IS_PUBLIC && !seed) throw new Error('Unable to load published diary annotations')
         setIndex(json)
         setData((prev) => {
+          let next = prev
           // 标注与数据集版本绑定：版本不一致时整份作废，避免出现指向不存在图片的死记录
-          if (!json.datasetId || prev.datasetId === json.datasetId) {
-            return json.datasetId && !prev.datasetId ? { ...prev, datasetId: json.datasetId } : prev
+          if (json.datasetId && prev.datasetId !== json.datasetId) {
+            next = emptyUserData(true, json.datasetId)
           }
-          const next = emptyUserData(true, json.datasetId)
-          // 缓存损坏/存储不可用时不覆盖原始数据，等用户导入或手动修改后再落盘
-          if (!storageBlockedRef.current) persist(next)
-          return next
-        })
-        setLoading(false)
-        if (!json.datasetId) {
-          setSeedReady(true)
-          return
-        }
-        // 数据集变化或首次访问时，尝试载入仓库种子（公开站的标注来源）
-        loadSeedUserData()
-          .then((seed) => {
-            if (!seed) return
+          // 若当前无条目数据且种子可用，直接在首屏一次性水合完整种子
+          if (json.datasetId && seed) {
             const hasContent =
               seed.tags.length > 0 || seed.collections.length > 0 || Object.keys(seed.items).length > 0
-            if (!hasContent) return
-            seed.datasetId = json.datasetId
-            setData((prev) => {
-              if (prev.datasetId !== json.datasetId || Object.keys(prev.items).length > 0) return prev
-              if (!storageBlockedRef.current) persist(seed)
-              return seed
-            })
-          })
-          .catch(() => {
-            // 种子缺失时公开站按空数据处理
-          })
-          .finally(() => setSeedReady(true))
+            if (hasContent && Object.keys(next.items).length === 0) {
+              next = { ...seed, datasetId: json.datasetId }
+            }
+          }
+          return next
+        })
+        setSeedReady(true)
+        setLoading(false)
       })
       .catch((err: Error) => {
         if (err.name === 'AbortError') return
@@ -264,7 +257,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(THEME_KEY, theme)
     document
       .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#211d1c' : '#fbf8f4')
+      ?.setAttribute('content', theme === 'dark' ? '#161314' : '#fbf8f4')
   }, [theme])
 
   const notify = useCallback((text: string, tone: Tone = 'default') => {

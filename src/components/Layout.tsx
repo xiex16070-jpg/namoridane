@@ -9,7 +9,7 @@ import { restoreFilesFromTrash } from '../lib/trash'
 import { useI18n, type MessageKey } from '../i18n'
 import { siteFooterLinks } from '../site-config'
 
-const PUBLIC_PATHS = new Set(['/', '/calendar', '/gallery', '/storylines', '/reader', '/search', '/characters', '/stats', '/about'])
+const PUBLIC_PATHS = new Set(['/', '/calendar', '/gallery', '/storylines', '/reader', '/extras', '/relations', '/search', '/characters', '/stats', '/about'])
 const SIDEBAR_KEY = 'namori.sidebar.collapsed'
 
 interface NavEntry {
@@ -105,6 +105,13 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
     [items, annotations],
   )
 
+  const extraLabels =
+    locale === 'en'
+      ? { extras: 'Other Artworks', relations: 'Relationships', extrasEyebrow: 'Gallery Extras', relationsEyebrow: 'Relationship Map' }
+      : locale === 'ja'
+        ? { extras: 'その他のイラスト', relations: '相関図', extrasEyebrow: 'Gallery Extras', relationsEyebrow: 'Relationship Map' }
+        : { extras: '其他画作', relations: '人物关系网', extrasEyebrow: 'Gallery Extras', relationsEyebrow: 'Relationship Map' }
+
   const groups: { label: string; items: NavEntry[] }[] = [
     {
       label: t('shell.nav.browse'),
@@ -112,8 +119,9 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
         { path: '/', label: t('shell.nav.home'), icon: 'home' },
         { path: '/calendar', label: t('shell.nav.calendar'), icon: 'calendar' },
         { path: '/gallery', label: t('shell.nav.gallery'), icon: 'gallery', count: items.length },
-        { path: '/storylines', label: t('shell.nav.storylines'), icon: 'book' },
+        { path: '/storylines', label: t('shell.nav.storylines'), icon: 'storyline' },
         { path: '/reader', label: t('shell.nav.reader'), icon: 'book' },
+        { path: '/extras', label: extraLabels.extras, icon: 'artwork' },
         { path: '/search', label: t('shell.nav.search'), icon: 'search' },
         ...(IS_PUBLIC ? [{ path: '/stats', label: t('shell.nav.stats'), icon: 'chart' }] : []),
       ],
@@ -123,6 +131,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       items: [
         { path: '/tags', label: t('shell.nav.tags'), icon: 'tag', count: tags.length },
         { path: '/characters', label: t('shell.nav.characters'), icon: 'users' },
+        { path: '/relations', label: extraLabels.relations, icon: 'network' },
         { path: '/character-tagging', label: t('shell.nav.characterTagging'), icon: 'eye' },
         { path: '/collections', label: t('shell.nav.collections'), icon: 'folder', count: collections.length },
         { path: '/diary-review', label: t('shell.nav.diaryReview'), icon: 'checkSquare', count: pendingReviewItems.length },
@@ -156,10 +165,15 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             ? '/'
             : `/${route.name}`
 
-  const meta = {
-    eyebrow: t(`shell.page.${route.name}.eyebrow` as MessageKey),
-    title: t(`shell.page.${route.name}.title` as MessageKey),
-  }
+  const meta =
+    route.name === 'extras'
+      ? { eyebrow: extraLabels.extrasEyebrow, title: extraLabels.extras }
+      : route.name === 'relations'
+        ? { eyebrow: extraLabels.relationsEyebrow, title: extraLabels.relations }
+        : {
+            eyebrow: t(`shell.page.${route.name}.eyebrow` as MessageKey),
+            title: route.name === 'storyline' && IS_PUBLIC ? t('shell.nav.storylines') : t(`shell.page.${route.name}.title` as MessageKey),
+          }
 
   const submitSearch = () => {
     const q = term.trim()

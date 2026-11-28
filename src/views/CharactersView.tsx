@@ -9,6 +9,7 @@ import {
 import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { Icon } from '../components/Icon'
+import { SmartImage } from '../components/SmartImage'
 import { Empty, Modal } from '../components/Modal'
 import { effectiveDate } from '../lib/dates'
 import { navigate } from '../lib/router'
@@ -133,7 +134,7 @@ export function CharactersView({ route }: { route: Route }) {
 
       {data.length ? (
         <div className="character-grid">
-          {data.map(({ tag, character, count, cover }) => {
+          {data.map(({ tag, character, count, cover }, idx) => {
             const characterCover = characterCovers.get(tag.id)
             const avatarItem = character?.avatarItemId
               ? items.find((item) => item.id === character.avatarItemId)
@@ -143,6 +144,25 @@ export function CharactersView({ route }: { route: Route }) {
               ? `${Math.round(character.avatarCrop.cx * 100)}% ${Math.round(character.avatarCrop.cy * 100)}%`
               : '50% 50%'
             const coverStyle = { objectPosition: legacyPosition, transformOrigin: legacyPosition }
+            const presetFallback = presetAvatarPath(tag.id) ? `${BASE}${presetAvatarPath(tag.id)}` : cover ? `${BASE}${cover.thumb}` : null
+            const coverSrc = characterCover
+              ? characterCover.src
+              : character?.avatarDataUrl
+                ? character.avatarDataUrl
+                : avatarItem
+                  ? `${BASE}${avatarItem.thumb}`
+                  : character?.avatar
+                    ? `${BASE}${character.avatar}`
+                    : presetFallback
+            const coverImgStyle = characterCover
+              ? {
+                  objectPosition: characterCover.objectPosition,
+                  transformOrigin: characterCover.transformOrigin,
+                  transform: characterCover.transform,
+                }
+              : character?.avatarDataUrl || avatarItem
+                ? coverStyle
+                : undefined
             const profile = character?.profile ?? presetCharacterProfile(tag.id)
             const hasProfile = Boolean(profile && (profile.cv || profile.role || profile.traits))
             return (
@@ -151,28 +171,20 @@ export function CharactersView({ route }: { route: Route }) {
                 id={`character-${tag.id}`}
                 className={`character-card${tag.id === highlightId ? ' is-highlight' : ''}`}
               >
-                <button className="character-cover" style={{ background: tag.color }} onClick={() => navigate(`/gallery?tag=${tag.id}`)}>
-                  {characterCover ? (
-                    <img
-                      src={characterCover.src}
+                <button
+                  className="character-cover"
+                  style={{ '--char-tint': tag.color } as React.CSSProperties}
+                  onClick={() => navigate(`/gallery?tag=${tag.id}`)}
+                >
+                  {coverSrc ? (
+                    <SmartImage
+                      src={coverSrc}
+                      fallbackSrc={presetFallback}
                       alt={tag.name}
-                      loading="lazy"
-                      style={{
-                        objectPosition: characterCover.objectPosition,
-                        transformOrigin: characterCover.transformOrigin,
-                        transform: characterCover.transform,
-                      }}
+                      className="character-cover-img"
+                      imgStyle={coverImgStyle}
+                      eager={idx < 10}
                     />
-                  ) : character?.avatarDataUrl ? (
-                    <img src={character.avatarDataUrl} alt={tag.name} style={coverStyle} />
-                  ) : avatarItem ? (
-                    <img src={`${BASE}${avatarItem.thumb}`} alt={tag.name} style={coverStyle} />
-                  ) : character?.avatar ? (
-                    <img src={`${BASE}${character.avatar}`} alt={tag.name} loading="lazy" />
-                  ) : presetAvatarPath(tag.id) ? (
-                    <img src={`${BASE}${presetAvatarPath(tag.id)}`} alt={tag.name} loading="lazy" />
-                  ) : cover ? (
-                    <img src={`${BASE}${cover.thumb}`} alt={tag.name} loading="lazy" />
                   ) : (
                     <span className="character-placeholder">{tag.name.slice(0, 1)}</span>
                   )}

@@ -52,6 +52,9 @@ const SOURCE_NAMES_FILE = path.join(ROOT, 'data', 'source-names.json')
 const POST_META_FILE = path.join(ROOT, 'data', 'post-meta.json')
 const PUBLIC_DATA_FILE = path.join(ROOT, 'data', 'public.json')
 const OVERLAY_FILE = path.join(ROOT, 'data', 'overlay.json')
+const EXTRAS_FILE = path.join(ROOT, 'data', 'extras.json')
+const OUT_EXTRAS_THUMB = path.join(ROOT, 'public', 'extras', 'ig', 'thumb')
+const OUT_EXTRAS_LARGE = path.join(ROOT, 'public', 'extras', 'ig', 'large')
 
 const MODE =
   (process.argv.find((arg) => arg.startsWith('--mode='))?.split('=')[1] ||
@@ -287,6 +290,32 @@ async function loadOverlay() {
     log(`data/overlay.json 读取失败：${err.message}`)
     return null
   }
+}
+
+/** 单独生成别册图片，主图库仍遵循原来的发布分类。 */
+async function buildExtrasAssets() {
+  const manifest = JSON.parse(await fsp.readFile(EXTRAS_FILE, 'utf8'))
+  await Promise.all([OUT_EXTRAS_THUMB, OUT_EXTRAS_LARGE].map((dir) => fsp.mkdir(dir, { recursive: true })))
+  const items = await pool(manifest.items, CONCURRENCY, async ({ localSource, ...item }) => {
+    const thumb = path.join(ROOT, 'public', item.thumb)
+    const large = path.join(ROOT, 'public', item.large)
+    if (localSource) {
+      const source = path.join(SRC_DIR, localSource)
+      const original = await fsp.stat(source)
+      const outputs = await Promise.all([thumb, large].map((file) => fsp.stat(file).catch(() => null)))
+      if (FORCE || outputs.some((stat) => !stat?.size || stat.mtimeMs < original.mtimeMs)) {
+        await Promise.all([
+          sharp(source).rotate().resize({ width: 520, withoutEnlargement: true }).webp({ quality: 80 }).toFile(thumb),
+          sharp(source).rotate().resize({ width: LARGE_WIDTH, withoutEnlargement: true }).webp({ quality: 84 }).toFile(large),
+        ])
+      }
+    } else {
+      await Promise.all([fsp.access(thumb), fsp.access(large)])
+    }
+    return item
+  })
+  await fsp.writeFile(path.join(OUT_DATA, 'extras.json'), JSON.stringify({ ...manifest, items }))
+  log(`其他画作别册：${items.length} 项`)
 }
 
 /**
@@ -610,6 +639,8 @@ async function main() {
       }
     }
   }
+
+  await buildExtrasAssets()
 
   const thumbCount = (await fsp.readdir(OUT_THUMB)).filter((f) => f.endsWith('.webp')).length
   const largeCount = (await fsp.readdir(OUT_LARGE)).filter((f) => f.endsWith('.webp')).length

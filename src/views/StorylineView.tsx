@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '../components/Icon'
+import { SmartImage } from '../components/SmartImage'
 import { Empty, Modal } from '../components/Modal'
 import { effectiveDate, formatShortDate } from '../lib/dates'
 import { downloadBlob } from '../lib/image'
 import { IS_PUBLIC } from '../lib/appMode'
-import { navigate, siteHref, useRoute } from '../lib/router'
+import { navigate, openItem, siteHref, type Route } from '../lib/router'
 import { downloadJson } from '../lib/storage'
 import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
@@ -40,9 +41,9 @@ function parseShortcodes(text: string): { codes: string[]; duplicates: string[] 
   return { codes, duplicates }
 }
 
-export function StorylineView() {
-  const route = useRoute()
-  return route.name === 'storyline' && route.param ? <StorylineDetail id={route.param} readMode={route.query.get('read') === '1'} /> : <StorylineList />
+export function StorylineView({ route }: { route: Route }) {
+  if (route.name !== 'storyline' || !route.param) return <StorylineList />
+  return <StorylineDetail id={route.param} readMode={route.query.get('read') === '1'} initialPage={Number(route.query.get('page'))} />
 }
 
 function StorylineList() {
@@ -97,7 +98,7 @@ function StorylineList() {
                 <Icon name="plus" size={14} />{t('storylines.list.createEmpty')}
               </button>
               <button className="btn" onClick={() => setBuilderOpen(true)}>
-                <Icon name="book" size={14} />{t('storylines.list.buildByShortcode')}
+                <Icon name="storyline" size={14} />{t('storylines.list.buildByShortcode')}
               </button>
             </>
           )}
@@ -106,16 +107,21 @@ function StorylineList() {
 
       {cards.length ? (
         <div className="storyline-grid">
-          {cards.map(({ story, count, cover }) => {
+          {cards.map(({ story, count, cover }, idx) => {
             const range = storylineDateRange(story, itemMap)
             return (
               <button key={story.id} className="storyline-card" onClick={() => navigate(`/storyline/${story.id}`)}>
                 <div className="storyline-cover">
                   {cover ? (
-                    <img src={`${BASE}${cover.thumb}`} alt="" loading="lazy" />
+                    <SmartImage
+                      src={`${BASE}${cover.thumb}`}
+                      fallbackSrc={`${BASE}${cover.large}`}
+                      alt=""
+                      eager={idx < 4}
+                    />
                   ) : (
                     <span className="character-placeholder">
-                      <Icon name="book" size={26} />
+                      <Icon name="storyline" size={26} />
                     </span>
                   )}
                   <span className="storyline-count num">{t('common.itemCount', { count })}</span>
@@ -140,7 +146,7 @@ function StorylineList() {
         </div>
       ) : (
         <Empty
-          icon="book"
+          icon="storyline"
           title={IS_PUBLIC ? t('storylines.list.emptyPublicTitle') : t('storylines.list.emptyTitle')}
           hint={
             IS_PUBLIC
@@ -335,7 +341,43 @@ function storylineDateRange(story: Storyline, itemMap: Map<string, DiaryItem>): 
   return first === last ? first : `${first} → ${last}`
 }
 
-function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
+function cleanAuthorCaption(caption: string | null | undefined): string {
+  if (!caption) return ''
+  const stripped = caption
+    .replace(/#[^\s#]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return stripped
+}
+
+interface StoryScene {
+  id: string
+  item?: DiaryItem
+  notes: string[]
+}
+
+/** 把连续的旁白块与配图块聚合成“可连续翻阅的小故事场景” */
+function buildStoryScenes(blocks: StorylineBlock[], itemMap: Map<string, DiaryItem>): StoryScene[] {
+  const scenes: StoryScene[] = []
+  let pendingNotes: string[] = []
+  for (const block of blocks) {
+    if (block.type === 'note') {
+      const text = block.text?.trim()
+      if (text) pendingNotes.push(text)
+    } else if (block.type === 'image' && block.itemId) {
+      const item = itemMap.get(block.itemId)
+      if (!item) continue
+      scenes.push({ id: block.id, item, notes: pendingNotes })
+      pendingNotes = []
+    }
+  }
+  if (pendingNotes.length) {
+    scenes.push({ id: `epilogue-${scenes.length}`, notes: pendingNotes })
+  }
+  return scenes
+}
+
+function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: boolean; initialPage: number }) {
   const {
     storylines,
     allItems,
@@ -347,22 +389,36 @@ function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
     addStorylineNote,
     notify,
   } = useStore()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const story = storylines.find((s) => s.id === id)
   const itemMap = useMemo(() => new Map(allItems.map((item) => [item.id, item])), [allItems])
   const [dragging, setDragging] = useState<string | null>(null)
   const [note, setNote] = useState('')
-  const [page, setPage] = useState(0)
 
-  const blocks = story?.blocks ?? []
+  const blocks = useMemo(() => story?.blocks ?? [], [story?.blocks])
   const images = blocks.filter((b): b is StorylineBlock & { itemId: string } => b.type === 'image' && Boolean(b.itemId))
+  const scenes = useMemo(() => buildStoryScenes(blocks, itemMap), [blocks, itemMap])
+  const [page, setPage] = useState(() => Number.isSafeInteger(initialPage)
+    ? Math.max(0, Math.min(initialPage - 1, scenes.length - 1)) : 0)
+
+  // 翻页模式下预加载相邻插画
+  useEffect(() => {
+    if (!readMode || !scenes.length) return
+    const nextItem = scenes[page + 1]?.item
+    const prevItem = scenes[page - 1]?.item
+    for (const candidate of [nextItem, prevItem]) {
+      if (!candidate) continue
+      const preload = new Image()
+      preload.src = `${BASE}${candidate.large}`
+    }
+  }, [readMode, page, scenes])
 
   useEffect(() => {
     if (!readMode) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault()
-        setPage((p) => Math.min(blocks.length - 1, p + 1))
+        setPage((p) => Math.min(Math.max(0, scenes.length - 1), p + 1))
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
         setPage((p) => Math.max(0, p - 1))
@@ -372,12 +428,12 @@ function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [readMode, blocks.length, id])
+  }, [readMode, scenes.length, id])
 
   if (!story) {
     return (
       <Empty
-        icon="book"
+        icon="storyline"
         title={t('storylines.detail.notFoundTitle')}
         hint={t('storylines.detail.notFoundHint')}
         action={
@@ -389,8 +445,20 @@ function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
     )
   }
 
+  const authorWordsLabel =
+    locale === 'en' ? "Namori's words" : locale === 'ja' ? '作者のことば' : '原作者的话（Namori）'
+  const igPostLabel = locale === 'en' ? 'Instagram Post' : locale === 'ja' ? 'Instagram 元投稿' : 'Instagram 原帖'
+  const transLabel = locale === 'en' ? 'Translation & context' : locale === 'ja' ? '訳文・補足' : '译文与上下文'
+
   if (readMode) {
-    const block = blocks[Math.min(page, blocks.length - 1)]
+    const safePage = scenes.length ? Math.min(page, scenes.length - 1) : 0
+    const scene = scenes[safePage]
+    const item = scene?.item
+    const date = item ? effectiveDate(item, annotations[item.id]) : null
+    const authorCaption = cleanAuthorCaption(item?.caption)
+    const zhTrans = item ? annotations[item.id]?.translation?.slots?.find((s) => s.lang === 'zh')?.text?.trim() : ''
+    const pct = scenes.length > 1 ? (safePage / (scenes.length - 1)) * 100 : 100
+
     return (
       <div className="storyline-reader">
         <div className="storyline-reader-head">
@@ -400,33 +468,93 @@ function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
             {story.description && <div className="faint">{story.description}</div>}
           </div>
           <div className="row" style={{ gap: 8 }}>
-            <span className="faint num">{blocks.length ? page + 1 : 0} / {blocks.length}</span>
+            <span className="faint num">{scenes.length ? safePage + 1 : 0} / {scenes.length}</span>
             <button className="btn btn-sm" onClick={() => navigate(`/storyline/${story.id}`)}>
               <Icon name="close" size={13} />{t('storylines.detail.exitReading')}
             </button>
           </div>
         </div>
-        <div className="storyline-reader-stage">
-          {block?.type === 'image' && block.itemId ? (
-            (() => {
-              const item = itemMap.get(block.itemId)
-              if (!item) return <div className="faint">{t('storylines.block.imageMissing')}</div>
-              return <img src={`${BASE}${item.large}`} alt={item.file} />
-            })()
-          ) : block?.type === 'note' ? (
-            <div className="storyline-reader-note">{block.text}</div>
+
+        <div className="storyline-reader-bar" aria-hidden="true">
+          <div className="storyline-reader-bar-fill" style={{ width: `${pct}%` }} />
+        </div>
+
+        <div className="storyline-reader-stage is-storybook">
+          {scene ? (
+            <div className="storyline-reader-spread">
+              {item && (
+                <div className="storyline-reader-art">
+                  <SmartImage
+                    key={item.id}
+                    src={`${BASE}${item.large}`}
+                    fallbackSrc={`${BASE}${item.thumb}`}
+                    alt={item.file}
+                    className="storyline-reader-smart"
+                    eager
+                  />
+                </div>
+              )}
+              <div className="storyline-reader-aside">
+                {item && date && (
+                  <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
+                    <span className="badge badge-accent num">{date.iso || t('common.dateUnknown')}</span>
+                    <button className="btn btn-ghost btn-sm" onClick={() => {
+                      navigate(`/storyline/${story.id}/?read=1&page=${safePage + 1}`, true)
+                      openItem(item.id, Boolean(zhTrans))
+                    }}>
+                      {t('storylines.block.view')}
+                    </button>
+                  </div>
+                )}
+                {scene.notes.map((text, idx) => (
+                  <div key={idx} className="storyline-reader-note-card">{text}</div>
+                ))}
+                {zhTrans && (
+                  <div className="storyline-trans-box">
+                    <div className="storyline-quote-label">{transLabel}</div>
+                    <p>{zhTrans}</p>
+                  </div>
+                )}
+                {item && (authorCaption || item.permalink) && (
+                  <div className="storyline-author-quote">
+                    <div className="storyline-quote-head">
+                      {authorCaption && <span className="storyline-quote-label">{authorWordsLabel}</span>}
+                      {item.permalink && (
+                        <a href={item.permalink} target="_blank" rel="noopener noreferrer" className="storyline-ig-pill">
+                          {igPostLabel}
+                          <Icon name="share" size={11} />
+                        </a>
+                      )}
+                    </div>
+                    {authorCaption && <p>{authorCaption}</p>}
+                  </div>
+                )}
+              </div>
+            </div>
           ) : (
             <div className="faint">{t('storylines.detail.readerEmpty')}</div>
           )}
         </div>
+
         <div className="storyline-reader-nav">
-          <button className="btn" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page <= 0}>
+          <button className="btn" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={safePage <= 0}>
             <Icon name="left" size={14} />{t('storylines.detail.prevPage')}
           </button>
+          <div className="storyline-reader-dots" role="tablist" aria-label={story.title}>
+            {scenes.map((sc, idx) => (
+              <button
+                key={sc.id}
+                type="button"
+                className={`storyline-dot${idx === safePage ? ' active' : ''}`}
+                onClick={() => setPage(idx)}
+                aria-label={`${idx + 1} / ${scenes.length}`}
+              />
+            ))}
+          </div>
           <button
             className="btn btn-primary"
-            onClick={() => setPage((p) => Math.min(blocks.length - 1, p + 1))}
-            disabled={page >= blocks.length - 1}
+            onClick={() => setPage((p) => Math.min(scenes.length - 1, p + 1))}
+            disabled={safePage >= scenes.length - 1}
           >
             {t('storylines.detail.nextPage')}<Icon name="right" size={14} />
           </button>
@@ -564,56 +692,143 @@ function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
         })}
       </div>
 
-      <div className="storyline-blocks">
-        {blocks.map((block, index) => (
-          <div
-            key={block.id}
-            className={`storyline-block${dragging === block.id ? ' dragging' : ''}`}
-            draggable={!IS_PUBLIC}
-            onDragStart={() => !IS_PUBLIC && setDragging(block.id)}
-            onDragEnd={() => setDragging(null)}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={() => {
-              if (!dragging) return
-              const from = blocks.findIndex((b) => b.id === dragging)
-              moveBlock(from, index)
-              setDragging(null)
-            }}
-          >
-            {!IS_PUBLIC && (
+      {IS_PUBLIC ? (
+        <div className="storybook-stream">
+          {scenes.map((scene, idx) => {
+            const item = scene.item
+            const date = item ? effectiveDate(item, annotations[item.id]) : null
+            const authorCaption = cleanAuthorCaption(item?.caption)
+            const zhTrans = item ? annotations[item.id]?.translation?.slots?.find((s) => s.lang === 'zh')?.text?.trim() : ''
+            return (
+              <article key={scene.id} className="storybook-scene">
+                {scene.notes.map((text, nIdx) => (
+                  <div key={nIdx} className="storyline-note-prose storybook-narration">
+                    {text}
+                  </div>
+                ))}
+                {item && (
+                  <div className="storybook-card">
+                    <div className="storybook-art-wrap">
+                      <button
+                        type="button"
+                        className="storybook-art-btn"
+                        onClick={() => openItem(item.id)}
+                        title={t('storylines.block.view')}
+                      >
+                        <SmartImage
+                          src={`${BASE}${item.large}`}
+                          fallbackSrc={`${BASE}${item.thumb}`}
+                          alt={date?.iso || item.file}
+                          className="storybook-smart-img"
+                          eager={idx < 2}
+                        />
+                      </button>
+                    </div>
+                    <div className="storybook-body">
+                      <div className="storybook-meta-bar">
+                        <span className="storybook-step num">
+                          {String(idx + 1).padStart(2, '0')} / {String(scenes.length).padStart(2, '0')}
+                        </span>
+                        <span className="badge badge-accent num">{date?.iso || t('common.dateUnknown')}</span>
+                        <div className="row" style={{ gap: 6, marginLeft: 'auto' }}>
+                          {item.permalink && (
+                            <a
+                              className="storyline-ig-pill"
+                              href={item.permalink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {igPostLabel}
+                              <Icon name="share" size={11} />
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm"
+                            onClick={() => openItem(item.id)}
+                          >
+                            {t('storylines.block.view')}
+                          </button>
+                        </div>
+                      </div>
+
+                      {zhTrans && (
+                        <div className="storyline-trans-box">
+                          <div className="storyline-quote-label">{transLabel}</div>
+                          <p>{zhTrans}</p>
+                        </div>
+                      )}
+
+                      {authorCaption && (
+                        <div className="storyline-author-quote">
+                          <div className="storyline-quote-head">
+                            <span className="storyline-quote-label">{authorWordsLabel}</span>
+                            {item.permalink && (
+                              <a
+                                href={item.permalink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="storyline-ig-inline"
+                              >
+                                @namoridane ↗
+                              </a>
+                            )}
+                          </div>
+                          <p>{authorCaption}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </article>
+            )
+          })}
+          {!scenes.length && <div className="faint">{t('storylines.detail.emptyBlocks')}</div>}
+        </div>
+      ) : (
+        <div className="storyline-blocks">
+          {blocks.map((block, index) => (
+            <div
+              key={block.id}
+              className={`storyline-block${dragging === block.id ? ' dragging' : ''}`}
+              draggable
+              onDragStart={() => setDragging(block.id)}
+              onDragEnd={() => setDragging(null)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => {
+                if (!dragging) return
+                const from = blocks.findIndex((b) => b.id === dragging)
+                moveBlock(from, index)
+                setDragging(null)
+              }}
+            >
               <div className="storyline-block-handle">
                 <Icon name="grip" size={14} />
               </div>
-            )}
-            {block.type === 'image' && block.itemId ? (
-              (() => {
-                const item = itemMap.get(block.itemId)
-                if (!item) return <div className="faint">{t('storylines.block.imageMissing')}</div>
-                const date = effectiveDate(item, annotations[item.id])
-                return (
-                  <div className="storyline-image-block">
-                    <img src={`${BASE}${item.thumb}`} alt={item.file} loading="lazy" />
-                    <div className="storyline-image-meta">
-                      <span className="num">{date.iso || t('common.dateUnknown')}</span>
-                      <div className="row" style={{ gap: 4 }}>
-                        {!IS_PUBLIC && (
+              {block.type === 'image' && block.itemId ? (
+                (() => {
+                  const item = itemMap.get(block.itemId)
+                  if (!item) return <div className="faint">{t('storylines.block.imageMissing')}</div>
+                  const date = effectiveDate(item, annotations[item.id])
+                  return (
+                    <div className="storyline-image-block">
+                      <img src={`${BASE}${item.thumb}`} alt={item.file} loading="lazy" />
+                      <div className="storyline-image-meta">
+                        <span className="num">{date.iso || t('common.dateUnknown')}</span>
+                        <div className="row" style={{ gap: 4 }}>
                           <button className="btn btn-ghost btn-sm" onClick={() => updateStoryline(story.id, { coverItemId: item.id })}>
                             {story.coverItemId === item.id ? t('storylines.block.coverCurrent') : t('storylines.block.setCover')}
                           </button>
-                        )}
-                        <button className="btn btn-ghost btn-sm" onClick={() => navigate(`/item/${item.id}`)}>
-                          {t('storylines.block.view')}
-                        </button>
+                          <button className="btn btn-ghost btn-sm" onClick={() => navigate(`/item/${item.id}`)}>
+                            {t('storylines.block.view')}
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )
-              })()
-            ) : (
-              <div className="storyline-note-block">
-                {IS_PUBLIC ? (
-                  <div className="storyline-note-prose">{block.text ?? ''}</div>
-                ) : (
+                  )
+                })()
+              ) : (
+                <div className="storyline-note-block">
                   <textarea
                     className="textarea"
                     value={block.text ?? ''}
@@ -623,26 +838,24 @@ function StorylineDetail({ id, readMode }: { id: string; readMode: boolean }) {
                     }}
                     placeholder={t('storylines.block.notePlaceholder')}
                   />
-                )}
-              </div>
-            )}
-            {!IS_PUBLIC && (
+                </div>
+              )}
               <div className="storyline-block-actions">
-              <button className="icon-btn" onClick={() => moveBlock(index, index - 1)} disabled={index === 0} aria-label={t('storylines.block.moveUp')}>
-                <Icon name="up" size={14} />
-              </button>
-              <button className="icon-btn" onClick={() => moveBlock(index, index + 1)} disabled={index === blocks.length - 1} aria-label={t('storylines.block.moveDown')}>
-                <Icon name="down" size={14} />
-              </button>
-              <button className="icon-btn" onClick={() => removeStorylineBlock(story.id, block.id)} aria-label={t('common.remove')}>
-                <Icon name="trash" size={14} />
-              </button>
+                <button className="icon-btn" onClick={() => moveBlock(index, index - 1)} disabled={index === 0} aria-label={t('storylines.block.moveUp')}>
+                  <Icon name="up" size={14} />
+                </button>
+                <button className="icon-btn" onClick={() => moveBlock(index, index + 1)} disabled={index === blocks.length - 1} aria-label={t('storylines.block.moveDown')}>
+                  <Icon name="down" size={14} />
+                </button>
+                <button className="icon-btn" onClick={() => removeStorylineBlock(story.id, block.id)} aria-label={t('common.remove')}>
+                  <Icon name="trash" size={14} />
+                </button>
               </div>
-            )}
-          </div>
-        ))}
-        {!blocks.length && <div className="faint">{t('storylines.detail.emptyBlocks')}</div>}
-      </div>
+            </div>
+          ))}
+          {!blocks.length && <div className="faint">{t('storylines.detail.emptyBlocks')}</div>}
+        </div>
+      )}
 
       {!IS_PUBLIC && (
         <div className="storyline-add-note">

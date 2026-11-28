@@ -253,6 +253,37 @@ const PATHS: Record<string, JSX.Element> = {
     </>
   ),
   tick: <path d="M5 12.8 9.8 17.5 19 7.5" />,
+  storyline: (
+    <>
+      <circle cx="6.2" cy="6.2" r="2.2" />
+      <circle cx="17.8" cy="12" r="2.2" />
+      <circle cx="6.8" cy="17.8" r="2.2" />
+      <path d="M8.4 6.6c4.2.5 5.2 2.4 7.2 4.3" />
+      <path d="M15.6 13.1c-2.2 1.8-3.8 3.6-6.6 4.3" />
+    </>
+  ),
+  artwork: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.6" />
+      <circle cx="9" cy="9.5" r="1.4" />
+      <path d="m5 17 4.6-4.5 3.4 3.2 2.6-2.5L19 16.6" />
+    </>
+  ),
+  network: (
+    <>
+      <circle cx="12" cy="5.4" r="2.2" />
+      <circle cx="5.4" cy="17.2" r="2.2" />
+      <circle cx="18.6" cy="17.2" r="2.2" />
+      <circle cx="12" cy="12.6" r="1.5" fill="currentColor" stroke="none" />
+      <path d="M12 7.6v3.5M10.7 13.5l-3.7 2.5M13.3 13.5l3.7 2.5M7.6 17.2h8.8" />
+    </>
+  ),
+  feedback: (
+    <>
+      <path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5h11c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H10l-4.5 3v-3h-1c-1.1 0-2-.9-2-2v-8Z" />
+      <path d="M9.5 11.5 14.5 8.5M14.5 8.5v2.8M8.5 13h2.2" />
+    </>
+  ),
 }
 
 export type IconName = keyof typeof PATHS

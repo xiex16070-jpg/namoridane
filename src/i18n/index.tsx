@@ -20,9 +20,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const locale = useSyncExternalStore(subscribeLocale, getLocale, getLocale)
 
   useEffect(() => {
-    // 首屏同步一次：检测结果与站点标题跟随语言
+    // 首屏及切换语言时同步检测结果
     if (getLocale() !== detectLocale()) setLocale(detectLocale())
-    document.title = translate('shell.siteTitle')
   }, [locale])
 
   return <>{children}</>

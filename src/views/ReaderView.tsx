@@ -1,8 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
 import type { Route } from '../lib/router'
-import { navigate } from '../lib/router'
+import { navigate, openItem } from '../lib/router'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
+import { SmartImage } from '../components/SmartImage'
 import { formatFullDate, weekdayLabel } from '../lib/dates'
 import { IS_PUBLIC } from '../lib/appMode'
 import { useI18n } from '../i18n'
@@ -19,7 +27,7 @@ const dateValue = (iso: string) => {
 
 export function ReaderView({ route }: { route: Route }) {
   const { items, confirmedDiaryItems, getDate, annotations, toggleFavorite, notify } = useStore()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [scope, setScope] = useState<Scope>(() => (localStorage.getItem(SCOPE_KEY) === 'all' ? 'all' : 'diary'))
   const ordered = useMemo(() => {
     const pool = scope === 'diary' ? confirmedDiaryItems : items
@@ -31,7 +39,6 @@ export function ReaderView({ route }: { route: Route }) {
     if (!startItem) return 0
     const found = ordered.findIndex((i) => i.id === startId)
     if (found >= 0) return found
-    // 指定条目不在当前范围（例如默认只看绘日记）时，定位到日期最近的一条
     const target = dateValue(getDate(startItem).iso)
     let best = 0
     let bestDistance = Infinity
@@ -44,20 +51,49 @@ export function ReaderView({ route }: { route: Route }) {
     })
     return best
   })
-  const [loadedId, setLoadedId] = useState<string | null>(null)
   const [chrome, setChrome] = useState(true)
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null)
+  const [dragging, setDragging] = useState(false)
   const shellRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
 
-  const item = ordered[index]
+  const safeIndex = ordered.length ? Math.min(Math.max(0, index), ordered.length - 1) : 0
+  const item = ordered[safeIndex]
   const date = item ? getDate(item) : null
   const ann = item ? annotations[item.id] : undefined
 
+  // 计算年份刻度位置，方便用户在时间轴上快速跳转到各年起点
+  const yearMarks = useMemo(() => {
+    if (ordered.length < 2) return []
+    const marks: { year: number; index: number; pct: number }[] = []
+    let prevYear = 0
+    ordered.forEach((entry, pos) => {
+      const y = getDate(entry).year
+      if (y && y !== prevYear) {
+        prevYear = y
+        marks.push({ year: y, index: pos, pct: (pos / (ordered.length - 1)) * 100 })
+      }
+    })
+    return marks
+  }, [ordered, getDate])
+
+  // 双向预加载：后 4 张 + 前 2 张，确保连续翻阅零白屏卡顿
   useEffect(() => {
-    if (ordered[index + 1]) {
+    if (!ordered.length || dragging) return
+    const offsets = [1, 2, -1, 3, -2, 4]
+    const preloaded: HTMLImageElement[] = []
+    for (const offset of offsets) {
+      const neighbor = ordered[safeIndex + offset]
+      if (!neighbor) continue
       const img = new Image()
-      img.src = `${BASE}${ordered[index + 1].large}`
+      img.decoding = 'async'
+      img.src = `${BASE}${neighbor.large}`
+      preloaded.push(img)
     }
-  }, [index, ordered])
+    return () => {
+      preloaded.length = 0
+    }
+  }, [safeIndex, ordered, dragging])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -77,20 +113,53 @@ export function ReaderView({ route }: { route: Route }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [ordered.length, item, toggleFavorite])
 
-  // 鼠标静止 3 秒后淡出控制条
+  // 鼠标静止 3.5 秒后淡出控制条（拖拽进度条时保持常显）
   useEffect(() => {
-    let timer = window.setTimeout(() => setChrome(false), 3200)
+    if (dragging || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setChrome(true)
+      return
+    }
+    let timer = window.setTimeout(() => setChrome(false), 3500)
     const onMove = () => {
       setChrome(true)
       window.clearTimeout(timer)
-      timer = window.setTimeout(() => setChrome(false), 3200)
+      timer = window.setTimeout(() => setChrome(false), 3500)
     }
     window.addEventListener('mousemove', onMove)
     return () => {
       window.clearTimeout(timer)
       window.removeEventListener('mousemove', onMove)
     }
-  }, [])
+  }, [dragging])
+
+  const indexFromClientX = useCallback(
+    (clientX: number) => {
+      const track = trackRef.current
+      if (!track || ordered.length <= 1) return 0
+      const rect = track.getBoundingClientRect()
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)))
+      return Math.round(ratio * (ordered.length - 1))
+    },
+    [ordered.length],
+  )
+
+  const onTrackPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId)
+    const targetIdx = indexFromClientX(event.clientX)
+    setDragging(true)
+    setHoverIdx(targetIdx)
+    setIndex(targetIdx)
+  }
+
+  const onTrackPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const targetIdx = indexFromClientX(event.clientX)
+    setHoverIdx(targetIdx)
+    if (dragging) setIndex(targetIdx)
+  }
+
+  const onTrackPointerUp = () => {
+    setDragging(false)
+  }
 
   if (!item || !date) {
     return (
@@ -112,11 +181,10 @@ export function ReaderView({ route }: { route: Route }) {
     }
   }
 
-  // 切换范围时保留当前作品；若被过滤掉，则定位到日期最近的可用作品
   const switchScope = (next: Scope) => {
     if (next === scope) return
     localStorage.setItem(SCOPE_KEY, next)
-    const current = ordered[index]
+    const current = ordered[safeIndex]
     const pool = next === 'diary' ? confirmedDiaryItems : items
     const nextOrdered = [...pool].sort(
       (a, b) => getDate(a).iso.localeCompare(getDate(b).iso) || a.postIndex - b.postIndex,
@@ -142,7 +210,18 @@ export function ReaderView({ route }: { route: Route }) {
     setScope(next)
   }
 
-  const loaded = loadedId === item.id
+  const pct = ordered.length > 1 ? (safeIndex / (ordered.length - 1)) * 100 : 100
+  const previewItem = hoverIdx !== null ? ordered[hoverIdx] : null
+  const previewDate = previewItem ? getDate(previewItem) : null
+  const previewPct =
+    hoverIdx !== null && ordered.length > 1 ? (hoverIdx / (ordered.length - 1)) * 100 : pct
+  const hasTrans = Boolean(ann?.translation?.slots?.some((s) => s.text.trim()))
+  const openReaderDetails = () => {
+    navigate(`/reader/?start=${encodeURIComponent(item.id)}`, true)
+    openItem(item.id, hasTrans)
+  }
+  const detailBtnLabel =
+    locale === 'en' ? (hasTrans ? 'Translation & details' : 'Details') : locale === 'ja' ? (hasTrans ? '翻訳・詳細' : '詳細') : hasTrans ? '查看译文与详情' : '查看详情'
 
   return (
     <div className={`reader${chrome ? '' : ' chrome-hidden'}`} ref={shellRef}>
@@ -151,29 +230,92 @@ export function ReaderView({ route }: { route: Route }) {
           <Icon name="close" size={14} />
           {t('browse.reader.exit')}
         </button>
-        <div className="reader-progress">
-          <div className="reader-progress-fill" style={{ width: `${((index + 1) / ordered.length) * 100}%` }} />
-        </div>
-        <div className="reader-scope" role="tablist" aria-label={t('browse.reader.scopeAria')}>
-          <button
-            className={scope === 'all' ? 'active' : ''}
-            onClick={() => switchScope('all')}
-            role="tab"
-            aria-selected={scope === 'all'}
+
+        <div className={`reader-scrubber${dragging ? ' is-dragging' : ''}`}>
+          <div
+            ref={trackRef}
+            className="reader-scrubber-hit"
+            role="slider"
+            tabIndex={0}
+            aria-label={t('shell.nav.reader')}
+            aria-valuemin={1}
+            aria-valuemax={ordered.length}
+            aria-valuenow={safeIndex + 1}
+            aria-valuetext={`${date.iso} (${safeIndex + 1}/${ordered.length})`}
+            onPointerDown={onTrackPointerDown}
+            onPointerMove={onTrackPointerMove}
+            onPointerUp={onTrackPointerUp}
+            onPointerCancel={onTrackPointerUp}
+            onPointerLeave={() => !dragging && setHoverIdx(null)}
+            onKeyDown={(e) => {
+              if (e.key === 'Home' || e.key === 'End') {
+                e.preventDefault()
+                setIndex(e.key === 'Home' ? 0 : ordered.length - 1)
+              }
+            }}
           >
-            {t('common.all')}
-          </button>
-          <button
-            className={scope === 'diary' ? 'active' : ''}
-            onClick={() => switchScope('diary')}
-            role="tab"
-            aria-selected={scope === 'diary'}
-          >
-            {t('browse.reader.scopeDiary')}
-          </button>
+            <div className="reader-scrubber-track">
+              <div className="reader-scrubber-fill" style={{ width: `${pct}%` }} />
+              {yearMarks.map((mark) => (
+                <span
+                  key={mark.year}
+                  className={`reader-scrubber-tick${mark.pct <= pct ? ' is-passed' : ''}`}
+                  style={{ left: `${mark.pct}%` }}
+                  title={`${mark.year}`}
+                />
+              ))}
+              <span className="reader-scrubber-thumb" style={{ left: `${pct}%` }} />
+            </div>
+            {hoverIdx !== null && previewDate && (
+              <div
+                className="reader-scrubber-tip"
+                style={{ left: `clamp(52px, ${previewPct}%, calc(100% - 52px))` }}
+              >
+                <span className="num">{previewDate.iso}</span>
+                <span className="reader-scrubber-tip-sep">·</span>
+                <span className="num">#{hoverIdx + 1}</span>
+              </div>
+            )}
+          </div>
+          {yearMarks.length > 1 && (
+            <div className="reader-scrubber-years">
+              {yearMarks.map((mark) => (
+                <button
+                  key={mark.year}
+                  type="button"
+                  className={`reader-year-pill${date.year === mark.year ? ' active' : ''}`}
+                  style={{ left: `clamp(18px, ${mark.pct}%, calc(100% - 18px))` }}
+                  onClick={() => setIndex(mark.index)}
+                >
+                  {mark.year}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
+
+        {(!IS_PUBLIC || items.length !== confirmedDiaryItems.length) && (
+          <div className="reader-scope" role="tablist" aria-label={t('browse.reader.scopeAria')}>
+            <button
+              className={scope === 'all' ? 'active' : ''}
+              onClick={() => switchScope('all')}
+              role="tab"
+              aria-selected={scope === 'all'}
+            >
+              {t('common.all')}
+            </button>
+            <button
+              className={scope === 'diary' ? 'active' : ''}
+              onClick={() => switchScope('diary')}
+              role="tab"
+              aria-selected={scope === 'diary'}
+            >
+              {t('browse.reader.scopeDiary')}
+            </button>
+          </div>
+        )}
         <span className="num reader-count">
-          {index + 1} / {ordered.length}
+          {safeIndex + 1} / {ordered.length}
         </span>
         <button className="icon-btn" onClick={() => toggleFavorite([item.id])} title={t('browse.reader.favorite')}>
           <Icon name={ann?.favorite ? 'heartFill' : 'heart'} size={17} />
@@ -186,7 +328,7 @@ export function ReaderView({ route }: { route: Route }) {
       <button
         className="reader-nav left"
         onClick={() => setIndex((i) => Math.max(0, i - 1))}
-        disabled={index === 0}
+        disabled={safeIndex === 0}
         aria-label={t('browse.reader.prevPage')}
       >
         <Icon name="left" size={22} />
@@ -194,14 +336,13 @@ export function ReaderView({ route }: { route: Route }) {
 
       <div className="reader-page">
         <div className="reader-frame" style={{ background: item.color }}>
-          {!loaded && <div className="skeleton media-skeleton" />}
-          <img
+          <SmartImage
             key={item.id}
             src={`${BASE}${item.large}`}
+            fallbackSrc={`${BASE}${item.thumb}`}
             alt={t('browse.reader.imageAlt', { date: date.iso })}
-            onLoad={() => setLoadedId(item.id)}
-            style={{ opacity: loaded ? 1 : 0 }}
-            loading="eager"
+            className="reader-smart-img"
+            eager
           />
         </div>
       </div>
@@ -209,7 +350,7 @@ export function ReaderView({ route }: { route: Route }) {
       <button
         className="reader-nav right"
         onClick={() => setIndex((i) => Math.min(ordered.length - 1, i + 1))}
-        disabled={index === ordered.length - 1}
+        disabled={safeIndex === ordered.length - 1}
         aria-label={t('browse.reader.nextPage')}
       >
         <Icon name="right" size={22} />
@@ -223,7 +364,13 @@ export function ReaderView({ route }: { route: Route }) {
             {weekdayLabel(date.iso)} · {t('browse.reader.published', { date: formatFullDate(item.publishedAt) })}
           </span>
         </div>
-        <div className="reader-hint faint">{t('browse.reader.hint')}</div>
+        <div className="reader-bottom-actions">
+          <button className="btn btn-soft btn-sm" onClick={openReaderDetails}>
+            <Icon name="info" size={13} />
+            {detailBtnLabel}
+          </button>
+          <div className="reader-hint faint">{t('browse.reader.hint')}</div>
+        </div>
       </div>
     </div>
   )

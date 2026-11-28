@@ -7,6 +7,7 @@ import { studyFields, EMPTY_STUDY } from '../lib/constants'
 import { CharacterAvatar } from '../components/CharacterAvatar'
 import { Icon } from '../components/Icon'
 import { Modal } from '../components/Modal'
+import { SmartImage } from '../components/SmartImage'
 import { DateEditor } from '../components/DateEditor'
 import { TagPicker, TagPill } from '../components/TagPicker'
 import { CharacterPicker } from '../components/CharacterPicker'
@@ -15,13 +16,14 @@ import { extractShareUrl } from '../lib/utils'
 import { IS_PUBLIC } from '../lib/appMode'
 import { moveFilesToTrash } from '../lib/trash'
 import { useI18n } from '../i18n'
+import { SITE_CONFIG } from '../site-config'
 import type { DiaryItem, ExternalLinkKind, StudyNotes, Translation } from '../types'
 
 const BASE = import.meta.env.BASE_URL
 
 type Tab = 'info' | 'translate' | 'study'
 
-export function DetailView({ itemId }: { itemId: string }) {
+export function DetailView({ itemId, showTranslation }: { itemId: string; showTranslation: boolean }) {
   const { t } = useI18n()
   const {
     itemMap,
@@ -45,8 +47,7 @@ export function DetailView({ itemId }: { itemId: string }) {
   } = useStore()
 
   const item = itemMap.get(itemId)
-  const [tab, setTab] = useState<Tab>('info')
-  const [loaded, setLoaded] = useState(false)
+  const [tab, setTab] = useState<Tab>(showTranslation ? 'translate' : 'info')
   const [tagOpen, setTagOpen] = useState(false)
   const [collectionOpen, setCollectionOpen] = useState(false)
   const [compareOpen, setCompareOpen] = useState(false)
@@ -89,7 +90,6 @@ export function DetailView({ itemId }: { itemId: string }) {
   )
 
   useEffect(() => {
-    setLoaded(false)
     setTagOpen(false)
     setCompareOpen(false)
     setCompareId(null)
@@ -142,10 +142,10 @@ export function DetailView({ itemId }: { itemId: string }) {
         closeItem()
       } else if (e.key === 'ArrowLeft' && prevItem) {
         e.preventDefault()
-        navigate(`/item/${prevItem.id}`)
+        openAdjacentItem(prevItem.id, tab)
       } else if (e.key === 'ArrowRight' && nextItem) {
         e.preventDefault()
-        navigate(`/item/${nextItem.id}`)
+        openAdjacentItem(nextItem.id, tab)
       } else if (e.key.toLowerCase() === 'f' && item) {
         toggleFavorite([item.id])
       } else if (e.key === '1') {
@@ -156,7 +156,7 @@ export function DetailView({ itemId }: { itemId: string }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [prevItem, nextItem, item, toggleFavorite, compareOpen, collectionOpen])
+  }, [prevItem, nextItem, item, toggleFavorite, compareOpen, collectionOpen, tab])
 
   if (!item || !date) {
     return (
@@ -207,10 +207,10 @@ export function DetailView({ itemId }: { itemId: string }) {
             {index + 1} / {ordered.length}
           </span>
           <div className="row" style={{ gap: 4 }}>
-            <button className="icon-btn" onClick={() => prevItem && navigate(`/item/${prevItem.id}`)} disabled={!prevItem} title={t('detail.topbar.prev')}>
+            <button className="icon-btn" onClick={() => prevItem && openAdjacentItem(prevItem.id, tab)} disabled={!prevItem} title={t('detail.topbar.prev')}>
               <Icon name="left" />
             </button>
-            <button className="icon-btn" onClick={() => nextItem && navigate(`/item/${nextItem.id}`)} disabled={!nextItem} title={t('detail.topbar.next')}>
+            <button className="icon-btn" onClick={() => nextItem && openAdjacentItem(nextItem.id, tab)} disabled={!nextItem} title={t('detail.topbar.next')}>
               <Icon name="right" />
             </button>
           </div>
@@ -245,15 +245,15 @@ export function DetailView({ itemId }: { itemId: string }) {
                 <Icon name="compare" size={16} />
               </button>
             </div>
-            <div className="media-stage" style={{ background: item.color }}>
-              {!loaded && <div className="skeleton media-skeleton" />}
-              <img
+            <div className="media-stage">
+              <SmartImage
                 key={item.id}
-                className={`detail-img${gray ? ' gray' : ''}${mirror ? ' mirror' : ''}`}
                 src={`${BASE}${item.large}`}
+                fallbackSrc={`${BASE}${item.thumb}`}
                 alt={t('detail.media.imageAlt', { date: date.iso })}
-                onLoad={() => setLoaded(true)}
-                style={{ opacity: loaded ? 1 : 0 }}
+                className="detail-smart-img"
+                imgClassName={`detail-img${gray ? ' gray' : ''}${mirror ? ' mirror' : ''}`}
+                eager
               />
               {grid && <div className="media-grid" />}
             </div>
@@ -926,6 +926,38 @@ const DEFAULT_TRANSLATION_SLOTS = [
   { lang: 'en', label: 'English' },
 ]
 
+function openAdjacentItem(id: string, tab: Tab) {
+  navigate(`/item/${id}/${tab === 'translate' ? '?tab=translate' : ''}`)
+}
+
+function parseStructuredZh(text: string): { kind: 'dialogue' | 'caption' | 'context' | 'pun' | 'plain'; title?: string; body: string }[] {
+  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
+  const sections: { kind: 'dialogue' | 'caption' | 'context' | 'pun' | 'plain'; title?: string; body: string }[] = []
+  const patterns: [RegExp, 'dialogue' | 'caption' | 'context' | 'pun'][] = [
+    [/^【(图内台词|画面台词|台词|图内文字)】\s*(.*)$/, 'dialogue'],
+    [/^【(作者文案|原帖文案|文案)】\s*(.*)$/, 'caption'],
+    [/^【(情境与补充|画面情景|故事上下文|背景与上下文|情景与上下文)】\s*(.*)$/, 'context'],
+    [/^【(谐音梗\s*\/\s*注释|谐音梗|注释|梗解析|冷笑话解析)】\s*(.*)$/, 'pun'],
+  ]
+  for (const line of lines) {
+    let matched = false
+    for (const [re, kind] of patterns) {
+      const m = re.exec(line)
+      if (m) {
+        sections.push({ kind, title: m[1], body: m[2] })
+        matched = true
+        break
+      }
+    }
+    if (!matched) {
+      const prev = sections[sections.length - 1]
+      if (prev) prev.body = `${prev.body}\n${line}`
+      else sections.push({ kind: 'plain', body: line })
+    }
+  }
+  return sections
+}
+
 function TranslationPanel({
   item,
   value,
@@ -939,13 +971,16 @@ function TranslationPanel({
   onNotify: (text: string, tone?: 'default' | 'success' | 'error') => void
   readOnly?: boolean
 }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [source, setSource] = useState(value?.source ?? '')
   const [slots, setSlots] = useState(
     value?.slots?.length ? value.slots : DEFAULT_TRANSLATION_SLOTS.map((s) => ({ ...s, text: '' })),
   )
   const [draftOpen, setDraftOpen] = useState(false)
+  const [correctOpen, setCorrectOpen] = useState(false)
+  const [suggestion, setSuggestion] = useState('')
   const draft = value?.sourceDraft ?? ''
+  const valueUpdatedAt = value?.updatedAt ?? ''
 
   useEffect(() => {
     setSource(value?.source ?? '')
@@ -953,9 +988,14 @@ function TranslationPanel({
       value?.slots?.length ? value.slots : DEFAULT_TRANSLATION_SLOTS.map((s) => ({ ...s, text: '' })),
     )
     setDraftOpen(false)
-  }, [item.id])
+    setCorrectOpen(false)
+    setSuggestion('')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item.id, valueUpdatedAt])
 
-  const translated = slots.some((s) => s.text.trim())
+  const effectiveSource = readOnly ? (value?.source ?? '') : source
+  const effectiveSlots = readOnly ? (value?.slots ?? []) : slots
+  const translated = effectiveSlots.some((s) => s.text.trim())
   const save = () => {
     if (!source.trim() && !translated) {
       onChange(null)
@@ -973,31 +1013,165 @@ function TranslationPanel({
     setSlots((prev) => [...prev, { lang: nextLang, label, text: '' }])
   }
 
-  // 公开端只读展示译文；没有译文时给出占位提示，不渲染任何输入控件
+  // 公开端只读展示结构化译文、上下文与谐音梗注释，并提供浏览者纠错/补充入口
   if (readOnly) {
+    const zhText = effectiveSlots.find((s) => s.lang === 'zh')?.text.trim() ?? ''
+    const otherSlots = effectiveSlots.filter((s) => s.lang !== 'zh' && s.text.trim())
+    const structured = zhText ? parseStructuredZh(zhText) : []
+    const labels =
+      locale === 'en'
+        ? {
+            suggestBtn: 'Suggest edit',
+            suggestTitle: 'Submit translation / context correction',
+            placeholder: 'Share a better wording, missing dialogue, pun explanation, or story context…',
+            github: 'Open GitHub Issue',
+            email: 'Send via Email',
+            copy: 'Copy template',
+            copied: 'Correction template copied to clipboard',
+            igLink: 'Original Instagram post',
+          }
+        : locale === 'ja'
+          ? {
+              suggestBtn: '翻訳の修正提案',
+              suggestTitle: '翻訳・文脈・ダジャレ解説の修正や補足を送る',
+              placeholder: 'より自然な訳・読み落とし・ダジャレ解説・前後の文脈などを記入してください…',
+              github: 'GitHub Issue で送る',
+              email: 'メールで送る',
+              copy: 'テンプレートをコピー',
+              copied: '修正提案テンプレートをコピーしました',
+              igLink: 'Instagram 元投稿',
+            }
+          : {
+              suggestBtn: '纠错 / 补充翻译',
+              suggestTitle: '提交译文纠错、台词勘误或谐音梗补充',
+              placeholder: '填写更准确的中文译法、漏译的图内手写台词、谐音梗解释或前后天剧情补充…',
+              github: '在 GitHub 填写纠错',
+              email: '通过邮件发送',
+              copy: '复制纠错模板',
+              copied: '已复制译文纠错模板，可直接粘贴发送',
+              igLink: 'Instagram 原帖',
+            }
+
+    const issueTitle = `[翻译纠错] ${item.publishedAt || item.id} (${item.id})`
+    const issueBody = [
+      `### 作品信息`,
+      `- 作品 ID：\`${item.id}\``,
+      `- 发布日期：${item.publishedAt || '未知'}`,
+      item.permalink ? `- Instagram 原帖：${item.permalink}` : null,
+      `- 站内页面：${SITE_CONFIG.siteUrl}item/${encodeURIComponent(item.id)}/`,
+      ``,
+      `### 当前日文原文`,
+      '```text',
+      effectiveSource.trim() || item.caption || '（无）',
+      '```',
+      ``,
+      `### 当前译文`,
+      '```text',
+      zhText || '（暂无）',
+      '```',
+      ``,
+      `### 建议修改 / 补充说明`,
+      suggestion.trim() || '（请在此填写建议译文、谐音梗说明或上下文补充）',
+    ]
+      .filter((line) => line !== null)
+      .join('\n')
+
+    const githubIssueUrl = `${SITE_CONFIG.githubRepository}/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`
+    const mailtoUrl = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`
+
     return (
       <div className="translation-panel">
-        <div className="row" style={{ justifyContent: 'space-between' }}>
+        <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
           <span className={`badge ${translated ? 'badge-sage' : 'badge-accent'}`}>
             {translated ? t('detail.translation.translated') : t('detail.translation.untranslated')}
           </span>
+          <button
+            type="button"
+            className={`btn btn-sm ${correctOpen ? 'btn-primary' : 'btn-soft'}`}
+            onClick={() => setCorrectOpen((v) => !v)}
+          >
+            <Icon name="feedback" size={13} />
+            {labels.suggestBtn}
+          </button>
         </div>
+
+        {correctOpen && (
+          <div className="translation-correct-box">
+            <div className="translation-correct-head">{labels.suggestTitle}</div>
+            <textarea
+              className="textarea"
+              rows={3}
+              value={suggestion}
+              onChange={(e) => setSuggestion(e.target.value)}
+              placeholder={labels.placeholder}
+            />
+            <div className="row row-wrap" style={{ gap: 6 }}>
+              <a className="btn btn-primary btn-sm" href={githubIssueUrl} target="_blank" rel="noopener noreferrer">
+                <Icon name="share" size={12} />
+                {labels.github}
+              </a>
+              <a className="btn btn-sm" href={mailtoUrl}>
+                <Icon name="mail" size={12} />
+                {labels.email}
+              </a>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(`${issueTitle}\n\n${issueBody}`)
+                    onNotify(labels.copied, 'success')
+                  } catch {
+                    onNotify(SITE_CONFIG.contactEmail, 'default')
+                  }
+                }}
+              >
+                <Icon name="copy" size={12} />
+                {labels.copy}
+              </button>
+            </div>
+          </div>
+        )}
+
         {translated ? (
           <>
-            {source.trim() ? (
+            {effectiveSource.trim() ? (
               <div className="translation-field">
-                <span className="field-label">{t('detail.translation.sourceLabel')}</span>
-                <p className="translation-readonly">{source}</p>
+                <div className="row" style={{ justifyContent: 'space-between' }}>
+                  <span className="field-label">{t('detail.translation.sourceLabel')}</span>
+                  {item.permalink && (
+                    <a
+                      className="translation-ig-link"
+                      href={item.permalink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {labels.igLink}
+                      <Icon name="share" size={11} />
+                    </a>
+                  )}
+                </div>
+                <p className="translation-readonly translation-source-box">{effectiveSource}</p>
               </div>
             ) : null}
-            {slots
-              .filter((slot) => slot.text.trim())
-              .map((slot) => (
-                <div key={slot.lang} className="translation-field">
-                  <span className="field-label">{slot.label}</span>
-                  <p className="translation-readonly">{slot.text}</p>
-                </div>
-              ))}
+
+            {structured.length > 0 && (
+              <div className="translation-sections">
+                {structured.map((sec, idx) => (
+                  <div key={`${sec.kind}-${idx}`} className={`translation-section is-${sec.kind}`}>
+                    {sec.title && <div className="translation-section-title">{sec.title}</div>}
+                    <p className="translation-section-body">{sec.body}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {otherSlots.map((slot) => (
+              <div key={slot.lang} className="translation-field">
+                <span className="field-label">{slot.label}</span>
+                <p className="translation-readonly">{slot.text}</p>
+              </div>
+            ))}
           </>
         ) : (
           <p className="translation-empty">{t('detail.translation.emptyPublic')}</p>

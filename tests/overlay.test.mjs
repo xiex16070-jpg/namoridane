@@ -107,10 +107,15 @@ describe('data/overlay.json 数据完整性', () => {
   const merged = applyPublicOverlay(publicData, overlay)
   const normalized = normalizeUserData(merged)
 
-  it('全部 10 条故事线已发布且引用的作品 ID 全部真实存在', () => {
-    expect(normalized.storylines).toHaveLength(10)
-    const validIds = new Set(Object.keys(publicData.items))
-    for (const story of normalized.storylines) {
+  it('12 条本地故事线均已发布，并且可以打开每一幅插画', () => {
+    const curated = new Set(overlay.storylines.map((story) => story.id))
+    expect(curated.size).toBeGreaterThanOrEqual(12)
+    const stories = normalized.storylines.filter((story) => curated.has(story.id))
+    expect(stories).toHaveLength(curated.size)
+    const validIds = new Set(Object.keys(publicData.items).filter((id) =>
+      !publicData.items[id].excluded && !publicData.items[id].deleted,
+    ))
+    for (const story of stories) {
       expect(story.published).toBe(true)
       expect(story.title.trim().length).toBeGreaterThan(0)
       expect(story.blocks.length).toBeGreaterThanOrEqual(4)
@@ -137,37 +142,29 @@ describe('data/overlay.json 数据完整性', () => {
     }
   })
 
-  it('全部 579 条中文译文完整保留且非空', () => {
-    const translated = Object.values(normalized.items).filter(
-      (ann) => ann.translation?.slots?.some((slot) => slot.lang === 'zh' && slot.text.trim()),
-    )
-    expect(translated.length).toBeGreaterThanOrEqual(579)
-  })
-
-  it('应用日期修正后第一季与第二季合计 1037 天零缺漏、零重复', () => {
+  it('两季共 1037 天逐日可读，每一天都有对应的原文、中文译文和情境说明', () => {
     const diaryDates = new Map()
+    const seasons = [['2021-05-31', '2023-05-30'], ['2024-02-29', '2024-12-31']]
     for (const [id, ann] of Object.entries(normalized.items)) {
-      if (ann.excluded || !ann.date?.confirmed) continue
+      if (ann.excluded || ann.deleted || !ann.date?.confirmed) continue
       const iso = `${ann.date.year}-${String(ann.date.month).padStart(2, '0')}-${String(ann.date.day).padStart(2, '0')}`
+      if (!seasons.some(([start, end]) => iso >= start && iso <= end)) continue
       expect(diaryDates.has(iso), `重复日期 ${iso} (${diaryDates.get(iso)} & ${id})`).toBe(false)
       diaryDates.set(iso, id)
+      expect(ann.translation?.source?.trim(), id).toBeTruthy()
+      const chinese = ann.translation?.slots?.find((slot) => slot.lang === 'zh')
+      expect(chinese?.text, id).toMatch(/【情境与补充】\s*\S/)
     }
 
-    const checkRange = (startIso, endIso) => {
+    for (const [startIso, endIso] of seasons) {
       const cur = new Date(`${startIso}T00:00:00Z`)
       const end = new Date(`${endIso}T00:00:00Z`)
-      let count = 0
       while (cur <= end) {
         const iso = cur.toISOString().slice(0, 10)
         expect(diaryDates.has(iso), `缺失日期 ${iso}`).toBe(true)
-        count++
         cur.setUTCDate(cur.getUTCDate() + 1)
       }
-      return count
     }
-
-    expect(checkRange('2021-05-31', '2023-05-30')).toBe(730)
-    expect(checkRange('2024-02-29', '2024-12-31')).toBe(307)
     expect(diaryDates.size).toBe(1037)
   })
 })

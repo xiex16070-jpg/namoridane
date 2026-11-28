@@ -41,6 +41,16 @@ const ROUTES = [
     description: '按角色聚合 Namori 绘日记中的全部出场，查看每个角色的作品与头像。',
   },
   {
+    dir: 'relations',
+    title: '人物关系网 · 水母绘日记 Namori Diary',
+    description: '直观呈现《摇曳百合》与《大室家》全部 20 位角色的羁绊、姐妹亲属、社团与师生关系网。',
+  },
+  {
+    dir: 'extras',
+    title: '其他画作 · 水母绘日记 Namori Diary',
+    description: '浏览《摇曳百合》《大室家》的漫画封面、Namori 亲绘纪念图、节庆贺图与动画宣传资料。',
+  },
+  {
     dir: 'stats',
     title: '统计 · 水母绘日记 Namori Diary',
     description: '查看水母绘日记的收录数量、年份分布、标签与角色出场统计。',
@@ -158,8 +168,17 @@ function main() {
   const items = Array.isArray(index.items) ? index.items : []
   const generatedAt = new Date().toISOString().slice(0, 10)
 
-  // 主要页面
-  for (const route of ROUTES) {
+  // GitHub Pages 深链直接打开时也能加载已发布的故事线。
+  const storyRoutes = (seed.storylines ?? []).map((story) => {
+    if (!/^[\w-]+$/.test(story.id)) throw new Error(`无法生成故事线路径：${story.id}`)
+    return {
+      dir: `storyline/${story.id}`,
+      title: `${story.title} · 水母绘日记 Namori Diary`,
+      description: story.description || `按顺序翻阅「${story.title}」中的绘日记。`,
+    }
+  })
+  const routes = [...ROUTES, ...storyRoutes]
+  for (const route of routes) {
     const url = `${SITE_URL}${route.dir}/`
     let page = replaceHead(template, {
       title: route.title,
@@ -244,7 +263,7 @@ function main() {
   const urls = [
     `<url><loc>${SITE_URL}</loc><lastmod>${generatedAt}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>` +
       `<image:image><image:loc>${COVER}</image:loc><image:title>Namori 水母绘日记插画集</image:title></image:image></url>`,
-    ...ROUTES.map(
+    ...routes.map(
       (route) =>
         `<url><loc>${SITE_URL}${route.dir}/</loc><lastmod>${generatedAt}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     ),
@@ -276,7 +295,7 @@ ${urls.join('\n')}
   // GitHub Pages 的未知路径回退：返回应用外壳，由客户端路由接管
   fs.copyFileSync(templatePath, path.join(DIST, '404.html'))
 
-  console.log(`[pages] ${items.length} 个作品页、${ROUTES.length} 个栏目页、sitemap 与 404.html 已生成`)
+  console.log(`[pages] ${items.length} 个作品页、${ROUTES.length} 个栏目页、${storyRoutes.length} 条故事线、sitemap 与 404.html 已生成`)
 }
 
 main()

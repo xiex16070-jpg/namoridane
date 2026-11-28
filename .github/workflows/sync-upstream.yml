@@ -64,21 +64,18 @@ jobs:
           # 3. 合并上游更新到 main（保留独立温柔亮色主题层、个人站点配置与数据补全叠加层）
           MERGE_OK=true
           if ! git merge --no-edit --no-ff upstream/main -m "chore(sync): sync upstream PayayaKamo/namoridane (${UPSTREAM_SHA})"; then
-            # 媒体、原始数据与文档优先采用上游最新内容
-            git checkout --theirs -- images data public docs 2>/dev/null || true
-            git add images data public docs 2>/dev/null || true
-            # 本仓库专属主题、个人联系方式、数据补全叠加层、测试与同步脚本始终保留本地版本
-            OWNED_FILES=(
-              data/overlay.json
-              scripts/lib/overlay.mjs
-              src/components/Select.tsx
-              src/site-config.ts
-              src/styles-gentle.css
-              tests/overlay.test.mjs
-              .github/workflows/sync-upstream.yml
-            )
-            git checkout --ours -- "${OWNED_FILES[@]}" 2>/dev/null || true
-            git add "${OWNED_FILES[@]}" 2>/dev/null || true
+            # 只处理实际冲突的文件，优先保护本地别册、译文和主题。
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                data/extras.json|data/overlay.json|public/extras/*|scripts/lib/overlay.mjs|\
+                src/components/Select.tsx|src/components/SmartImage.tsx|src/data/relations.ts|\
+                src/site-config.ts|src/styles-gentle.css|src/views/ExtrasView.tsx|src/views/RelationsView.tsx|\
+                tests/overlay.test.mjs|.github/workflows/sync-upstream.yml)
+                  git restore --source=HEAD --staged --worktree -- "$file" ;;
+                images/*|data/*|public/*|docs/*)
+                  git restore --source=upstream/main --staged --worktree -- "$file" ;;
+              esac
+            done < <(git diff --name-only -z --diff-filter=U)
 
             CONFLICTS=$(git diff --name-only --diff-filter=U || true)
             if [ -z "$CONFLICTS" ]; then

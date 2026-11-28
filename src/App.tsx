@@ -3,6 +3,8 @@ import { useRoute } from './lib/router'
 import { navigate } from './lib/router'
 import { useStore } from './state/store'
 import { useI18n } from './i18n'
+import { applyRouteSeo } from './lib/seo'
+import { IS_PUBLIC } from './lib/appMode'
 import { Layout } from './components/Layout'
 import { Modal, Toasts } from './components/Modal'
 import { Icon } from './components/Icon'
@@ -16,6 +18,8 @@ import { StorylineView } from './views/StorylineView'
 import { DateFindView } from './views/DateFindView'
 import { ReaderView } from './views/ReaderView'
 import { CharactersView } from './views/CharactersView'
+import { RelationsView } from './views/RelationsView'
+import { ExtrasView } from './views/ExtrasView'
 import { StatsView } from './views/StatsView'
 import { AboutView } from './views/AboutView'
 import { DetailView } from './views/DetailView'
@@ -74,6 +78,10 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
       return adminOnly(TagsView ? <TagsView /> : null)
     case 'characters':
       return <CharactersView route={route} />
+    case 'relations':
+      return <RelationsView />
+    case 'extras':
+      return <ExtrasView />
     case 'character-tagging':
       return adminOnly(CharacterTaggingView ? <CharacterTaggingView /> : null)
     case 'collections':
@@ -81,7 +89,7 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
       return adminOnly(CollectionsView ? <CollectionsView route={route} /> : null)
     case 'storylines':
     case 'storyline':
-      return <StorylineView />
+      return <StorylineView route={route} />
     case 'datefind':
       return <DateFindView route={route} />
     case 'reader':
@@ -100,10 +108,14 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
 }
 
 export default function App() {
-  const { loading, error, toasts, dismissToast, items } = useStore()
-  const { t } = useI18n()
+  const { loading, error, toasts, dismissToast, items, storylines } = useStore()
+  const { t, locale } = useI18n()
   const route = useRoute()
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
+  useEffect(() => {
+    const story = route.name === 'storyline' ? storylines.find((entry) => entry.id === route.param) : undefined
+    applyRouteSeo(route, story)
+  }, [route, storylines, locale])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -139,10 +151,14 @@ export default function App() {
   if (error) {
     return (
       <div className="loading-screen" style={{ padding: 40, textAlign: 'center' }}>
-        <div className="empty-title">{t('shell.app.noIndexTitle')}</div>
-        <div className="muted">
-          {t('shell.app.noIndexHintBefore')} <code>npm run data</code>{t('shell.app.noIndexHintAfter', { error })}
-        </div>
+        <div className="empty-title">{IS_PUBLIC ? t('shell.error.boundaryTitle') : t('shell.app.noIndexTitle')}</div>
+        {IS_PUBLIC ? (
+          <button className="btn" onClick={() => window.location.reload()}>{t('shell.error.retry')}</button>
+        ) : (
+          <div className="muted">
+            {t('shell.app.noIndexHintBefore')} <code>npm run data</code>{t('shell.app.noIndexHintAfter', { error })}
+          </div>
+        )}
       </div>
     )
   }
@@ -156,7 +172,7 @@ export default function App() {
       </Layout>
       {route.name === 'item' && route.param && (
         <ErrorBoundary key={`detail:${route.param}`}>
-          <DetailView itemId={route.param} />
+          <DetailView itemId={route.param} showTranslation={route.query.get('tab') === 'translate'} />
         </ErrorBoundary>
       )}
       {shortcutsOpen && <ShortcutPanel onClose={() => setShortcutsOpen(false)} />}

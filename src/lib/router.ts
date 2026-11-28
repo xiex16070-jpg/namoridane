@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { applyRouteSeo } from './seo'
 
 export type RouteName =
   | 'home'
@@ -10,6 +9,8 @@ export type RouteName =
   | 'stats'
   | 'tags'
   | 'characters'
+  | 'relations'
+  | 'extras'
   | 'character-tagging'
   | 'collections'
   | 'collection'
@@ -37,6 +38,8 @@ const KNOWN: RouteName[] = [
   'stats',
   'tags',
   'characters',
+  'relations',
+  'extras',
   'character-tagging',
   'collections',
   'collection',
@@ -113,9 +116,6 @@ export function navigate(path: string, replace = false): void {
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => parsePath(currentPath()))
   useEffect(() => {
-    applyRouteSeo(route)
-  }, [route])
-  useEffect(() => {
     const onChange = () => setRoute(parsePath(currentPath()))
     const onHashChange = () => {
       // 用户手动把地址改回旧 hash 形式时，同样迁移到新地址
@@ -154,9 +154,9 @@ export function rememberView(): void {
   if (current && !current.startsWith('/item/')) returnPath = current
 }
 
-export function openItem(id: string): void {
+export function openItem(id: string, showTranslation = false): void {
   rememberView()
-  navigate(`/item/${id}/`)
+  navigate(`/item/${id}/${showTranslation ? '?tab=translate' : ''}`)
 }
 
 export function closeItem(): void {

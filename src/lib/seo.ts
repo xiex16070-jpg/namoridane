@@ -39,6 +39,14 @@ const ROUTE_META: Partial<Record<RouteName, PageMeta>> = {
     title: '角色图鉴 · 水母绘日记 Namori Diary',
     description: '按角色聚合 Namori 绘日记中的全部出场，查看每个角色的作品与头像。',
   },
+  relations: {
+    title: '人物关系网 · 水母绘日记 Namori Diary',
+    description: '直观呈现《摇曳百合》与《大室家》全部 20 位角色的羁绊、姐妹亲属、社团与师生关系网，并联动绘日记共同出场统计。',
+  },
+  extras: {
+    title: '其他画作 · 水母绘日记 Namori Diary',
+    description: '浏览《摇曳百合》《大室家》的漫画封面、Namori 亲绘纪念图、节庆贺图与动画宣传资料。',
+  },
   storylines: {
     title: '故事线 · 水母绘日记 Namori Diary',
     description: '把绘日记按主题串成故事线，按顺序重读 Namori 的手绘日常。',
@@ -104,10 +112,13 @@ function setItemJsonLd(payload: unknown | null): void {
 }
 
 /** 路由级标题、描述与分享卡（作品详情由 GalleryView 单独覆盖） */
-export function applyRouteSeo(route: AppRoute): void {
+export function applyRouteSeo(route: AppRoute, story?: { title: string; description?: string }): void {
   if (route.name === 'item') return
-  const meta = ROUTE_META[route.name] ?? ROUTE_META.home!
-  const url = SITE_URL
+  const meta = story
+    ? { title: `${story.title} · ${SITE_NAME}`, description: story.description || ROUTE_META.storylines!.description }
+    : ROUTE_META[route.name === 'storyline' ? 'storylines' : route.name] ?? ROUTE_META.home!
+  const url = route.name === 'home' ? SITE_URL
+    : `${SITE_URL}${route.name}/${route.param ? encodeURIComponent(route.param) + '/' : ''}`
   document.title = meta.title
   setMeta('name', 'description', meta.description)
   setMeta('property', 'og:type', 'website')

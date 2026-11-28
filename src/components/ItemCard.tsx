@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { DiaryItem } from '../types'
 import { useStore } from '../state/store'
 import { Icon } from './Icon'
+import { SmartImage } from './SmartImage'
 import { formatShortDate } from '../lib/dates'
 import { openItem } from '../lib/router'
 import { useI18n } from '../i18n'
@@ -23,7 +24,6 @@ export function ItemCard({
 }) {
   const { annotations, getDate, tagMap } = useStore()
   const { t } = useI18n()
-  const [loaded, setLoaded] = useState(false)
   const annotation = annotations[item.id]
   const date = getDate(item)
   const itemTags = (annotation?.tags ?? []).map((id) => tagMap.get(id)).filter(Boolean)
@@ -43,16 +43,13 @@ export function ItemCard({
     >
       <div
         className="item-media"
-        style={{ aspectRatio: `${item.w || 1} / ${item.h || 1}`, background: item.color }}
+        style={{ aspectRatio: `${item.w || 1} / ${item.h || 1}` }}
       >
-        {!loaded && <div className="skeleton item-skeleton" />}
-        <img
+        <SmartImage
           src={`${BASE}${item.thumb}`}
+          fallbackSrc={`${BASE}${item.large}`}
           alt={t('shell.card.imageAlt', { date: date.iso })}
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setLoaded(true)}
-          style={{ opacity: loaded ? 1 : 0 }}
+          className="item-smart-img"
         />
         {selectable && (
           <button
