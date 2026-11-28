@@ -2,35 +2,27 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-> The UI ships in Chinese, Japanese and English; UI labels quoted here are the English strings. The site's Chinese name is 水母绘日记 ("Jellyfish Illustrated Diary"); the Japanese and English UIs use **Namori Diary** as the site name.
+Namori Diary is an unofficial, nonprofit YuruYuri fan archive of the hand-drawn picture diaries Namori shared on Instagram. [Namori on Instagram](https://www.instagram.com/namoridane)
 
-A fully static, front-end-only site for browsing, curating and re-reading the daily sketches ("絵日記") that **Namori** ([@namoridane](https://www.instagram.com/namoridane)) posts on Instagram.
+[Browse the public site](https://xiex16070-jpg.github.io/namoridane/) · [About the site and its updates](https://xiex16070-jpg.github.io/namoridane/about/)
 
-- **1,123 images in the archive** (2021-03 → 2025): 1,037 confirmed diary pages and 86 images reviewed as non-diary; the public site only receives those 1,037
-- **Two builds from one codebase**: a full local **admin** app and a read-only **public** site
-- **Trilingual UI** (Chinese / Japanese / English): follows the browser language, can be switched at any time and is remembered per browser
-- **One address per artwork**: History API routing, prerendered static pages and a `404.html` fallback, so deep links work on GitHub Pages
-- **Local-first**: annotations live in `localStorage` and travel as JSON; there is no backend, database or account
-- **Client-side search**: multi-field, multi-keyword, typo-tolerant, with highlighted snippets, keyboard control and recent searches
-- **Streaming batch downloads**: selected originals are packed into split ZIP volumes with progress and cancellation
-- **Default dark theme**, light theme available and remembered per browser
-- **PC-first**, with phone layouts for home, calendar, gallery, reading and detail pages
-- 17 placeholder character avatars from the *Yuru Yuri* cast
+## Project origins and maintenance
 
-## Links
+The site is based on the MIT-licensed source code of PayayaKamo/namoridane and is independently maintained by Akari Akaza (@xiex16070-jpg). Upstream syncing has ended. Site releases and archive updates come from this repository. [Original open-source project](https://github.com/PayayaKamo/namoridane) · [Maintainer profile](https://github.com/xiex16070-jpg)
 
-Akari Akaza independently maintains the site and archive in this repository.
+## What’s in the archive
 
-- [Public site](https://xiex16070-jpg.github.io/namoridane/)
-- [About the site and its updates](https://xiex16070-jpg.github.io/namoridane/about/)
-- [Maintainer · @xiex16070-jpg](https://github.com/xiex16070-jpg)
-- [Original open-source project · PayayaKamo/namoridane](https://github.com/PayayaKamo/namoridane)
+- Browse **1,037 picture diary entries** across two seasons by date, character or tag, or read them in order.
+- Read the **original Japanese text and its Chinese and English translations**. Scene notes and wordplay explanations are available in all three languages.
+- Follow **12 themed storylines** and explore **20 characters and 29 relationships**.
+- Browse **other artwork** from YuruYuri and Oomuro-ke, including manga covers, event illustrations, anime promotional art and Namori’s piece for Ichijinsha’s 20th anniversary. Individual entries include their sources and credits.
+- Use the **read-only public site** on desktop or mobile, with light and dark themes. The same static frontend also provides a local admin app.
 
 ---
 
 ## Screenshots
 
-All screenshots are taken from the running site (public build unless noted), not mockups.
+These screenshots are from earlier running versions of the site, using the public build unless noted.
 
 | Home | Calendar |
 | --- | --- |
@@ -113,7 +105,7 @@ The committed archive in `images/original/` already produces a full site. With a
 | Storyline building (including shortcode builder) | Yes | Read-only reading |
 | Collections, import/export, excluded area, batch ops | Yes | No |
 | Local JSON write-back | Dev server only | Not compiled in |
-| Published items | All 1,123 items | Only the 1,037 confirmed diary pages |
+| Diary image index | All 1,123 archived images | 1,037 confirmed diary pages |
 | UI languages | Chinese / Japanese / English | Chinese / Japanese / English |
 | Deep links | Dev-server fallback | Prerendered HTML per route and per artwork, plus `404.html` |
 | Unconfirmed dates | Shown as guesses for review | Only confirmed dates are shown |
@@ -134,7 +126,7 @@ The Chinese UI shows 水母绘日记 as the site name, while the Japanese and En
 
 ## URLs, static pages and SEO
 
-Navigation uses the History API instead of hashes. Every artwork has its own address, `/item/<id>/`, and the main views are `/`, `/calendar`, `/gallery`, `/reader`, `/search`, `/characters`, `/stats`, `/storylines` and `/about`; the admin build adds `/tags`, `/collections`, `/diary-review`, `/review` and `/data`.
+Navigation uses the History API. Each diary entry has its own address, `/item/<id>/`. Public routes include `/`, `/calendar`, `/gallery`, `/reader`, `/search`, `/characters`, `/relations`, `/extras`, `/stats`, `/storylines` and `/about`. The admin build adds `/tags`, `/collections`, `/diary-review`, `/review` and `/data`.
 
 Links shared in the old `#/item/<id>` or `#/gallery` form are rewritten in place with `history.replaceState` when opened (no extra history entry), and `href="#/…"` anchors are intercepted, so legacy links keep working.
 
@@ -144,7 +136,7 @@ Links shared in the old `#/item/<id>` or `#/gallery` form are rewritten in place
 
 ## Publishing data to the public site
 
-The public build never reads your browser data. It reads the committed seed `data/public.json`.
+The public build combines the committed seed `data/public.json` with the curated diary data in `data/overlay.json`. The other artwork gallery uses `data/extras.json` and `data/extras-locales.json`.
 
 ### Option A — export and write back in the admin app
 
@@ -184,7 +176,6 @@ namoridane/
 ├─ public/
 │  ├─ namori_icon.webp      # site icon (plus PNG 32/48/180/192 and ICO fallbacks)
 │  ├─ characters/           # 512×512 placeholder avatars for preset characters
-│  ├─ wechat-qr.webp        # WeChat official account QR code (About page)
 │  ├─ og-cover.jpg          # Open Graph cover image
 │  ├─ robots.txt            # crawler rules
 │  ├─ sitemap.xml           # base sitemap, rewritten during build:public
@@ -220,7 +211,7 @@ namoridane/
 
 | Module | Description |
 | --- | --- |
-| Brand & theme | Site icon `namori_icon.webp` (WebP first, PNG/ICO fallbacks); name Namori Diary; dark theme by default with no first-paint flash, light theme remembered once chosen |
+| Brand & theme | Site icon `namori_icon.webp` with PNG/ICO fallbacks. Light theme by default, with the selected theme remembered by the browser. |
 | Interface languages | Complete Chinese / Japanese / English message catalogs; locale from the saved choice or the browser, switchable in the sidebar and via a compact top-bar cycle, remembered per browser; `<html lang>`, document title and `Intl` formatting follow |
 | URLs & sharing | History API routing with `/item/<id>/` for every artwork; old `#/…` links rewritten in place; prerendered pages with canonical, Open Graph and JSON-LD, `sitemap.xml` and a `404.html` fallback |
 | Home | Archive totals and coverage years; **daily pick = same month & day in any year** (deterministic per day), labelled with its full date, falling back to the latest confirmed diary page; editorial year/tag overview |
@@ -228,7 +219,9 @@ namoridane/
 | Gallery | Lazy masonry grouped by month; effective-date ordering; favourite/pending filters; translation filter; multi-select batch actions (tags, characters, collections, storylines) and a streaming original-image ZIP download with progress, cancellation and automatic volumes of up to 100 images or 100 MB |
 | Detail | Large image with previous/next; publish date and diary date separated; original caption and permalink; Xiaohongshu / WeChat jump links shown only when present; dims, size, file, shortcode; download; tags, note, favourite; chip picker for cast tagging |
 | Cast tagging | Reuses the `character` tag dimension: searchable chips, click to tag or untag, selected characters float to the top and stay highlighted, `↑`/`↓` + `Enter` keyboard support, create a new character inline; gallery multi-select can add or remove the same cast in bulk; character page stats update immediately |
-| Characters | 17 preset avatars plus your own; name, colour, avatar cropped from an image or uploaded; appearance counts and recent appearances; gallery grouped by character |
+| Characters | Profiles for 20 characters, with appearance counts and galleries. The admin app supports custom profiles, cover crops and uploaded avatars. |
+| Character relationships | 29 connections grouped by club, family or school role, with links to shared diary appearances. |
+| Other artwork | Manga covers, event illustrations and anime promotional art, with dates, sources and credits. |
 | Reader (browse) | Full-screen sequential reading, UI auto-hide and the Fullscreen API; segmented **All / Diary** with Diary as the default (remembered after a manual switch); switching scope jumps to the nearest item instead of going blank |
 | Find by date | Type `20261117`, `2026-11-17`, `11-17` or `11/17` in search, or click a calendar day. Results are a single-column card flow: date and weekday, publish date, copyable shortcode, permalink, collapsible caption, Xiaohongshu / WeChat links; multi-year hits stack by year; multi-select and a shareable lookup link that keeps the date, year focus, inferred-date toggle and tag filters |
 | Storylines | Cards with cover, title, description, image count, date range and last edit; **build a storyline from a shortcode list** (newlines, spaces, commas or full Instagram links; duplicates are reported; preview with order numbers and unmatched codes; reorder after creation); chapter notes, cover, tags, continuous or slide reader, JSON/HTML export |
@@ -236,11 +229,11 @@ namoridane/
 | OCR | `npm run ocr` reads dates written on the page, writes `data/ocr.json`, and the review page shows up to three candidates with confidence; Windows-only, optional, limited to clear handwritten/printed dates |
 | Search & filter | Multi-field search (caption, shortcode, tags, characters, notes, translations, dates, study notes, collections, file names); up to six keywords split on spaces or punctuation, AND by default with looser suggestions when nothing matches; typo-tolerant fuzzy matching; highlighted snippets; `↑`/`↓` + `Enter` + `Esc`; 8 remembered searches with a clear action; combined with date range, year/month, collection, favourites and translation status, while the public build hides note-based and unconfirmed-only controls |
 | Tags | Five built-in dimensions plus custom ones; create/edit/delete, colours, usage counts, batch tagging |
-| Translations | Japanese source plus multi-language slots; OCR draft kept for proofreading; translated/untranslated filters; CSV/JSON export and import |
+| Translations | The public site shows the original text, translations and notes. The admin app offers language slots, OCR drafts and CSV/JSON import and export. |
 | Collections | Named collections, multi-select add, drag reorder, cover, browse, export as md/json/csv |
 | Study mode | Composition / palette / linework / expression notes, automatic palette, similar-image recommendations |
 | Insights | Overview cards (works, drawing days, longest streak, review progress); monthly bars, yearly overview and tag distribution; character ranking; **Character combinations** donut chart with Solo / Pairs / Groups tabs and explicit counting rules; **Character co-appearance** matrix with Major (at least 5% of diary images) and All scopes, darker cells for stronger pairs, a top-pair summary, click-to-filter and an automatic compact layout above ten characters; **Relationship heat** ring ordered by appearances, with thicker lines for more shared images and hover / click highlighting; **First and latest appearance** per character, linking to the work; **Tag evolution** by year, top 8 per dimension; **Text profile** of caption lengths, frequent words and emoji; **Data confidence** with confirmed / inferred / missing shares and month-year rollover hints |
-| About & contact | About page with GitHub profile, site repository, two Xiaohongshu accounts and a WeChat official account QR code (hover or click); site facts list version, build time, artwork count, year range, characters and tags; the footer repeats the GitHub and Xiaohongshu links |
+| About & contact | Project origins, independent maintenance, site updates, artwork credits, repository and maintainer links, contact email and site statistics. |
 | Data & Settings | Full annotation JSON export/import (merge or replace), review JSON, translation CSV/JSON, public seed export, **dev-only write-back**, storage usage readout, pending-cleanup list, reset, schema and shortcuts; when saving fails because storage is full, corrupt or unavailable, a banner explains what happened and offers **Export full annotation JSON** and **Retry save** |
 | Phone layout | Collapsible top search, compact calendar with visible thumbnails, full-width segmented reader control, no fixed 100vh, no blue tap highlight on touch |
 
@@ -253,10 +246,10 @@ namoridane/
 | `/` | Focus the global search |
 | `↑` / `↓` | Move through search suggestions while the search box is open |
 | `R` | Random item |
-| `F` | Favourite the current item |
+| `F` | Favourite the current item in the admin app |
 | `Enter` | Confirm and advance in the review page; add a shortcode or create a character in the pickers |
 | `N` | Mark non-diary in the review page |
-| `1` / `2` | Detail tabs: info / study |
+| `1` / `2` | Open Info or Translation in the public detail view. The admin app uses `2` for Study. |
 | `?` | Shortcut panel |
 
 ---
@@ -440,7 +433,7 @@ The same four commands run locally and in CI:
 | --- | --- |
 | `npm run lint` | ESLint over the app, scripts and tests |
 | `npm run typecheck` | TypeScript project build with no emit |
-| `npm test` | 50 Vitest cases in four suites: gallery filters, user-data normalization, index date inference and public-data trimming |
+| `npm test` | Vitest covers gallery filters, user data, dates, public data, the curated overlay, other artwork and character relationships. |
 | `npm run build:public` | The exact deployable artifact, including data trimming, prerendered pages and the sitemap |
 
 `.github/workflows/ci.yml` runs the sequence on every pull request and on pushes to non-`main` branches. `.github/workflows/deploy.yml` repeats it on `main` before uploading the Pages artifact, so a failing check blocks deployment.
@@ -476,8 +469,8 @@ Make sure `data/public.json` is committed before pushing; the public build has n
 
 ## Copyright
 
-All illustrations belong to Namori. This repository is for personal browsing, study and drawing reference only. Do not use it commercially or redistribute the originals.
+Namori holds the copyright to the diary illustrations. The copyright in manga covers, collaboration illustrations and anime promotional art belongs to the respective rights holders. The archive is intended for personal, noncommercial browsing and study. Individual artwork pages list sources and credits.
 
 ## License
 
-The source code in this repository is released under the [MIT License](LICENSE). The illustrations and original images are the property of Namori and are **not** covered by that license; the originals must not be redistributed.
+The MIT License covers the site’s source code only. It carries the original notice `Copyright (c) 2026 PayayaKamo`. [Read the MIT License](LICENSE)
