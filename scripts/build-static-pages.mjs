@@ -63,7 +63,7 @@ const ROUTES = [
   {
     dir: 'about',
     title: '关于 · 水母绘日记 Namori Diary',
-    description: '水母绘日记的联系方式与站点信息：GitHub 主页、站点仓库、联系邮箱，以及版本号、构建时间与数据规模。',
+    description: '了解由 Akari Akaza 独立维护的水母绘日记，查看站点更新、作品来源和联系方式。',
   },
 ]
 

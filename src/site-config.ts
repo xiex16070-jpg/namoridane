@@ -1,8 +1,6 @@
 import type { Locale } from './i18n/core'
 
-/**
- * 本站专属维护者信息、项目定位与许可说明（独立文件，确保每日自动同步上游时不会被覆盖）。
- */
+/** 本站维护者信息、项目定位与许可说明。 */
 export const SITE_CONFIG = {
   siteUrl: 'https://xiex16070-jpg.github.io/namoridane/',
   ownerName: 'Akari Akaza',
@@ -11,7 +9,7 @@ export const SITE_CONFIG = {
   githubRepository: 'https://github.com/xiex16070-jpg/namoridane',
   licenseUrl: 'https://github.com/xiex16070-jpg/namoridane/blob/main/LICENSE',
   contactEmail: 'xiex16070@gmail.com',
-  upstreamRepository: 'https://github.com/PayayaKamo/namoridane',
+  originalRepository: 'https://github.com/PayayaKamo/namoridane',
   namoriInstagram: 'https://www.instagram.com/namoridane',
 } as const
 
@@ -132,11 +130,11 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
         {
           id: 'positioning',
           icon: 'spark',
-          badge: 'Non-profit Fan Archive',
-          title: 'A fan-maintained diary archive',
-          body: 'This non-profit archive builds on PayayaKamo/namoridane and syncs with the upstream project daily. The site adds themed reading lists, character profiles, artwork sources and translations.',
-          linkLabel: 'Upstream PayayaKamo/namoridane',
-          linkHref: SITE_CONFIG.upstreamRepository,
+          badge: 'Nonprofit fan archive',
+          title: 'Independent maintenance',
+          body: `This site is independently maintained by ${SITE_CONFIG.ownerName} (@${SITE_CONFIG.githubHandle}). Changes to the site and its archive are managed in this site’s own repository.`,
+          linkLabel: 'View this site’s repository',
+          linkHref: SITE_CONFIG.githubRepository,
         },
         {
           id: 'license',
@@ -167,17 +165,17 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
           id: 'positioning',
           icon: 'spark',
           badge: '非営利ファンアーカイブ',
-          title: '有志による派生・補完サイト',
-          body: 'PayayaKamo/namoridane をもとに、有志が運営する非営利のアーカイブです。上流の更新を毎日取り込み、テーマ別の読みもの、登場人物の紹介、作品の出典、翻訳を整備しています。',
-          linkLabel: '上流 PayayaKamo/namoridane',
-          linkHref: SITE_CONFIG.upstreamRepository,
+          title: '個人運営について',
+          body: `このサイトは ${SITE_CONFIG.ownerName}（@${SITE_CONFIG.githubHandle}）が独立して運営しています。機能や収録内容の更新は、当サイトのリポジトリで管理しています。`,
+          linkLabel: '当サイトのリポジトリを見る',
+          linkHref: SITE_CONFIG.githubRepository,
         },
         {
           id: 'license',
           icon: 'layers',
           badge: 'MIT License（コードのみ）',
           title: 'ソースコードの利用条件',
-          body: 'サイトのソースコードは上流の MIT License（Copyright © 2026 PayayaKamo）に従います。元の著作権表示とライセンス条文を保持する限り、Fork・改変・二次開発・公開デプロイおよび紹介が許可されています。',
+          body: 'サイトのソースコードは MIT License（Copyright © 2026 PayayaKamo）で公開されています。コードの利用や再配布の際には、元の著作権表示とライセンス条文を保持してください。',
           linkLabel: 'LICENSE 全文を見る',
           linkHref: SITE_CONFIG.licenseUrl,
         },
@@ -199,18 +197,18 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
       {
         id: 'positioning',
         icon: 'spark',
-        badge: '非营利同好二次整理站',
-        title: '本站项目定位',
-        body: '本站由同好基于 PayayaKamo/namoridane 维护，每日同步上游作品与数据，另行整理主题故事线、角色资料、画作来源和译文，供大家非营利浏览与学习。',
-        linkLabel: '查看上游 PayayaKamo/namoridane',
-        linkHref: SITE_CONFIG.upstreamRepository,
+        badge: '非营利同好档案',
+        title: '独立维护',
+        body: `本站由 ${SITE_CONFIG.ownerName}（@${SITE_CONFIG.githubHandle}）独立维护。网站功能和收录内容的更新均由本站仓库管理。`,
+        linkLabel: '查看本站仓库',
+        linkHref: SITE_CONFIG.githubRepository,
       },
       {
         id: 'license',
         icon: 'layers',
         badge: 'MIT License · 仅限源码',
         title: '代码开源许可与二次创作',
-        body: '站点源代码遵循上游 MIT 许可证（Copyright © 2026 PayayaKamo），允许自由 Fork、修改代码、二次创作界面与功能，并公开部署及对外分享介绍；使用或再发布代码时需保留原始 MIT 版权与许可声明。',
+        body: '站点源代码采用 MIT 许可证（Copyright © 2026 PayayaKamo）。使用、修改或再分发源码时需保留原始版权与许可声明。',
         linkLabel: '查看仓库 LICENSE 全文',
         linkHref: SITE_CONFIG.licenseUrl,
       },
@@ -253,32 +251,32 @@ export function siteAttributionNote(locale: Locale): {
   prefix: string
   namoriLabel: string
   middle: string
-  upstreamLabel: string
+  originalProjectLabel: string
   suffix: string
 } {
   if (locale === 'en') {
     return {
       prefix: 'The illustrated diary is by ',
       namoriLabel: 'Namori (@namoridane)',
-      middle: ' and comes from the artist’s public Instagram posts. This archive syncs daily with ',
-      upstreamLabel: 'PayayaKamo/namoridane',
-      suffix: ' and maintains its own reading lists, character profiles and translations.',
+      middle: ' and was originally shared in the artist’s public Instagram posts. This site began with the open-source project ',
+      originalProjectLabel: 'PayayaKamo/namoridane',
+      suffix: '.',
     }
   }
   if (locale === 'ja') {
     return {
       prefix: '絵日記は',
       namoriLabel: 'なもり先生（@namoridane）',
-      middle: 'がInstagramで公開した作品です。上流リポジトリ ',
-      upstreamLabel: 'PayayaKamo/namoridane',
-      suffix: ' の更新を毎日取り込み、テーマ別の読みもの、登場人物の紹介、翻訳を整備しています。',
+      middle: 'がInstagramで公開した作品です。当サイトはオープンソースプロジェクト ',
+      originalProjectLabel: 'PayayaKamo/namoridane',
+      suffix: ' をもとに開発されました。',
     }
   }
   return {
     prefix: '绘日记插画由 ',
     namoriLabel: 'Namori（@namoridane）',
-    middle: ' 在 Instagram 公开发布。本站每日同步上游项目 ',
-    upstreamLabel: 'PayayaKamo/namoridane',
-    suffix: '，并另行整理主题故事线、角色资料与译文。',
+    middle: ' 在 Instagram 公开发布。本站最初基于开源项目 ',
+    originalProjectLabel: 'PayayaKamo/namoridane',
+    suffix: ' 开发。',
   }
 }

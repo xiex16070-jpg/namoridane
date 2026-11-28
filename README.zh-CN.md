@@ -19,10 +19,12 @@
 
 ## 相关链接
 
-- GitHub 主页 — <https://github.com/payayakamo>
-- 站点仓库 — <https://github.com/PayayaKamo/namoridane>
-- 小红书 · PayaYa — <https://xhslink.cn/o/AmThiRAG07o>
-- 小红书 · @PayayaKamo — <https://xhslink.cn/o/22fet2ONRIv>
+本站由 Akari Akaza 独立维护，功能与收录内容均在本仓库管理。
+
+- [公开站点](https://xiex16070-jpg.github.io/namoridane/)
+- [关于本站与更新说明](https://xiex16070-jpg.github.io/namoridane/about/)
+- [站点维护者 · @xiex16070-jpg](https://github.com/xiex16070-jpg)
+- [原始开源项目 · PayayaKamo/namoridane](https://github.com/PayayaKamo/namoridane)
 
 ---
 
@@ -447,15 +449,15 @@ npm run import -- "C:\path\to\new\images"
 
 ## 部署到 GitHub Pages
 
-仓库：<https://github.com/PayayaKamo/namoridane.git>
+公开站点由[本站仓库](https://github.com/xiex16070-jpg/namoridane)部署。
 
-`vite.config.ts` 使用 `base: './'`，因此无需改动即可部署在 `https://<user>.github.io/<repo>/` 下。
+`vite.config.ts` 将公开构建的基础路径设为 `/namoridane/`。
 
 `.github/workflows/deploy.yml` 先跑质量闸门，再用 `npm run build:public` 构建，把 `dist/` 作为 Pages 产物上传，并通过 `actions/deploy-pages` 发布。产物包含每个栏目与每张作品的 HTML，以及 `sitemap.xml`、`robots.txt` 和 `404.html` 回退。
 
 1. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 2. 推送 `main` 并等待工作流完成。
-3. 打开 <https://payayakamo.github.io/namoridane/>。
+3. 打开[公开站点](https://xiex16070-jpg.github.io/namoridane/)。
 
 推送前请确认 `data/public.json` 已提交，否则公开构建没有数据。
 

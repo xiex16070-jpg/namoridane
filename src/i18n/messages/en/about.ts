@@ -3,7 +3,26 @@ import type { AboutMessages } from '../zh/about'
 export const about: AboutMessages = {
   eyebrow: 'About',
   title: 'About',
-  lead: 'Namori Diary collects the hand-drawn diary illustrations Namori (@namoridane) posts on Instagram, with dates, characters, tags and translations organised for browsing, searching and study.',
+  lead: 'Namori Diary archives the YuruYuri picture diaries Namori shared on Instagram. Find an illustration by date, character or tag, or revisit these everyday scenes through themed storylines.',
+  updates: {
+    title: 'Site updates',
+    reading: {
+      title: 'Design and reading',
+      body: 'The refreshed desktop and mobile layouts offer light and dark themes. Read 1,037 daily entries across two seasons in date order, or follow one of 12 themed storylines.',
+    },
+    translations: {
+      title: 'Chinese, Japanese and English',
+      body: 'Diary entries include the original Japanese and Chinese and English translations. Scene notes, wordplay, storylines, character profiles and artwork descriptions are available in all three languages.',
+    },
+    relations: {
+      title: 'Characters and relationships',
+      body: 'Explore 20 characters and 29 relationships. The three Omuro sisters have their own group, and the map identifies relatives from other families and shows which characters appear together in the diary.',
+    },
+    extras: {
+      title: 'Other artwork and sources',
+      body: 'The gallery collects official YuruYuri and Oomuro-ke artwork and verifies the release dates and ISBNs of 34 manga volumes. Event photos were removed and Namori’s artwork for Ichijinsha’s 20th anniversary was added.',
+    },
+  },
   findMe: 'Maintainer and contact',
   links: {
     github: { label: 'GitHub profile', desc: 'Account and day-to-day updates' },

@@ -5666,6 +5666,37 @@
   margin-bottom: 12px;
 }
 
+.about-updates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+}
+
+.about-updates > div {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.about-updates dt {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.about-updates dt a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.about-updates dd {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .about-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5821,6 +5852,7 @@
 }
 
 @media (max-width: 760px) {
+  .about-updates,
   .about-links {
     grid-template-columns: minmax(0, 1fr);
   }

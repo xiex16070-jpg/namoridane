@@ -3,7 +3,15 @@ import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { localeTag } from '../i18n/core'
 import { Icon } from '../components/Icon'
+import { siteHref } from '../lib/router'
 import { SITE_CONFIG, siteAttributionNote, siteContactLinks, sitePositioning } from '../site-config'
+
+const SITE_UPDATES = [
+  { key: 'reading', path: '/reader/' },
+  { key: 'translations' },
+  { key: 'relations', path: '/relations/' },
+  { key: 'extras', path: '/extras/' },
+] as const
 
 export function AboutView() {
   const { items, tags, getDate } = useStore()
@@ -102,6 +110,21 @@ export function AboutView() {
       </section>
 
       <section className="about-section">
+        <h2 className="about-section-title">{t('about.updates.title')}</h2>
+        <dl className="about-updates">
+          {SITE_UPDATES.map((update) => {
+            const title = t(`about.updates.${update.key}.title`)
+            return (
+              <div key={update.key}>
+                <dt>{'path' in update ? <a href={siteHref(update.path)}>{title}</a> : title}</dt>
+                <dd>{t(`about.updates.${update.key}.body`)}</dd>
+              </div>
+            )
+          })}
+        </dl>
+      </section>
+
+      <section className="about-section">
         <h2 className="about-section-title">{t('about.findMe')}</h2>
         <div className="about-links">
           {contactLinks.map((link) => (
@@ -133,8 +156,8 @@ export function AboutView() {
             {attribution.namoriLabel}
           </a>
           {attribution.middle}
-          <a href={SITE_CONFIG.upstreamRepository} target="_blank" rel="noopener noreferrer">
-            {attribution.upstreamLabel}
+          <a href={SITE_CONFIG.originalRepository} target="_blank" rel="noopener noreferrer">
+            {attribution.originalProjectLabel}
           </a>
           {attribution.suffix}
         </p>

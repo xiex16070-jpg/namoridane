@@ -19,10 +19,12 @@ Namori さん（Instagram [@namoridane](https://www.instagram.com/namoridane)）
 
 ## リンク
 
-- GitHub プロフィール — <https://github.com/payayakamo>
-- サイトのリポジトリ — <https://github.com/PayayaKamo/namoridane>
-- 小紅書（Xiaohongshu）· PayaYa — <https://xhslink.cn/o/AmThiRAG07o>
-- 小紅書（Xiaohongshu）· @PayayaKamo — <https://xhslink.cn/o/22fet2ONRIv>
+Akari Akaza がこのサイトを独立して運営し、機能と収録内容をこのリポジトリで管理しています。
+
+- [公開サイト](https://xiex16070-jpg.github.io/namoridane/)
+- [このサイトについて・更新内容](https://xiex16070-jpg.github.io/namoridane/about/)
+- [運営者 · @xiex16070-jpg](https://github.com/xiex16070-jpg)
+- [元のオープンソースプロジェクト · PayayaKamo/namoridane](https://github.com/PayayaKamo/namoridane)
 
 ---
 
@@ -447,15 +449,15 @@ public ビルドには削除エンドポイントも削除コードパスも含�
 
 ## GitHub Pages へのデプロイ
 
-リポジトリ：<https://github.com/PayayaKamo/namoridane.git>
+[当サイトのリポジトリ](https://github.com/xiex16070-jpg/namoridane)からデプロイします。
 
-`vite.config.ts` は `base: './'` を使うため、`https://<user>.github.io/<repo>/` 配下でそのまま動作します。
+`vite.config.ts` では公開ビルドのベースパスを `/namoridane/` に設定しています。
 
 `.github/workflows/deploy.yml` は品質ゲートを実行し、`npm run build:public` でビルドして `dist/` を Pages の成果物としてアップロードし、`actions/deploy-pages` で公開します。成果物には各ルートと各作品の HTML、`sitemap.xml`、`robots.txt`、`404.html` フォールバックが含まれます。
 
 1. リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択。
 2. `main` を push してワークフローの完了を待つ。
-3. <https://payayakamo.github.io/namoridane/> を開く。
+3. [公開サイト](https://xiex16070-jpg.github.io/namoridane/)を開く。
 
 push 前に `data/public.json` がコミットされていることを確認してください。ない場合 public ビルドにデータが入りません。
 

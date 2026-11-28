@@ -30,7 +30,7 @@ export const lib = {
       datefind: '输入日期或月日，查找 Namori 在这一天画下的绘日记。',
       collections: '按主题整理绘日记合集。',
       tags: '浏览绘日记的标签与使用情况。',
-      about: '了解本站的作品来源、维护者与联系方式，查看版本信息和收录规模。',
+      about: '了解由 Akari Akaza 独立维护的水母绘日记，查看站点更新、作品来源和联系方式。',
       item: '按日期、角色或标签继续浏览 Namori 的手绘绘日记。',
     },
     itemTitle: 'Namori 绘日记 {date} · {site}',

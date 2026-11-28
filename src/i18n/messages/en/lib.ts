@@ -32,7 +32,7 @@ export const lib: LibMessages = {
       datefind: 'Enter a date or a month and day to find matching entries in Namori’s illustrated diary.',
       collections: 'Organize favorite diary entries into themed collections.',
       tags: 'Browse the tags used throughout the illustrated diary archive.',
-      about: 'Find artwork sources, maintainer contact details, site version information and archive statistics.',
+      about: 'Find site updates, artwork sources and contact details for Namori Diary, independently maintained by Akari Akaza.',
       item: 'Browse more of Namori’s illustrated diaries by date, character or tag.',
     },
     itemTitle: 'Diary entry for {date} · {site}',

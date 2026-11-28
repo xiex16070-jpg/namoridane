@@ -19,10 +19,12 @@ A fully static, front-end-only site for browsing, curating and re-reading the da
 
 ## Links
 
-- GitHub profile — <https://github.com/payayakamo>
-- Site repository — <https://github.com/PayayaKamo/namoridane>
-- Xiaohongshu · PayaYa — <https://xhslink.cn/o/AmThiRAG07o>
-- Xiaohongshu · @PayayaKamo — <https://xhslink.cn/o/22fet2ONRIv>
+Akari Akaza independently maintains the site and archive in this repository.
+
+- [Public site](https://xiex16070-jpg.github.io/namoridane/)
+- [About the site and its updates](https://xiex16070-jpg.github.io/namoridane/about/)
+- [Maintainer · @xiex16070-jpg](https://github.com/xiex16070-jpg)
+- [Original open-source project · PayayaKamo/namoridane](https://github.com/PayayaKamo/namoridane)
 
 ---
 
@@ -447,15 +449,15 @@ The same four commands run locally and in CI:
 
 ## Deploying to GitHub Pages
 
-Repository: <https://github.com/PayayaKamo/namoridane.git>
+Deployments use [this repository](https://github.com/xiex16070-jpg/namoridane).
 
-`vite.config.ts` uses `base: './'`, so the site works under `https://<user>.github.io/<repo>/` without changes.
+`vite.config.ts` sets the public build’s base path to `/namoridane/`.
 
 `.github/workflows/deploy.yml` runs the quality gates, builds with `npm run build:public`, uploads `dist/` as the Pages artifact and deploys it with `actions/deploy-pages`. The artifact contains one HTML file per route and per artwork, plus `sitemap.xml`, `robots.txt` and the `404.html` fallback.
 
 1. Repository **Settings → Pages → Build and deployment → Source** → **GitHub Actions**.
 2. Push `main` and wait for the workflow.
-3. Open <https://payayakamo.github.io/namoridane/>.
+3. Open [the public site](https://xiex16070-jpg.github.io/namoridane/).
 
 Make sure `data/public.json` is committed before pushing; the public build has no data without it.
 
