@@ -37,7 +37,7 @@ export const storylines: StorylinesMessages = {
     create: 'ストーリーを作成（{count} 枚）',
   },
   detail: {
-    readerEyebrow: 'Storyline · Reading',
+    readerEyebrow: 'テーマ別に読む',
     notFoundTitle: 'ストーリーが見つかりません',
     notFoundHint: '削除されたか、リンクの id が正しくない可能性があります。',
     backToList: 'ストーリー一覧に戻る',

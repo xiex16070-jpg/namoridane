@@ -1,9 +1,9 @@
 // AboutView 文案
 export const about = {
-  eyebrow: 'About',
+  eyebrow: '站点信息',
   title: '关于本站',
   lead: '水母绘日记 · Namori Diary 收录 Namori（@namoridane）发布在 Instagram 的手绘绘日记，整理日期、角色、标签与翻译，方便按时间与主题翻阅、检索和临摹。',
-  findMe: '找到我',
+  findMe: '维护者与联系方式',
   links: {
     github: { label: 'GitHub 主页', desc: '账号主页与日常更新' },
     repository: { label: '站点仓库', desc: '本站源码与数据管线' },

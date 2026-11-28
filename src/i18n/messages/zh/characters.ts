@@ -1,6 +1,6 @@
 // 角色图鉴与人物标注文案
 export const characters = {
-  eyebrow: 'Character Codex',
+  eyebrow: '人物资料',
   list: {
     summary: '{count} 位角色 · 累计 {total} 次出场 · 名称与颜色来自「{dimension}」维度',
     newCharacter: '新建角色',

@@ -3,7 +3,7 @@ import type { ShellMessages } from '../zh/shell'
 export const shell: ShellMessages = {
   siteName: 'Namori Diary',
   siteTitle: 'Namori Diary',
-  brandSub: 'Namori Diary',
+  brandSub: 'Illustrated diary archive',
   footerCopy: 'Namori Diary',
   localeSwitch: 'Language',
   nav: {
@@ -30,6 +30,8 @@ export const shell: ShellMessages = {
     mobileLabel: 'Quick links',
   },
   page: {
+    extras: { eyebrow: 'Artwork archive', title: 'Other Artwork' },
+    relations: { eyebrow: 'Character guide', title: 'Relationships' },
     home: { eyebrow: 'Overview', title: 'Overview' },
     calendar: { eyebrow: 'Calendar', title: 'Calendar' },
     gallery: { eyebrow: 'Gallery', title: 'Gallery' },
@@ -69,7 +71,6 @@ export const shell: ShellMessages = {
   },
   search: {
     placeholder: 'Search tags, notes, dates…',
-    shortcutTip: 'Shortcuts: ← → browse, Esc close, / search, F favorite, R random',
   },
   random: 'Random artwork',
   shortcuts: {
@@ -80,6 +81,7 @@ export const shell: ShellMessages = {
     random: 'Random artwork',
     favorite: 'Favorite this artwork',
     tabs: 'Switch Info / Translation in detail',
+    adminTabs: 'Switch between artwork info and study notes',
     panel: 'Open this shortcut panel',
   },
   undo: {

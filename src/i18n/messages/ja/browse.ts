@@ -138,7 +138,7 @@ export const browse: BrowseMessages = {
     toastStorylineCreated: '「{name}」を作成し、{count} 枚を追加しました',
   },
   search: {
-    eyebrow: 'Search & Filter',
+    eyebrow: '作品を探す',
     summary: '全 {count} 件 · 分類をまたぐ条件は AND、分類内は「いずれか / すべて」を切り替えできます',
     resetAll: 'すべてリセット',
     yearLabel: '年',

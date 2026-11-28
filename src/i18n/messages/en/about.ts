@@ -4,7 +4,7 @@ export const about: AboutMessages = {
   eyebrow: 'About',
   title: 'About',
   lead: 'Namori Diary collects the hand-drawn diary illustrations Namori (@namoridane) posts on Instagram, with dates, characters, tags and translations organised for browsing, searching and study.',
-  findMe: 'Find me',
+  findMe: 'Maintainer and contact',
   links: {
     github: { label: 'GitHub profile', desc: 'Account and day-to-day updates' },
     repository: { label: 'Site repository', desc: 'Source code and data pipeline' },

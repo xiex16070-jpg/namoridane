@@ -67,7 +67,7 @@ jobs:
             # 只处理实际冲突的文件，优先保护本地别册、译文和主题。
             while IFS= read -r -d '' file; do
               case "$file" in
-                data/extras.json|data/overlay.json|public/extras/*|scripts/lib/overlay.mjs|\
+                data/extras.json|data/extras-locales.json|data/storyline-locales.json|data/overlay.json|public/extras/*|scripts/lib/overlay.mjs|\
                 src/components/Select.tsx|src/components/SmartImage.tsx|src/data/relations.ts|\
                 src/site-config.ts|src/styles-gentle.css|src/views/ExtrasView.tsx|src/views/RelationsView.tsx|\
                 tests/overlay.test.mjs|.github/workflows/sync-upstream.yml)

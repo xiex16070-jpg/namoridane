@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CHARACTER_RELATIONS, FACTIONS, RELATION_NODES } from '../src/data/relations'
+import { belongsToGroup, CHARACTER_RELATIONS, FACTIONS, relationLayout, RELATION_NODES } from '../src/data/relations'
+import { localizedCharacterName, localizedCharacterProfile } from '../src/data/character-locales'
 import { CHARACTER_PRESETS } from '../src/lib/constants'
 
 const readJson = (relative) => JSON.parse(fs.readFileSync(new URL(relative, import.meta.url), 'utf8'))
@@ -39,6 +40,22 @@ describe('其他画作', () => {
     }
   })
 
+  it('publishes localized credits and catalogue copy for every illustration', () => {
+    const locales = readJson('../data/extras-locales.json')
+    for (const item of items.filter((item) => !item.category.endsWith('-manga'))) {
+      for (const lang of ['ja', 'en']) {
+        for (const field of ['title', 'description', 'sourceLabel', 'badge']) {
+          expect(locales[item.id]?.[lang]?.[field]?.trim(), `${item.id} · ${lang} · ${field}`).toBeTruthy()
+        }
+      }
+      if (item.authorNote) expect(locales[item.id].en.authorNote?.trim(), item.id).toBeTruthy()
+    }
+    const board = items.find((item) => item.id === 'extra_ichijinsha-20th-shikishi')
+    expect(board.description).toContain('や行')
+    expect(board.artCredit).toBe('namori')
+    expect(board.dateType).toBe('exhibition')
+  })
+
   it('两个漫画系列的标准单行本封面从第一卷连续收录，同一出版物只记一次', () => {
     const isbns = new Set()
     for (const category of ['yuruyuri-manga', 'oomuroke-manga']) {
@@ -47,6 +64,8 @@ describe('其他画作', () => {
       const numbers = volumes.map((item) => Number(/^Vol\.(\d+)$/.exec(item.badge)?.[1])).sort((a, b) => a - b)
       expect(numbers).toEqual(volumes.map((_, index) => index + 1))
       for (const item of volumes) {
+        expect(item.dateType, item.id).toBe('publication')
+        expect(item.description, item.id).toContain(item.date)
         expect(item.isbn, item.id).toMatch(/^\d{13}$/)
         expect(isbns.has(item.isbn), item.id).toBe(false)
         isbns.add(item.isbn)
@@ -67,11 +86,51 @@ describe('人物关系网', () => {
     const connected = new Set()
     for (const edge of CHARACTER_RELATIONS) {
       expect(edge.from, edge.id).not.toBe(edge.to)
-      expect(edge.label, edge.id).toMatch(/\S/)
-      expect(edge.detail, edge.id).toMatch(/\S/)
+      for (const locale of ['zh', 'ja', 'en']) {
+        expect(edge.label[locale], edge.id).toMatch(/\S/)
+        expect(edge.detail[locale], edge.id).toMatch(/\S/)
+      }
+      expect(edge.detail.en, edge.id).not.toMatch(/\p{Script=Han}/u)
+      expect(edge.detail.ja, edge.id).toMatch(/[ぁ-んァ-ン]/)
       connected.add(edge.from)
       connected.add(edge.to)
     }
     expect(connected).toEqual(characters)
+  })
+
+  it('shows exactly three Omuro sisters, with Sakurako also in the council', () => {
+    const sisters = RELATION_NODES.filter((node) => belongsToGroup(node, 'omuro'))
+    expect(sisters.map((node) => node.id).sort()).toEqual([
+      'char_oomuro_hanako', 'char_oomuro_nadeshiko', 'char_oomuro_sakurako',
+    ])
+    expect(belongsToGroup(sisters.find((node) => node.id === 'char_oomuro_sakurako'), 'council')).toBe(true)
+    for (const { id } of RELATION_NODES) {
+      for (const locale of ['zh', 'ja', 'en']) {
+        expect(localizedCharacterName(id, locale)).not.toBe(id)
+        const profile = localizedCharacterProfile(id, locale)
+        for (const value of [profile.role, profile.traits, profile.cv]) expect(value, id).toMatch(/\S/)
+        if (locale === 'en') expect(Object.values(profile).join(' '), id).not.toMatch(/\p{Script=Han}/u)
+      }
+    }
+  })
+
+  it('keeps portrait labels inside their groups without overlapping in either layout', () => {
+    for (const compact of [false, true]) {
+      const { groups, nodes } = relationLayout(compact)
+      const halfWidth = compact ? 39 : 58
+      for (const [index, node] of nodes.entries()) {
+        const { x, y, w, h } = groups.find((group) => group.id === node.faction).zone
+        const bottom = node.y + (node.otherFaction || node.household ? 64 : 50)
+        expect(node.x - halfWidth, node.id).toBeGreaterThanOrEqual(x)
+        expect(node.x + halfWidth, node.id).toBeLessThanOrEqual(x + w)
+        expect(node.y - 26, node.id).toBeGreaterThan(y + 26)
+        expect(bottom, node.id).toBeLessThanOrEqual(y + h)
+        for (const other of nodes.slice(index + 1)) {
+          const separate = Math.abs(node.x - other.x) >= halfWidth * 2 ||
+            bottom < other.y - 26 || other.y + (other.otherFaction || other.household ? 64 : 50) < node.y - 26
+          expect(separate, `${node.id} / ${other.id}`).toBe(true)
+        }
+      }
+    }
   })
 })

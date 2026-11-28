@@ -1,0 +1,528 @@
+{
+  "extra_ohmuroke-dear-friends-namori": {
+    "ja": {
+      "title": "『大室家 dear friends』公開記念イラスト",
+      "description": "映画を応援してきた観客へ向け、なもりが大室三姉妹をはじめとする主要キャラクター10人を一枚に描いた。",
+      "badge": "なもり描き下ろし",
+      "sourceLabel": "映画『大室家』公式サイト"
+    },
+    "en": {
+      "title": "Ōmuro-ke: Dear Friends release illustration",
+      "description": "Namori brought the three Ōmuro sisters and seven other characters together to thank the film’s audience.",
+      "badge": "Art by Namori",
+      "sourceLabel": "Official film site"
+    }
+  },
+  "extra_yuruyuri-remix-namori": {
+    "ja": {
+      "title": "七森中☆ごらく部 15周年記念リミックスアルバムのジャケット",
+      "description": "ラジオの15周年企画に合わせて、なもりが描いたごらく部の4人。ジャケットは6月18日に公開され、アルバムは7月29日に発売された。",
+      "badge": "なもり描き下ろし",
+      "sourceLabel": "『ゆるゆり』アニメ公式サイト"
+    },
+    "en": {
+      "title": "Nanamori Goraku‑bu 15th-anniversary remix album cover",
+      "description": "Namori drew the four Amusement Club members for the radio show’s 15th anniversary. The cover was revealed on June 18 ahead of the album’s July 29 release.",
+      "badge": "Art by Namori",
+      "sourceLabel": "Official anime site"
+    }
+  },
+  "extra_anime_10495": {
+    "ja": {
+      "title": "TVアニメ『ゆるゆり』第1期 番組サイトのイラスト",
+      "description": "2011年に放送されたTVアニメ第1期のテレビ東京番組サイトを飾ったイラスト。黒板の前にごらく部の4人が並ぶ。",
+      "badge": "TV第1期 · 全12話",
+      "sourceLabel": "テレビ東京 番組公式サイト",
+      "subtitle": "ゆるゆり (2011)"
+    },
+    "en": {
+      "title": "YuruYuri Season 1 · TV Tokyo Promotional Art",
+      "description": "TV Tokyo used this illustration on its programme page for the first season of YuruYuri, which premiered in 2011. The four Amusement Club members stand in front of the clubroom blackboard.",
+      "badge": "Season 1 · 12 episodes",
+      "sourceLabel": "TV Tokyo programme page",
+      "subtitle": "ゆるゆり (2011)"
+    }
+  },
+  "extra_anime_102090": {
+    "ja": {
+      "title": "10周年記念OVA『ゆるゆり、』キービジュアル",
+      "description": "原作連載10周年を記念したクラウドファンディング企画から生まれたOVA。制作はLay-duce。",
+      "badge": "10周年記念OVA",
+      "sourceLabel": "アニメ公式サイト",
+      "subtitle": "ゆるゆり、 (2019)"
+    },
+    "en": {
+      "title": "YuruYuri, — 10th-anniversary OVA key visual",
+      "description": "Lay-duce animated this crowdfunded OVA celebrating the manga’s tenth anniversary.",
+      "badge": "10th-anniversary OVA",
+      "sourceLabel": "Official anime website",
+      "subtitle": "ゆるゆり、 (2019)"
+    }
+  },
+  "extra_anime_12403": {
+    "ja": {
+      "title": "TVアニメ『ゆるゆり♪♪』第2期 キービジュアル",
+      "description": "2012年7月放送開始。ごらく部と生徒会の日常を、引き続き動画工房がアニメ化した。",
+      "badge": "TV第2期 · 全12話",
+      "sourceLabel": "アニメ公式サイト",
+      "subtitle": "ゆるゆり♪♪ (2012)"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ — season two key visual",
+      "description": "Doga Kobo returned for the second television season, following the Amusement Club and student council in July 2012.",
+      "badge": "Season 2 · 12 episodes",
+      "sourceLabel": "Official anime website",
+      "subtitle": "ゆるゆり♪♪ (2012)"
+    }
+  },
+  "extra_anime_21088": {
+    "ja": {
+      "title": "TVアニメ『ゆるゆり さん☆ハイ！』キービジュアル",
+      "description": "2015年10月に放送が始まったテレビシリーズ第3期の宣伝ビジュアル。",
+      "badge": "TV第3期 · 全12話",
+      "sourceLabel": "アニメ公式サイト",
+      "subtitle": "ゆるゆり さん☆はい！ (2015)"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! — season three key visual",
+      "description": "Promotional artwork for the third television season, which began in October 2015.",
+      "badge": "Season 3 · 12 episodes",
+      "sourceLabel": "Official anime website",
+      "subtitle": "ゆるゆり さん☆はい！ (2015)"
+    }
+  },
+  "extra_anime_20625": {
+    "ja": {
+      "title": "OVA『ゆるゆり なちゅやちゅみ！』キービジュアル",
+      "description": "ごらく部と生徒会がキャンプに出かける夏のお話。2014年の劇場先行上映を経て、2015年に映像ソフトが発売された。",
+      "badge": "夏休みOVA",
+      "sourceLabel": "アニメ公式サイト",
+      "subtitle": "ゆるゆり　なちゅやちゅみ！ (2015)"
+    },
+    "en": {
+      "title": "YuruYuri Nachuyachumi! — summer OVA key visual",
+      "description": "The Amusement Club and student council go camping. The OVA screened in theaters in 2014 before its home-video release in 2015.",
+      "badge": "Summer OVA",
+      "sourceLabel": "Official anime website",
+      "subtitle": "ゆるゆり　なちゅやちゅみ！ (2015)"
+    }
+  },
+  "extra_anime_21214": {
+    "ja": {
+      "title": "『ゆるゆり なちゅやちゅみ！＋』キービジュアル",
+      "description": "夏休みのOVAに続き、テレビ第3期に先駆けて2015年夏に放送された全2話の特別編。",
+      "badge": "TV特別編 · 全2話",
+      "sourceLabel": "アニメ公式サイト",
+      "subtitle": "ゆるゆり　なちゅやちゅみ！＋ (2015)"
+    },
+    "en": {
+      "title": "YuruYuri Nachuyachumi!+ — TV special key visual",
+      "description": "These two summer 2015 specials follow the camping OVA and precede the third television season.",
+      "badge": "TV special · 2 episodes",
+      "sourceLabel": "Official anime website",
+      "subtitle": "ゆるゆり　なちゅやちゅみ！＋ (2015)"
+    }
+  },
+  "extra_anime_167984": {
+    "ja": {
+      "title": "映画『大室家 dear sisters』キービジュアル",
+      "description": "2024年2月公開。撫子、櫻子、花子を中心に描く、劇場アニメ二部作の前編。",
+      "badge": "劇場版 · 前編",
+      "sourceLabel": "アニメ公式サイト",
+      "subtitle": "大室家 dear sisters (2024)"
+    },
+    "en": {
+      "title": "Ōmuro-ke: Dear Sisters — theatrical key visual",
+      "description": "The first of two films about Nadeshiko, Sakurako and Hanako Ōmuro opened in February 2024.",
+      "badge": "Film · part one",
+      "sourceLabel": "Official anime website",
+      "subtitle": "大室家 dear sisters (2024)"
+    }
+  },
+  "extra_anime_174383": {
+    "ja": {
+      "title": "映画『大室家 dear friends』キービジュアル",
+      "description": "2024年6月公開の二部作後編。大室三姉妹と、学校でそれぞれを取り巻く友だちの日々を描く。",
+      "badge": "劇場版 · 後編",
+      "sourceLabel": "アニメ公式サイト",
+      "subtitle": "大室家 dear friends (2024)"
+    },
+    "en": {
+      "title": "Ōmuro-ke: Dear Friends — theatrical key visual",
+      "description": "Released in June 2024, the second film follows the three sisters and their different circles of school friends.",
+      "badge": "Film · part two",
+      "sourceLabel": "Official anime website",
+      "subtitle": "大室家 dear friends (2024)"
+    }
+  },
+  "extra_ig_2024-01-02-C1luW3vPoXw": {
+    "ja": {
+      "title": "あかりの新年のごあいさつ",
+      "description": "マフラーを巻いたあかりの新年イラスト。なもりは富山での家族の無事を伝え、心配してくれた人に感謝を寄せた。",
+      "badge": "新年のごあいさつ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "A New Year greeting from Akari",
+      "description": "Akari bundles up in a scarf. In her accompanying note, Namori reassured readers that her family in Toyama was safe and thanked them for checking in.",
+      "badge": "New Year greeting",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "It’s 2024~~~!\n\nWhat a thing to happen just as the new year begins… I was back home in Toyama. A few things got scattered around, but everyone in my family is safe. Thank you to everyone who was worried about us! We’re still feeling tremors on and off. Please take care, everyone… I’ll keep being careful too."
+    }
+  },
+  "extra_ig_2023-12-31-C1gvHlTP_ey": {
+    "ja": {
+      "title": "2023年の描き納め",
+      "description": "こたつから顔をのぞかせた小さなあかり。なもりは一年のコラボや『大室家』劇場アニメ化発表を振り返った。",
+      "badge": "年末のごあいさつ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Closing out 2023",
+      "description": "A tiny Akari peeks out from a kotatsu while Namori looks back on collaborations and the announcement of the Ōmuro-ke films.",
+      "badge": "Year-end greeting",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "Thank you so much for everything in 2023! ✨\n\nIt was such a full year. I got to do all sorts of collaborations, the Ōmuro-ke films were announced, and I got to do an illustration job for the first time in quite a while. I’ll do my best in 2024 too!! 👊\n\nHave a wonderful New Year, everyone~~!"
+    }
+  },
+  "extra_ig_2023-12-21-C1HDT6wPVG-": {
+    "ja": {
+      "title": "あかりサンタとクリスマスの袋",
+      "description": "サンタに扮したあかりの白い袋から、トナカイ姿の京子が顔を出す。",
+      "badge": "クリスマス",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Santa Akari and her Christmas sack",
+      "description": "Kyoko, dressed as a reindeer, peeks out of the big white sack that Santa Akari carries.",
+      "badge": "Christmas",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "🎅 (Santa Claus)"
+    }
+  },
+  "extra_ig_2023-12-20-C1Elm7mvmyJ": {
+    "ja": {
+      "title": "櫻子の冬のごあいさつ",
+      "description": "白いフードをかぶった櫻子の横顔。Threadsのアカウント開設を知らせる投稿に添えられた冬の一枚。",
+      "badge": "冬のイラスト",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "A winter greeting from Sakurako",
+      "description": "Sakurako peeks out from under a white hood. Namori posted the winter illustration alongside a note about joining Threads.",
+      "badge": "Winter illustration",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "It’s soooo cold!!!\n\nThis is a bit out of the blue, but I made a Threads account! I was curious what it’s like over there… 🏃\n\nI have accounts on Bluesky and Misskey as well! So far I’ve only tried signing up for each of them and haven’t really done anything with them yet. Say hi if you run into me there! 🌱"
+    }
+  },
+  "extra_ig_2025-09-22-DO4jShFklJW": {
+    "ja": {
+      "title": "2025年 ゆるゆり×大室家×アトレ秋葉原",
+      "description": "秋葉原でのコラボ開催を告知するビジュアル。淡いグリーンのリボンに囲まれた登場人物が、イベント衣装で並ぶ。",
+      "badge": "アトレコラボ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "YuruYuri and Ōmuro-ke at atré Akihabara, 2025",
+      "description": "The cast lines up in event costumes, framed by pale green ribbons, on the illustrated announcement for the Akihabara collaboration.",
+      "badge": "atré collaboration",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "The news went up on the official X account the other day: our atré collaboration is happening from October 31! It’s such a relief to finally be able to tell you about it!\n\nI think I mentioned this somewhere before, but around 2023–2024 my editor changed several times. When the editors are busy handing things over, it’s hard to get a new project off the ground. Lots of projects take six months to a year to get from planning to opening, so this really does feel like “at long last…”\n\nOf course, I shouldn’t take it for granted that we’d get to do something like this every year. It happened because of your support, and thanks to Ichijinsha, Akiba-san and everyone at our partner companies!!! Whether it’s an event or merchandise, nothing happens just because I’d like it to. I’m incredibly grateful.\n\nI haven’t had a chance to check yet, but I think the magazine has information about the 2026 calendar and the manga volumes too? Put together, it was an incredible number of new illustrations. I’m so glad I made it through them all~~! I put a lot into every one, so I’d love for you to take a look.\n\nThere’s plenty more news about the atré collaboration to come. Stay tuned!"
+    }
+  },
+  "extra_ig_2023-05-16-CsTw9ifvXaF-0": {
+    "ja": {
+      "title": "ねこのぶーちゃん×ゆるゆり コラボ告知イラスト",
+      "description": "ごらく部と生徒会のメンバーが、ぶーちゃんを囲んで集まる。Crecoのグッズ予約開始を知らせたイラスト。",
+      "badge": "コラボ告知",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Neko no Bū-chan × YuruYuri collaboration poster",
+      "description": "Members of the Amusement Club and student council gather around Bū-chan in the illustrated announcement for Creco’s preorder campaign.",
+      "badge": "Collaboration poster",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "Neko no Bū-chan × YuruYuri!! Preorders are now open for the collaboration goods! ꒰ʘᴥʘ꒱\n\nSome of you might know this already, but I am a huge, HUGE fan of Neko no Bū-chan 🫶💓 Was it four years ago… or five!? Maybe it was four after all…? I was having a meal with Kino Takahashi and we said, “We should do a collaboration someday!” That was the start of this project. The Goraku Bū-chan LINE stickers that came out in 2020 actually grew out of that conversation, too. Is anyone using them!? (If you’re wondering what they are, I’d be so happy if you looked them up!) The one I’ve been using most lately is the side-eye Chinatsu.\n\nBy the way, there’s something pretty amazing in this batch of goods, isn’t there? …That’s right! The plushies!!!! 🧸 They’re so cute it looks as if they jumped straight out of the Goraku Bū-chan stickers… 😭💖 I got to see them in person for the first time yesterday at Ichijinsha and they’re even cuter than I imagined. I can’t wait to put one in my bag and take it everywhere!\n\nAs I wrote in my atré collaboration afterword, it’s really difficult for Ichijinsha to produce three-dimensional items like plush toys. HUNET, our partner on this collaboration, went to great lengths to make it happen and keep the price as low as they possibly could. I can’t imagine how much it would cost if Ichijinsha made the same thing… For quite a while we were stuck at “Can we make the plushies? Can’t we?” The final go-ahead came a little after I posted the summer 2022 atré afterword.\n\nTo be honest, plushies seemed so far out of reach that I thought we might never get to do them again. Even the sample photos didn’t make it feel real…! Seeing them in person finally made it sink in a little, but I still feel as if I’m dreaming. Not just the Amusement Club but the student council too, and we get both plush toys and little mascot charms? How… how is that a thing that happens in real life? Is this a dream? And Bū-chan’s wearing a Nanamori uniform?! What…? 😭\n\nI’m so grateful to Kino Takahashi for the adorable designs, to HUNET, and to all of you who asked for plush toys. Thank you so much…! 🥲✨\n\nI’ve gone on about plushies the whole time, so I’ll leave it here for now! I hope to write about the collaboration illustrations next time! 👋"
+    }
+  },
+  "extra_ig_2022-08-14-ChOiKBBvkSn-1": {
+    "ja": {
+      "title": "「夜空」の衣装ラフ · ごらく部",
+      "description": "ごらく部の4人。塗り分けの残る衣装ラフで、夜の星見に行くというテーマに合わせた服を見比べられる。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Night-sky costume studies — Amusement Club",
+      "description": "Outfits for a summer night of stargazing. The Amusement Club group sketch shows how the colors of the four costumes fit together.",
+      "badge": "Costume study",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "YuruYuri & Ōmuro-ke Party — Afterword 2\n\nIn this installment I’d like to talk about the main illustration 🌟\n\nThe costume theme was the night sky. Picture everybody going out together to look at the stars on a summer evening!\n\nSince the event was in summer, I wanted it to feel summery but just a little cool. I remembered seeing the eleven glass panels at atré at night: the light from the shop and reflections of the surroundings made the artwork sparkle. I drew it imagining what would suit that setting. When I saw the finished window display, I was relieved to find that the nighttime view matched what I’d pictured. What I hadn’t expected was how lovely the view from inside the shop in daylight (the back of the picture?) would be! It became my favorite spot this time.\n\nOne thing I always care about with outfits is that they should be clothes the girls would choose for themselves. I settle the colors and most of the design at the rough-sketch stage. Even if an outfit is cute, if something tells me “she wouldn’t pick that,” it goes back to the drawing board. No amount of time is enough… 😂 Some girls will pick their own clothes. Others might have a friend say “Wouldn’t this suit you?” and shyly accept the suggestion. It was fun to finish the pictures while imagining those little scenes. This theme makes you want to add sparkling decorations, but real jewels are beyond the girls’ means. I went for accessories you might actually find in a cute little variety shop. I also set myself the rule that the theme was the night sky, not stars, so I should use actual star shapes on the costumes as sparingly as possible. That part was surprisingly tricky, too.\n\nIn Afterword 3, I’d like to talk about a certain piece of merchandise it was practically a miracle we could make! Thank you for reading this time, too ✨"
+    }
+  },
+  "extra_ig_2022-08-14-ChOiKBBvkSn-2": {
+    "ja": {
+      "title": "「夜空」の衣装ラフ · 生徒会",
+      "description": "星を見に行く夏の夜をイメージして、生徒会の4人にそれぞれ違うシルエットの衣装を合わせた。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Night-sky costume studies — student council",
+      "description": "Four different silhouettes for the student council’s stargazing outfits, shown together on Namori’s design sheet.",
+      "badge": "Costume study",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "YuruYuri & Ōmuro-ke Party — Afterword 2\n\nIn this installment I’d like to talk about the main illustration 🌟\n\nThe costume theme was the night sky. Picture everybody going out together to look at the stars on a summer evening!\n\nSince the event was in summer, I wanted it to feel summery but just a little cool. I remembered seeing the eleven glass panels at atré at night: the light from the shop and reflections of the surroundings made the artwork sparkle. I drew it imagining what would suit that setting. When I saw the finished window display, I was relieved to find that the nighttime view matched what I’d pictured. What I hadn’t expected was how lovely the view from inside the shop in daylight (the back of the picture?) would be! It became my favorite spot this time.\n\nOne thing I always care about with outfits is that they should be clothes the girls would choose for themselves. I settle the colors and most of the design at the rough-sketch stage. Even if an outfit is cute, if something tells me “she wouldn’t pick that,” it goes back to the drawing board. No amount of time is enough… 😂 Some girls will pick their own clothes. Others might have a friend say “Wouldn’t this suit you?” and shyly accept the suggestion. It was fun to finish the pictures while imagining those little scenes. This theme makes you want to add sparkling decorations, but real jewels are beyond the girls’ means. I went for accessories you might actually find in a cute little variety shop. I also set myself the rule that the theme was the night sky, not stars, so I should use actual star shapes on the costumes as sparingly as possible. That part was surprisingly tricky, too.\n\nIn Afterword 3, I’d like to talk about a certain piece of merchandise it was practically a miracle we could make! Thank you for reading this time, too ✨"
+    }
+  },
+  "extra_ig_2022-08-14-ChOiKBBvkSn-3": {
+    "ja": {
+      "title": "「夜空」の衣装ラフ · 大室三姉妹",
+      "description": "大室三姉妹の衣装案を並べた一枚。肩掛けのバッグや手にした鞄に、それぞれの個性が出ている。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Night-sky costume studies — the Ōmuro sisters",
+      "description": "A group study for the sisters’ summer outfits, with a different handbag or shoulder bag for each girl.",
+      "badge": "Costume study",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "YuruYuri & Ōmuro-ke Party — Afterword 2\n\nIn this installment I’d like to talk about the main illustration 🌟\n\nThe costume theme was the night sky. Picture everybody going out together to look at the stars on a summer evening!\n\nSince the event was in summer, I wanted it to feel summery but just a little cool. I remembered seeing the eleven glass panels at atré at night: the light from the shop and reflections of the surroundings made the artwork sparkle. I drew it imagining what would suit that setting. When I saw the finished window display, I was relieved to find that the nighttime view matched what I’d pictured. What I hadn’t expected was how lovely the view from inside the shop in daylight (the back of the picture?) would be! It became my favorite spot this time.\n\nOne thing I always care about with outfits is that they should be clothes the girls would choose for themselves. I settle the colors and most of the design at the rough-sketch stage. Even if an outfit is cute, if something tells me “she wouldn’t pick that,” it goes back to the drawing board. No amount of time is enough… 😂 Some girls will pick their own clothes. Others might have a friend say “Wouldn’t this suit you?” and shyly accept the suggestion. It was fun to finish the pictures while imagining those little scenes. This theme makes you want to add sparkling decorations, but real jewels are beyond the girls’ means. I went for accessories you might actually find in a cute little variety shop. I also set myself the rule that the theme was the night sky, not stars, so I should use actual star shapes on the costumes as sparingly as possible. That part was surprisingly tricky, too.\n\nIn Afterword 3, I’d like to talk about a certain piece of merchandise it was practically a miracle we could make! Thank you for reading this time, too ✨"
+    }
+  },
+  "extra_ig_2022-08-17-ChWKrx5PjkS-1": {
+    "ja": {
+      "title": "花と制服のラフ · ごらく部",
+      "description": "制服のごらく部が、前回のアトレコラボを思わせる花やバスケットを手に集合。",
+      "badge": "制服ラフ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Flowers and school uniforms — Amusement Club",
+      "description": "The Amusement Club poses with flowers and baskets, a visual callback to the previous atré collaboration.",
+      "badge": "Uniform study",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "YuruYuri & Ōmuro-ke Party — Afterword 5\n\nThis time it’s the school uniform illustrations and the illustrations of the girls when they were little 🌸🎒\n\nThere’s something reassuring about their familiar uniforms. This event happened because we’d had the previous one, and I wanted you to feel that connection in the pictures. So I gave the girls flowers: the ones they held in the last event’s main illustration. Seeing them lined up with their flowers at the entrance to atré felt a little like coming home. Nadeshiko didn’t have a basket last time. This time I let her hold up her phone, which is very much her style. It worked even better than I’d expected, and it’s one of my favorite details.\n\nSpeaking of uniforms, in this set of little chibi illustrations Rise joins the main cast. Our student council president is usually a step behind everyone, kindly watching over them. Quietly joining in as a little figure feels like her, too.\n\nFor the childhood illustrations I designed the clothes with the girls’ families in mind. The girls in the main illustration chose their own outfits, but when they were little, their families probably picked out their clothes quite often, or they wore hand-me-downs. Clothes can show both the girl’s own tastes and how her family feels about her. Perhaps somebody fastened a good-luck charm to her school backpack and told her to take care on her way. Those are the sorts of things I pictured about each household as I made the decisions. I hope you’ll have fun imagining what the girls are like at home!\n\nWell, next time is Afterword 6, the final installment. Have I really written five already…!? Thanks for reading this one, too 🌸"
+    }
+  },
+  "extra_ig_2022-08-17-ChWKrx5PjkS-2": {
+    "ja": {
+      "title": "花と制服のラフ · 生徒会",
+      "description": "櫻子、綾乃、千歳、向日葵が、それぞれの色の花を持って並ぶ制服のデザイン画。",
+      "badge": "制服ラフ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Flowers and school uniforms — student council",
+      "description": "Sakurako, Ayano, Chitose and Himawari stand in uniform, each holding a different color of flowers.",
+      "badge": "Uniform study",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "YuruYuri & Ōmuro-ke Party — Afterword 5\n\nThis time it’s the school uniform illustrations and the illustrations of the girls when they were little 🌸🎒\n\nThere’s something reassuring about their familiar uniforms. This event happened because we’d had the previous one, and I wanted you to feel that connection in the pictures. So I gave the girls flowers: the ones they held in the last event’s main illustration. Seeing them lined up with their flowers at the entrance to atré felt a little like coming home. Nadeshiko didn’t have a basket last time. This time I let her hold up her phone, which is very much her style. It worked even better than I’d expected, and it’s one of my favorite details.\n\nSpeaking of uniforms, in this set of little chibi illustrations Rise joins the main cast. Our student council president is usually a step behind everyone, kindly watching over them. Quietly joining in as a little figure feels like her, too.\n\nFor the childhood illustrations I designed the clothes with the girls’ families in mind. The girls in the main illustration chose their own outfits, but when they were little, their families probably picked out their clothes quite often, or they wore hand-me-downs. Clothes can show both the girl’s own tastes and how her family feels about her. Perhaps somebody fastened a good-luck charm to her school backpack and told her to take care on her way. Those are the sorts of things I pictured about each household as I made the decisions. I hope you’ll have fun imagining what the girls are like at home!\n\nWell, next time is Afterword 6, the final installment. Have I really written five already…!? Thanks for reading this one, too 🌸"
+    }
+  },
+  "extra_ig_2022-08-17-ChWKrx5PjkS-3": {
+    "ja": {
+      "title": "花と制服のラフ · 大室三姉妹",
+      "description": "三姉妹が制服で集合。撫子は花かごの代わりにスマートフォンを構えている。",
+      "badge": "制服ラフ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Flowers and school uniforms — the Ōmuro sisters",
+      "description": "The three sisters in uniform. Nadeshiko holds up her phone in place of a flower basket.",
+      "badge": "Uniform study",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "YuruYuri & Ōmuro-ke Party — Afterword 5\n\nThis time it’s the school uniform illustrations and the illustrations of the girls when they were little 🌸🎒\n\nThere’s something reassuring about their familiar uniforms. This event happened because we’d had the previous one, and I wanted you to feel that connection in the pictures. So I gave the girls flowers: the ones they held in the last event’s main illustration. Seeing them lined up with their flowers at the entrance to atré felt a little like coming home. Nadeshiko didn’t have a basket last time. This time I let her hold up her phone, which is very much her style. It worked even better than I’d expected, and it’s one of my favorite details.\n\nSpeaking of uniforms, in this set of little chibi illustrations Rise joins the main cast. Our student council president is usually a step behind everyone, kindly watching over them. Quietly joining in as a little figure feels like her, too.\n\nFor the childhood illustrations I designed the clothes with the girls’ families in mind. The girls in the main illustration chose their own outfits, but when they were little, their families probably picked out their clothes quite often, or they wore hand-me-downs. Clothes can show both the girl’s own tastes and how her family feels about her. Perhaps somebody fastened a good-luck charm to her school backpack and told her to take care on her way. Those are the sorts of things I pictured about each household as I made the decisions. I hope you’ll have fun imagining what the girls are like at home!\n\nWell, next time is Afterword 6, the final installment. Have I really written five already…!? Thanks for reading this one, too 🌸"
+    }
+  },
+  "extra_ig_2022-08-17-ChWKrx5PjkS-4": {
+    "ja": {
+      "title": "制服姿のミニキャラクター 線画",
+      "description": "小さくデフォルメされたキャラクターの線画を並べた一枚。今回は生徒会長のりせも仲間入り。",
+      "badge": "デフォルメ線画",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Miniature character lineup — line art",
+      "description": "A sheet of small, expressive figures in school uniform, including student council president Rise.",
+      "badge": "Character study",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "YuruYuri & Ōmuro-ke Party — Afterword 5\n\nThis time it’s the school uniform illustrations and the illustrations of the girls when they were little 🌸🎒\n\nThere’s something reassuring about their familiar uniforms. This event happened because we’d had the previous one, and I wanted you to feel that connection in the pictures. So I gave the girls flowers: the ones they held in the last event’s main illustration. Seeing them lined up with their flowers at the entrance to atré felt a little like coming home. Nadeshiko didn’t have a basket last time. This time I let her hold up her phone, which is very much her style. It worked even better than I’d expected, and it’s one of my favorite details.\n\nSpeaking of uniforms, in this set of little chibi illustrations Rise joins the main cast. Our student council president is usually a step behind everyone, kindly watching over them. Quietly joining in as a little figure feels like her, too.\n\nFor the childhood illustrations I designed the clothes with the girls’ families in mind. The girls in the main illustration chose their own outfits, but when they were little, their families probably picked out their clothes quite often, or they wore hand-me-downs. Clothes can show both the girl’s own tastes and how her family feels about her. Perhaps somebody fastened a good-luck charm to her school backpack and told her to take care on her way. Those are the sorts of things I pictured about each household as I made the decisions. I hope you’ll have fun imagining what the girls are like at home!\n\nWell, next time is Afterword 6, the final installment. Have I really written five already…!? Thanks for reading this one, too 🌸"
+    }
+  },
+  "extra_ig_2021-05-24-CPQospJtqT5": {
+    "ja": {
+      "title": "えいでん「ありがとう」ポスターのラフ",
+      "description": "叡山電車とのコラボに寄せたポスターの原画ラフ。制帽をかぶったキャラクターたちが画面いっぱいに集まる。",
+      "badge": "ポスターラフ",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Thank-you poster sketch for Eizan Railway",
+      "description": "Railway caps, waving hands and a crowded group portrait in Namori’s sketch for the Eizan Railway thank-you poster.",
+      "badge": "Poster sketch",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "Here’s my rough sketch for the thank-you poster on display on Eizan Railway!\n\nA huge thank-you to everyone on the unofficial YuruYuri train support project for the lovely poster! ❣️✨\n\nFirst of all, it was thanks to the readers who have always supported YuruYuri that the Eizan collaboration could happen. Then its run kept getting extended, until it had lasted almost a whole year… And that led to this thank-you poster project. I’m so grateful. I’ll work even harder to give at least a little of that feeling back to everyone ✨\n\nThere’s only a little time left in the YuruYuri × Eizan collaboration. Let’s enjoy it right to the end!!"
+    }
+  },
+  "extra_ig_2021-05-08-COnyLUHtxlw-1": {
+    "ja": {
+      "title": "リクエストイラスト「伊波」 · シルエット",
+      "description": "おおまかな色のかたまりで、頭の位置とポーズを決める最初の工程。",
+      "badge": "制作工程",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Inami request drawing — silhouette",
+      "description": "Soft blocks of color establish the head and the position of the hands before linework begins.",
+      "badge": "Drawing process",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "About the drawing requests\n\nOnce again, thank you for sending in so many requests the other day! I’d never really opened up requests before and it was so much fun ✨\n\nI thought, “Maybe I’d better stop at ten at most? I’ve still got manga pages to do.” Then I was having such a good time I ended up drawing loads! I added four more in an extra round, and it felt awful to post the Story saying “That really is the end this time!” 😂 The number I can do depends entirely on my manga deadlines, so it’ll probably vary each time, but I’d love to do it again ✨💪 For now, let’s have another round soon! I hope you’ll join me next time too!\n\nThe pictures in this post show how I do a sketch. First I decide roughly how long to spend on each one… Say twenty to thirty minutes per drawing.\n\n1. Work out the general silhouette.\n2. Draw the lines. (For professional work, I do another clean pass after this.)\n3. Add color.\n4. Tweak the lines a little and it’s done! (I like to soften them slightly.)\n\nWhy Inami this time? Because hers was the only drawing for which I still had the layer from step one. Ha! I usually delete it once I’ve finished step two!"
+    }
+  },
+  "extra_ig_2021-05-08-COnyLUHtxlw-2": {
+    "ja": {
+      "title": "リクエストイラスト「伊波」 · 線画",
+      "description": "シルエットをもとに、髪の毛、襟、指先まで線を引いた段階。",
+      "badge": "制作工程",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Inami request drawing — linework",
+      "description": "Namori draws the hair, collar and fingers over the initial silhouette.",
+      "badge": "Drawing process",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "About the drawing requests\n\nOnce again, thank you for sending in so many requests the other day! I’d never really opened up requests before and it was so much fun ✨\n\nI thought, “Maybe I’d better stop at ten at most? I’ve still got manga pages to do.” Then I was having such a good time I ended up drawing loads! I added four more in an extra round, and it felt awful to post the Story saying “That really is the end this time!” 😂 The number I can do depends entirely on my manga deadlines, so it’ll probably vary each time, but I’d love to do it again ✨💪 For now, let’s have another round soon! I hope you’ll join me next time too!\n\nThe pictures in this post show how I do a sketch. First I decide roughly how long to spend on each one… Say twenty to thirty minutes per drawing.\n\n1. Work out the general silhouette.\n2. Draw the lines. (For professional work, I do another clean pass after this.)\n3. Add color.\n4. Tweak the lines a little and it’s done! (I like to soften them slightly.)\n\nWhy Inami this time? Because hers was the only drawing for which I still had the layer from step one. Ha! I usually delete it once I’ve finished step two!"
+    }
+  },
+  "extra_ig_2021-05-08-COnyLUHtxlw-3": {
+    "ja": {
+      "title": "リクエストイラスト「伊波」 · 彩色",
+      "description": "顔や髪、制服に色を置いた状態。前の線画と仕上げ前の色分けを見比べられる。",
+      "badge": "制作工程",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Inami request drawing — color pass",
+      "description": "The hair, face and uniform receive their colors before the final adjustments to the lines.",
+      "badge": "Drawing process",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "About the drawing requests\n\nOnce again, thank you for sending in so many requests the other day! I’d never really opened up requests before and it was so much fun ✨\n\nI thought, “Maybe I’d better stop at ten at most? I’ve still got manga pages to do.” Then I was having such a good time I ended up drawing loads! I added four more in an extra round, and it felt awful to post the Story saying “That really is the end this time!” 😂 The number I can do depends entirely on my manga deadlines, so it’ll probably vary each time, but I’d love to do it again ✨💪 For now, let’s have another round soon! I hope you’ll join me next time too!\n\nThe pictures in this post show how I do a sketch. First I decide roughly how long to spend on each one… Say twenty to thirty minutes per drawing.\n\n1. Work out the general silhouette.\n2. Draw the lines. (For professional work, I do another clean pass after this.)\n3. Add color.\n4. Tweak the lines a little and it’s done! (I like to soften them slightly.)\n\nWhy Inami this time? Because hers was the only drawing for which I still had the layer from step one. Ha! I usually delete it once I’ve finished step two!"
+    }
+  },
+  "extra_ig_2021-05-08-COnyLUHtxlw-4": {
+    "ja": {
+      "title": "リクエストイラスト「伊波」 · 完成",
+      "description": "色を整え、目元や線画に手を加えた完成版。なもりは少し柔らかな線が好きだと書いている。",
+      "badge": "制作工程",
+      "sourceLabel": "Instagramの元投稿（@namoridane）"
+    },
+    "en": {
+      "title": "Inami request drawing — finished illustration",
+      "description": "The completed drawing after adjustments to the eyes, colors and linework. Namori noted her preference for slightly softened outlines.",
+      "badge": "Drawing process",
+      "sourceLabel": "Original Instagram post (@namoridane)",
+      "authorNote": "About the drawing requests\n\nOnce again, thank you for sending in so many requests the other day! I’d never really opened up requests before and it was so much fun ✨\n\nI thought, “Maybe I’d better stop at ten at most? I’ve still got manga pages to do.” Then I was having such a good time I ended up drawing loads! I added four more in an extra round, and it felt awful to post the Story saying “That really is the end this time!” 😂 The number I can do depends entirely on my manga deadlines, so it’ll probably vary each time, but I’d love to do it again ✨💪 For now, let’s have another round soon! I hope you’ll join me next time too!\n\nThe pictures in this post show how I do a sketch. First I decide roughly how long to spend on each one… Say twenty to thirty minutes per drawing.\n\n1. Work out the general silhouette.\n2. Draw the lines. (For professional work, I do another clean pass after this.)\n3. Add color.\n4. Tweak the lines a little and it’s done! (I like to soften them slightly.)\n\nWhy Inami this time? Because hers was the only drawing for which I still had the layer from step one. Ha! I usually delete it once I’ve finished step two!"
+    }
+  },
+  "extra_atre_2021": {
+    "ja": {
+      "title": "ゆるゆり×大室家×アトレ 春のキービジュアル",
+      "description": "花や花かごを手にした登場人物が集まる、2021年春のアトレ秋葉原コラボの描き下ろし。",
+      "badge": "コラボビジュアル",
+      "sourceLabel": "一迅社の告知"
+    },
+    "en": {
+      "title": "Spring at atré Akihabara",
+      "description": "Namori drew the cast with flowers and baskets for the spring 2021 YuruYuri and Ōmuro-ke collaboration at atré Akihabara.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Ichijinsha announcement"
+    }
+  },
+  "extra_atre_party_2022": {
+    "ja": {
+      "title": "ゆるゆり＆大室家 Party「夜空」のキービジュアル",
+      "description": "星を見に出かける夏の夜をイメージした衣装で、ごらく部の4人がランタンを囲む。",
+      "badge": "コラボビジュアル",
+      "sourceLabel": "一迅社の告知"
+    },
+    "en": {
+      "title": "YuruYuri & Ōmuro-ke Party — night-sky poster",
+      "description": "The four Amusement Club members gather around a lantern in outfits designed for a summer evening of stargazing.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Ichijinsha announcement"
+    }
+  },
+  "extra_sanrio_2021": {
+    "ja": {
+      "title": "ゆるゆり×サンリオキャラクターズ 等身キービジュアル",
+      "description": "ごらく部と生徒会の8人が、サンリオキャラクターズとおそろいの衣装で並ぶ。",
+      "badge": "コラボビジュアル",
+      "sourceLabel": "一迅社のコラボ告知"
+    },
+    "en": {
+      "title": "YuruYuri × Sanrio Characters — costume lineup",
+      "description": "The Amusement Club and student council line up in costumes inspired by their Sanrio partners.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Ichijinsha collaboration announcement"
+    }
+  },
+  "extra_sanrio_chibi_2021": {
+    "ja": {
+      "title": "ゆるゆり×サンリオキャラクターズ ミニキャラキービジュアル",
+      "description": "ハローキティを抱くあかりやシナモロールを頭に乗せたちなつなど、ミニキャラの8組を集めた一枚。",
+      "badge": "コラボビジュアル",
+      "sourceLabel": "一迅社のコラボ告知"
+    },
+    "en": {
+      "title": "YuruYuri × Sanrio Characters — chibi pairs",
+      "description": "Akari hugs Hello Kitty and Chinatsu wears Cinnamoroll on her head in this lineup of eight chibi pairings.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Ichijinsha collaboration announcement"
+    }
+  },
+  "extra_gofa_15th": {
+    "ja": {
+      "title": "なもり画業15周年記念作品展 告知ポスター",
+      "description": "あかりを中心に、3人が絵の具やパレットを手に跳ねる。東京で開かれた作品展の主催者GoFaによる告知ビジュアル。",
+      "badge": "作品展ポスター",
+      "sourceLabel": "GoFa 展覧会案内"
+    },
+    "en": {
+      "title": "Namori’s 15th-anniversary exhibition poster",
+      "description": "Akari holds a paint pot aloft as three girls leap into the air in the Tokyo exhibition poster published by organizer GoFa.",
+      "badge": "Exhibition poster",
+      "sourceLabel": "GoFa exhibition page"
+    }
+  },
+  "extra_eiden_uniforms": {
+    "ja": {
+      "title": "ゆるゆり×叡山電車 制服イラスト",
+      "description": "ごらく部と生徒会の8人が鉄道の制服で並ぶ、なもり描き下ろしのコラボイラスト。公式発表の見本表記を含む。",
+      "badge": "コラボビジュアル",
+      "sourceLabel": "叡山電鉄ニュースリリース"
+    },
+    "en": {
+      "title": "YuruYuri × Eizan Railway — railway uniforms",
+      "description": "Namori’s illustration puts eight Amusement Club and student council members in railway uniform. The sample markings are part of the railway’s published artwork.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Eizan Railway announcement"
+    }
+  },
+  "extra_ichijinsha-20th-shikishi": {
+    "ja": {
+      "title": "一迅社20周年記念イラスト色紙『ゆるゆり』",
+      "subtitle": "赤座あかり · なもり",
+      "description": "一迅社の20周年に寄せて、なもりが描いた『ゆるゆり』のお祝い色紙。赤座あかりが両手で「2」と「0」を作っている。記念サイトの「イラスト色紙」では「や行」に掲載され、2025年8月16日にコミックマーケット106の一迅社ブースで展示された。",
+      "badge": "一迅社20周年",
+      "sourceLabel": "一迅社20周年記念サイト（アーカイブ）"
+    },
+    "en": {
+      "title": "YuruYuri · Ichijinsha’s 20th Anniversary Shikishi",
+      "subtitle": "Akari Akaza · Namori",
+      "description": "Namori drew this YuruYuri tribute for Ichijinsha’s 20th anniversary. Akari Akaza makes a two and a zero with her hands. The anniversary website lists it under “Ya” (や行) in its illustrated shikishi gallery. Ichijinsha exhibited the board at Comic Market 106 on August 16, 2025.",
+      "badge": "Ichijinsha at 20",
+      "sourceLabel": "Ichijinsha anniversary gallery (archived)"
+    }
+  }
+}

@@ -55,7 +55,7 @@ export function siteContactLinks(locale: Locale): ContactLinkItem[] {
         href: SITE_CONFIG.githubRepository,
         icon: 'layers',
         label: 'Site repository',
-        desc: 'Gentle light & twilight dark theme, daily upstream sync & curated overlay',
+        desc: 'Source code and archive data for this site',
         external: true,
       },
       {
@@ -83,7 +83,7 @@ export function siteContactLinks(locale: Locale): ContactLinkItem[] {
         href: SITE_CONFIG.githubRepository,
         icon: 'layers',
         label: 'サイトのリポジトリ',
-        desc: 'ライト／ダークテーマ・日次同期・ストーリー／翻訳データ補完',
+        desc: 'サイトのソースコードとアーカイブデータ',
         external: true,
       },
       {
@@ -110,7 +110,7 @@ export function siteContactLinks(locale: Locale): ContactLinkItem[] {
       href: SITE_CONFIG.githubRepository,
       icon: 'layers',
       label: '本站仓库',
-      desc: '温柔亮色 / 夜间护眼主题、每日上游自动同步与故事线 / 译文补全',
+      desc: '本站的源码与收录数据',
       external: true,
     },
     {
@@ -127,14 +127,14 @@ export function siteContactLinks(locale: Locale): ContactLinkItem[] {
 export function sitePositioning(locale: Locale): SitePositioningBlock {
   if (locale === 'en') {
     return {
-      sectionTitle: 'Project Positioning & Licensing',
+      sectionTitle: 'About the archive and its licenses',
       cards: [
         {
           id: 'positioning',
           icon: 'spark',
           badge: 'Non-profit Fan Archive',
-          title: 'Community-Enhanced Derivative Site',
-          body: 'A non-profit fan curation & UI refinement fork synced daily from PayayaKamo/namoridane. Independently maintains the gentle sketchbook light/dark visual system, 10 storylines, 20 character profiles, multi-dimensional tags, and 579 Chinese caption translations.',
+          title: 'A fan-maintained diary archive',
+          body: 'This non-profit archive builds on PayayaKamo/namoridane and syncs with the upstream project daily. The site adds themed reading lists, character profiles, artwork sources and translations.',
           linkLabel: 'Upstream PayayaKamo/namoridane',
           linkHref: SITE_CONFIG.upstreamRepository,
         },
@@ -142,7 +142,7 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
           id: 'license',
           icon: 'layers',
           badge: 'MIT License (Code Only)',
-          title: 'Open Source Code Permission',
+          title: 'Source code license',
           body: 'The site source code is released under the MIT License (Copyright © 2026 PayayaKamo). Forking, modifying, derivative development, public deployment and sharing of the code are permitted provided the original MIT copyright notice is retained.',
           linkLabel: 'View LICENSE file',
           linkHref: SITE_CONFIG.licenseUrl,
@@ -151,8 +151,8 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
           id: 'copyright',
           icon: 'info',
           badge: '© Namori (@namoridane)',
-          title: 'Illustration Copyright Boundary',
-          body: 'All diary illustrations belong strictly to Namori and are NOT covered by the MIT License. This site is strictly for non-commercial browsing, study, and drawing reference—commercial use or redistribution of original artwork is prohibited.',
+          title: 'Artwork credits',
+          body: 'Namori holds the copyright to the illustrated diary. Manga covers, collaborations and animation artwork carry their own credits on the artwork pages. The archive presents these images for personal, non-commercial browsing and study.',
           linkLabel: 'Namori on Instagram',
           linkHref: SITE_CONFIG.namoriInstagram,
         },
@@ -168,7 +168,7 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
           icon: 'spark',
           badge: '非営利ファンアーカイブ',
           title: '有志による派生・補完サイト',
-          body: '上流プロジェクト PayayaKamo/namoridane を日次自動同期しながら、手帖風ライト／ナイトダークUI、ストーリー10本、キャラクター20名のプロフィール、多次元タグ、中国語翻訳579件を独自に整備している非営利の閲覧・学習サイトです。',
+          body: 'PayayaKamo/namoridane をもとに、有志が運営する非営利のアーカイブです。上流の更新を毎日取り込み、テーマ別の読みもの、登場人物の紹介、作品の出典、翻訳を整備しています。',
           linkLabel: '上流 PayayaKamo/namoridane',
           linkHref: SITE_CONFIG.upstreamRepository,
         },
@@ -186,7 +186,7 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
           icon: 'info',
           badge: '© なもり（@namoridane）',
           title: 'イラスト著作権の範囲',
-          body: '収録されているすべての絵日記イラストの著作権は原作者なもり先生に帰属し、MIT ライセンスの対象外です。個人の閲覧・学習・模写参考のみを目的としており、商用利用や原画の再配布は禁止されています。',
+          body: '絵日記の著作権はなもり先生に帰属します。単行本の表紙やコラボイラスト、アニメの関連ビジュアルは、各作品の出典とクレジットをご覧ください。画像は個人による非営利の閲覧・学習のために掲載しています。',
           linkLabel: 'なもり先生 Instagram',
           linkHref: SITE_CONFIG.namoriInstagram,
         },
@@ -201,7 +201,7 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
         icon: 'spark',
         badge: '非营利同好二次整理站',
         title: '本站项目定位',
-        body: '本站是基于上游开源项目 PayayaKamo/namoridane 衍生维护的非营利同好浏览与整理站点：每日自动同步上游画作与数据更新，同时独立维护温柔手账亮色 / 护眼暗色视觉体验、10 条精选故事线、20 位角色资料、多维标签与 579 条原文案中文译文补全。',
+        body: '本站由同好基于 PayayaKamo/namoridane 维护，每日同步上游作品与数据，另行整理主题故事线、角色资料、画作来源和译文，供大家非营利浏览与学习。',
         linkLabel: '查看上游 PayayaKamo/namoridane',
         linkHref: SITE_CONFIG.upstreamRepository,
       },
@@ -219,7 +219,7 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
         icon: 'info',
         badge: '© Namori（@namoridane）',
         title: '插画版权与使用边界',
-        body: '站内收录的全部绘日记插画及原图版权均归原作者 Namori（なもり）所有，不在 MIT 许可证授权范围内。本站仅供个人与同好非营利浏览、检索与临摹学习，严禁任何商业用途或二次打包分发原图。',
+        body: '绘日记插画的著作权归原作者 Namori（なもり）所有。漫画封面、合作插画和动画宣传图的来源与署名请见各作品详情。本站收录的图像仅供个人非营利浏览与学习。',
         linkLabel: '前往 Namori 的 Instagram',
         linkHref: SITE_CONFIG.namoriInstagram,
       },
@@ -258,27 +258,27 @@ export function siteAttributionNote(locale: Locale): {
 } {
   if (locale === 'en') {
     return {
-      prefix: 'Illustrations belong to ',
+      prefix: 'The illustrated diary is by ',
       namoriLabel: 'Namori (@namoridane)',
-      middle: ' (from public Instagram posts, for non-commercial browsing & study only). Synced daily from upstream ',
+      middle: ' and comes from the artist’s public Instagram posts. This archive syncs daily with ',
       upstreamLabel: 'PayayaKamo/namoridane',
-      suffix: ' (MIT License, code only) with custom themes, storylines, character profiles & translations.',
+      suffix: ' and maintains its own reading lists, character profiles and translations.',
     }
   }
   if (locale === 'ja') {
     return {
-      prefix: 'すべてのイラストの著作権は ',
+      prefix: '絵日記は',
       namoriLabel: 'なもり先生（@namoridane）',
-      middle: ' に帰属します（Instagram 公開投稿より、非営利の閲覧・学習目的のみ）。上流リポジトリ ',
+      middle: 'がInstagramで公開した作品です。上流リポジトリ ',
       upstreamLabel: 'PayayaKamo/namoridane',
-      suffix: '（コードのみ MIT License）を日次同期しつつ、テーマ・ストーリー・キャラ紹介・翻訳を補完しています。',
+      suffix: ' の更新を毎日取り込み、テーマ別の読みもの、登場人物の紹介、翻訳を整備しています。',
     }
   }
   return {
-    prefix: '所有插画版权归原作者 ',
+    prefix: '绘日记插画由 ',
     namoriLabel: 'Namori（@namoridane）',
-    middle: ' 所有（整理自 Instagram 公开帖文，仅供非营利浏览、学习与临摹参考）。本站每日自动同步上游项目 ',
+    middle: ' 在 Instagram 公开发布。本站每日同步上游项目 ',
     upstreamLabel: 'PayayaKamo/namoridane',
-    suffix: '（源码采用 MIT 许可，不含原图），并独立维护亮/暗双主题、故事线、角色资料与中文译文补全。',
+    suffix: '，并另行整理主题故事线、角色资料与译文。',
   }
 }

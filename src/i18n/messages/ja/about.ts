@@ -1,10 +1,10 @@
 import type { AboutMessages } from '../zh/about'
 
 export const about: AboutMessages = {
-  eyebrow: 'About',
+  eyebrow: 'サイト案内',
   title: 'このサイトについて',
-  lead: 'Namori Diary は、Namori（@namoridane）が Instagram に投稿した手描きの絵日記を収録し、日付・キャラクター・タグ・翻訳を整理して、時期やテーマから閲覧・検索・模写できるサイトです。',
-  findMe: 'リンク',
+  lead: 'なもり（@namoridane）がInstagramで公開した手描き絵日記のアーカイブです。日付や登場人物から作品を探したり、テーマごとにまとめて読んだりできます。',
+  findMe: '運営者・お問い合わせ',
   links: {
     github: { label: 'GitHub プロフィール', desc: 'アカウントと日々の更新' },
     repository: { label: 'サイトのリポジトリ', desc: 'このサイトのソースとデータ処理' },

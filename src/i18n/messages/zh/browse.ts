@@ -137,7 +137,7 @@ export const browse = {
     toastStorylineCreated: '已创建「{name}」并加入 {count} 张',
   },
   search: {
-    eyebrow: 'Search & Filter',
+    eyebrow: '作品检索',
     summary: '共 {count} 张结果 · 跨维度条件为 AND，维度内可切换任一 / 全部',
     resetAll: '重置全部',
     yearLabel: '年份',

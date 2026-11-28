@@ -3,7 +3,7 @@ import { useRoute } from './lib/router'
 import { navigate } from './lib/router'
 import { useStore } from './state/store'
 import { useI18n } from './i18n'
-import { applyRouteSeo } from './lib/seo'
+import { applyItemSeo, applyRouteSeo } from './lib/seo'
 import { IS_PUBLIC } from './lib/appMode'
 import { Layout } from './components/Layout'
 import { Modal, Toasts } from './components/Modal'
@@ -108,14 +108,26 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
 }
 
 export default function App() {
-  const { loading, error, toasts, dismissToast, items, storylines } = useStore()
+  const { loading, error, toasts, dismissToast, items, itemMap, getDate, annotations, tagMap, storylines } = useStore()
   const { t, locale } = useI18n()
   const route = useRoute()
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
   useEffect(() => {
+    if (route.name === 'item') {
+      if (loading) return
+      const item = itemMap.get(route.param)
+      if (item) {
+        const tags = (annotations[item.id]?.tags ?? []).flatMap((id) => {
+          const tag = tagMap.get(id)
+          return tag ? [tag.name] : []
+        })
+        applyItemSeo(item, getDate(item), tags)
+        return
+      }
+    }
     const story = route.name === 'storyline' ? storylines.find((entry) => entry.id === route.param) : undefined
     applyRouteSeo(route, story)
-  }, [route, storylines, locale])
+  }, [route, storylines, locale, loading, itemMap, getDate, annotations, tagMap])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -165,7 +177,7 @@ export default function App() {
 
   return (
     <>
-      <Layout route={route}>
+      <Layout route={route} onShowShortcuts={() => setShortcutsOpen(true)}>
         <ErrorBoundary key={`${route.name}:${route.param}`}>
           <CurrentView route={route} />
         </ErrorBoundary>
@@ -177,7 +189,7 @@ export default function App() {
       )}
       {shortcutsOpen && <ShortcutPanel onClose={() => setShortcutsOpen(false)} />}
       <Toasts toasts={toasts} onDismiss={dismissToast} />
-      <StorageBanner />
+      {!IS_PUBLIC && <StorageBanner />}
       <UnhandledRejectionBanner />
     </>
   )
@@ -190,8 +202,8 @@ function ShortcutPanel({ onClose }: { onClose: () => void }) {
     ['Esc', t('shell.shortcuts.close')],
     ['/', t('shell.shortcuts.focusSearch')],
     ['R', t('shell.shortcuts.random')],
-    ['F', t('shell.shortcuts.favorite')],
-    ['1 / 2', t('shell.shortcuts.tabs')],
+    ...(!IS_PUBLIC ? [['F', t('shell.shortcuts.favorite')] as [string, string]] : []),
+    ['1 / 2', t(IS_PUBLIC ? 'shell.shortcuts.tabs' : 'shell.shortcuts.adminTabs')],
     ['?', t('shell.shortcuts.panel')],
   ]
   return (

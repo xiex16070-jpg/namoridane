@@ -107,16 +107,16 @@ export function applyPublicOverlay(baseData, overlay) {
     for (const [id, trans] of Object.entries(overlay.translations)) {
       const ann = next.items[id]
       if (!ann || !hasTranslationContent(trans)) continue
-      // 上游后续若自行补齐译文，则保留上游译文
-      if (hasTranslationContent(ann.translation)) continue
+      const upstream = ann.translation
+      const slots = new Map((upstream?.slots ?? []).map((slot) => [slot.lang, slot]))
+      for (const slot of trans.slots) {
+        if (!slots.get(slot.lang)?.text?.trim() && slot.text?.trim()) slots.set(slot.lang, { ...slot })
+      }
       ann.translation = {
-        source: trans.source || '',
-        slots: (trans.slots || []).map((slot) => ({
-          lang: slot.lang,
-          label: slot.label,
-          text: slot.text,
-        })),
-        updatedAt: trans.updatedAt || overlay.updatedAt || new Date().toISOString(),
+        ...upstream,
+        source: upstream?.source?.trim() || trans.source || '',
+        slots: [...slots.values()],
+        updatedAt: upstream?.updatedAt || trans.updatedAt || overlay.updatedAt || new Date().toISOString(),
       }
     }
   }

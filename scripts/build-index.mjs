@@ -295,6 +295,7 @@ async function loadOverlay() {
 /** 单独生成别册图片，主图库仍遵循原来的发布分类。 */
 async function buildExtrasAssets() {
   const manifest = JSON.parse(await fsp.readFile(EXTRAS_FILE, 'utf8'))
+  const locales = JSON.parse(await fsp.readFile(path.join(ROOT, 'data', 'extras-locales.json'), 'utf8'))
   await Promise.all([OUT_EXTRAS_THUMB, OUT_EXTRAS_LARGE].map((dir) => fsp.mkdir(dir, { recursive: true })))
   const items = await pool(manifest.items, CONCURRENCY, async ({ localSource, ...item }) => {
     const thumb = path.join(ROOT, 'public', item.thumb)
@@ -312,7 +313,10 @@ async function buildExtrasAssets() {
     } else {
       await Promise.all([fsp.access(thumb), fsp.access(large)])
     }
-    return item
+    if (item.category.endsWith('-manga')) return item
+    const copy = locales[item.id]
+    if (!copy?.en?.description || !copy?.ja?.description) throw new Error(`Missing artwork translations for ${item.id}`)
+    return { ...item, locales: copy }
   })
   await fsp.writeFile(path.join(OUT_DATA, 'extras.json'), JSON.stringify({ ...manifest, items }))
   log(`其他画作别册：${items.length} 项`)

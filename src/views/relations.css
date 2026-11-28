@@ -1,0 +1,71 @@
+.relations-view .relations-toolbar {
+  display: grid;
+  justify-content: stretch;
+  padding: 12px 0 16px;
+  border-block: 1px solid var(--line);
+}
+.relations-filter-row, .relation-memberships, .relations-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.relations-filter-label {
+  flex: 0 0 8.8em;
+  white-space: nowrap;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+.relations-view .relations-stage-layout { grid-template-columns: minmax(0, 1fr) minmax(245px, 28%); }
+.relations-view .relations-canvas-panel, .relations-view .relations-inspector { min-width: 0; }
+.relations-view .relations-canvas-panel { padding: 8px; }
+.relations-view .relations-canvas-scroll { border: none; }
+.relations-view .relations-svg { margin-inline: auto; }
+.relations-view .relation-node:focus-visible .relation-node-tag {
+  stroke: var(--accent-deep);
+  stroke-width: 3;
+}
+.relations-view .relation-edge:focus-visible path:last-of-type { stroke-width: 4; stroke-opacity: 1; }
+.relation-secondary-group {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 650;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+.relations-view .relations-inspector { padding: 16px; }
+.relations-view .relation-item-tag { white-space: normal; }
+.relations-view .relation-item-main > .row { flex-wrap: wrap; }
+.relation-item-preview {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12px;
+}
+.relation-avatar-letter { display: inline-grid; place-items: center; color: var(--ink-2); background: var(--surface-2); }
+.relations-view .relation-person-avatar { width: 100%; height: 100%; object-fit: cover; }
+.relations-view .relation-memberships .chip { white-space: normal; text-align: start; }
+.relation-person-role { display: block; margin: 2px 0; color: var(--ink-2); }
+.relations-view .relation-mini-person { min-width: 0; line-height: 1.3; text-align: start; }
+.relations-view .relation-detail-desc { font-size: 14px; }
+.relations-view .relation-back { display: none; }
+.relations-empty { margin: 12px 0; }
+@media (max-width: 1100px) {
+  .relations-view .relations-stage-layout { grid-template-columns: 1fr; }
+  .relations-view .relations-inspector { position: static; }
+  .relations-view .relation-back { display: block; align-self: start; }
+}
+@media (max-width: 600px) {
+  .relations-view .page-head { flex-wrap: wrap; }
+  .relations-view .page-actions { width: 100%; justify-content: space-between; }
+  .relations-filter-label { flex-basis: 100%; margin-bottom: 1px; }
+  .relations-filter-row { gap: 5px; }
+  .relations-view .relations-toolbar { gap: 12px; }
+  .relations-view .relations-directory-grid { grid-template-columns: minmax(0, 1fr); }
+  .relations-view .relations-inspector { scroll-margin-top: 70px; }
+  .relations-view .relations-canvas-panel { scroll-margin-top: 70px; }
+}

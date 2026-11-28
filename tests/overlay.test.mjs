@@ -59,7 +59,7 @@ describe('applyPublicOverlay', () => {
         itemA: ['scene_school', 'unknown_tag'],
       },
       translations: {
-        itemA: { source: '原文', slots: [{ lang: 'zh', label: '中文', text: '本地译文' }] },
+        itemA: { source: '原文', slots: [{ lang: 'zh', label: '中文', text: '本地译文' }, { lang: 'en', label: 'English', text: 'Local translation' }] },
         itemB: { source: 'おはよう', slots: [{ lang: 'zh', label: '中文', text: '早上好' }] },
       },
     }
@@ -93,6 +93,7 @@ describe('applyPublicOverlay', () => {
 
     // 译文保留上游已有，补齐空白项
     expect(merged.items.itemA.translation.slots[0].text).toBe('上游译文')
+    expect(merged.items.itemA.translation.slots.find((slot) => slot.lang === 'en')?.text).toBe('Local translation')
     expect(merged.items.itemB.translation.slots[0].text).toBe('早上好')
 
     // 指纹稳定且随内容变化
@@ -142,7 +143,7 @@ describe('data/overlay.json 数据完整性', () => {
     }
   })
 
-  it('两季共 1037 天逐日可读，每一天都有对应的原文、中文译文和情境说明', () => {
+  it('两季共 1037 天逐日可读，每一天都有日文原文、中日英正文和情境说明', () => {
     const diaryDates = new Map()
     const seasons = [['2021-05-31', '2023-05-30'], ['2024-02-29', '2024-12-31']]
     for (const [id, ann] of Object.entries(normalized.items)) {
@@ -154,6 +155,11 @@ describe('data/overlay.json 数据完整性', () => {
       expect(ann.translation?.source?.trim(), id).toBeTruthy()
       const chinese = ann.translation?.slots?.find((slot) => slot.lang === 'zh')
       expect(chinese?.text, id).toMatch(/【情境与补充】\s*\S/)
+      for (const [lang, heading] of [['ja', '【場面と背景】'], ['en', '【Scene notes】']]) {
+        const text = ann.translation.slots.find((slot) => slot.lang === lang)?.text
+        expect(text, id).toContain(heading)
+        expect(text.match(/【[^】]+】/g)?.length, id).toBe(chinese.text.match(/【[^】]+】/g)?.length)
+      }
     }
 
     for (const [startIso, endIso] of seasons) {

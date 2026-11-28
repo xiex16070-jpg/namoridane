@@ -1,7 +1,7 @@
 import type { CharactersMessages } from '../zh/characters'
 
 export const characters: CharactersMessages = {
-  eyebrow: 'Character Codex',
+  eyebrow: '登場人物',
   list: {
     summary: '{count} 人のキャラクター · 登場 {total} 回 · 名前と色は「{dimension}」の項目から',
     newCharacter: 'キャラクターを作成',

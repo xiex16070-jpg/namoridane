@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
+import type { Locale } from '../i18n/core'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
 import { Modal } from '../components/Modal'
@@ -20,15 +21,31 @@ export interface ExtraArtwork {
   title: string
   subtitle?: string
   date: string
-  series: '摇曳百合' | '大室家' | '摇曳百合 & 大室家' | '创作手记'
+  series: string
   thumb: string
   large: string
   description: string
   authorNote?: string
   authorNoteZh?: string
+  copyright?: string
+  dateType?: 'publication' | 'post' | 'announcement' | 'exhibition' | 'release'
+  locales?: Partial<
+    Record<
+      'en' | 'ja',
+      {
+        title: string
+        subtitle?: string
+        description: string
+        badge?: string
+        sourceLabel?: string
+        authorNote?: string
+      }
+    >
+  >
   artCredit?: 'anime-promotion' | 'namori'
   sourceLabel: string
   sourceUrl: string
+  imageSourceUrl?: string
   badge?: string
   isbn?: string
 }
@@ -48,6 +65,54 @@ const CATEGORY_ORDER: ('all' | ExtraCategory)[] = [
   'sketch-making',
 ]
 
+const seriesNames: Record<string, [string, string]> = {
+  摇曳百合: ['ゆるゆり', 'YuruYuri'],
+  大室家: ['大室家', 'Oomuro-ke'],
+  '摇曳百合 & 大室家': ['ゆるゆり・大室家', 'YuruYuri & Oomuro-ke'],
+  创作手记: ['制作ノート', 'Artist’s notebook'],
+}
+
+function localizeArtwork(item: ExtraArtwork, locale: Locale) {
+  const source = [item.title, item.subtitle, item.series, item.badge, item.isbn]
+    .filter(Boolean)
+    .join(' ')
+  if (locale === 'zh') return { ...item, source, translation: item.authorNoteZh }
+  const series = seriesNames[item.series]?.[locale === 'ja' ? 0 : 1] ?? item.series
+  if (item.category === 'yuruyuri-manga' || item.category === 'oomuroke-manga') {
+    const volume = Number(item.badge?.match(/\d+/)?.[0])
+    const [year, month, day] = item.date.split('-').map(Number)
+    const date = new Intl.DateTimeFormat(locale === 'ja' ? 'ja-JP' : 'en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }).format(Date.UTC(year, month - 1, day))
+    return {
+      ...item,
+      series,
+      source,
+      translation: undefined,
+      title:
+        locale === 'ja' ? `『${series}』第${volume}巻 表紙` : `${series}, Volume ${volume} Cover`,
+      subtitle: locale === 'ja' ? '百合姫コミックス' : 'Yuri Hime Comics',
+      description:
+        locale === 'ja'
+          ? `なもりによる第${volume}巻の表紙。一迅社より${date}発売。`
+          : `Namori’s cover for volume ${volume}, published by Ichijinsha on ${date}.`,
+      sourceLabel: locale === 'ja' ? '一迅社の書誌情報' : 'Ichijinsha book catalogue',
+    }
+  }
+  const copy = item.locales?.[locale]
+  return {
+    ...item,
+    ...copy,
+    series,
+    source,
+    authorNote: item.authorNote,
+    translation: locale === 'en' ? copy?.authorNote : undefined,
+  }
+}
+
 export function ExtrasView() {
   const { locale } = useI18n()
   const [items, setItems] = useState<ExtraArtwork[]>([])
@@ -55,7 +120,12 @@ export function ExtrasView() {
   const [attempt, setAttempt] = useState(0)
   const [category, setCategory] = useState<'all' | ExtraCategory>('all')
   const [query, setQuery] = useState('')
-  const [active, setActive] = useState<ExtraArtwork | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const artworks = useMemo(
+    () => items.map((item) => localizeArtwork(item, locale)),
+    [items, locale],
+  )
+  const active = artworks.find((item) => item.id === activeId)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -82,12 +152,12 @@ export function ExtrasView() {
       ? {
           eyebrow: 'Gallery Extras',
           title: 'Other Artworks & Covers',
-          sub: 'Explore Namori’s manga covers, greetings and sketches alongside promotional art from the YuruYuri and Oomuro-ke anime adaptations.',
+          sub: 'A selection of major illustrations related to YuruYuri and its spin-off Oomuro-ke, including manga covers, anniversary art and event visuals.',
           searchPlaceholder: 'Search volume, title, event, year…',
           count: (n: number) => `${n} works`,
           openSource: 'Original source / official page',
           authorNote: "Namori's original note",
-          chinese: 'Chinese translation',
+          translation: 'English translation',
           animeCredit: 'Anime promotional artwork · Original manga by Namori',
           namoriCredit: 'Illustrated by Namori',
           loadError: 'The artwork collection could not be loaded.',
@@ -108,14 +178,14 @@ export function ExtrasView() {
         }
       : locale === 'ja'
         ? {
-            eyebrow: 'Gallery Extras',
+            eyebrow: 'イラスト集',
             title: 'その他のイラスト・表紙アーカイブ',
-            sub: 'なもり先生が描いた単行本の表紙や年賀イラスト、ラフとともに、『ゆるゆり』『大室家』のアニメ・劇場版の宣伝ビジュアルを紹介します。',
+            sub: '『ゆるゆり』とスピンオフ『大室家』にまつわる主なイラストを集めました。単行本の表紙、周年のお祝いイラスト、イベントの描き下ろしなどを紹介します。',
             searchPlaceholder: '巻数・イベント名・年などで検索…',
             count: (n: number) => `${n} 点`,
             openSource: '公式ページ・元投稿を見る',
             authorNote: '作者のコメント',
-            chinese: '中国語訳',
+            translation: '訳文',
             animeCredit: 'アニメ宣伝ビジュアル · 原作漫画：なもり',
             namoriCredit: 'イラスト：なもり',
             loadError: '作品一覧を読み込めませんでした。',
@@ -135,14 +205,14 @@ export function ExtrasView() {
             } as Record<'all' | ExtraCategory, string>,
           }
         : {
-            eyebrow: 'Gallery Extras',
+            eyebrow: '插画集',
             title: '其他画作 · 封面与特辑别册',
-            sub: '翻看 Namori 亲绘的漫画封面、贺图与创作草稿，以及《摇曳百合》《大室家》改编动画和电影的宣传图。',
+            sub: '这里收录与《摇曳百合》及其衍生作《大室家》相关的其他主要插图，包括漫画封面、周年贺图和活动插画。',
             searchPlaceholder: '搜索卷数、联动活动、关键词或年份…',
             count: (n: number) => `共 ${n} 项`,
             openSource: '前往官方页 / 原帖',
             authorNote: '原作者附言',
-            chinese: '中文译文',
+            translation: '中文译文',
             animeCredit: '动画宣传图 · 原作漫画作者为 Namori',
             namoriCredit: '插画由 Namori 绘制',
             loadError: '暂时无法加载作品目录。',
@@ -162,6 +232,17 @@ export function ExtrasView() {
             } as Record<'all' | ExtraCategory, string>,
           }
 
+  const dateLabels = {
+    publication: ['出版', '発売', 'Published'],
+    post: ['原帖', '投稿', 'Posted'],
+    announcement: ['公告', '告知', 'Announced'],
+    exhibition: ['展出', '展示', 'Exhibited'],
+    release: ['首发', '公開', 'Released'],
+  }
+  const langIndex = locale === 'zh' ? 0 : locale === 'ja' ? 1 : 2
+  const dateLabel = (item: ExtraArtwork) =>
+    item.dateType ? `${dateLabels[item.dateType][langIndex]} · ${item.date}` : item.date
+
   const counts = useMemo(() => {
     const map: Record<string, number> = { all: items.length }
     for (const item of items) map[item.category] = (map[item.category] ?? 0) + 1
@@ -170,29 +251,30 @@ export function ExtrasView() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return items.filter((item) => {
+    return artworks.filter((item) => {
       if (category !== 'all' && item.category !== category) return false
       if (!q) return true
       return (
+        item.source.toLowerCase().includes(q) ||
         item.title.toLowerCase().includes(q) ||
         (item.subtitle ?? '').toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q) ||
         (item.authorNote ?? '').toLowerCase().includes(q) ||
-        (item.authorNoteZh ?? '').includes(q) ||
+        (item.translation ?? '').toLowerCase().includes(q) ||
         item.date.includes(q) ||
         item.series.toLowerCase().includes(q)
       )
     })
-  }, [items, category, query])
+  }, [artworks, category, query])
 
   const activeIdx = active ? filtered.findIndex((x) => x.id === active.id) : -1
 
   useEffect(() => {
     if (!active) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft' && activeIdx > 0) setActive(filtered[activeIdx - 1])
+      if (e.key === 'ArrowLeft' && activeIdx > 0) setActiveId(filtered[activeIdx - 1].id)
       else if (e.key === 'ArrowRight' && activeIdx >= 0 && activeIdx < filtered.length - 1)
-        setActive(filtered[activeIdx + 1])
+        setActiveId(filtered[activeIdx + 1].id)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -286,7 +368,8 @@ export function ExtrasView() {
       ) : (
         <div className="extras-grid">
           {filtered.map((item, idx) => {
-            const isBook =
+            const portrait =
+              item.dateType === 'exhibition' ||
               item.category === 'yuruyuri-manga' ||
               item.category === 'oomuroke-manga' ||
               item.category === 'anime-visual'
@@ -294,24 +377,24 @@ export function ExtrasView() {
               <button
                 key={item.id}
                 type="button"
-                className={`extra-card${isBook ? ' is-book' : ''}`}
-                onClick={() => setActive(item)}
+                className={`extra-card${portrait ? ' is-book' : ''}`}
+                onClick={() => setActiveId(item.id)}
               >
-                <div className={`extra-cover${isBook ? ' is-portrait' : ''}`}>
+                <div className={`extra-cover${portrait ? ' is-portrait' : ''}`}>
                   <SmartImage
                     src={`${BASE}${item.thumb}`}
                     alt={item.title}
                     className="extra-cover-smart"
                     eager={idx < 8}
                   />
-                  {item.badge && <span className="extra-badge num">{item.badge}</span>}
                 </div>
                 <div className="extra-body">
                   <div className="extra-series-row">
                     <span className="extra-series-pill">{item.series}</span>
+                    {item.badge && !item.isbn && <span className="extra-badge">{item.badge}</span>}
                     {item.date && (
                       <span className="faint num" style={{ fontSize: 11 }}>
-                        {item.date}
+                        {dateLabel(item)}
                       </span>
                     )}
                   </div>
@@ -328,9 +411,9 @@ export function ExtrasView() {
       {active && (
         <Modal
           title={active.title}
-          subtitle={`${active.series}${active.date ? ` · ${active.date}` : ''}${active.isbn ? ` · ISBN ${active.isbn}` : ''}`}
+          subtitle={`${active.series}${active.date ? ` · ${dateLabel(active)}` : ''}${active.isbn ? ` · ISBN ${active.isbn}` : ''}`}
           wide
-          onClose={() => setActive(null)}
+          onClose={() => setActiveId(null)}
           footer={
             <div className="row" style={{ width: '100%', justifyContent: 'space-between' }}>
               <div className="row" style={{ gap: 6 }}>
@@ -338,7 +421,7 @@ export function ExtrasView() {
                   type="button"
                   className="btn btn-sm"
                   disabled={activeIdx <= 0}
-                  onClick={() => activeIdx > 0 && setActive(filtered[activeIdx - 1])}
+                  onClick={() => activeIdx > 0 && setActiveId(filtered[activeIdx - 1].id)}
                 >
                   <Icon name="left" size={13} />
                   {ui.prev}
@@ -348,7 +431,7 @@ export function ExtrasView() {
                   className="btn btn-sm"
                   disabled={activeIdx < 0 || activeIdx >= filtered.length - 1}
                   onClick={() =>
-                    activeIdx < filtered.length - 1 && setActive(filtered[activeIdx + 1])
+                    activeIdx < filtered.length - 1 && setActiveId(filtered[activeIdx + 1].id)
                   }
                 >
                   {ui.next}
@@ -386,6 +469,12 @@ export function ExtrasView() {
               </div>
               {active.subtitle && <div className="extra-modal-sub">{active.subtitle}</div>}
               <p className="extra-modal-desc">{active.description}</p>
+              {active.imageSourceUrl && (
+                <a href={active.imageSourceUrl} target="_blank" rel="noopener noreferrer">
+                  {['查看官方原图', '公式の原画を見る', 'View original artwork'][langIndex]} ↗
+                </a>
+              )}
+              {active.copyright && <p className="extra-modal-sub">{active.copyright}</p>}
               {active.artCredit && (
                 <p className="extra-modal-sub">
                   {active.artCredit === 'namori' ? ui.namoriCredit : ui.animeCredit}
@@ -407,11 +496,11 @@ export function ExtrasView() {
                   <p lang="ja" style={{ whiteSpace: 'pre-line' }}>
                     {active.authorNote}
                   </p>
-                  {active.authorNoteZh && (
+                  {active.translation && (
                     <>
-                      <div className="storyline-quote-label">{ui.chinese}</div>
-                      <p lang="zh-CN" style={{ whiteSpace: 'pre-line' }}>
-                        {active.authorNoteZh}
+                      <div className="storyline-quote-label">{ui.translation}</div>
+                      <p lang={locale} style={{ whiteSpace: 'pre-line' }}>
+                        {active.translation}
                       </p>
                     </>
                   )}

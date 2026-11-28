@@ -146,12 +146,12 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
       } else if (e.key === 'ArrowRight' && nextItem) {
         e.preventDefault()
         openAdjacentItem(nextItem.id, tab)
-      } else if (e.key.toLowerCase() === 'f' && item) {
+      } else if (!IS_PUBLIC && e.key.toLowerCase() === 'f' && item) {
         toggleFavorite([item.id])
       } else if (e.key === '1') {
         setTab('info')
       } else if (e.key === '2') {
-        setTab('study')
+        setTab(IS_PUBLIC ? 'translate' : 'study')
       }
     }
     window.addEventListener('keydown', onKey)
@@ -930,14 +930,14 @@ function openAdjacentItem(id: string, tab: Tab) {
   navigate(`/item/${id}/${tab === 'translate' ? '?tab=translate' : ''}`)
 }
 
-function parseStructuredZh(text: string): { kind: 'dialogue' | 'caption' | 'context' | 'pun' | 'plain'; title?: string; body: string }[] {
+function parseTranslationSections(text: string): { kind: 'dialogue' | 'caption' | 'context' | 'pun' | 'plain'; title?: string; body: string }[] {
   const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
   const sections: { kind: 'dialogue' | 'caption' | 'context' | 'pun' | 'plain'; title?: string; body: string }[] = []
   const patterns: [RegExp, 'dialogue' | 'caption' | 'context' | 'pun'][] = [
-    [/^【(图内台词|画面台词|台词|图内文字)】\s*(.*)$/, 'dialogue'],
-    [/^【(作者文案|原帖文案|文案)】\s*(.*)$/, 'caption'],
-    [/^【(情境与补充|画面情景|故事上下文|背景与上下文|情景与上下文)】\s*(.*)$/, 'context'],
-    [/^【(谐音梗\s*\/\s*注释|谐音梗|注释|梗解析|冷笑话解析)】\s*(.*)$/, 'pun'],
+    [/^【(图内台词|画面台词|台词|图内文字|作中の台詞|Dialogue)】\s*(.*)$/, 'dialogue'],
+    [/^【(作者文案|原帖文案|文案|作者コメント|Artist’s caption)】\s*(.*)$/, 'caption'],
+    [/^【(情境与补充|画面情景|故事上下文|背景与上下文|情景与上下文|場面と背景|Scene notes)】\s*(.*)$/, 'context'],
+    [/^【(谐音梗\s*\/\s*注释|谐音梗|注释|梗解析|冷笑话解析|言葉遊び・注釈|Wordplay and notes)】\s*(.*)$/, 'pun'],
   ]
   for (const line of lines) {
     let matched = false
@@ -995,7 +995,7 @@ function TranslationPanel({
 
   const effectiveSource = readOnly ? (value?.source ?? '') : source
   const effectiveSlots = readOnly ? (value?.slots ?? []) : slots
-  const translated = effectiveSlots.some((s) => s.text.trim())
+  const translated = effectiveSlots.some((s) => (!readOnly || s.lang === locale) && s.text.trim())
   const save = () => {
     if (!source.trim() && !translated) {
       onChange(null)
@@ -1015,9 +1015,11 @@ function TranslationPanel({
 
   // 公开端只读展示结构化译文、上下文与谐音梗注释，并提供浏览者纠错/补充入口
   if (readOnly) {
-    const zhText = effectiveSlots.find((s) => s.lang === 'zh')?.text.trim() ?? ''
-    const otherSlots = effectiveSlots.filter((s) => s.lang !== 'zh' && s.text.trim())
-    const structured = zhText ? parseStructuredZh(zhText) : []
+    const localizedText = effectiveSlots.find((s) => s.lang === locale)?.text.trim() ?? ''
+    const structured = parseTranslationSections(localizedText)
+    const originalText = effectiveSource.replace(/【图中文字】|图内：/g, '【作中の台詞】')
+      .replace(/【作者文案】|文案：|【IG】/g, '【作者コメント】')
+      .replace(/（纯画面插画，无文字）|（无文字）|画面无对白/g, '（文字なし）')
     const labels =
       locale === 'en'
         ? {
@@ -1029,6 +1031,7 @@ function TranslationPanel({
             copy: 'Copy template',
             copied: 'Correction template copied to clipboard',
             igLink: 'Original Instagram post',
+            correction: 'Translation correction', work: 'Artwork', published: 'Publication date', page: 'Gallery page', source: 'Japanese source', current: 'Current translation', proposed: 'Suggested change', missing: 'None',
           }
         : locale === 'ja'
           ? {
@@ -1040,6 +1043,7 @@ function TranslationPanel({
               copy: 'テンプレートをコピー',
               copied: '修正提案テンプレートをコピーしました',
               igLink: 'Instagram 元投稿',
+              correction: '翻訳の修正', work: '作品', published: '投稿日', page: '作品ページ', source: '日本語原文', current: '現在の本文', proposed: '修正・補足案', missing: 'なし',
             }
           : {
               suggestBtn: '纠错 / 补充翻译',
@@ -1050,28 +1054,29 @@ function TranslationPanel({
               copy: '复制纠错模板',
               copied: '已复制译文纠错模板，可直接粘贴发送',
               igLink: 'Instagram 原帖',
+              correction: '翻译纠错', work: '作品', published: '发布日期', page: '站内页面', source: '日文原文', current: '当前译文', proposed: '建议修改或补充', missing: '暂无',
             }
 
-    const issueTitle = `[翻译纠错] ${item.publishedAt || item.id} (${item.id})`
+    const issueTitle = `[${labels.correction}] ${item.publishedAt || item.id} (${item.id})`
     const issueBody = [
-      `### 作品信息`,
-      `- 作品 ID：\`${item.id}\``,
-      `- 发布日期：${item.publishedAt || '未知'}`,
-      item.permalink ? `- Instagram 原帖：${item.permalink}` : null,
-      `- 站内页面：${SITE_CONFIG.siteUrl}item/${encodeURIComponent(item.id)}/`,
+      `### ${labels.work}`,
+      `- ID · \`${item.id}\``,
+      `- ${labels.published} · ${item.publishedAt || labels.missing}`,
+      item.permalink ? `- Instagram · ${item.permalink}` : null,
+      `- ${labels.page} · ${SITE_CONFIG.siteUrl}item/${encodeURIComponent(item.id)}/`,
       ``,
-      `### 当前日文原文`,
+      `### ${labels.source}`,
       '```text',
-      effectiveSource.trim() || item.caption || '（无）',
+      originalText.trim() || item.caption || labels.missing,
       '```',
       ``,
-      `### 当前译文`,
+      `### ${labels.current} (${locale})`,
       '```text',
-      zhText || '（暂无）',
+      localizedText || labels.missing,
       '```',
       ``,
-      `### 建议修改 / 补充说明`,
-      suggestion.trim() || '（请在此填写建议译文、谐音梗说明或上下文补充）',
+      `### ${labels.proposed}`,
+      suggestion.trim() || labels.placeholder,
     ]
       .filter((line) => line !== null)
       .join('\n')
@@ -1135,7 +1140,7 @@ function TranslationPanel({
 
         {translated ? (
           <>
-            {effectiveSource.trim() ? (
+            {locale !== 'ja' && originalText.trim() ? (
               <div className="translation-field">
                 <div className="row" style={{ justifyContent: 'space-between' }}>
                   <span className="field-label">{t('detail.translation.sourceLabel')}</span>
@@ -1151,12 +1156,12 @@ function TranslationPanel({
                     </a>
                   )}
                 </div>
-                <p className="translation-readonly translation-source-box">{effectiveSource}</p>
+                <p lang="ja" className="translation-readonly translation-source-box">{originalText}</p>
               </div>
             ) : null}
 
             {structured.length > 0 && (
-              <div className="translation-sections">
+              <div className="translation-sections" lang={locale}>
                 {structured.map((sec, idx) => (
                   <div key={`${sec.kind}-${idx}`} className={`translation-section is-${sec.kind}`}>
                     {sec.title && <div className="translation-section-title">{sec.title}</div>}
@@ -1166,12 +1171,6 @@ function TranslationPanel({
               </div>
             )}
 
-            {otherSlots.map((slot) => (
-              <div key={slot.lang} className="translation-field">
-                <span className="field-label">{slot.label}</span>
-                <p className="translation-readonly">{slot.text}</p>
-              </div>
-            ))}
           </>
         ) : (
           <p className="translation-empty">{t('detail.translation.emptyPublic')}</p>

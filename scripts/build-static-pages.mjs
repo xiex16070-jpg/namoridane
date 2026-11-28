@@ -48,7 +48,7 @@ const ROUTES = [
   {
     dir: 'extras',
     title: '其他画作 · 水母绘日记 Namori Diary',
-    description: '浏览《摇曳百合》《大室家》的漫画封面、Namori 亲绘纪念图、节庆贺图与动画宣传资料。',
+    description: '收录与《摇曳百合》及其衍生作《大室家》相关的其他主要插图，包括漫画封面、周年贺图和活动插画。',
   },
   {
     dir: 'stats',

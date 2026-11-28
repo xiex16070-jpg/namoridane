@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import './relations.css'
 import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
 import { navigate } from '../lib/router'
 import { presetAvatarPath, presetCharacterProfile } from '../lib/constants'
+import { localizedCharacterName, localizedCharacterProfile } from '../data/character-locales'
 import {
+  belongsToGroup,
+  relationLayout,
   CHARACTER_RELATIONS,
   FACTIONS,
   RELATION_KIND_META,
@@ -15,8 +19,90 @@ import {
 } from '../data/relations'
 
 const BASE = import.meta.env.BASE_URL
-const VIEW_W = 1060
-const VIEW_H = 680
+const UI = {
+  zh: {
+    eyebrow: "人物图鉴",
+    title: "人物关系网",
+    sub: "从学校社团到家中的姐妹，沿着连线查看两人的关系和共同出场的绘日记。",
+    allFactions: "全部分区",
+    graphView: "关系图",
+    listView: "关系清单",
+    appearances: "篇出场",
+    coAppearances: "篇共同出场",
+    viewGallery: "查看角色绘日记",
+    viewPairDiary: "查看共同出场的绘日记",
+    relationsTitle: "相关人物",
+    clickHint: "选择头像或连线查看详情。",
+    kinds: "关系类型",
+    groups: "人物分区",
+    zoomOut: "缩小",
+    zoomIn: "放大",
+    zoomReset: "重置缩放",
+    close: "返回角色档案",
+    voice: "声优",
+    clear: "显示所有关系类型",
+    noEdges: "当前筛选下没有关系。",
+    back: "返回关系图",
+    switchView: "切换显示方式",
+    affiliations: "所属分区",
+    council: "学生会",
+  },
+  ja: {
+    eyebrow: "人物図鑑",
+    title: "人物相関図",
+    sub: "学校の仲間や家族を結ぶ線をたどると、二人の関係や一緒に登場する絵日記を見られます。",
+    allFactions: "すべてのグループ",
+    graphView: "相関図",
+    listView: "関係リスト",
+    appearances: "件の絵日記に登場",
+    coAppearances: "件の絵日記で共演",
+    viewGallery: "この人物の絵日記",
+    viewPairDiary: "二人の絵日記を見る",
+    relationsTitle: "つながりのある人物",
+    clickHint: "人物や線を選ぶと、詳しい関係が表示されます。",
+    kinds: "関係の種類",
+    groups: "グループ",
+    zoomOut: "縮小",
+    zoomIn: "拡大",
+    zoomReset: "拡大率を戻す",
+    close: "人物紹介に戻る",
+    voice: "声の出演",
+    clear: "すべての種類を表示",
+    noEdges: "条件に合う関係はありません。",
+    back: "相関図に戻る",
+    switchView: "表示形式",
+    affiliations: "所属グループ",
+    council: "生徒会",
+  },
+  en: {
+    eyebrow: "Character guide",
+    title: "Character relationships",
+    sub: "Follow a connection to see how two characters know each other and find diary entries featuring them together.",
+    allFactions: "All groups",
+    graphView: "Map",
+    listView: "Directory",
+    appearances: "diary appearances",
+    coAppearances: "shared entries",
+    viewGallery: "View diary entries",
+    viewPairDiary: "View shared entries",
+    relationsTitle: "Connections",
+    clickHint: "Select a portrait or a line to explore a connection.",
+    kinds: "Connection type",
+    groups: "Character group",
+    zoomOut: "Zoom out",
+    zoomIn: "Zoom in",
+    zoomReset: "Reset zoom",
+    close: "Back to character profile",
+    voice: "Voiced by",
+    clear: "Show all connection types",
+    noEdges: "No connections match these filters.",
+    back: "Back to map",
+    switchView: "View mode",
+    affiliations: "Group membership",
+    council: "Council",
+  },
+}
+
 
 function edgePath(
   ax: number,
@@ -24,22 +110,20 @@ function edgePath(
   bx: number,
   by: number,
   curve = 0,
-): { d: string; mx: number; my: number } {
+): string {
   const dx = bx - ax
   const dy = by - ay
-  const dist = Math.hypot(dx, dy) || 1
-  const nx = -dy / dist
-  const ny = dx / dist
-  const cx = (ax + bx) / 2 + nx * curve
-  const cy = (ay + by) / 2 + ny * curve
-  // Quadratic midpoint at t=0.5
-  const mx = 0.25 * ax + 0.5 * cx + 0.25 * bx
-  const my = 0.25 * ay + 0.5 * cy + 0.25 * by
-  return {
-    d: `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`,
-    mx,
-    my,
-  }
+  const length = Math.hypot(dx, dy) || 1
+  const cx = (ax + bx) / 2 - (dy / length) * curve
+  const cy = (ay + by) / 2 + (dx / length) * curve
+  // Stop at the portrait rings so arrowheads remain visible at every zoom level.
+  const startLength = Math.hypot(cx - ax, cy - ay) || 1
+  const endLength = Math.hypot(bx - cx, by - cy) || 1
+  const startX = ax + (28 * (cx - ax)) / startLength
+  const startY = ay + (28 * (cy - ay)) / startLength
+  const endX = bx - (29 * (bx - cx)) / endLength
+  const endY = by - (29 * (by - cy)) / endLength
+  return `M ${startX} ${startY} Q ${cx} ${cy} ${endX} ${endY}`
 }
 
 export function RelationsView() {
@@ -49,15 +133,29 @@ export function RelationsView() {
     () => new Set<RelationKind>(['bond', 'family', 'club', 'school']),
   )
   const [factionFilter, setFactionFilter] = useState<FactionId | 'all'>('all')
-  const [selectedNodeId, setSelectedNodeId] = useState<string>('char_toshinou_kyouko')
+  const [selectedNodeId, setSelectedNodeId] = useState<string>('char_oomuro_sakurako')
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph')
   const [zoom, setZoom] = useState(1)
   const canvasRef = useRef<HTMLDivElement>(null)
+  const inspectorRef = useRef<HTMLElement>(null)
+  const [compact, setCompact] = useState(false)
+  const layout = useMemo(() => relationLayout(compact), [compact])
+  const ui = UI[locale]
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const measure = () => setCompact(canvas.clientWidth < 660)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(canvas)
+    return () => observer.disconnect()
+  }, [viewMode])
 
   const tagMap = useMemo(() => new Map(tags.map((tag) => [tag.id, tag])), [tags])
   const charMap = useMemo(() => new Map(characters.map((c) => [c.id, c])), [characters])
-  const nodeMap = useMemo(() => new Map(RELATION_NODES.map((n) => [n.id, n])), [])
+  const nodeMap = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout])
   const factionMap = useMemo(() => new Map(FACTIONS.map((f) => [f.id, f])), [])
 
   // 从 1,037 篇绘日记实时计算角色出场数与两两共同出场次数
@@ -66,7 +164,7 @@ export function RelationsView() {
     const pairs = new Map<string, number>()
     for (const { id } of confirmedDiaryItems) {
       const ann = annotations[id]
-      const chars = ann.tags.filter((id) => id.startsWith('char_'))
+      const chars = (ann?.tags ?? []).filter((id) => id.startsWith('char_'))
       for (const c of chars) solo.set(c, (solo.get(c) ?? 0) + 1)
       for (let i = 0; i < chars.length; i++) {
         for (let j = i + 1; j < chars.length; j++) {
@@ -89,7 +187,7 @@ export function RelationsView() {
       if (factionFilter === 'all') return true
       const fromNode = nodeMap.get(rel.from)
       const toNode = nodeMap.get(rel.to)
-      return fromNode?.faction === factionFilter || toNode?.faction === factionFilter
+      return belongsToGroup(fromNode, factionFilter) || belongsToGroup(toNode, factionFilter)
     })
   }, [activeKinds, factionFilter, nodeMap])
 
@@ -121,7 +219,7 @@ export function RelationsView() {
     setActiveKinds((prev) => {
       const next = new Set(prev)
       if (next.has(kind)) {
-        if (next.size > 1) next.delete(kind)
+        next.delete(kind)
       } else {
         next.add(kind)
       }
@@ -134,53 +232,32 @@ export function RelationsView() {
     return preset ? `${BASE}${preset}` : characterCovers.get(id)?.src ?? ''
   }
 
-  const nameOf = (id: string) => tagMap.get(id)?.name ?? id
+  const nameOf = (id: string) => localizedCharacterName(id, locale, tagMap.get(id)?.name)
 
-  const ui =
-    locale === 'en'
-      ? {
-          eyebrow: 'Relationship Map',
-          title: 'Character Relationships',
-          sub: 'Interactive web of YuruYuri & Oomuro-ke bonds, families, clubs, and live diary co-appearances.',
-          allFactions: 'All groups',
-          graphView: 'Graph',
-          listView: 'Directory',
-          appearances: 'appearances',
-          coAppearances: 'shared diaries',
-          viewGallery: 'View solo gallery',
-          viewPairDiary: 'Search shared diaries',
-          relationsTitle: 'Connections',
-          clickHint: 'Click any character or relation line to inspect details',
-        }
-      : locale === 'ja'
-        ? {
-            eyebrow: 'Relationship Map',
-            title: 'キャラクター相関図',
-            sub: '『ゆるゆり』『大室家』20名の絆・姉妹・部活関係と絵日記での共演回数を一覧できます。',
-            allFactions: 'すべてのグループ',
-            graphView: '相関図',
-            listView: '関係リスト',
-            appearances: '回登場',
-            coAppearances: '回共演',
-            viewGallery: 'このキャラの絵日記',
-            viewPairDiary: '2人の共演絵日記を見る',
-            relationsTitle: '関連する人物',
-            clickHint: '人物または関係線をクリックすると詳細が表示されます',
-          }
-        : {
-            eyebrow: 'Relationship Map',
-            title: '人物关系网',
-            sub: '直观呈现《摇曳百合》与《大室家》全 20 位角色的羁绊、亲属、社团与教师关系，并实时联动绘日记共同出场次数。',
-            allFactions: '全部阵营',
-            graphView: '可视化图谱',
-            listView: '关系清单',
-            appearances: '篇出场',
-            coAppearances: '篇共同出场',
-            viewGallery: '查看该角色全部绘日记',
-            viewPairDiary: '查看共同出场的绘日记',
-            relationsTitle: '人物关联',
-            clickHint: '点击任意角色头像或连线查看详细关系与绘日记共演记录',
-          }
+  const renderAvatar = (id: string, className: string, eager = false) => {
+    const src = avatarOf(id)
+    if (!src) return <span className={`${className} relation-avatar-letter`} aria-hidden="true">{nameOf(id).slice(0, 1)}</span>
+    return <SmartImage src={src} fallbackSrc={characterCovers.get(id)?.src} alt="" className={className} eager={eager} />
+  }
+
+  const focusInspector = () => {
+    if (window.matchMedia('(max-width: 1100px)').matches) {
+      requestAnimationFrame(() => inspectorRef.current?.focus())
+    }
+  }
+
+  const selectPerson = (id: string) => {
+    setViewMode('graph')
+    setSelectedEdgeId(null)
+    setSelectedNodeId(id)
+    focusInspector()
+  }
+
+  const selectEdge = (id: string, from: string) => {
+    setSelectedEdgeId(id)
+    setSelectedNodeId(from)
+    focusInspector()
+  }
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -197,8 +274,8 @@ export function RelationsView() {
   const selectFaction = (faction: FactionId | 'all') => {
     setFactionFilter(faction)
     setSelectedEdgeId(null)
-    if (faction !== 'all' && nodeMap.get(selectedNodeId)?.faction !== faction) {
-      const first = RELATION_NODES.find((node) => node.faction === faction)
+    if (faction !== 'all' && !belongsToGroup(nodeMap.get(selectedNodeId), faction)) {
+      const first = RELATION_NODES.find((node) => belongsToGroup(node, faction))
       if (first) setSelectedNodeId(first.id)
     }
   }
@@ -209,8 +286,9 @@ export function RelationsView() {
 
   const selectedTag = tagMap.get(selectedNodeId)
   const selectedChar = charMap.get(selectedNodeId)
-  const selectedProfile = selectedChar?.profile ?? presetCharacterProfile(selectedNodeId)
+  const selectedProfile = localizedCharacterProfile(selectedNodeId, locale, selectedChar?.profile ?? presetCharacterProfile(selectedNodeId))
   const selectedNodePos = nodeMap.get(selectedNodeId)
+  const role = selectedNodeId === 'char_oomuro_sakurako' ? localizedCharacterProfile(selectedNodeId, locale)?.role : selectedProfile?.role
 
   return (
     <div className="relations-view">
@@ -221,23 +299,23 @@ export function RelationsView() {
           <div className="page-sub">{ui.sub}</div>
         </div>
         <div className="page-actions">
-          <div className="segmented">
-            <button className={viewMode === 'graph' ? 'active' : ''} onClick={() => setViewMode('graph')}>
+          <div className="segmented" role="group" aria-label={ui.switchView}>
+            <button aria-pressed={viewMode === 'graph'} className={viewMode === 'graph' ? 'active' : ''} onClick={() => setViewMode('graph')}>
               {ui.graphView}
             </button>
-            <button className={viewMode === 'list' ? 'active' : ''} onClick={() => setViewMode('list')}>
+            <button aria-pressed={viewMode === 'list'} className={viewMode === 'list' ? 'active' : ''} onClick={() => setViewMode('list')}>
               {ui.listView}
             </button>
           </div>
           {viewMode === 'graph' && (
             <div className="row" style={{ gap: 4 }}>
-              <button className="icon-btn" onClick={() => setZoom((z) => Math.max(0.75, Number((z - 0.15).toFixed(2))))} aria-label="Zoom out">
+              <button className="icon-btn" onClick={() => setZoom((z) => Math.max(0.75, Number((z - 0.15).toFixed(2))))} disabled={zoom <= 0.75} aria-label={ui.zoomOut}>
                 <Icon name="minus" size={15} />
               </button>
-              <button className="btn btn-soft btn-sm num" onClick={() => setZoom(1)}>
+              <button className="btn btn-soft btn-sm num" aria-label={`${ui.zoomReset} (${Math.round(zoom * 100)}%)`} onClick={() => setZoom(1)}>
                 {Math.round(zoom * 100)}%
               </button>
-              <button className="icon-btn" onClick={() => setZoom((z) => Math.min(1.5, Number((z + 0.15).toFixed(2))))} aria-label="Zoom in">
+              <button className="icon-btn" onClick={() => setZoom((z) => Math.min(1.5, Number((z + 0.15).toFixed(2))))} disabled={zoom >= 1.5} aria-label={ui.zoomIn}>
                 <Icon name="plus" size={15} />
               </button>
             </div>
@@ -247,26 +325,8 @@ export function RelationsView() {
 
       {/* 关系类型与阵营筛选条 */}
       <div className="relations-toolbar">
-        <div className="row row-wrap" style={{ gap: 6 }}>
-          {(Object.keys(RELATION_KIND_META) as RelationKind[]).map((kind) => {
-            const meta = RELATION_KIND_META[kind]
-            const active = activeKinds.has(kind)
-            return (
-              <button
-                key={kind}
-                type="button"
-                className={`chip${active ? ' active' : ''}`}
-                aria-pressed={active}
-                style={active ? { background: meta.color, borderColor: meta.color, color: '#ffffff' } : undefined}
-                onClick={() => toggleKind(kind)}
-              >
-                <span className="relation-kind-dot" style={{ background: active ? '#ffffff' : meta.color }} />
-                {meta.label[locale]}
-              </button>
-            )
-          })}
-        </div>
-        <div className="row row-wrap" style={{ gap: 6 }}>
+        <div className="relations-filter-row" role="group" aria-label={ui.groups}>
+          <span className="relations-filter-label">{ui.groups}</span>
           <button
             type="button"
             className={`chip${factionFilter === 'all' ? ' active' : ''}`}
@@ -287,16 +347,43 @@ export function RelationsView() {
             </button>
           ))}
         </div>
+        <div className="relations-filter-row" role="group" aria-label={ui.kinds}>
+          <span className="relations-filter-label">{ui.kinds}</span>
+          {(Object.keys(RELATION_KIND_META) as RelationKind[]).map((kind) => {
+            const meta = RELATION_KIND_META[kind]
+            const active = activeKinds.has(kind)
+            return (
+              <button
+                key={kind}
+                type="button"
+                className={`chip${active ? ' active' : ''}`}
+                aria-pressed={active}
+                style={active ? { background: meta.color, borderColor: meta.color, color: '#ffffff' } : undefined}
+                onClick={() => toggleKind(kind)}
+              >
+                <span className="relation-kind-dot" style={{ background: active ? '#ffffff' : meta.color }} />
+                {meta.label[locale]}
+              </button>
+            )
+          })}
+        </div>
+
       </div>
 
+      {visibleEdges.length === 0 && (
+        <div className="relations-empty" role="status">
+          <span>{ui.noEdges}</span>
+          <button className="btn btn-soft btn-sm" onClick={() => setActiveKinds(new Set(['bond', 'family', 'club', 'school']))}>{ui.clear}</button>
+        </div>
+      )}
       {viewMode === 'graph' ? (
         <div className="relations-stage-layout">
-          <div className="panel relations-canvas-panel" ref={canvasRef}>
+          <div className="panel relations-canvas-panel" ref={canvasRef} tabIndex={-1} aria-label={ui.graphView}>
             <div className="relations-canvas-scroll">
               <svg
                 className="relations-svg"
-                viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-                style={{ width: `${Math.round(zoom * 100)}%`, minWidth: 640 * zoom }}
+                viewBox={`0 0 ${layout.width} ${layout.height}`}
+                style={{ width: `${Math.round(zoom * 100)}%`, minWidth: 0 }}
                 role="group"
                 aria-label={ui.title}
               >
@@ -306,7 +393,7 @@ export function RelationsView() {
                       key={kind}
                       id={`arrow-${kind}`}
                       viewBox="0 0 10 10"
-                      refX="23"
+                      refX="9"
                       refY="5"
                       markerWidth="6"
                       markerHeight="6"
@@ -315,7 +402,7 @@ export function RelationsView() {
                       <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={RELATION_KIND_META[kind].color} />
                     </marker>
                   ))}
-                  {RELATION_NODES.map((node) => (
+                  {layout.nodes.map((node) => (
                     <clipPath key={`clip-${node.id}`} id={`clip-${node.id}`}>
                       <circle cx={node.x} cy={node.y} r="25" />
                     </clipPath>
@@ -323,7 +410,7 @@ export function RelationsView() {
                 </defs>
 
                 {/* 阵营柔和分区底色 */}
-                {FACTIONS.map((f) => {
+                {layout.groups.map((f) => {
                   const dimmed = factionFilter !== 'all' && factionFilter !== f.id
                   return (
                     <g key={f.id} opacity={dimmed ? 0.25 : 1}>
@@ -342,7 +429,7 @@ export function RelationsView() {
                         x={f.zone.x + 18}
                         y={f.zone.y + 26}
                         fill={f.color}
-                        fontSize="12.5"
+                        fontSize={compact ? 14 : 15}
                         fontWeight="700"
                         letterSpacing="0.06em"
                       >
@@ -357,7 +444,7 @@ export function RelationsView() {
                   const from = nodeMap.get(rel.from)
                   const to = nodeMap.get(rel.to)
                   if (!from || !to) return null
-                  const { d, mx, my } = edgePath(from.x, from.y, to.x, to.y, rel.curve ?? 0)
+                  const d = edgePath(from.x, from.y, to.x, to.y, rel.curve ?? 0)
                   const meta = RELATION_KIND_META[rel.kind]
                   const isEdgeSelected = selectedEdgeId === rel.id
                   const isConnected =
@@ -365,16 +452,24 @@ export function RelationsView() {
                     (rel.from === selectedNodeId || rel.to === selectedNodeId)
                   const active = isEdgeSelected || isConnected
                   const dimmed = Boolean(selectedEdge ? !isEdgeSelected : selectedNodeId && !isConnected)
-                  const shared = getPairCount(rel.from, rel.to)
+                  const label = rel.label[locale]
+                  const edgeName = `${nameOf(rel.from)} · ${nameOf(rel.to)} — ${label}`
 
                   return (
                     <g
                       key={rel.id}
                       className={`relation-edge${active ? ' is-active' : ''}${dimmed ? ' is-dim' : ''}`}
-                      onClick={() => {
-                        setSelectedEdgeId(rel.id)
-                        setSelectedNodeId(rel.from)
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isEdgeSelected}
+                      aria-label={edgeName}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault()
+                          selectEdge(rel.id, rel.from)
+                        }
                       }}
+                      onClick={() => selectEdge(rel.id, rel.from)}
                     >
                       {/* 透明加粗点击热区 */}
                       <path d={d} fill="none" stroke="transparent" strokeWidth="14" />
@@ -387,43 +482,23 @@ export function RelationsView() {
                         strokeDasharray={rel.kind === 'school' ? '5 4' : undefined}
                         markerEnd={rel.directed ? `url(#arrow-${rel.kind})` : undefined}
                       />
-                      <title>{nameOf(rel.from)} · {nameOf(rel.to)} — {rel.label}</title>
-                      {isEdgeSelected && (
-                        <g transform={`translate(${mx}, ${my})`}>
-                          <rect
-                            x={-Math.min(72, rel.label.length * 6.2 + 14)}
-                            y="-11"
-                            width={Math.min(144, rel.label.length * 12.4 + 28)}
-                            height="22"
-                            rx="11"
-                            className="relation-edge-pill"
-                            stroke={meta.color}
-                          />
-                          <text
-                            textAnchor="middle"
-                            dy="3.5"
-                            fontSize="10.5"
-                            fontWeight="600"
-                            fill={meta.color}
-                          >
-                            {rel.label}
-                            {shared > 0 ? ` · ${shared}` : ''}
-                          </text>
-                        </g>
-                      )}
+                      <title>{edgeName}</title>
                     </g>
                   )
                 })}
 
                 {/* 人物节点 */}
-                {RELATION_NODES.map((node) => {
+                {layout.nodes.map((node) => {
                   const tag = tagMap.get(node.id)
                   const faction = factionMap.get(node.faction)
                   const avatar = avatarOf(node.id)
                   const isSelected = !selectedEdge && selectedNodeId === node.id
                   const isHighlighted = highlightedNodes.has(node.id)
-                  const factionDim = factionFilter !== 'all' && factionFilter !== node.faction
-                  const dimmed = factionDim || (highlightedNodes.size > 0 && !isHighlighted)
+                  const dimmed = !isHighlighted && highlightedNodes.size > 0
+                  const fullName = nameOf(node.id)
+                  const displayName = compact && locale === 'en' ? fullName.split(' ')[0] : fullName
+                  const labelWidth = compact ? 78 : 116
+                  const secondary = node.household?.[locale] ?? (node.otherFaction ? ui.council : '')
                   const color = tag?.color ?? faction?.color ?? '#c96c82'
 
                   return (
@@ -431,20 +506,18 @@ export function RelationsView() {
                       key={node.id}
                       role="button"
                       tabIndex={0}
-                      aria-label={nameOf(node.id)}
+                      aria-pressed={isSelected}
+                      aria-label={fullName}
                       onKeyDown={(event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
                           event.preventDefault()
-                          setSelectedEdgeId(null)
-                          setSelectedNodeId(node.id)
+                          selectPerson(node.id)
                         }
                       }}
                       className={`relation-node${isSelected ? ' is-selected' : ''}${dimmed ? ' is-dim' : ''}`}
-                      onClick={() => {
-                        setSelectedEdgeId(null)
-                        setSelectedNodeId(node.id)
-                      }}
+                      onClick={() => selectPerson(node.id)}
                     >
+                      <title>{fullName}</title>
                       {isSelected && (
                         <circle
                           cx={node.x}
@@ -488,9 +561,9 @@ export function RelationsView() {
                         </text>
                       )}
                       <rect
-                        x={node.x - 36}
+                        x={node.x - labelWidth / 2}
                         y={node.y + 30}
-                        width="72"
+                        width={labelWidth}
                         height="20"
                         rx="10"
                         className="relation-node-tag"
@@ -499,12 +572,19 @@ export function RelationsView() {
                         x={node.x}
                         y={node.y + 43.5}
                         textAnchor="middle"
-                        fontSize="11.5"
+                        fontSize={compact ? 13 : 13.5}
+                        textLength={!compact && locale === 'en' && displayName.length > 15 ? labelWidth - 8 : undefined}
+                        lengthAdjust="spacingAndGlyphs"
                         fontWeight={isSelected ? '700' : '600'}
                         className="relation-node-label"
                       >
-                        {nameOf(node.id)}
+                        {displayName}
                       </text>
+                      {secondary && (
+                        <text className="relation-secondary-group" x={node.x} y={node.y + 64} textAnchor="middle">
+                          {secondary}
+                        </text>
+                      )}
                     </g>
                   )
                 })}
@@ -514,7 +594,7 @@ export function RelationsView() {
           </div>
 
           {/* 右侧详情检查器 */}
-          <aside className="panel relations-inspector">
+          <aside className="panel relations-inspector" ref={inspectorRef} tabIndex={-1} aria-label={selectedEdge?.label[locale] ?? nameOf(selectedNodeId)}>
             {selectedEdge ? (
               <div className="relation-edge-detail">
                 <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -527,25 +607,25 @@ export function RelationsView() {
                   >
                     {RELATION_KIND_META[selectedEdge.kind].label[locale]}
                   </span>
-                  <button className="btn btn-ghost btn-sm" onClick={() => setSelectedEdgeId(null)}>
+                  <button className="btn btn-ghost btn-sm" aria-label={ui.close} onClick={() => setSelectedEdgeId(null)}>
                     <Icon name="close" size={13} />
                   </button>
                 </div>
 
                 <div className="relation-pair-header">
-                  <button className="relation-mini-person" onClick={() => { setSelectedEdgeId(null); setSelectedNodeId(selectedEdge.from) }}>
-                    <SmartImage src={avatarOf(selectedEdge.from)} alt={nameOf(selectedEdge.from)} className="relation-mini-avatar" eager />
+                  <button className="relation-mini-person" onClick={() => selectPerson(selectedEdge.from)}>
+                    {renderAvatar(selectedEdge.from, 'relation-mini-avatar', true)}
                     <span>{nameOf(selectedEdge.from)}</span>
                   </button>
                   <span className="relation-pair-arrow">{selectedEdge.directed ? '→' : '↔'}</span>
-                  <button className="relation-mini-person" onClick={() => { setSelectedEdgeId(null); setSelectedNodeId(selectedEdge.to) }}>
-                    <SmartImage src={avatarOf(selectedEdge.to)} alt={nameOf(selectedEdge.to)} className="relation-mini-avatar" eager />
+                  <button className="relation-mini-person" onClick={() => selectPerson(selectedEdge.to)}>
+                    {renderAvatar(selectedEdge.to, 'relation-mini-avatar', true)}
                     <span>{nameOf(selectedEdge.to)}</span>
                   </button>
                 </div>
 
-                <h3 className="relation-detail-title">{selectedEdge.label}</h3>
-                <p className="relation-detail-desc">{selectedEdge.detail}</p>
+                <h3 className="relation-detail-title">{selectedEdge.label[locale]}</h3>
+                <p className="relation-detail-desc">{selectedEdge.detail[locale]}</p>
 
                 <div className="relation-cooc-card">
                   <span className="faint">{ui.coAppearances}</span>
@@ -564,31 +644,33 @@ export function RelationsView() {
               <div className="relation-person-detail">
                 <div className="relation-person-head">
                   <div className="relation-person-avatar-wrap" style={{ borderColor: selectedTag?.color }}>
-                    <SmartImage
-                      src={avatarOf(selectedNodeId)}
-                      fallbackSrc={characterCovers.get(selectedNodeId)?.src}
-                      alt={nameOf(selectedNodeId)}
-                      className="relation-person-avatar"
-                      eager
-                    />
+                    {renderAvatar(selectedNodeId, 'relation-person-avatar', true)}
                   </div>
                   <div className="relation-person-meta">
                     <h3>{nameOf(selectedNodeId)}</h3>
                     <div className="faint" style={{ fontSize: 12 }}>
-                      {selectedNodePos?.shortRole} · <span className="num">{soloCount.get(selectedNodeId) ?? 0}</span> {ui.appearances}
+                      {role && <span className="relation-person-role">{role}</span>}
+                      <span className="num">{soloCount.get(selectedNodeId) ?? 0}</span> {ui.appearances}
                     </div>
                     {selectedProfile?.cv && (
-                      <span className="character-cv" style={{ marginTop: 4 }}>CV：{selectedProfile.cv}</span>
+                      <span className="character-cv" style={{ marginTop: 4 }}>{ui.voice} · {selectedProfile.cv}</span>
                     )}
                   </div>
                 </div>
 
+                <div className="relation-memberships" role="group" aria-label={ui.affiliations}>
+                  {FACTIONS.filter((faction) => belongsToGroup(selectedNodePos, faction.id)).map((faction) => (
+                    <button key={faction.id} className="chip" onClick={() => selectFaction(faction.id)}>
+                      <span className="relation-kind-dot" style={{ background: faction.color }} />{faction.name[locale]}
+                    </button>
+                  ))}
+                </div>
                 {selectedProfile?.traits && (
                   <p className="relation-detail-desc">{selectedProfile.traits}</p>
                 )}
 
                 <div className="row" style={{ gap: 8 }}>
-                  <button className="btn btn-soft btn-sm" onClick={() => navigate(`/gallery?tag=${selectedNodeId}`)}>
+                  <button className="btn btn-soft btn-sm" onClick={() => navigate(`/gallery?tag=${encodeURIComponent(selectedNodeId)}`)}>
                     <Icon name="gallery" size={13} />
                     {ui.viewGallery}
                   </button>
@@ -615,10 +697,10 @@ export function RelationsView() {
                         <div className="relation-item-main">
                           <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}>
                             <strong>{nameOf(otherId)}</strong>
-                            <span className="relation-item-tag" style={{ color: meta.color }}>{rel.label}</span>
+                            <span className="relation-item-tag" style={{ color: meta.color }}>{rel.label[locale]}</span>
                           </div>
-                          <div className="faint" style={{ fontSize: 11.5 }}>
-                            {rel.detail.slice(0, 46)}{rel.detail.length > 46 ? '…' : ''}
+                          <div className="faint relation-item-preview">
+                            {rel.detail[locale]}
                           </div>
                         </div>
                         {shared > 0 && <span className="badge num">{shared}</span>}
@@ -628,6 +710,7 @@ export function RelationsView() {
                 </div>
               </div>
             )}
+            <button className="btn btn-soft btn-sm relation-back" onClick={() => canvasRef.current?.focus()}>{ui.back}</button>
           </aside>
         </div>
       ) : (
@@ -648,18 +731,18 @@ export function RelationsView() {
                   )}
                 </div>
                 <div className="relation-pair-header compact">
-                  <div className="relation-mini-person">
-                    <SmartImage src={avatarOf(rel.from)} alt={nameOf(rel.from)} className="relation-mini-avatar" />
+                  <button className="relation-mini-person" onClick={() => selectPerson(rel.from)}>
+                    {renderAvatar(rel.from, 'relation-mini-avatar')}
                     <span>{nameOf(rel.from)}</span>
-                  </div>
+                  </button>
                   <span className="relation-pair-arrow">{rel.directed ? '→' : '↔'}</span>
-                  <div className="relation-mini-person">
-                    <SmartImage src={avatarOf(rel.to)} alt={nameOf(rel.to)} className="relation-mini-avatar" />
+                  <button className="relation-mini-person" onClick={() => selectPerson(rel.to)}>
+                    {renderAvatar(rel.to, 'relation-mini-avatar')}
                     <span>{nameOf(rel.to)}</span>
-                  </div>
+                  </button>
                 </div>
-                <h3 className="relation-detail-title">{rel.label}</h3>
-                <p className="relation-detail-desc">{rel.detail}</p>
+                <h3 className="relation-detail-title">{rel.label[locale]}</h3>
+                <p className="relation-detail-desc">{rel.detail[locale]}</p>
                 {shared > 0 && (
                   <button
                     type="button"

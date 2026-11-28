@@ -35,7 +35,7 @@ export const storylines = {
     create: '创建故事线（{count} 张）',
   },
   detail: {
-    readerEyebrow: 'Storyline · Reading',
+    readerEyebrow: '主题阅读',
     notFoundTitle: '故事线不存在',
     notFoundHint: '它可能已被删除，或链接里的 id 不正确。',
     backToList: '返回故事线列表',

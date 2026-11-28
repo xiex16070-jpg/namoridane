@@ -449,6 +449,8 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
     locale === 'en' ? "Namori's words" : locale === 'ja' ? '作者のことば' : '原作者的话（Namori）'
   const igPostLabel = locale === 'en' ? 'Instagram Post' : locale === 'ja' ? 'Instagram 元投稿' : 'Instagram 原帖'
   const transLabel = locale === 'en' ? 'Translation & context' : locale === 'ja' ? '訳文・補足' : '译文与上下文'
+  const translationFor = (item: DiaryItem | undefined) =>
+    item && annotations[item.id]?.translation?.slots?.find((slot) => slot.lang === locale)?.text?.trim()
 
   if (readMode) {
     const safePage = scenes.length ? Math.min(page, scenes.length - 1) : 0
@@ -456,7 +458,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
     const item = scene?.item
     const date = item ? effectiveDate(item, annotations[item.id]) : null
     const authorCaption = cleanAuthorCaption(item?.caption)
-    const zhTrans = item ? annotations[item.id]?.translation?.slots?.find((s) => s.lang === 'zh')?.text?.trim() : ''
+    const translation = translationFor(item)
     const pct = scenes.length > 1 ? (safePage / (scenes.length - 1)) * 100 : 100
 
     return (
@@ -500,7 +502,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                     <span className="badge badge-accent num">{date.iso || t('common.dateUnknown')}</span>
                     <button className="btn btn-ghost btn-sm" onClick={() => {
                       navigate(`/storyline/${story.id}/?read=1&page=${safePage + 1}`, true)
-                      openItem(item.id, Boolean(zhTrans))
+                      openItem(item.id, Boolean(translation))
                     }}>
                       {t('storylines.block.view')}
                     </button>
@@ -509,10 +511,10 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                 {scene.notes.map((text, idx) => (
                   <div key={idx} className="storyline-reader-note-card">{text}</div>
                 ))}
-                {zhTrans && (
+                {translation && (
                   <div className="storyline-trans-box">
                     <div className="storyline-quote-label">{transLabel}</div>
-                    <p>{zhTrans}</p>
+                    <p lang={locale}>{translation}</p>
                   </div>
                 )}
                 {item && (authorCaption || item.permalink) && (
@@ -526,7 +528,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                         </a>
                       )}
                     </div>
-                    {authorCaption && <p>{authorCaption}</p>}
+                    {authorCaption && <p lang="ja">{authorCaption}</p>}
                   </div>
                 )}
               </div>
@@ -594,7 +596,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
       })
       .join('\n')
     const html = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8" /><title>${escapeHtml(story.title)}</title>
+<html lang="${locale === 'zh' ? 'zh-CN' : locale}"><head><meta charset="utf-8" /><title>${escapeHtml(story.title)}</title>
 <style>body{font-family:-apple-system,"Noto Sans SC",sans-serif;max-width:880px;margin:40px auto;padding:0 20px;line-height:1.7;color:#222}h1{font-size:26px}p.desc{color:#666}figure{margin:28px 0}img{max-width:100%;height:auto;border-radius:6px}figcaption{color:#888;font-size:12px;margin-top:6px}p.note{background:#f6f3ee;padding:14px 18px;border-radius:8px;white-space:pre-wrap}</style>
 </head><body><h1>${escapeHtml(story.title)}</h1>${story.description ? `<p class="desc">${escapeHtml(story.description)}</p>` : ''}${rows}</body></html>`
     downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), `${story.title || 'storyline'}.html`)
@@ -698,7 +700,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
             const item = scene.item
             const date = item ? effectiveDate(item, annotations[item.id]) : null
             const authorCaption = cleanAuthorCaption(item?.caption)
-            const zhTrans = item ? annotations[item.id]?.translation?.slots?.find((s) => s.lang === 'zh')?.text?.trim() : ''
+            const translation = translationFor(item)
             return (
               <article key={scene.id} className="storybook-scene">
                 {scene.notes.map((text, nIdx) => (
@@ -752,10 +754,10 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                         </div>
                       </div>
 
-                      {zhTrans && (
+                      {translation && (
                         <div className="storyline-trans-box">
                           <div className="storyline-quote-label">{transLabel}</div>
-                          <p>{zhTrans}</p>
+                          <p lang={locale}>{translation}</p>
                         </div>
                       )}
 
@@ -774,7 +776,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                               </a>
                             )}
                           </div>
-                          <p>{authorCaption}</p>
+                          <p lang="ja">{authorCaption}</p>
                         </div>
                       )}
                     </div>

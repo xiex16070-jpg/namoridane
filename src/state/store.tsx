@@ -47,6 +47,8 @@ import {
 } from '../lib/storage'
 import { uid } from '../lib/utils'
 import { translate } from '../i18n/core'
+import { useI18n } from '../i18n'
+import { localizeCatalogue } from '../data/catalogue-locales'
 import type { CropParams } from '../types'
 
 type Theme = 'light' | 'dark'
@@ -172,6 +174,7 @@ function currentTheme(): Theme {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const { locale } = useI18n()
   const [index, setIndex] = useState<LibraryIndex | null>(null)
   const [loading, setLoading] = useState(true)
   const [seedReady, setSeedReady] = useState(false)
@@ -371,7 +374,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return Object.keys(index.years).sort()
   }, [index])
 
-  const tagMap = useMemo(() => new Map(data.tags.map((t) => [t.id, t])), [data.tags])
+  const catalogue = useMemo(() => localizeCatalogue(data, IS_PUBLIC ? locale : 'zh'), [data, locale])
+  const tagMap = useMemo(() => new Map(catalogue.tags.map((tag) => [tag.id, tag])), [catalogue.tags])
 
   const tagUsage = useMemo(() => {
     const usage: Record<string, number> = {}
@@ -1021,14 +1025,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       error,
       data,
       annotations: data.items,
-      tags: data.tags,
+      tags: catalogue.tags,
       tagMap,
       tagUsage,
-      dimensions: [...data.dimensions].sort((a, b) => a.order - b.order),
+      dimensions: [...catalogue.dimensions].sort((a, b) => a.order - b.order),
       collections: data.collections,
-      characters: data.characters,
+      characters: catalogue.characters,
       characterCovers,
-      storylines: data.storylines,
+      storylines: catalogue.storylines,
       years,
       theme,
       toasts,
@@ -1104,6 +1108,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       seedReady,
       error,
       data,
+      catalogue,
       tagMap,
       tagUsage,
       years,

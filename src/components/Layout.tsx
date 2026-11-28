@@ -6,7 +6,7 @@ import { navigate, type Route } from '../lib/router'
 import { effectiveDate, parseDateQuery, dayQueryOf } from '../lib/dates'
 import { IS_PUBLIC } from '../lib/appMode'
 import { restoreFilesFromTrash } from '../lib/trash'
-import { useI18n, type MessageKey } from '../i18n'
+import { useI18n } from '../i18n'
 import { siteFooterLinks } from '../site-config'
 
 const PUBLIC_PATHS = new Set(['/', '/calendar', '/gallery', '/storylines', '/reader', '/extras', '/relations', '/search', '/characters', '/stats', '/about'])
@@ -20,7 +20,7 @@ interface NavEntry {
   badge?: boolean
 }
 
-export function Layout({ route, children }: { route: Route; children: ReactNode }) {
+export function Layout({ route, children, onShowShortcuts }: { route: Route; children: ReactNode; onShowShortcuts: () => void }) {
   const {
     items,
     itemMap,
@@ -105,13 +105,6 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
     [items, annotations],
   )
 
-  const extraLabels =
-    locale === 'en'
-      ? { extras: 'Other Artworks', relations: 'Relationships', extrasEyebrow: 'Gallery Extras', relationsEyebrow: 'Relationship Map' }
-      : locale === 'ja'
-        ? { extras: 'その他のイラスト', relations: '相関図', extrasEyebrow: 'Gallery Extras', relationsEyebrow: 'Relationship Map' }
-        : { extras: '其他画作', relations: '人物关系网', extrasEyebrow: 'Gallery Extras', relationsEyebrow: 'Relationship Map' }
-
   const groups: { label: string; items: NavEntry[] }[] = [
     {
       label: t('shell.nav.browse'),
@@ -121,7 +114,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
         { path: '/gallery', label: t('shell.nav.gallery'), icon: 'gallery', count: items.length },
         { path: '/storylines', label: t('shell.nav.storylines'), icon: 'storyline' },
         { path: '/reader', label: t('shell.nav.reader'), icon: 'book' },
-        { path: '/extras', label: extraLabels.extras, icon: 'artwork' },
+        { path: '/extras', label: t('shell.page.extras.title'), icon: 'artwork' },
         { path: '/search', label: t('shell.nav.search'), icon: 'search' },
         ...(IS_PUBLIC ? [{ path: '/stats', label: t('shell.nav.stats'), icon: 'chart' }] : []),
       ],
@@ -131,7 +124,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       items: [
         { path: '/tags', label: t('shell.nav.tags'), icon: 'tag', count: tags.length },
         { path: '/characters', label: t('shell.nav.characters'), icon: 'users' },
-        { path: '/relations', label: extraLabels.relations, icon: 'network' },
+        { path: '/relations', label: t('shell.page.relations.title'), icon: 'network' },
         { path: '/character-tagging', label: t('shell.nav.characterTagging'), icon: 'eye' },
         { path: '/collections', label: t('shell.nav.collections'), icon: 'folder', count: collections.length },
         { path: '/diary-review', label: t('shell.nav.diaryReview'), icon: 'checkSquare', count: pendingReviewItems.length },
@@ -165,15 +158,8 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             ? '/'
             : `/${route.name}`
 
-  const meta =
-    route.name === 'extras'
-      ? { eyebrow: extraLabels.extrasEyebrow, title: extraLabels.extras }
-      : route.name === 'relations'
-        ? { eyebrow: extraLabels.relationsEyebrow, title: extraLabels.relations }
-        : {
-            eyebrow: t(`shell.page.${route.name}.eyebrow` as MessageKey),
-            title: route.name === 'storyline' && IS_PUBLIC ? t('shell.nav.storylines') : t(`shell.page.${route.name}.title` as MessageKey),
-          }
+  const pageTitle = route.name === 'storyline' && IS_PUBLIC
+    ? t('shell.nav.storylines') : t(`shell.page.${route.name}.title`)
 
   const submitSearch = () => {
     const q = term.trim()
@@ -278,7 +264,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           <div className="crumb">
             <span>{t('shell.siteName')}</span>
             <Icon name="right" size={12} />
-            <b>{meta.title}</b>
+            <b>{pageTitle}</b>
           </div>
           <div className="top-search">
             <Icon name="search" size={15} />
@@ -327,7 +313,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           <LocaleSwitch variant="compact" />
           <button
             className="icon-btn"
-            onClick={() => notify(t('shell.search.shortcutTip'), 'default')}
+            onClick={onShowShortcuts}
             title={t('shell.shortcuts.title')}
             aria-label={t('shell.aria.shortcuts')}
           >
@@ -337,7 +323,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
         <div className="content" role="main">
           {route.name !== 'home' && (
             <h1 className="sr-only">
-              {t('shell.siteName')} · {t('shell.brandSub')} · {meta.title}
+              {t('shell.siteName')} · {pageTitle}
             </h1>
           )}
 
