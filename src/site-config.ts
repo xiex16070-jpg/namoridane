@@ -131,10 +131,10 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
           id: 'positioning',
           icon: 'spark',
           badge: 'Nonprofit fan archive',
-          title: 'Independent maintenance',
-          body: `This site is independently maintained by ${SITE_CONFIG.ownerName} (@${SITE_CONFIG.githubHandle}). Changes to the site and its archive are managed in this site’s own repository.`,
-          linkLabel: 'View this site’s repository',
-          linkHref: SITE_CONFIG.githubRepository,
+          title: 'Project origins and maintenance',
+          body: `This site is based on the MIT-licensed PayayaKamo/namoridane project. It is now independently maintained by ${SITE_CONFIG.ownerName} (@${SITE_CONFIG.githubHandle}). Syncing with the original project has ended. Updates come from this site’s own repository.`,
+          linkLabel: 'View the original open-source project',
+          linkHref: SITE_CONFIG.originalRepository,
         },
         {
           id: 'license',
@@ -165,10 +165,10 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
           id: 'positioning',
           icon: 'spark',
           badge: '非営利ファンアーカイブ',
-          title: '個人運営について',
-          body: `このサイトは ${SITE_CONFIG.ownerName}（@${SITE_CONFIG.githubHandle}）が独立して運営しています。機能や収録内容の更新は、当サイトのリポジトリで管理しています。`,
-          linkLabel: '当サイトのリポジトリを見る',
-          linkHref: SITE_CONFIG.githubRepository,
+          title: 'サイトの成り立ちと運営',
+          body: `このサイトは MIT ライセンスの PayayaKamo/namoridane をもとに開発され、現在は ${SITE_CONFIG.ownerName}（@${SITE_CONFIG.githubHandle}）が独立して運営しています。元のプロジェクトとの同期は終了し、更新は当サイトのリポジトリで管理しています。`,
+          linkLabel: '元のオープンソースプロジェクトを見る',
+          linkHref: SITE_CONFIG.originalRepository,
         },
         {
           id: 'license',
@@ -198,10 +198,10 @@ export function sitePositioning(locale: Locale): SitePositioningBlock {
         id: 'positioning',
         icon: 'spark',
         badge: '非营利同好档案',
-        title: '独立维护',
-        body: `本站由 ${SITE_CONFIG.ownerName}（@${SITE_CONFIG.githubHandle}）独立维护。网站功能和收录内容的更新均由本站仓库管理。`,
-        linkLabel: '查看本站仓库',
-        linkHref: SITE_CONFIG.githubRepository,
+        title: '项目来源与维护',
+        body: `本站基于 PayayaKamo/namoridane 的 MIT 开源代码开发，现由 ${SITE_CONFIG.ownerName}（@${SITE_CONFIG.githubHandle}）独立维护。本站已停止与原项目同步，后续更新由本站仓库发布。`,
+        linkLabel: '查看原始开源项目',
+        linkHref: SITE_CONFIG.originalRepository,
       },
       {
         id: 'license',
@@ -250,33 +250,25 @@ export function siteFooterLinks(locale: Locale): { label: string; href: string; 
 export function siteAttributionNote(locale: Locale): {
   prefix: string
   namoriLabel: string
-  middle: string
-  originalProjectLabel: string
   suffix: string
 } {
   if (locale === 'en') {
     return {
       prefix: 'The illustrated diary is by ',
       namoriLabel: 'Namori (@namoridane)',
-      middle: ' and was originally shared in the artist’s public Instagram posts. This site began with the open-source project ',
-      originalProjectLabel: 'PayayaKamo/namoridane',
-      suffix: '.',
+      suffix: ' and was originally shared in the artist’s public Instagram posts.',
     }
   }
   if (locale === 'ja') {
     return {
       prefix: '絵日記は',
       namoriLabel: 'なもり先生（@namoridane）',
-      middle: 'がInstagramで公開した作品です。当サイトはオープンソースプロジェクト ',
-      originalProjectLabel: 'PayayaKamo/namoridane',
-      suffix: ' をもとに開発されました。',
+      suffix: 'がInstagramで公開した作品です。',
     }
   }
   return {
     prefix: '绘日记插画由 ',
     namoriLabel: 'Namori（@namoridane）',
-    middle: ' 在 Instagram 公开发布。本站最初基于开源项目 ',
-    originalProjectLabel: 'PayayaKamo/namoridane',
-    suffix: ' 开发。',
+    suffix: ' 在 Instagram 公开发布。',
   }
 }

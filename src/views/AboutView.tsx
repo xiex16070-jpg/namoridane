@@ -155,10 +155,6 @@ export function AboutView() {
           <a href={SITE_CONFIG.namoriInstagram} target="_blank" rel="noopener noreferrer">
             {attribution.namoriLabel}
           </a>
-          {attribution.middle}
-          <a href={SITE_CONFIG.originalRepository} target="_blank" rel="noopener noreferrer">
-            {attribution.originalProjectLabel}
-          </a>
           {attribution.suffix}
         </p>
       </section>
