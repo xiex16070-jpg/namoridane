@@ -26,7 +26,7 @@ const MESSAGES: Record<Locale, Messages> = { zh, ja, en }
 
 /** 递归展开嵌套文案对象，得到 `namespace.key` 形式的联合类型 */
 type LeafKeys<T> = {
-  [K in keyof T & string]: T[K] extends string ? K : `${K}.${LeafKeys<T[K]>}`
+  [K in keyof T & string]: T[K] extends string ? K : `${K}.${LeafKeys<NonNullable<T[K]>>}`
 }[keyof T & string]
 
 export type MessageKey = LeafKeys<Messages>

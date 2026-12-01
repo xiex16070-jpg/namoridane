@@ -9,6 +9,10 @@ public/extras/ig/
 public/data/index.json
 public/data/userdata.seed.json
 public/data/extras.json
+public/data/landing.json
+public/data/days/
+public/data/catalogue.json
+public/data/translations/
 .cache/
 
 # 本地个人标注（导入导出的 JSON 可以放在这里，但默认忽略）

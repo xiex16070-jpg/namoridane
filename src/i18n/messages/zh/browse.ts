@@ -78,6 +78,7 @@ export const browse = {
     emptyFilteredHint: '试试清除关键词、年份或标签筛选。',
     resetFilters: '重置筛选',
     groupTitle: '{year} 年 {month}',
+    moreMonths: '显示更多月份',
     viewInCalendar: '在日历中查看',
     zipButton: '原图 ZIP',
     zipCancel: '取消',

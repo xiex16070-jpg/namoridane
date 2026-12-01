@@ -309,6 +309,7 @@ export default defineConfig(({ command, mode }) => ({
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
   },
   build: {
+    manifest: mode === 'public',
     outDir: 'dist',
     assetsDir: 'assets',
     chunkSizeWarningLimit: 900,

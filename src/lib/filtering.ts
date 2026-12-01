@@ -44,7 +44,7 @@ function searchText(item: DiaryItem, ann: ItemAnnotation | undefined, tagNames: 
 }
 
 export function hasTranslation(ann: ItemAnnotation | undefined): boolean {
-  return Boolean(ann?.translation?.slots?.some((slot) => slot.text.trim()))
+  return ann?.hasTranslation === true || Boolean(ann?.translation?.slots?.some((slot) => slot.text.trim()))
 }
 
 export function applyFilters(input: FilterContextInput, filter: FilterState): DiaryItem[] {

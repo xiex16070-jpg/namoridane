@@ -6,6 +6,7 @@
  * 让不执行 JavaScript 的抓取器也能读到每张作品的信息。
  */
 import fs from 'node:fs'
+import { translationPart } from '../src/lib/translation-part.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -151,6 +152,40 @@ function writeFile(file, content) {
   fs.writeFileSync(file, content)
 }
 
+function preloadData(html, files) {
+  const base = new URL(SITE_URL).pathname
+  const tags = files.map((file) =>
+    `<link rel="preload" as="fetch" crossorigin href="${base}data/${file}.json" />`,
+  ).join('\n')
+  return html.replace('</head>', `${tags}\n</head>`)
+}
+
+// Warm the actual Vite entry and its dependencies while the public data is
+// downloading. Deep links to an artwork render both the gallery and the detail.
+function preloadViews(html, manifest, names) {
+  const files = new Set()
+  const styles = new Set()
+  const collect = (entry) => {
+    if (!entry || entry.isEntry || files.has(entry.file)) return
+    files.add(entry.file)
+    for (const key of entry.imports ?? []) collect(manifest[key])
+    for (const css of entry.css ?? []) styles.add(css)
+  }
+  for (const name of names) collect(manifest[`src/views/${name}View.tsx`])
+  const base = new URL(SITE_URL).pathname
+  const tags = [
+    ...[...files].map((file) => `<link rel="modulepreload" crossorigin href="${base}${file}" />`),
+    ...[...styles].map((file) => `<link rel="preload" as="style" href="${base}${file}" />`),
+  ]
+  return html.replace('</head>', `${tags.join('\n')}\n</head>`)
+}
+
+function routeData(name, id) {
+  if (name === 'extras') return ['landing', 'extras']
+  const part = translationPart(name, id)
+  return ['index', 'catalogue', ...(part ? [`translations/${part}`] : [])]
+}
+
 function main() {
   const templatePath = path.join(DIST, 'index.html')
   const indexPath = path.join(DIST, 'data', 'index.json')
@@ -159,6 +194,7 @@ function main() {
   }
 
   const template = fs.readFileSync(templatePath, 'utf8')
+  const manifest = JSON.parse(fs.readFileSync(path.join(DIST, '.vite', 'manifest.json'), 'utf8'))
   const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'))
   const seedPath = path.join(DIST, 'data', 'userdata.seed.json')
   const seed = fs.existsSync(seedPath) ? JSON.parse(fs.readFileSync(seedPath, 'utf8')) : { items: {}, tags: [] }
@@ -194,7 +230,10 @@ function main() {
       page,
       `<h1>${escapeHtml(route.title)}</h1><p>${escapeHtml(route.description)}</p><p>本站浏览需要启用 JavaScript。</p>`,
     )
-    writeFile(path.join(DIST, route.dir, 'index.html'), page)
+    const name = route.dir.split('/')[0]
+    const view = name === 'storylines' || name === 'storyline' ? 'Storyline' : name[0].toUpperCase() + name.slice(1)
+    page = preloadViews(page, manifest, [view])
+    writeFile(path.join(DIST, route.dir, 'index.html'), preloadData(page, routeData(name)))
   }
 
   // 每张作品的独立页面
@@ -256,8 +295,11 @@ function main() {
         },
       ],
     })
-    writeFile(path.join(DIST, 'item', item.id, 'index.html'), page)
+    page = preloadViews(page, manifest, ['Gallery', 'Detail'])
+    writeFile(path.join(DIST, 'item', item.id, 'index.html'), preloadData(page, routeData('item', item.id)))
   }
+
+  writeFile(templatePath, preloadData(template, ['landing']))
 
   // sitemap：首页 + 主要页面 + 每张作品
   const urls = [

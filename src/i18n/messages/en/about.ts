@@ -20,7 +20,7 @@ export const about: AboutMessages = {
     },
     extras: {
       title: 'Other artwork and sources',
-      body: 'The gallery collects official YuruYuri and Oomuro-ke artwork and verifies the release dates and ISBNs of 34 manga volumes. Event photos were removed and Namori’s artwork for Ichijinsha’s 20th anniversary was added.',
+      body: 'Look up release dates and ISBNs for 34 manga volumes, or browse collaborations and film artwork by theme. The exhibition celebrating 20 years of Namori’s career and her illustration for Ichijinsha’s 20th anniversary each have their own entry and official sources.',
     },
   },
   findMe: 'Maintainer and contact',

@@ -79,6 +79,7 @@ export const browse: BrowseMessages = {
     emptyFilteredHint: 'キーワードや年、タグの絞り込みを外してみてください。',
     resetFilters: '絞り込みをリセット',
     groupTitle: '{year} 年 {month}',
+    moreMonths: 'ほかの月を表示',
     viewInCalendar: 'カレンダーで見る',
     zipButton: '元画像 ZIP',
     zipCancel: 'キャンセル',

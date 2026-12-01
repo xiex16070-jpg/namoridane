@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import './relations.css'
 import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
@@ -343,6 +343,7 @@ export function RelationsView() {
               aria-pressed={factionFilter === f.id}
               onClick={() => selectFaction(f.id)}
             >
+              <span className="relation-kind-dot" style={{ background: f.color }} aria-hidden="true" />
               {f.name[locale]}
             </button>
           ))}
@@ -356,12 +357,12 @@ export function RelationsView() {
               <button
                 key={kind}
                 type="button"
-                className={`chip${active ? ' active' : ''}`}
+                className={`chip relation-kind-filter${active ? ' active' : ''}`}
                 aria-pressed={active}
-                style={active ? { background: meta.color, borderColor: meta.color, color: '#ffffff' } : undefined}
+                style={{ '--kind-color': meta.color } as CSSProperties}
                 onClick={() => toggleKind(kind)}
               >
-                <span className="relation-kind-dot" style={{ background: active ? '#ffffff' : meta.color }} />
+                <span className={`relation-kind-line${kind === 'school' ? ' is-dashed' : ''}`} aria-hidden="true" />
                 {meta.label[locale]}
               </button>
             )
@@ -413,22 +414,23 @@ export function RelationsView() {
                 {layout.groups.map((f) => {
                   const dimmed = factionFilter !== 'all' && factionFilter !== f.id
                   return (
-                    <g key={f.id} opacity={dimmed ? 0.25 : 1}>
+                    <g key={f.id} className="relation-zone" opacity={dimmed ? 0.38 : 1} color={f.color}>
                       <rect
                         x={f.zone.x}
                         y={f.zone.y}
                         width={f.zone.w}
                         height={f.zone.h}
-                        rx="22"
+                        rx="16"
                         fill={f.softBg}
                         stroke={f.color}
-                        strokeOpacity="0.24"
-                        strokeDasharray="6 6"
+                        strokeOpacity={factionFilter === f.id ? 0.8 : 0.25}
+                        strokeWidth={factionFilter === f.id ? 2 : 1}
                       />
+                      <rect x={f.zone.x + 12} y={f.zone.y + 13} width="4" height="15" rx="2" fill="currentColor" />
                       <text
-                        x={f.zone.x + 18}
+                        x={f.zone.x + 23}
                         y={f.zone.y + 26}
-                        fill={f.color}
+                        className="relation-zone-name"
                         fontSize={compact ? 14 : 15}
                         fontWeight="700"
                         letterSpacing="0.06em"
@@ -474,6 +476,7 @@ export function RelationsView() {
                       {/* 透明加粗点击热区 */}
                       <path d={d} fill="none" stroke="transparent" strokeWidth="14" />
                       <path
+                        className="relation-path"
                         d={d}
                         fill="none"
                         stroke={meta.color}
@@ -482,6 +485,15 @@ export function RelationsView() {
                         strokeDasharray={rel.kind === 'school' ? '5 4' : undefined}
                         markerEnd={rel.directed ? `url(#arrow-${rel.kind})` : undefined}
                       />
+                      {active && (
+                        <path
+                          key={selectedEdge?.id ?? selectedNodeId}
+                          className="relation-trace"
+                          d={d} pathLength="1" fill="none" stroke={meta.color}
+                          strokeWidth="4" strokeLinecap="round" pointerEvents="none"
+                          style={{ '--trace-from': !rel.directed && rel.to === selectedNodeId ? -1 : 1 } as CSSProperties}
+                        />
+                      )}
                       <title>{edgeName}</title>
                     </g>
                   )
@@ -494,7 +506,8 @@ export function RelationsView() {
                   const avatar = avatarOf(node.id)
                   const isSelected = !selectedEdge && selectedNodeId === node.id
                   const isHighlighted = highlightedNodes.has(node.id)
-                  const dimmed = !isHighlighted && highlightedNodes.size > 0
+                  const inGroup = factionFilter !== 'all' && belongsToGroup(node, factionFilter)
+                  const dimmed = !inGroup && !isHighlighted && highlightedNodes.size > 0
                   const fullName = nameOf(node.id)
                   const displayName = compact && locale === 'en' ? fullName.split(' ')[0] : fullName
                   const labelWidth = compact ? 78 : 116
@@ -514,12 +527,13 @@ export function RelationsView() {
                           selectPerson(node.id)
                         }
                       }}
-                      className={`relation-node${isSelected ? ' is-selected' : ''}${dimmed ? ' is-dim' : ''}`}
+                      className={`relation-node${isSelected ? ' is-selected' : ''}${dimmed ? ' is-dim' : ''}${isHighlighted ? ' is-linked' : ''}`}
                       onClick={() => selectPerson(node.id)}
                     >
                       <title>{fullName}</title>
-                      {isSelected && (
+                      {(isSelected || (selectedEdge && isHighlighted)) && (
                         <circle
+                          className="relation-selection-ring"
                           cx={node.x}
                           cy={node.y}
                           r="32"
@@ -527,7 +541,6 @@ export function RelationsView() {
                           fillOpacity="0.16"
                           stroke={color}
                           strokeWidth="1.5"
-                          strokeDasharray="4 3"
                         />
                       )}
                       <circle
@@ -596,7 +609,7 @@ export function RelationsView() {
           {/* 右侧详情检查器 */}
           <aside className="panel relations-inspector" ref={inspectorRef} tabIndex={-1} aria-label={selectedEdge?.label[locale] ?? nameOf(selectedNodeId)}>
             {selectedEdge ? (
-              <div className="relation-edge-detail">
+              <div className="relation-edge-detail" key={selectedEdge.id}>
                 <div className="row" style={{ justifyContent: 'space-between' }}>
                   <span
                     className="badge"
@@ -641,7 +654,7 @@ export function RelationsView() {
                 </button>
               </div>
             ) : (
-              <div className="relation-person-detail">
+              <div className="relation-person-detail" key={selectedNodeId}>
                 <div className="relation-person-head">
                   <div className="relation-person-avatar-wrap" style={{ borderColor: selectedTag?.color }}>
                     {renderAvatar(selectedNodeId, 'relation-person-avatar', true)}

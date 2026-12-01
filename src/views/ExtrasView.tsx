@@ -1,11 +1,21 @@
-import { useEffect, useMemo, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react'
 import { useI18n } from '../i18n'
 import type { Locale } from '../i18n/core'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
 import { Modal } from '../components/Modal'
+import { navigate, type Route } from '../lib/router'
+import './extras.css'
 
 const BASE = import.meta.env.BASE_URL
+const PAGE_SIZE = 16
 
 export type ExtraCategory =
   | 'yuruyuri-manga'
@@ -21,6 +31,7 @@ export interface ExtraArtwork {
   title: string
   subtitle?: string
   date: string
+  dateEnd?: string
   series: string
   thumb: string
   large: string
@@ -46,6 +57,7 @@ export interface ExtraArtwork {
   sourceLabel: string
   sourceUrl: string
   imageSourceUrl?: string
+  additionalSources?: { url: string; label: Record<Locale, string> }[]
   badge?: string
   isbn?: string
 }
@@ -72,6 +84,18 @@ const seriesNames: Record<string, [string, string]> = {
   创作手记: ['制作ノート', 'Artist’s notebook'],
 }
 
+const coverDates = Object.fromEntries(
+  ['ja', 'en'].map((lang) => [
+    lang,
+    new Intl.DateTimeFormat(lang, {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }),
+  ]),
+)
+
 function localizeArtwork(item: ExtraArtwork, locale: Locale) {
   const source = [item.title, item.subtitle, item.series, item.badge, item.isbn]
     .filter(Boolean)
@@ -81,12 +105,7 @@ function localizeArtwork(item: ExtraArtwork, locale: Locale) {
   if (item.category === 'yuruyuri-manga' || item.category === 'oomuroke-manga') {
     const volume = Number(item.badge?.match(/\d+/)?.[0])
     const [year, month, day] = item.date.split('-').map(Number)
-    const date = new Intl.DateTimeFormat(locale === 'ja' ? 'ja-JP' : 'en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      timeZone: 'UTC',
-    }).format(Date.UTC(year, month - 1, day))
+    const date = coverDates[locale].format(Date.UTC(year, month - 1, day))
     return {
       ...item,
       series,
@@ -113,19 +132,23 @@ function localizeArtwork(item: ExtraArtwork, locale: Locale) {
   }
 }
 
-export function ExtrasView() {
+export function ExtrasView({ route }: { route: Route }) {
   const { locale } = useI18n()
   const [items, setItems] = useState<ExtraArtwork[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [attempt, setAttempt] = useState(0)
   const [category, setCategory] = useState<'all' | ExtraCategory>('all')
   const [query, setQuery] = useState('')
-  const [activeId, setActiveId] = useState<string | null>(null)
+  const activeId = route.query.get('work')
+  const openedFromGrid = useRef(false)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [direction, setDirection] = useState<-1 | 0 | 1>(0)
+  const gesture = useRef<{ x: number; y: number } | null>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
   const artworks = useMemo(
     () => items.map((item) => localizeArtwork(item, locale)),
     [items, locale],
   )
-  const active = artworks.find((item) => item.id === activeId)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -166,6 +189,8 @@ export function ExtrasView() {
           clear: 'Clear filters',
           prev: 'Previous',
           next: 'Next',
+          more: 'Show more artworks',
+          categories: 'Artwork categories',
           cats: {
             all: 'All',
             'yuruyuri-manga': 'YuruYuri Covers',
@@ -194,6 +219,8 @@ export function ExtrasView() {
             clear: '絞り込みを解除',
             prev: '前へ',
             next: '次へ',
+            more: 'もっと見る',
+            categories: '作品の分類',
             cats: {
               all: 'すべて',
               'yuruyuri-manga': 'ゆるゆり表紙',
@@ -221,6 +248,8 @@ export function ExtrasView() {
             clear: '清除筛选',
             prev: '上一张',
             next: '下一张',
+            more: '查看更多画作',
+            categories: '画作分类',
             cats: {
               all: '全部收录',
               'yuruyuri-manga': '摇曳百合单行本封面',
@@ -240,8 +269,13 @@ export function ExtrasView() {
     release: ['首发', '公開', 'Released'],
   }
   const langIndex = locale === 'zh' ? 0 : locale === 'ja' ? 1 : 2
-  const dateLabel = (item: ExtraArtwork) =>
-    item.dateType ? `${dateLabels[item.dateType][langIndex]} · ${item.date}` : item.date
+  const dateLabel = (item: ExtraArtwork) => {
+    if (item.dateEnd && item.dateType === 'exhibition') {
+      const label = ['展期', '会期', 'Exhibition dates'][langIndex]
+      return `${label} · ${item.date} – ${item.dateEnd}`
+    }
+    return item.dateType ? `${dateLabels[item.dateType][langIndex]} · ${item.date}` : item.date
+  }
 
   const counts = useMemo(() => {
     const map: Record<string, number> = { all: items.length }
@@ -267,18 +301,77 @@ export function ExtrasView() {
     })
   }, [artworks, category, query])
 
-  const activeIdx = active ? filtered.findIndex((x) => x.id === active.id) : -1
+  const active = activeId ? artworks.find((item) => item.id === activeId) : undefined
+  const matchesFilter = active && filtered.includes(active)
+  const sequence = matchesFilter ? filtered : artworks
+  const activeIdx = active ? sequence.indexOf(active) : -1
+  const showWork = useCallback((id: string | null, replace: boolean) => {
+    const params = new URLSearchParams(route.query)
+    if (id) params.set('work', id)
+    else params.delete('work')
+    const queryString = params.toString()
+    navigate(`/extras/${queryString ? `?${queryString}` : ''}`, replace)
+  }, [route.query])
+
+  useEffect(() => {
+    if (status === 'ready' && activeId !== null && !active) showWork(null, true)
+  }, [status, activeId, active, showWork])
+
+  const openArtwork = (id: string) => {
+    openedFromGrid.current = true
+    setDirection(0)
+    showWork(id, false)
+  }
+  const closeArtwork = () => {
+    if (openedFromGrid.current) {
+      window.history.back()
+    } else {
+      showWork(null, true)
+      requestAnimationFrame(() => document.getElementById(`extras-tab-${category}`)?.focus())
+    }
+  }
+  const move = useCallback(
+    (step: -1 | 1) => {
+      const next = sequence[activeIdx + step]
+      if (!next) return
+      setDirection(step)
+      showWork(next.id, true)
+    },
+    [activeIdx, sequence, showWork],
+  )
+
+  const chooseCategory = (cat: typeof category) => {
+    setCategory(cat)
+    setVisibleCount(PAGE_SIZE)
+  }
+  const onTabKey = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+    const tabs = Array.from(
+      e.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+    )
+    const index = tabs.indexOf(e.currentTarget)
+    const next = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[e.key]
+    if (next === undefined) return
+    e.preventDefault()
+    tabs[next].click()
+    tabs[next].focus()
+  }
 
   useEffect(() => {
     if (!active) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft' && activeIdx > 0) setActiveId(filtered[activeIdx - 1].id)
-      else if (e.key === 'ArrowRight' && activeIdx >= 0 && activeIdx < filtered.length - 1)
-        setActiveId(filtered[activeIdx + 1].id)
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      e.preventDefault()
+      move(e.key === 'ArrowLeft' ? -1 : 1)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [active, activeIdx, filtered])
+  }, [active, move])
 
   return (
     <div className="extras-view">
@@ -289,11 +382,14 @@ export function ExtrasView() {
           <div className="page-sub">{ui.sub}</div>
         </div>
         <div className="page-actions">
-          <div className="top-search" style={{ width: 240, marginLeft: 0 }}>
+          <div className="top-search extra-search">
             <Icon name="search" size={14} />
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setVisibleCount(PAGE_SIZE)
+              }}
               placeholder={ui.searchPlaceholder}
               aria-label={ui.searchPlaceholder}
             />
@@ -301,138 +397,173 @@ export function ExtrasView() {
         </div>
       </div>
 
-      <div className="extras-tabs" role="tablist">
-        {CATEGORY_ORDER.map((cat) => {
-          const n = counts[cat] ?? 0
-          if (cat !== 'all' && n === 0) return null
-          return (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={category === cat}
-              className={`chip${category === cat ? ' active' : ''}`}
-              onClick={() => setCategory(cat)}
-            >
-              {ui.cats[cat]}
-              <span className="chip-count num">{n}</span>
-            </button>
-          )
-        })}
-        {status === 'ready' && (
-          <span
-            className="faint num"
-            aria-live="polite"
-            style={{ marginLeft: 'auto', fontSize: 12 }}
-          >
-            {ui.count(filtered.length)}
-          </span>
-        )}
-      </div>
-
-      {status === 'error' ? (
-        <div className="empty">
-          <p role="alert">{ui.loadError}</p>
-          <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>
-            {ui.retry}
-          </button>
-        </div>
-      ) : status === 'loading' ? (
-        <div className="extras-grid">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="extra-card is-skeleton">
-              <div className="extra-cover smart-img-skeleton" />
-              <div className="extra-body">
-                <div className="skeleton" style={{ height: 16, width: '70%' }} />
-                <div className="skeleton" style={{ height: 12, width: '92%', marginTop: 8 }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="empty">
-          <p role="status">{ui.noResults}</p>
-          {(query || category !== 'all') && (
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                setQuery('')
-                setCategory('all')
-              }}
-            >
-              {ui.clear}
-            </button>
-          )}
-        </div>
-      ) : (
-        <div className="extras-grid">
-          {filtered.map((item, idx) => {
-            const portrait =
-              item.dateType === 'exhibition' ||
-              item.category === 'yuruyuri-manga' ||
-              item.category === 'oomuroke-manga' ||
-              item.category === 'anime-visual'
+      <div className="extras-toolbar">
+        <div className="extras-tabs" role="tablist" aria-label={ui.categories}>
+          {CATEGORY_ORDER.map((cat) => {
+            const n = counts[cat] ?? 0
+            if (status !== 'loading' && cat !== 'all' && n === 0) return null
             return (
               <button
-                key={item.id}
+                key={cat}
                 type="button"
-                className={`extra-card${portrait ? ' is-book' : ''}`}
-                onClick={() => setActiveId(item.id)}
+                role="tab"
+                id={`extras-tab-${cat}`}
+                aria-controls="extras-results"
+                disabled={status === 'loading'}
+                tabIndex={category === cat ? 0 : -1}
+                aria-selected={category === cat}
+                className={`chip${category === cat ? ' active' : ''}`}
+                onClick={() => chooseCategory(cat)}
+                onKeyDown={onTabKey}
               >
-                <div className={`extra-cover${portrait ? ' is-portrait' : ''}`}>
-                  <SmartImage
-                    src={`${BASE}${item.thumb}`}
-                    alt={item.title}
-                    className="extra-cover-smart"
-                    eager={idx < 8}
-                  />
-                </div>
-                <div className="extra-body">
-                  <div className="extra-series-row">
-                    <span className="extra-series-pill">{item.series}</span>
-                    {item.badge && !item.isbn && <span className="extra-badge">{item.badge}</span>}
-                    {item.date && (
-                      <span className="faint num" style={{ fontSize: 11 }}>
-                        {dateLabel(item)}
-                      </span>
-                    )}
-                  </div>
-                  <div className="extra-title">{item.title}</div>
-                  {item.subtitle && <div className="extra-sub">{item.subtitle}</div>}
-                  <p className="extra-desc">{item.description}</p>
-                </div>
+                {ui.cats[cat]}
+                <span className="chip-count num">{status === 'loading' ? '…' : n}</span>
               </button>
             )
           })}
         </div>
-      )}
+        <span className="extras-total num" aria-live="polite">
+          {status === 'ready' ? ui.count(filtered.length) : '\u00a0'}
+        </span>
+      </div>
+
+      <div
+        id="extras-results"
+        role="tabpanel"
+        aria-labelledby={`extras-tab-${category}`}
+        aria-busy={status === 'loading'}
+      >
+        {status === 'error' ? (
+          <div className="empty">
+            <p role="alert">{ui.loadError}</p>
+            <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>
+              {ui.retry}
+            </button>
+          </div>
+        ) : status === 'loading' ? (
+          <div className="extras-grid" aria-hidden="true">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className={`extra-card is-skeleton${i === 0 ? ' is-featured' : ''}`}>
+                <div className="extra-cover"><span className="smart-img-skeleton" /></div>
+                <div className="extra-body">
+                  <div className="skeleton" style={{ height: 16, width: '70%' }} />
+                  <div className="skeleton" style={{ height: 12, width: '92%', marginTop: 8 }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="empty">
+            <p role="status">{ui.noResults}</p>
+            {(query || category !== 'all') && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setQuery('')
+                  chooseCategory('all')
+                }}
+              >
+                {ui.clear}
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="extras-grid" ref={gridRef} key={category}>
+            {filtered.slice(0, visibleCount).map((item, idx) => {
+              const featured =
+                idx === 0 && category === 'all' && !query.trim() && item.dateType === 'exhibition'
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`extra-card${featured ? ' is-featured' : ''}`}
+                  onClick={() => openArtwork(item.id)}
+                >
+                  <div className="extra-cover">
+                    <SmartImage
+                      src={`${BASE}${item.thumb}`}
+                      alt=""
+                      className="extra-cover-smart"
+                      eager={idx === 0}
+                    />
+                    <span className="extra-expand" aria-hidden="true">
+                      <Icon name="expand" size={14} />
+                    </span>
+                  </div>
+                  <div className="extra-body">
+                    <div className="extra-series-row">
+                      <span className="extra-series-pill">{item.series}</span>
+                      {item.badge && !item.isbn && (
+                        <span className="extra-badge">{item.badge}</span>
+                      )}
+                      {item.date && (
+                        <span className="faint num" style={{ fontSize: 11 }}>
+                          {dateLabel(item)}
+                        </span>
+                      )}
+                    </div>
+                    <div className="extra-title">{item.title}</div>
+                    {item.subtitle && <div className="extra-sub">{item.subtitle}</div>}
+                    <p className="extra-desc">{item.description}</p>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        )}
+        {filtered.length > visibleCount && (
+          <div className="extras-more">
+            <button
+              type="button"
+              className="btn"
+              onClick={(event) => {
+                const fromKeyboard = event.detail === 0
+                setVisibleCount(visibleCount + PAGE_SIZE)
+                if (fromKeyboard) {
+                  requestAnimationFrame(() => {
+                    const cards = gridRef.current?.querySelectorAll<HTMLButtonElement>('.extra-card')
+                    cards?.[visibleCount]?.focus()
+                  })
+                }
+              }}
+            >
+              {ui.more}
+              <Icon name="down" size={14} />
+            </button>
+            <span className="num">
+              {Math.min(visibleCount, filtered.length)} / {filtered.length}
+            </span>
+          </div>
+        )}
+      </div>
 
       {active && (
         <Modal
           title={active.title}
           subtitle={`${active.series}${active.date ? ` · ${dateLabel(active)}` : ''}${active.isbn ? ` · ISBN ${active.isbn}` : ''}`}
           wide
-          onClose={() => setActiveId(null)}
+          onClose={closeArtwork}
           footer={
-            <div className="row" style={{ width: '100%', justifyContent: 'space-between' }}>
-              <div className="row" style={{ gap: 6 }}>
+            <div className="extra-modal-actions">
+              <div className="extra-modal-pager">
                 <button
                   type="button"
                   className="btn btn-sm"
                   disabled={activeIdx <= 0}
-                  onClick={() => activeIdx > 0 && setActiveId(filtered[activeIdx - 1].id)}
+                  onClick={() => move(-1)}
                 >
                   <Icon name="left" size={13} />
                   {ui.prev}
                 </button>
+                <span className="extra-page-number num" aria-live="polite" aria-atomic="true">
+                  {activeIdx + 1} / {sequence.length}
+                </span>
                 <button
                   type="button"
                   className="btn btn-sm"
-                  disabled={activeIdx < 0 || activeIdx >= filtered.length - 1}
-                  onClick={() =>
-                    activeIdx < filtered.length - 1 && setActiveId(filtered[activeIdx + 1].id)
-                  }
+                  disabled={activeIdx < 0 || activeIdx >= sequence.length - 1}
+                  onClick={() => move(1)}
                 >
                   {ui.next}
                   <Icon name="right" size={13} />
@@ -450,10 +581,31 @@ export function ExtrasView() {
             </div>
           }
         >
-          <div className="extra-modal-layout">
-            <div className="extra-modal-stage">
+          <div className="extra-modal-layout" data-direction={direction} key={active.id}>
+            <div
+              className={`extra-modal-stage${active.thumb !== active.large ? ' has-preview' : ''}`}
+              onTouchStart={(event) => {
+                const touch = event.touches[0]
+                gesture.current =
+                  event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+              }}
+              onTouchCancel={() => {
+                gesture.current = null
+              }}
+              onTouchEnd={(event) => {
+                const start = gesture.current
+                gesture.current = null
+                if (!start || event.touches.length > 0) return
+                const touch = event.changedTouches[0]
+                const dx = touch.clientX - start.x
+                if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(touch.clientY - start.y) * 1.5)
+                  move(dx < 0 ? 1 : -1)
+              }}
+            >
+              {active.thumb !== active.large && (
+                <img className="extra-modal-preview" src={`${BASE}${active.thumb}`} alt="" decoding="async" />
+              )}
               <SmartImage
-                key={active.id}
                 src={`${BASE}${active.large}`}
                 fallbackSrc={`${BASE}${active.thumb}`}
                 alt={active.title}
@@ -474,6 +626,11 @@ export function ExtrasView() {
                   {['查看官方原图', '公式の原画を見る', 'View original artwork'][langIndex]} ↗
                 </a>
               )}
+              {active.additionalSources?.map((source) => (
+                <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label[locale]} ↗
+                </a>
+              ))}
               {active.copyright && <p className="extra-modal-sub">{active.copyright}</p>}
               {active.artCredit && (
                 <p className="extra-modal-sub">

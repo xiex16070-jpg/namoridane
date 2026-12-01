@@ -11,6 +11,7 @@ import { navigate, openItem } from '../lib/router'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
+import { hasTranslation } from '../lib/filtering'
 import { formatFullDate, weekdayLabel } from '../lib/dates'
 import { IS_PUBLIC } from '../lib/appMode'
 import { useI18n } from '../i18n'
@@ -59,6 +60,9 @@ export function ReaderView({ route }: { route: Route }) {
 
   const safeIndex = ordered.length ? Math.min(Math.max(0, index), ordered.length - 1) : 0
   const item = ordered[safeIndex]
+  const itemId = item?.id
+  const [readyId, setReadyId] = useState<string>()
+  const markReady = useCallback(() => setReadyId(itemId), [itemId])
   const date = item ? getDate(item) : null
   const ann = item ? annotations[item.id] : undefined
 
@@ -77,9 +81,9 @@ export function ReaderView({ route }: { route: Route }) {
     return marks
   }, [ordered, getDate])
 
-  // 双向预加载：后 4 张 + 前 2 张，确保连续翻阅零白屏卡顿
+  // 当前页显示后再预取前后页，避免慢网络下几张大图争抢首屏带宽。
   useEffect(() => {
-    if (!ordered.length || dragging) return
+    if (!itemId || readyId !== itemId || dragging) return
     const offsets = [1, 2, -1, 3, -2, 4]
     const preloaded: HTMLImageElement[] = []
     for (const offset of offsets) {
@@ -87,13 +91,14 @@ export function ReaderView({ route }: { route: Route }) {
       if (!neighbor) continue
       const img = new Image()
       img.decoding = 'async'
+      img.fetchPriority = 'low'
       img.src = `${BASE}${neighbor.large}`
       preloaded.push(img)
     }
     return () => {
       preloaded.length = 0
     }
-  }, [safeIndex, ordered, dragging])
+  }, [safeIndex, ordered, dragging, itemId, readyId])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -215,7 +220,7 @@ export function ReaderView({ route }: { route: Route }) {
   const previewDate = previewItem ? getDate(previewItem) : null
   const previewPct =
     hoverIdx !== null && ordered.length > 1 ? (hoverIdx / (ordered.length - 1)) * 100 : pct
-  const hasTrans = Boolean(ann?.translation?.slots?.some((s) => s.text.trim()))
+  const hasTrans = hasTranslation(ann)
   const openReaderDetails = () => {
     navigate(`/reader/?start=${encodeURIComponent(item.id)}`, true)
     openItem(item.id, hasTrans)
@@ -335,13 +340,20 @@ export function ReaderView({ route }: { route: Route }) {
       </button>
 
       <div className="reader-page">
-        <div className="reader-frame" style={{ background: item.color }}>
+        <div className="reader-frame" style={{
+          background: item.color,
+          aspectRatio: `${item.w} / ${item.h}`,
+          width: `min(100%, ${item.w}px, calc((100vh - 220px) * ${item.w / item.h}))`,
+        }}>
           <SmartImage
             key={item.id}
             src={`${BASE}${item.large}`}
             fallbackSrc={`${BASE}${item.thumb}`}
             alt={t('browse.reader.imageAlt', { date: date.iso })}
             className="reader-smart-img"
+            style={{ width: '100%', height: '100%' }}
+            imgStyle={{ width: '100%', height: '100%' }}
+            onReady={markReady}
             eager
           />
         </div>

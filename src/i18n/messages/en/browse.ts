@@ -79,6 +79,7 @@ export const browse: BrowseMessages = {
     emptyFilteredHint: 'Try clearing the keyword, year or tag filters.',
     resetFilters: 'Reset filters',
     groupTitle: '{month} {year}',
+    moreMonths: 'Show more months',
     viewInCalendar: 'View in calendar',
     zipButton: 'Original ZIP',
     zipCancel: 'Cancel',

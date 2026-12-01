@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from './Icon'
 import { useI18n } from '../i18n'
@@ -21,11 +21,38 @@ export function Modal({
   bare?: boolean
 }) {
   const { t } = useI18n()
+  const dialog = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+  useEffect(() => {
+    const box = dialog.current
+    const opener = document.activeElement
+    if (!box) return
+    if (!box.contains(opener)) box.focus({ preventScroll: true })
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
+    }
+  }, [])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const box = dialog.current
+      if (!box || (e.key !== 'Escape' && e.key !== 'Tab')) return
+      const openDialogs = document.querySelectorAll('.modal[role="dialog"]')
+      if (openDialogs[openDialogs.length - 1] !== box) return
       if (e.key === 'Escape') {
         e.stopPropagation()
         onClose()
+      }
+      if (e.key !== 'Tab') return
+      const stops = Array.from(box.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]',
+      )).filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0)
+      const start = stops[0]
+      const end = stops[stops.length - 1]
+      const focused = document.activeElement
+      if (!start || !box.contains(focused) || (e.shiftKey ? focused === start || focused === box : focused === end)) {
+        e.preventDefault()
+        const target = (e.shiftKey ? end : start) ?? box
+        target.focus()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -34,11 +61,11 @@ export function Modal({
 
   return createPortal(
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={`modal${wide ? ' wide' : ''}`} role="dialog" aria-modal="true">
+      <div ref={dialog} tabIndex={-1} className={`modal${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={title && !bare ? titleId : undefined}>
         {!bare && (
           <div className="modal-head">
             <div>
-              {title && <h3>{title}</h3>}
+              {title && <h3 id={titleId}>{title}</h3>}
               {subtitle && <div className="page-sub">{subtitle}</div>}
             </div>
             <button className="icon-btn" onClick={onClose} aria-label={t('shell.modal.close')}>

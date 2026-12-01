@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
-import { effectiveDate } from '../lib/dates'
+import { localizedTagName } from '../data/catalogue-locales'
+import { randomPublishedPick, type DailyPick, type LandingSummary } from '../lib/landing'
+import type { Tag } from '../types'
+import { parseISO, effectiveDate } from '../lib/dates'
 import { navigate, openItem } from '../lib/router'
 import { IS_PUBLIC } from '../lib/appMode'
 import { useI18n } from '../i18n'
@@ -9,7 +12,43 @@ import { useI18n } from '../i18n'
 const BASE = import.meta.env.BASE_URL
 
 export function HomeView() {
-  const { t } = useI18n()
+  const { index, landing, dailyPicks } = useStore()
+  return IS_PUBLIC && !index && landing && dailyPicks
+    ? <PublishedHome landing={landing} picks={dailyPicks} />
+    : <LibraryHome />
+}
+
+function PublishedHome({ landing, picks }: { landing: LandingSummary; picks: DailyPick[] }) {
+  const { t, locale } = useI18n()
+  const { notify } = useStore()
+  const [chosen, setChosen] = useState<DailyPick | null>(null)
+  const today = new Date()
+  const day = today.getDate()
+  const matches = picks.filter((pick) => Number(pick.iso.slice(8)) === day)
+  const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + day
+  const daily = chosen ?? (matches.length ? matches[seed % matches.length] : landing.latest)
+  const years = Object.keys(landing.yearCounts).sort()
+  const topTags = landing.topTags.map((tag) => ({ ...tag, name: localizedTagName(tag, locale) }))
+  const shuffle = async () => {
+    if (!daily) return
+    if (matches.length > 1) {
+      const others = matches.filter((pick) => pick.id !== daily.id)
+      setChosen(others[Math.floor(Math.random() * others.length)])
+    } else {
+      try {
+        const pick = await randomPublishedPick(landing, daily)
+        if (pick) setChosen(pick)
+      } catch {
+        notify(t('shell.error.boundaryTitle'), 'error')
+      }
+    }
+  }
+  return <HomeContent count={landing.count} daily={daily} shuffle={shuffle}
+    stats={{ yearCount: years.length, yearFrom: years[0], yearTo: years[years.length - 1], tagged: landing.tagged }}
+    yearCounts={landing.yearCounts} tagCount={landing.tagCount} tagUses={landing.tagUses} topTags={topTags} />
+}
+
+function LibraryHome() {
   const { items, annotations, tagUsage, tags, collections, confirmedDiaryItems } = useStore()
   const [dailyId, setDailyId] = useState<string | null>(null)
 
@@ -49,7 +88,6 @@ export function HomeView() {
 
   const daily = (dailyId && items.find((i) => i.id === dailyId)) || dailyPick
   const dailyDate = daily ? effectiveDate(daily, annotations[daily.id]) : null
-  const todayYear = new Date().getFullYear()
 
   const stats = useMemo(() => {
     let tagged = 0
@@ -84,7 +122,6 @@ export function HomeView() {
     }
     return counts
   }, [items])
-  const yearMax = useMemo(() => Math.max(1, ...Object.values(yearCounts)), [yearCounts])
 
   const topTags = useMemo(
     () =>
@@ -95,6 +132,44 @@ export function HomeView() {
     [tags, tagUsage],
   )
 
+  const shuffle = () => {
+    if (!daily) return
+    const pool = (sameDayItems.length > 1 ? sameDayItems : items).filter((item) => item.id !== daily.id)
+    if (pool.length) setDailyId(pool[Math.floor(Math.random() * pool.length)].id)
+  }
+  return <HomeContent count={items.length} daily={daily && dailyDate ? { ...daily, iso: dailyDate.iso } : null}
+    shuffle={shuffle} yearCounts={yearCounts} stats={stats} tagCount={tags.length}
+    tagUses={Object.values(tagUsage).reduce((a, b) => a + b, 0)} collectionCount={collections.length}
+    topTags={topTags.map((tag) => ({ ...tag, uses: tagUsage[tag.id] }))} />
+}
+
+interface HomeContentProps {
+  count: number
+  daily: (DailyPick & { shortcode?: string }) | null
+  shuffle: () => void
+  yearCounts: Record<string, number>
+  stats: {
+    yearCount: number
+    yearFrom?: string
+    yearTo?: string
+    tagged: number
+    pending?: number
+    confirmed?: number
+    favorites?: number
+  }
+  tagCount: number
+  tagUses: number
+  topTags: (Pick<Tag, 'id' | 'name' | 'color'> & { uses: number })[]
+  collectionCount?: number
+}
+
+function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUses, topTags, collectionCount }: HomeContentProps) {
+  const { t } = useI18n()
+  const [shuffled, setShuffled] = useState(false)
+  const dailyDate = daily ? parseISO(daily.iso || '0-0-0') : null
+  const todayYear = new Date().getFullYear()
+  const yearMax = Math.max(1, ...Object.values(yearCounts))
+
   return (
     <div className="home">
       <section className="hero">
@@ -104,7 +179,7 @@ export function HomeView() {
             <span className="sr-only">{t('home.hero.srTitle')}</span>
             {t('home.hero.title')}
           </h1>
-          <p className="hero-lead">{t('home.hero.lead', { count: items.length })}</p>
+          <p className="hero-lead">{t('home.hero.lead', { count })}</p>
           <div className="row row-wrap" style={{ gap: 10, marginTop: 22 }}>
             <button className="btn btn-primary btn-lg" onClick={() => navigate2('/reader')}>
               <Icon name="book" size={16} />
@@ -130,8 +205,10 @@ export function HomeView() {
             </div>
             <button className="daily-image" onClick={() => openItem(daily.id)}>
               <img
+                key={daily.id}
+                className={shuffled ? 'daily-new-sheet' : undefined}
                 src={`${BASE}${daily.thumb}`}
-                alt={t('home.daily.imageAlt', { date: dailyDate.iso })}
+                alt={t('home.daily.imageAlt', { date: daily.iso })}
               />
             </button>
             <div className="daily-foot">
@@ -144,9 +221,8 @@ export function HomeView() {
               <button
                 className="btn btn-ghost btn-sm"
                 onClick={() => {
-                  const pool = (sameDayItems.length > 1 ? sameDayItems : items).filter((i) => i.id !== daily.id)
-                  if (!pool.length) return
-                  setDailyId(pool[Math.floor(Math.random() * pool.length)]?.id ?? daily.id)
+                  setShuffled(true)
+                  shuffle()
                 }}
               >
                 <Icon name="shuffle" size={13} />
@@ -157,7 +233,7 @@ export function HomeView() {
         )}
       </section>
 
-      {!items.length && (
+      {!count && (
         <div className="excluded-banner">
           {IS_PUBLIC ? (
             <div>
@@ -185,7 +261,7 @@ export function HomeView() {
         <StatCard
           icon="gallery"
           label={t('home.stats.total')}
-          value={String(items.length)}
+          value={String(count)}
           hint={t('home.stats.totalHint')}
         />
         <StatCard
@@ -199,8 +275,8 @@ export function HomeView() {
           label={t('home.stats.tagged')}
           value={String(stats.tagged)}
           hint={t('home.stats.taggedHint', {
-            count: tags.length,
-            uses: Object.values(tagUsage).reduce((a, b) => a + b, 0),
+            count: tagCount,
+            uses: tagUses,
           })}
         />
         {!IS_PUBLIC && (
@@ -209,8 +285,8 @@ export function HomeView() {
               icon="check"
               label={t('home.stats.pending')}
               value={String(stats.pending)}
-              hint={t('home.stats.pendingHint', { count: stats.confirmed })}
-              accent={stats.pending > 0}
+              hint={t('home.stats.pendingHint', { count: stats.confirmed ?? 0 })}
+              accent={(stats.pending ?? 0) > 0}
             />
             <StatCard
               icon="heart"
@@ -221,7 +297,7 @@ export function HomeView() {
             <StatCard
               icon="folder"
               label={t('common.collections')}
-              value={String(collections.length)}
+              value={String(collectionCount)}
               hint={t('home.stats.collectionsHint')}
             />
           </>
@@ -277,7 +353,7 @@ export function HomeView() {
                     onClick={() => navigate2(`/gallery?tag=${tag.id}`)}
                   >
                     {tag.name}
-                    <span style={{ opacity: 0.65 }}>{tagUsage[tag.id]}</span>
+                    <span style={{ opacity: 0.65 }}>{tag.uses}</span>
                   </button>
                 ))}
               </div>

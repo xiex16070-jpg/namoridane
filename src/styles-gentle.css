@@ -1634,20 +1634,21 @@ body,
     box-shadow 0.26s var(--ease-out);
 }
 
-/* 页面切换丝滑渐入 */
-.view-stage {
-  animation: viewStageIn 0.3s var(--ease-out) both;
+/* Keep the artwork visible as the next page's heading settles into place. */
+@media (prefers-reduced-motion: no-preference) {
+  .view-stage .page-title, .view-stage .hero-title {
+    animation: heading-arrival 320ms var(--ease-out);
+  }
+  .nav-item.active .nav-icon, .mobile-bottom-nav a.active svg {
+    animation: nav-ink 280ms var(--ease-out);
+  }
 }
-
-@keyframes viewStageIn {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes heading-arrival {
+  from { transform: translateX(-9px); opacity: .75; }
+}
+@keyframes nav-ink {
+  from { transform: scale(.78) rotate(-7deg); }
+  72% { transform: scale(1.09); }
 }
 
 /* 弹窗、详情浮层、搜索下拉与提示条动效 */
@@ -1808,6 +1809,18 @@ body,
 
 .daily:hover .daily-image img {
   transform: scale(1.028);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .daily-new-sheet {
+    transform-origin: bottom left;
+    animation: daily-paper-settle 360ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  @keyframes daily-paper-settle {
+    from { transform: translate(7px, -4px) rotate(1.6deg); }
+    to { transform: translate(0, 0) rotate(0); }
+  }
 }
 
 .character-card,
@@ -2788,387 +2801,6 @@ body,
   background: var(--accent);
 }
 
-/* ============================================================
-   人物关系网 (Interactive Relationship Map)
-   ============================================================ */
-.relations-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
-  margin-bottom: 16px;
-}
-
-.relation-kind-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex: none;
-}
-
-.relations-stage-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 18px;
-  align-items: start;
-}
-
-.relations-canvas-panel {
-  padding: 14px;
-  overflow: hidden;
-}
-
-.relations-canvas-scroll {
-  width: 100%;
-  overflow: auto;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
-  border: 1px solid var(--line);
-}
-
-.relations-svg {
-  display: block;
-  height: auto;
-  user-select: none;
-}
-
-.relation-edge {
-  cursor: pointer;
-  transition: opacity 0.2s var(--ease-out);
-}
-
-.relation-edge-pill {
-  fill: var(--surface);
-  stroke-width: 1.2;
-}
-
-.relation-node {
-  cursor: pointer;
-  transition: opacity 0.22s var(--ease-out);
-}
-
-.relation-node.is-dim {
-  opacity: 0.62;
-}
-
-.relation-node-tag {
-  fill: var(--surface);
-  stroke: var(--line-strong);
-  stroke-width: 1;
-}
-
-.relation-node-label {
-  fill: var(--ink);
-}
-
-.relations-canvas-hint {
-  margin-top: 10px;
-  font-size: 12px;
-  text-align: center;
-}
-
-.relations-inspector {
-  position: sticky;
-  top: 76px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.relation-person-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.relation-person-avatar-wrap {
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 2.5px solid var(--accent);
-  background: #ffffff;
-  flex: none;
-}
-
-.relation-person-meta h3 {
-  font-size: 19px;
-}
-
-.relation-detail-title {
-  font-size: 16px;
-  margin-top: 2px;
-}
-
-.relation-detail-desc {
-  font-size: 12.5px;
-  line-height: 1.8;
-  color: var(--ink-2);
-}
-
-.relation-list-compact {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 360px;
-  overflow-y: auto;
-}
-
-.relation-item-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 9px 10px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  text-align: left;
-  transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
-}
-
-.relation-item-btn:hover {
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
-  background: var(--surface);
-  transform: translateX(2px);
-}
-
-.relation-item-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.relation-item-tag {
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.relation-pair-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-}
-
-.relation-pair-header.compact {
-  padding: 8px 10px;
-}
-
-.relation-mini-person {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.relation-mini-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
-  background: #ffffff;
-  flex: none;
-}
-
-.relation-pair-arrow {
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.relation-cooc-card {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-}
-
-.relation-cooc-card strong {
-  font-size: 22px;
-  color: var(--accent-deep);
-}
-
-.relation-edge-detail,
-.relation-person-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.relations-directory-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 14px;
-}
-
-.relation-dir-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-}
-
-/* ============================================================
-   其他画作别册 (Extras Gallery)
-   ============================================================ */
-.extras-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.extras-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.extra-card {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  padding: 0;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm), var(--rim-highlight);
-  transition: transform 0.24s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.26s var(--ease-out);
-}
-
-.extra-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
-  box-shadow: var(--shadow-md);
-}
-
-.extra-cover {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--surface-2);
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-
-.extra-cover.is-portrait {
-  aspect-ratio: 3 / 4.25;
-}
-
-.extra-cover-smart > img {
-  object-fit: contain;
-}
-
-.extra-badge {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.extra-body {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 12px 14px 14px;
-  flex: 1;
-}
-
-.extra-series-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.extra-series-pill {
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-deep);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.extra-title {
-  font-family: var(--font-serif);
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.4;
-}
-
-.extra-sub {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.extra-desc {
-  margin: 2px 0 0;
-  font-size: 12px;
-  line-height: 1.68;
-  color: var(--ink-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.extra-modal-layout {
-  display: grid;
-  grid-template-columns: minmax(260px, 440px) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.extra-modal-stage {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  min-height: 280px;
-}
-
-.extra-modal-smart > img {
-  width: 100%;
-  height: auto;
-  max-height: 68vh;
-  object-fit: contain;
-}
-
-.extra-modal-info {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.extra-modal-sub {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.extra-modal-desc {
-  font-size: 13.5px;
-  line-height: 1.85;
-  color: var(--ink);
-}
-
-/* 暗色模式补充：新组件统一样式 */
-[data-theme='dark'] .extra-badge {
-  background: rgba(30, 25, 26, 0.84);
-  color: var(--ink);
-  border-color: var(--line-strong);
-}
-
 [data-theme='dark'] .storybook-art-btn,
 [data-theme='dark'] .storybook-smart-img > img,
 [data-theme='dark'] .storyline-reader-art,
@@ -3197,14 +2829,8 @@ body,
 
 @media (max-width: 960px) {
   .storybook-card,
-  .storyline-reader-spread,
-  .relations-stage-layout,
-  .extra-modal-layout {
+  .storyline-reader-spread {
     grid-template-columns: 1fr;
-  }
-
-  .relations-inspector {
-    position: static;
   }
 }
 
@@ -3224,11 +2850,6 @@ body,
 
   .reader-bottom-actions .reader-hint {
     display: none;
-  }
-
-  .extras-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
   }
 }
 

@@ -72,6 +72,24 @@ describe('其他画作', () => {
       }
     }
   })
+
+  it('links the Yokohama career retrospective and Ichijinsha greeting to their respective sources', () => {
+    const exhibition = items.find((item) => item.id === 'extra_namori-20th-nanamori-art-club')
+    const greeting = items.find((item) => item.id === 'extra_ichijinsha-20th-shikishi')
+    expect(exhibition).toMatchObject({
+      category: 'collab-event', dateType: 'exhibition', date: '2026-12-03', dateEnd: '2026-12-16',
+    })
+    expect(new URL(exhibition.sourceUrl).hostname).toBe('www.yim.co.jp')
+    expect(exhibition.additionalSources.map((source) => source.url)).toContain('https://x.com/yryr_omrk_party')
+    for (const item of items) {
+      for (const source of item.additionalSources ?? []) {
+        expect(new URL(source.url).protocol).toBe('https:')
+        for (const lang of ['zh', 'ja', 'en']) expect(source.label[lang]?.trim(), item.id).toBeTruthy()
+      }
+    }
+    expect(greeting.sourceUrl).toContain('ichijinsha-20th.com')
+    expect(greeting.large).not.toBe(exhibition.large)
+  })
 })
 
 describe('人物关系网', () => {

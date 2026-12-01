@@ -208,6 +208,8 @@ export interface ItemAnnotation {
   deletedAt?: string
   note: string
   translation?: Translation
+  /** Public catalogue hint used before a translation partition is fetched. */
+  hasTranslation?: boolean
   date?: DateOverride
   study?: StudyNotes
   crop?: CropParams

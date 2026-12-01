@@ -283,6 +283,7 @@ export function normalizeUserData(raw: unknown): UserData {
       if (xiaohongshu) ann.xiaohongshu = xiaohongshu
       const wechat = str(a.wechat).trim()
       if (wechat) ann.wechat = wechat
+      if (IS_PUBLIC && a.hasTranslation === true) ann.hasTranslation = true
       const translation = normalizeTranslation(a.translation)
       if (translation) ann.translation = translation
       items[id] = ann
@@ -304,7 +305,7 @@ export function normalizeUserData(raw: unknown): UserData {
   )
 }
 
-function normalizeTranslation(raw: unknown): Translation | null {
+export function normalizeTranslation(raw: unknown): Translation | null {
   if (!raw || typeof raw !== 'object') return null
   const value = raw as Partial<Translation>
   const slots = Array.isArray(value.slots)
@@ -432,9 +433,9 @@ export function saveLocalUserData(data: UserData): SaveResult {
 }
 
 /** 读取仓库里的种子标注，用于发布整理成果 */
-export async function loadSeedUserData(signal?: AbortSignal): Promise<UserData | null> {
+export async function loadSeedUserData(signal?: AbortSignal, file = 'userdata.seed'): Promise<UserData | null> {
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}data/userdata.seed.json`, {
+    const res = await fetch(`${import.meta.env.BASE_URL}data/${file}.json`, {
       signal,
       cache: 'no-cache',
     })

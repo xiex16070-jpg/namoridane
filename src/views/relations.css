@@ -1,3 +1,232 @@
+/* ============================================================
+   人物关系网 (Interactive Relationship Map)
+   ============================================================ */
+.relations-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.relation-kind-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.relations-stage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px;
+  align-items: start;
+}
+
+.relations-canvas-panel {
+  padding: 14px;
+  overflow: hidden;
+}
+
+.relations-canvas-scroll {
+  width: 100%;
+  overflow: auto;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+  border: 1px solid var(--line);
+}
+
+.relations-svg {
+  display: block;
+  height: auto;
+  user-select: none;
+}
+
+.relation-edge {
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.relation-edge-pill {
+  fill: var(--surface);
+  stroke-width: 1.2;
+}
+
+.relation-node {
+  cursor: pointer;
+  transition: opacity 0.22s var(--ease-out);
+}
+
+.relation-node.is-dim {
+  opacity: 0.62;
+}
+
+.relation-node-tag {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.relation-node-label {
+  fill: var(--ink);
+}
+
+.relations-canvas-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.relations-inspector {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.relation-person-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.relation-person-avatar-wrap {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2.5px solid var(--accent);
+  background: #ffffff;
+  flex: none;
+}
+
+.relation-person-meta h3 {
+  font-size: 19px;
+}
+
+.relation-detail-title {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.relation-detail-desc {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.relation-list-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.relation-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  text-align: left;
+  transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+
+.relation-item-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  background: var(--surface);
+  transform: translateX(2px);
+}
+
+.relation-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.relation-item-tag {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.relation-pair-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.relation-pair-header.compact {
+  padding: 8px 10px;
+}
+
+.relation-mini-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.relation-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: #ffffff;
+  flex: none;
+}
+
+.relation-pair-arrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.relation-cooc-card {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+.relation-cooc-card strong {
+  font-size: 22px;
+  color: var(--accent-deep);
+}
+
+.relation-edge-detail,
+.relation-person-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.relations-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.relation-dir-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
 .relations-view .relations-toolbar {
   display: grid;
   justify-content: stretch;
@@ -26,7 +255,7 @@
   stroke: var(--accent-deep);
   stroke-width: 3;
 }
-.relations-view .relation-edge:focus-visible path:last-of-type { stroke-width: 4; stroke-opacity: 1; }
+.relations-view .relation-edge:focus-visible .relation-path { stroke-width: 4; stroke-opacity: 1; }
 .relation-secondary-group {
   fill: var(--ink);
   font-size: 11px;
@@ -54,6 +283,63 @@
 .relations-view .relation-detail-desc { font-size: 14px; }
 .relations-view .relation-back { display: none; }
 .relations-empty { margin: 12px 0; }
+
+.relations-view .relations-canvas-scroll {
+  background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 42%, transparent) .75px, transparent .9px);
+  background-size: 9px 9px;
+}
+.relation-zone-name { fill: currentColor; }
+[data-theme='dark'] .relation-zone-name { fill: color-mix(in srgb, currentColor 36%, var(--ink)); }
+.relations-filter-row .chip .relation-kind-dot { width: 6px; height: 6px; }
+.relations-view .relation-kind-filter.active {
+  color: color-mix(in srgb, var(--kind-color) 72%, var(--ink));
+  background: color-mix(in srgb, var(--kind-color) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--kind-color) 42%, var(--line));
+}
+[data-theme='dark'] .relations-view .relation-kind-filter.active {
+  color: color-mix(in srgb, var(--kind-color) 36%, var(--ink));
+}
+.relation-kind-line { width: 15px; height: 0; border-top: 2px solid var(--kind-color); }
+.relation-kind-line.is-dashed { border-top-style: dashed; }
+.relation-kind-filter:not(.active) .relation-kind-line { border-color: var(--muted); }
+.relation-node:focus-visible, .relation-edge:focus-visible { outline: none; opacity: 1; }
+.relation-node.is-linked .relation-node-tag { stroke: var(--ink-2); }
+.relations-view .relation-node.is-selected .relation-node-tag { fill: var(--ink); stroke: var(--ink); }
+.relations-view .relation-node.is-selected .relation-node-label { fill: var(--surface); }
+.relation-trace { display: none; }
+@media (hover: hover) {
+  .relation-edge:hover .relation-path { stroke-width: 3.5; stroke-opacity: 1; }
+  .relation-node:hover { opacity: 1; }
+  .relation-node:hover .relation-node-tag { stroke: var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .relation-zone { transition: opacity 220ms ease; }
+  .relation-path { transition: stroke-opacity 180ms ease, stroke-width 150ms ease; }
+  .relation-trace {
+    display: initial;
+    stroke-dasharray: 1 1;
+    opacity: 0;
+    animation: trace-connection 560ms var(--ease-out);
+  }
+  .relation-selection-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: portrait-ring 370ms var(--ease-out);
+  }
+  .relation-person-detail, .relation-edge-detail { animation: profile-arrival 240ms var(--ease-out); }
+}
+@keyframes trace-connection {
+  0% { stroke-dashoffset: var(--trace-from); opacity: .95; }
+  70% { stroke-dashoffset: 0; opacity: .9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes portrait-ring {
+  from { opacity: .3; transform: scale(.78); }
+  72% { transform: scale(1.1); }
+}
+@keyframes profile-arrival {
+  from { opacity: .6; transform: translateY(8px); }
+}
 @media (max-width: 1100px) {
   .relations-view .relations-stage-layout { grid-template-columns: 1fr; }
   .relations-view .relations-inspector { position: static; }

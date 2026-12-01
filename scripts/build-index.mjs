@@ -21,6 +21,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { inferDiaryDate, parseName } from './lib/index-dates.mjs'
+import { TRANSLATION_PARTS, translationPart } from '../src/lib/translation-part.mjs'
+import { writeLandingData } from './lib/landing.mjs'
 import { applyPublicOverlay, overlayFingerprint } from './lib/overlay.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -628,7 +630,28 @@ async function main() {
 
   // 种子标注数据：公开模式用 data/public.json（叠加本地补全）的裁剪版；管理端优先 data/userdata.json
   if (MODE === 'public') {
-    await fsp.writeFile(path.join(OUT_DATA, 'userdata.seed.json'), JSON.stringify(prunePublicData(publicData)))
+    const seed = prunePublicData(publicData)
+    const catalogueItems = {}
+    const translations = {}
+    const parts = Array.from({ length: TRANSLATION_PARTS }, () => ({}))
+    for (const [id, annotation] of Object.entries(seed.items)) {
+      const { translation, ...fields } = annotation
+      if (translation?.slots?.some((slot) => slot.text?.trim())) fields.hasTranslation = true
+      catalogueItems[id] = fields
+      if (translation) {
+        translations[id] = translation
+        parts[Number(translationPart('item', id))][id] = translation
+      }
+    }
+    const translationsDir = path.join(OUT_DATA, 'translations')
+    await fsp.mkdir(translationsDir, { recursive: true })
+    await Promise.all([
+      writeLandingData(OUT_DATA, index, seed),
+      fsp.writeFile(path.join(OUT_DATA, 'userdata.seed.json'), JSON.stringify(seed)),
+      fsp.writeFile(path.join(OUT_DATA, 'catalogue.json'), JSON.stringify({ ...seed, items: catalogueItems })),
+      fsp.writeFile(path.join(translationsDir, 'all.json'), JSON.stringify(translations)),
+      ...parts.map((values, part) => fsp.writeFile(path.join(translationsDir, `${part}.json`), JSON.stringify(values))),
+    ])
     log(overlay ? '种子标注：data/public.json + data/overlay.json（已裁剪公开内容）' : '种子标注：data/public.json（已裁剪公开内容）')
   } else {
     const seedCandidates = [

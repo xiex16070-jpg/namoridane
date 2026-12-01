@@ -30,6 +30,9 @@ import type {
 } from '../types'
 import { effectiveDate, isValidYmd, publishedDate, suggestedDate } from '../lib/dates'
 import { defaultCharacterTags } from '../lib/constants'
+import { currentPath, navigate, useRoute } from '../lib/router'
+import { translationPart } from '../lib/translation-part.mjs'
+import { loadDailyPicks, loadLanding, randomPublishedPick, type DailyPick, type LandingSummary } from '../lib/landing'
 import { IS_PUBLIC } from '../lib/appMode'
 import {
   THEME_KEY,
@@ -42,6 +45,7 @@ import {
   loadSeedUserData,
   mergeUserData,
   normalizeUserData,
+  normalizeTranslation,
   saveLocalUserData,
   type StorageIssue,
 } from '../lib/storage'
@@ -69,6 +73,14 @@ export interface CharacterCoverView {
 }
 
 interface StoreValue {
+  landing: LandingSummary | null
+  dailyPicks: DailyPick[] | null
+  workCount: number
+  hasGalleryText: boolean
+  galleryTextError: string | null
+  setGalleryTextNeeded: (needed: boolean) => void
+  retryGalleryText: () => void
+  openRandom: () => void
   index: LibraryIndex | null
   items: DiaryItem[]
   allItems: DiaryItem[]
@@ -176,12 +188,42 @@ function currentTheme(): Theme {
 export function StoreProvider({ children }: { children: ReactNode }) {
   const { locale } = useI18n()
   const [index, setIndex] = useState<LibraryIndex | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [libraryLoading, setLoading] = useState(true)
+  const route = useRoute()
+  const standalone = IS_PUBLIC && !index && (route.name === 'home' || route.name === 'extras')
+  const showHome = standalone && route.name === 'home'
+  const [landing, setLanding] = useState<LandingSummary | null>(null)
+  const [monthData, setMonthData] = useState<{ month: number; picks: DailyPick[] } | null>(null)
+  const [landingError, setLandingError] = useState<string | null>(null)
+  const month = new Date().getMonth() + 1
+  const dailyPicks = monthData?.month === month ? monthData.picks : null
+  const [galleryTextNeeded, setGalleryTextNeeded] = useState(false)
+  const [textAttempt, setTextAttempt] = useState(0)
+  const retryGalleryText = useCallback(() => setTextAttempt((attempt) => attempt + 1), [])
+  const galleryTextRequested = IS_PUBLIC && route.name === 'gallery' && galleryTextNeeded
+  const requiredPart = galleryTextRequested ? 'all' : IS_PUBLIC ? translationPart(route.name, route.param) : ''
+  const [translations, setTranslations] = useState<{ parts: string[]; records: Record<string, Translation> }>({
+    parts: [], records: {},
+  })
+  const [translationError, setTranslationError] = useState<{ part: string; message: string } | null>(null)
+  const missingPart = requiredPart && !translations.parts.includes('all') && !translations.parts.includes(requiredPart)
+  const hasGalleryText = !IS_PUBLIC || translations.parts.includes('all')
+  const galleryTextError = galleryTextRequested && translationError?.part === 'all' ? translationError.message : null
+  const loading = standalone ? !landing || (showHome && !dailyPicks) : libraryLoading || (Boolean(missingPart) && !galleryTextRequested)
   const [seedReady, setSeedReady] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [libraryError, setError] = useState<string | null>(null)
+  const error = standalone ? landingError : libraryError ?? (!galleryTextRequested && translationError?.part === requiredPart ? translationError.message : null)
   // 只读一次本地缓存：同时拿到数据与加载状态，避免损坏/禁用时无声重置
   const [initialLoad] = useState(loadLocalUserData)
-  const [data, setData] = useState<UserData>(() => initialLoad.data ?? emptyUserData())
+  const [baseData, setData] = useState<UserData>(() => initialLoad.data ?? emptyUserData())
+  const data = useMemo(() => {
+    if (!IS_PUBLIC || !translations.parts.length) return baseData
+    const items = { ...baseData.items }
+    for (const [id, translation] of Object.entries(translations.records)) {
+      if (items[id]) items[id] = { ...items[id], translation }
+    }
+    return { ...baseData, items }
+  }, [baseData, translations])
   const [storageIssue, setStorageIssue] = useState<StorageIssue | null>(initialLoad.issue)
   const [lastDeletion, setLastDeletion] = useState<string[] | null>(null)
   const [theme, setTheme] = useState<Theme>(currentTheme)
@@ -203,8 +245,48 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     storageBlockedRef.current = false
   }, [])
 
+  useEffect(() => {
+    if (!standalone) return
+    let active = true
+    setLandingError(null)
+    Promise.all([loadLanding(), showHome ? loadDailyPicks(month) : null])
+      .then(([summary, picks]) => {
+        if (!active) return
+        setLanding(summary)
+        if (picks) setMonthData({ month, picks })
+      })
+      .catch((err: Error) => { if (active) setLandingError(err.message) })
+    return () => { active = false }
+  }, [standalone, showHome, month])
+
+  useEffect(() => {
+    if (!missingPart) return
+    const controller = new AbortController()
+    setTranslationError(null)
+    fetch(`${import.meta.env.BASE_URL}data/translations/${requiredPart}.json`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const json: Record<string, unknown> = await response.json()
+        if (controller.signal.aborted) return
+        const records: Record<string, Translation> = {}
+        for (const [id, raw] of Object.entries(json)) {
+          const translation = normalizeTranslation(raw)
+          if (translation) records[id] = translation
+        }
+        setTranslations((prev) => requiredPart === 'all'
+          ? { parts: ['all'], records }
+          : { parts: [...prev.parts, requiredPart], records: { ...prev.records, ...records } })
+      })
+      .catch((err: Error) => {
+        if (!controller.signal.aborted) setTranslationError({ part: requiredPart, message: err.message })
+      })
+    return () => controller.abort()
+  }, [missingPart, requiredPart, textAttempt])
+
   // 并行加载索引与公开种子：避免公开站首屏在 seed 返回前出现空标注与角色头像二次切换闪屏
   useEffect(() => {
+    if (standalone || index) return
+    setError(null)
     const controller = new AbortController()
     const indexPromise = fetch(`${import.meta.env.BASE_URL}data/index.json`, {
       signal: controller.signal,
@@ -213,7 +295,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       return res.json() as Promise<LibraryIndex>
     })
-    const seedPromise = loadSeedUserData(controller.signal)
+    const seedPromise = loadSeedUserData(controller.signal, IS_PUBLIC ? 'catalogue' : 'userdata.seed')
 
     Promise.all([indexPromise, seedPromise])
       .then(([json, seed]) => {
@@ -246,11 +328,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setSeedReady(true)
       })
     return () => controller.abort()
-  }, [])
+  }, [standalone, index])
 
   // 自动保存（防抖）；缓存损坏时暂停，避免把旧数据直接覆盖掉
   useEffect(() => {
-    if (storageBlockedRef.current) return
+    if (IS_PUBLIC || storageBlockedRef.current) return
     const timer = setTimeout(() => persist(data), 250)
     return () => clearTimeout(timer)
   }, [data, persist])
@@ -326,6 +408,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => allItems.filter((item) => data.items[item.id]?.deleted),
     [allItems, data.items],
   )
+  const workCount = standalone ? landing?.count ?? 0 : items.length
+  const openRandom = useCallback(() => {
+    if (items.length) {
+      navigate(`/item/${items[Math.floor(Math.random() * items.length)].id}`)
+    } else if (landing) {
+      const from = currentPath()
+      void randomPublishedPick(landing).then((pick) => {
+        if (pick && currentPath() === from) navigate(`/item/${pick.id}`)
+      }).catch(() => notify(translate('shell.error.boundaryTitle'), 'error'))
+    }
+  }, [items, landing, notify])
   const confirmedDiaryItems = useMemo(
     () =>
       allItems.filter(
@@ -1012,6 +1105,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const value = useMemo<StoreValue>(
     () => ({
       index,
+      landing,
+      dailyPicks,
+      workCount,
+      hasGalleryText,
+      galleryTextError,
+      setGalleryTextNeeded,
+      retryGalleryText,
+      openRandom,
       items,
       allItems,
       excludedItems,
@@ -1095,6 +1196,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }),
     [
       index,
+      landing,
+      dailyPicks,
+      workCount,
+      hasGalleryText,
+      galleryTextError,
+      setGalleryTextNeeded,
+      retryGalleryText,
+      openRandom,
       items,
       allItems,
       excludedItems,

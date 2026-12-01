@@ -34,6 +34,13 @@ const labels: Record<string, [string, string]> = {
   tag_elem_behind: ['制作の舞台裏', 'Behind the scenes'],
 }
 
+export function localizedTagName(tag: Pick<UserData['tags'][number], 'id' | 'dimensionId' | 'name'>, locale: Locale) {
+  if (locale === 'zh') return tag.name
+  return tag.dimensionId === 'character'
+    ? localizedCharacterName(tag.id, locale, tag.name)
+    : labels[tag.id]?.[locale === 'ja' ? 0 : 1] ?? tag.name
+}
+
 export function localizeCatalogue(data: UserData, locale: Locale) {
   if (locale === 'zh') return data
   const localizedName = (id: string, fallback: string) => labels[id]?.[locale === 'ja' ? 0 : 1] ?? fallback
@@ -41,9 +48,7 @@ export function localizeCatalogue(data: UserData, locale: Locale) {
     dimensions: data.dimensions.map((dim) => ({ ...dim, name: localizedName(dim.id, dim.name) })),
     tags: data.tags.map((tag) => ({
       ...tag,
-      name: tag.dimensionId === 'character'
-        ? localizedCharacterName(tag.id, locale, tag.name)
-        : localizedName(tag.id, tag.name),
+      name: localizedTagName(tag, locale),
     })),
     characters: data.characters.map((character) => ({
       ...character,

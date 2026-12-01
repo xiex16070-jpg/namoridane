@@ -15,7 +15,7 @@ The site is based on the MIT-licensed source code of PayayaKamo/namoridane and i
 - Browse **1,037 picture diary entries** across two seasons by date, character or tag, or read them in order.
 - Read the **original Japanese text and its Chinese and English translations**. Scene notes and wordplay explanations are available in all three languages.
 - Follow **12 themed storylines** and explore **20 characters and 29 relationships**.
-- Browse **other artwork** from YuruYuri and Oomuro-ke, including manga covers, event illustrations, anime promotional art and Namori’s piece for Ichijinsha’s 20th anniversary. Individual entries include their sources and credits.
+- Browse **other artwork** from YuruYuri and Oomuro-ke, including manga covers, collaborations and film illustrations. The Yokohama exhibition celebrating 20 years of Namori’s career and her drawing for Ichijinsha’s 20th anniversary have separate entries with official sources and credits. [Artwork still being researched (Chinese)](docs/artwork-source-leads.zh-CN.md)
 - Use the **read-only public site** on desktop or mobile, with light and dark themes. The same static frontend also provides a local admin app.
 
 ---

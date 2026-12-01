@@ -23,6 +23,8 @@ interface NavEntry {
 export function Layout({ route, children, onShowShortcuts }: { route: Route; children: ReactNode; onShowShortcuts: () => void }) {
   const {
     items,
+    openRandom,
+    workCount,
     itemMap,
     pendingReviewItems,
     annotations,
@@ -111,7 +113,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
       items: [
         { path: '/', label: t('shell.nav.home'), icon: 'home' },
         { path: '/calendar', label: t('shell.nav.calendar'), icon: 'calendar' },
-        { path: '/gallery', label: t('shell.nav.gallery'), icon: 'gallery', count: items.length },
+        { path: '/gallery', label: t('shell.nav.gallery'), icon: 'gallery', count: workCount },
         { path: '/storylines', label: t('shell.nav.storylines'), icon: 'storyline' },
         { path: '/reader', label: t('shell.nav.reader'), icon: 'book' },
         { path: '/extras', label: t('shell.page.extras.title'), icon: 'artwork' },
@@ -171,12 +173,6 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
     navigate(`/search${q ? `?q=${encodeURIComponent(q)}` : ''}`)
   }
 
-  const openRandom = () => {
-    if (!items.length) return
-    const pick = items[Math.floor(Math.random() * items.length)]
-    navigate(`/item/${pick.id}`)
-  }
-
   return (
     <div className={`app-shell${collapsed ? ' is-collapsed' : ''}`}>
       {mobileOpen && (
@@ -234,7 +230,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
         <div className="sidebar-foot">
           <div className="sidebar-meta">
             <span>{t('shell.nav.works')}</span>
-            <strong>{items.length}</strong>
+            <strong>{workCount}</strong>
           </div>
           {!IS_PUBLIC && (
             <div className="sidebar-meta">

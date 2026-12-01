@@ -217,14 +217,14 @@
   },
   "extra_ig_2025-09-22-DO4jShFklJW": {
     "ja": {
-      "title": "2025年 ゆるゆり×大室家×アトレ秋葉原",
-      "description": "秋葉原でのコラボ開催を告知するビジュアル。淡いグリーンのリボンに囲まれた登場人物が、イベント衣装で並ぶ。",
+      "title": "アトレ秋葉原「crown garden」キービジュアル",
+      "description": "2025年10月31日から11月13日までアトレ秋葉原で開催された「crown garden」のため、なもりが描き下ろした。一迅社が9月16日に公表し、なもりは9月22日に制作の経緯とともに紹介した。",
       "badge": "アトレコラボ",
       "sourceLabel": "Instagramの元投稿（@namoridane）"
     },
     "en": {
-      "title": "YuruYuri and Ōmuro-ke at atré Akihabara, 2025",
-      "description": "The cast lines up in event costumes, framed by pale green ribbons, on the illustrated announcement for the Akihabara collaboration.",
+      "title": "Crown Garden · atré Akihabara collaboration",
+      "description": "Namori drew this key visual for Crown Garden at atré Akihabara, held October 31–November 13, 2025. Ichijinsha revealed it on September 16. Namori shared the image and her account of the preparations on September 22.",
       "badge": "atré collaboration",
       "sourceLabel": "Original Instagram post (@namoridane)",
       "authorNote": "The news went up on the official X account the other day: our atré collaboration is happening from October 31! It’s such a relief to finally be able to tell you about it!\n\nI think I mentioned this somewhere before, but around 2023–2024 my editor changed several times. When the editors are busy handing things over, it’s hard to get a new project off the ground. Lots of projects take six months to a year to get from planning to opening, so this really does feel like “at long last…”\n\nOf course, I shouldn’t take it for granted that we’d get to do something like this every year. It happened because of your support, and thanks to Ichijinsha, Akiba-san and everyone at our partner companies!!! Whether it’s an event or merchandise, nothing happens just because I’d like it to. I’m incredibly grateful.\n\nI haven’t had a chance to check yet, but I think the magazine has information about the 2026 calendar and the manga volumes too? Put together, it was an incredible number of new illustrations. I’m so glad I made it through them all~~! I put a lot into every one, so I’d love for you to take a look.\n\nThere’s plenty more news about the atré collaboration to come. Stay tuned!"
@@ -523,6 +523,846 @@
       "description": "Namori drew this YuruYuri tribute for Ichijinsha’s 20th anniversary. Akari Akaza makes a two and a zero with her hands. The anniversary website lists it under “Ya” (や行) in its illustrated shikishi gallery. Ichijinsha exhibited the board at Comic Market 106 on August 16, 2025.",
       "badge": "Ichijinsha at 20",
       "sourceLabel": "Ichijinsha anniversary gallery (archived)"
+    }
+  },
+  "extra_namori-20th-nanamori-art-club": {
+    "ja": {
+      "title": "なもり画業20周年記念作品展「七森中美術部」キービジュアル",
+      "description": "2026年12月3日から16日まで、横浜ワールドポーターズ6階イベントホールBで開催。なもりの画業20年をたどる展覧会で、『ゆるゆり』『大室家』の既発表イラストと展示用の描き下ろしに加え、漫画のネーム、イラストラフ、歴代ポスターやイベント資料を紹介する。",
+      "badge": "画業20周年",
+      "sourceLabel": "横浜ワールドポーターズの開催案内"
+    },
+    "en": {
+      "title": "Nanamori Middle School Art Club · Namori’s 20th-anniversary exhibition",
+      "description": "This exhibition runs from December 3 to 16, 2026, in Event Hall B on the sixth floor of Yokohama World Porters. It traces Namori’s twenty years as an artist through earlier and newly drawn YuruYuri and Oomuro-ke illustrations, manga storyboards, rough sketches, posters and records of past events.",
+      "badge": "20 years as an artist",
+      "sourceLabel": "Yokohama World Porters announcement"
+    }
+  },
+  "extra_sanrio-2023-ensemble": {
+    "ja": {
+      "title": "『ゆるゆり＆大室家』× サンリオキャラクターズの集合ビジュアル",
+      "description": "2023年6月30日に一迅社が発表した、なもり描き下ろしの集合イラスト。今回は『大室家』のキャラクターも加わり、原宿を皮切りに全国4都市のショップを巡った。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "一迅社の発表"
+    },
+    "en": {
+      "title": "YuruYuri & Ōmuro-ke × Sanrio Characters · group illustration",
+      "description": "Ichijinsha unveiled Namori’s group illustration on June 30, 2023. The collaboration added characters from Ōmuro-ke and toured four cities, beginning in Harajuku.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Ichijinsha press release"
+    }
+  },
+  "extra_sanrio-2023-chibi": {
+    "ja": {
+      "title": "『ゆるゆり＆大室家』× サンリオキャラクターズのミニキャラ集合絵",
+      "description": "2023年のショップに向け、なもりがミニキャラ姿でも描き下ろした。一迅社の開催告知では、それぞれのサンリオのパートナーと並ぶ姿を一枚にまとめている。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "一迅社の発表"
+    },
+    "en": {
+      "title": "YuruYuri & Ōmuro-ke × Sanrio Characters · chibi illustration",
+      "description": "Namori also drew chibi versions for the 2023 shops. Ichijinsha published the characters alongside their Sanrio partners as a separate group illustration.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Ichijinsha press release"
+    }
+  },
+  "extra_marui-shinjuku-2019": {
+    "ja": {
+      "title": "連載10周年「ゆるゆりSTORE＠新宿マルイアネックス」告知ポスター",
+      "description": "連載10周年を記念した店舗の告知ポスター。2019年8月16日から9月1日まで、新宿マルイアネックスで複製原画やキャスト衣装が展示された。",
+      "badge": "イベントビジュアル",
+      "sourceLabel": "一迅社の発表"
+    },
+    "en": {
+      "title": "YuruYuri’s tenth year in print · Shinjuku Marui Annex poster",
+      "description": "Ichijinsha released this poster for the manga’s tenth-anniversary shop. Shinjuku Marui Annex displayed reproductions of original art and costumes worn by the anime cast from August 16 to September 1, 2019.",
+      "badge": "Event visual",
+      "sourceLabel": "Ichijinsha press release"
+    }
+  },
+  "extra_toyama-favore-2022": {
+    "ja": {
+      "title": "「ゆるゆりストア in 富山」ファボーレ会場ビジュアル",
+      "description": "ごらく部の4人とファボーレを描いた開催告知。2022年3月18日から28日まで、富山の会場ではショップとともに複製原画などのミニミュージアムが開かれた。",
+      "badge": "イベントビジュアル",
+      "sourceLabel": "一迅社の発表"
+    },
+    "en": {
+      "title": "YuruYuri Store in Toyama · Favore event visual",
+      "description": "The Amusement Club gathers outside the Favore shopping centre. The pop-up in Toyama ran a small exhibition of reproduction art alongside its shop from March 18 to 28, 2022.",
+      "badge": "Event visual",
+      "sourceLabel": "Ichijinsha press release"
+    }
+  },
+  "extra_pasela-oumuro-2021": {
+    "ja": {
+      "title": "『大室家』× パセラ コラボビジュアル",
+      "description": "2021年2月22日から秋葉原で開催された『大室家』とパセラのコラボ。なもりの描き下ろしミニキャラが登場し、カラオケルームではキャラクターメニューを提供した。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "パセラのコラボ公式サイト"
+    },
+    "en": {
+      "title": "Ōmuro-ke × Pasela · karaoke collaboration",
+      "description": "Pasela’s Akihabara collaboration opened on February 22, 2021. Namori drew miniature characters for the event, which also offered a character menu in its karaoke rooms.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Pasela event page"
+    }
+  },
+  "extra_pasela-music-2021": {
+    "ja": {
+      "title": "『ゆるゆり』×『大室家』× パセラ 秋のコラボビジュアル",
+      "description": "2021年秋、パセラのカラオケとカフェに両作品が登場した。なもりが描き下ろしたミニキャラは楽器を手にし、告知ビジュアルに音符とともに並ぶ。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "パセラのコラボ公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri & Ōmuro-ke × Pasela · autumn music visual",
+      "description": "For Pasela’s autumn 2021 karaoke and café event, Namori drew chibi characters from both series. The event visual pairs the performers with instruments and musical notes.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Pasela event page"
+    }
+  },
+  "extra_marion-crepes-2021": {
+    "ja": {
+      "title": "『ゆるゆり』× マリオンクレープ クリアカード3種の絵柄",
+      "description": "コミックス20巻の発売に合わせてマリオンクレープとコラボ。出版社が公開した図版には、クレープ購入特典のSNS風クリアカード3種が並ぶ。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "一迅社の発表"
+    },
+    "en": {
+      "title": "YuruYuri × Marion Crêpes · three bonus card designs",
+      "description": "Marion Crêpes offered three illustrated cards to mark volume 20. Ichijinsha’s design sheet shows the social-media-style frames used for the purchase bonuses.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Ichijinsha press release"
+    }
+  },
+  "extra_eiden-headmarks-2021": {
+    "ja": {
+      "title": "叡山電車のキャラクターヘッドマーク全8種",
+      "description": "叡山電鉄が発表した8人分の丸型ヘッドマーク。ごらく部と生徒会の各キャラクターをあしらい、2021年3月27日から721号車に順次掲出する計画だった。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "叡山電鉄の発表"
+    },
+    "en": {
+      "title": "Eizan Railway · eight character headmark designs",
+      "description": "Eizan Railway published eight circular headmark designs, one for each Amusement Club or Student Council member. The series was scheduled to rotate on railcar 721 from March 27, 2021.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Eizan Railway press release"
+    }
+  },
+  "extra_restage-prism-step": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』×『Re:ステージ！プリズムステップ』告知ビジュアル",
+      "description": "TVアニメ公式サイトがリズムゲーム『Re:ステージ！プリズムステップ』とのコラボ発表に使ったビジュアル。ごらく部のキャスト4人が参加するサインキャンペーンも案内された。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! × Re:Stage! Prism Step",
+      "description": "The anime site used this joint visual to announce its crossover with the rhythm game Re:Stage! Prism Step. The announcement also detailed a signature giveaway featuring the four Amusement Club voice actors.",
+      "badge": "Collaboration art",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_release-the-spyce-akari": {
+    "ja": {
+      "title": "『リリフレ』×『ゆるゆり』SSR赤座あかりの告知イラスト",
+      "description": "スマートフォンゲーム『secret fragrance』で2019年11月15日に始まったごらく部のコラボ。告知に登場する限定SSR「もっと目立ちますように 赤座あかり」の人物イラストをなもりが描いた。",
+      "badge": "コラボイラスト",
+      "sourceLabel": "KADOKAWAの発表（4Gamer掲載）"
+    },
+    "en": {
+      "title": "RELEASE THE SPYCE × YuruYuri · SSR Akari campaign art",
+      "description": "The mobile game secret fragrance launched its Amusement Club crossover on November 15, 2019. Namori drew the Akari featured in this campaign banner for the event-exclusive SSR card.",
+      "badge": "Collaboration art",
+      "sourceLabel": "KADOKAWA press release via 4Gamer"
+    }
+  },
+  "extra_nanamori-happy-party-2016": {
+    "ja": {
+      "title": "「七森中♪はっぴ〜ぱ〜てぃ〜」イベントビジュアル",
+      "description": "2016年3月20日、豊洲PITでごらく部・生徒会のキャスト8人が昼夜2公演に出演した。公式サイトのメインビジュアルには両グループのキャラクターが集まる。",
+      "badge": "イベントビジュアル",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Nanamori Happy Party · live event visual",
+      "description": "The eight voice actors behind the Amusement Club and the Student Council appeared at two Toyosu PIT shows on March 20, 2016. This ensemble illustration headed the event site.",
+      "badge": "Event visual",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_radio-osaka-10th": {
+    "ja": {
+      "title": "「ゆるゆり放送室」10周年記念ラジオCDジャケット",
+      "description": "放送10周年のラジオCD用に、なもりがスタジオのごらく部4人を描き下ろした。2021年10月30日発売で、7月の特番のトーク完全版と新録パートを収録。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri Radio Room · tenth-anniversary radio CD",
+      "description": "Namori drew the four club members in the recording studio for this Radio Osaka anniversary CD. Released October 30, 2021, it paired the full July anniversary broadcast discussion with a newly recorded segment.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_sanhai-bd-1": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』第1巻 三方背ケースの装画",
+      "description": "Blu-ray・DVD第1巻の三方背ケースをなもりが描き下ろした。ポニーキャニオン発売で、TVアニメ第1話と第2話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! · volume 1 slipcase",
+      "description": "Namori illustrated the outer slipcase for volume 1, released by Pony Canyon on Blu-ray and DVD. The disc contains television episodes 1 and 2.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_sanhai-bd-2": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』第2巻 三方背ケースの装画",
+      "description": "Blu-ray・DVD第2巻の三方背ケースをなもりが描き下ろした。ポニーキャニオン発売で、TVアニメ第3話と第4話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! · volume 2 slipcase",
+      "description": "Namori illustrated the outer slipcase for volume 2, released by Pony Canyon on Blu-ray and DVD. The disc contains television episodes 3 and 4.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_sanhai-bd-3": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』第3巻 三方背ケースの装画",
+      "description": "Blu-ray・DVD第3巻の三方背ケースをなもりが描き下ろした。ポニーキャニオン発売で、TVアニメ第5話と第6話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! · volume 3 slipcase",
+      "description": "Namori illustrated the outer slipcase for volume 3, released by Pony Canyon on Blu-ray and DVD. The disc contains television episodes 5 and 6.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_sanhai-bd-4": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』第4巻 三方背ケースの装画",
+      "description": "Blu-ray・DVD第4巻の三方背ケースをなもりが描き下ろした。ポニーキャニオン発売で、TVアニメ第7話と第8話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! · volume 4 slipcase",
+      "description": "Namori illustrated the outer slipcase for volume 4, released by Pony Canyon on Blu-ray and DVD. The disc contains television episodes 7 and 8.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_sanhai-bd-5": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』第5巻 三方背ケースの装画",
+      "description": "Blu-ray・DVD第5巻の三方背ケースをなもりが描き下ろした。ポニーキャニオン発売で、TVアニメ第9話と第10話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! · volume 5 slipcase",
+      "description": "Namori illustrated the outer slipcase for volume 5, released by Pony Canyon on Blu-ray and DVD. The disc contains television episodes 9 and 10.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_sanhai-bd-6": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』第6巻 三方背ケースの装画",
+      "description": "Blu-ray・DVD第6巻の三方背ケースをなもりが描き下ろした。ポニーキャニオン発売で、TVアニメ第11話と第12話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! · volume 6 slipcase",
+      "description": "Namori illustrated the outer slipcase for volume 6, released by Pony Canyon on Blu-ray and DVD. The disc contains television episodes 11 and 12.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_sanhai-complete-box": {
+    "ja": {
+      "title": "『ゆるゆり さん☆ハイ！』ぶる～れいこんぷり～とぼっくす",
+      "description": "2018年3月14日発売の第3期Blu-ray BOX。外箱とデジパックはともになもりの描き下ろしで、ここでは公式の外箱ジャケットを掲載している。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! · complete Blu-ray box",
+      "description": "Pony Canyon released the complete third-season Blu-ray set on March 14, 2018. Namori drew fresh artwork for both its outer box and inner digipak. This is the published outer cover.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_nachuyachumi-plus-slipcase": {
+    "ja": {
+      "title": "『ゆるゆり なちゅやちゅみ！＋』三方背ケースの装画",
+      "description": "『なちゅやちゅみ！＋』のBlu-ray・DVD用になもりが手掛けた外箱。公式サイトで2015年10月に公開され、映像ソフトは11月18日に発売された。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri Nachuyachumi!+ · home-video slipcase",
+      "description": "Namori illustrated the outer slipcase for the Nachuyachumi!+ Blu-ray and DVD. The anime site revealed it in October 2015 ahead of the November 18 release.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyurhythm-2": {
+    "ja": {
+      "title": "第2期ベストアルバム『ゆるゆりずむ♪2』の装画",
+      "description": "2014年5月21日に発売された2枚組。第2期の主題歌やキャラクターソング、新曲をまとめ、三方背ボックスにはなもりの描き下ろしを使った。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYurhythm♪ 2 · second-season best album",
+      "description": "Released May 21, 2014, this two-disc anthology collects the second season’s theme songs, character songs and a new track. Namori illustrated its slipcase.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_fanbook-2011-hmv": {
+    "ja": {
+      "title": "『TVアニメ ゆるゆり公式ファンブック』HMV特典",
+      "description": "2011年11月10日に公開されたHMVの購入特典。生徒会の4人をなもりが描き下ろした。",
+      "badge": "書店特典",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Official TV anime fanbook · HMV bonus artwork",
+      "description": "The anime site published HMV’s bonus art for the official fanbook on November 10, 2011. Namori drew the four Student Council members.",
+      "badge": "Bookshop bonus",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_fanbook-2011-toranoana": {
+    "ja": {
+      "title": "『TVアニメ ゆるゆり公式ファンブック』とらのあな特典",
+      "description": "2011年11月10日に公開されたとらのあなの購入特典。犬のパジャマ姿のあかりをアニメ描き下ろしで紹介している。",
+      "badge": "書店特典",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Official TV anime fanbook · Toranoana bonus artwork",
+      "description": "The anime site published Toranoana’s bonus art for the official fanbook on November 10, 2011. The new anime illustration features Akari in dog pajamas.",
+      "badge": "Bookshop bonus",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_fanbook-2011-animate": {
+    "ja": {
+      "title": "『TVアニメ ゆるゆり公式ファンブック』アニメイト特典",
+      "description": "2011年11月10日に公開されたアニメイトの購入特典。トマトのパジャマ姿の京子をアニメ描き下ろしで紹介している。",
+      "badge": "書店特典",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Official TV anime fanbook · Animate bonus artwork",
+      "description": "The anime site published Animate’s bonus art for the official fanbook on November 10, 2011. The new anime illustration features Kyoko in tomato pajamas.",
+      "badge": "Bookshop bonus",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_fanbook-2011-gamers": {
+    "ja": {
+      "title": "『TVアニメ ゆるゆり公式ファンブック』ゲーマーズ特典",
+      "description": "2011年11月10日に公開されたゲーマーズの購入特典。パンダのパジャマ姿の結衣をアニメ描き下ろしで紹介している。",
+      "badge": "書店特典",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Official TV anime fanbook · Gamers bonus artwork",
+      "description": "The anime site published Gamers’s bonus art for the official fanbook on November 10, 2011. The new anime illustration features Yui in panda pajamas.",
+      "badge": "Bookshop bonus",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_fanbook-2011-mangazenkan": {
+    "ja": {
+      "title": "『TVアニメ ゆるゆり公式ファンブック』漫画全巻.com特典",
+      "description": "2011年11月10日に公開された漫画全巻.comの購入特典。猫のパジャマ姿のちなつをアニメ描き下ろしで紹介している。",
+      "badge": "書店特典",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Official TV anime fanbook · Manga Zenkan bonus artwork",
+      "description": "The anime site published Manga Zenkan’s bonus art for the official fanbook on November 10, 2011. The new anime illustration features Chinatsu in cat pajamas.",
+      "badge": "Bookshop bonus",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_anime-wallpaper-akari": {
+    "ja": {
+      "title": "赤座あかり・公式アカウント3万フォロワー記念壁紙",
+      "description": "アニメ公式アカウントのフォロワーが3万人に達した記念に配布された壁紙。赤座あかりを中心に作中のさまざまな表情をまとめている。",
+      "badge": "記念壁紙",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Akari Akaza · 30,000-follower commemorative wallpaper",
+      "description": "The official anime account released this desktop wallpaper when it reached 30,000 followers. It assembles scenes and expressions featuring Akari Akaza.",
+      "badge": "Commemorative wallpaper",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_anime-wallpaper-kyoko": {
+    "ja": {
+      "title": "歳納京子・公式アカウント3万5千フォロワー記念壁紙",
+      "description": "アニメ公式アカウントのフォロワーが3万5千人に達した記念に配布された壁紙。歳納京子を中心に作中のさまざまな表情をまとめている。",
+      "badge": "記念壁紙",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Kyoko Toshino · 35,000-follower commemorative wallpaper",
+      "description": "The official anime account released this desktop wallpaper when it reached 35,000 followers. It assembles scenes and expressions featuring Kyoko Toshino.",
+      "badge": "Commemorative wallpaper",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_anime-wallpaper-yui": {
+    "ja": {
+      "title": "船見結衣・公式アカウント4万フォロワー記念壁紙",
+      "description": "アニメ公式アカウントのフォロワーが4万人に達した記念に配布された壁紙。船見結衣を中心に作中のさまざまな表情をまとめている。",
+      "badge": "記念壁紙",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Yui Funami · 40,000-follower commemorative wallpaper",
+      "description": "The official anime account released this desktop wallpaper when it reached 40,000 followers. It assembles scenes and expressions featuring Yui Funami.",
+      "badge": "Commemorative wallpaper",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_anime-wallpaper-chinatsu": {
+    "ja": {
+      "title": "吉川ちなつ・公式アカウント4万5千フォロワー記念壁紙",
+      "description": "アニメ公式アカウントのフォロワーが4万5千人に達した記念に配布された壁紙。吉川ちなつを中心に作中のさまざまな表情をまとめている。",
+      "badge": "記念壁紙",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Chinatsu Yoshikawa · 45,000-follower commemorative wallpaper",
+      "description": "The official anime account released this desktop wallpaper when it reached 45,000 followers. It assembles scenes and expressions featuring Chinatsu Yoshikawa.",
+      "badge": "Commemorative wallpaper",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-01": {
+    "ja": {
+      "title": "赤座あかり「私、主役の赤座あかりです」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第1弾。赤座あかりの楽曲「私、主役の赤座あかりです」を収録する。発売元はポニーキャニオン、品番はPCCG-70121。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Akari Akaza · character single 01",
+      "description": "Pony Canyon’s first-season character song series featured Akari Akaza on single 01, “私、主役の赤座あかりです”. Catalogue number PCCG-70121.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-02": {
+    "ja": {
+      "title": "船見結衣「ごゆるりワールド」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第2弾。船見結衣の楽曲「ごゆるりワールド」を収録する。発売元はポニーキャニオン、品番はPCCG-70122。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Yui Funami · character single 02",
+      "description": "Pony Canyon’s first-season character song series featured Yui Funami on single 02, “ごゆるりワールド”. Catalogue number PCCG-70122.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-03": {
+    "ja": {
+      "title": "歳納京子「ミラクるゆるくる１・２・３」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第3弾。歳納京子の楽曲「ミラクるゆるくる１・２・３」を収録する。発売元はポニーキャニオン、品番はPCCG-70123。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Kyoko Toshino · character single 03",
+      "description": "Pony Canyon’s first-season character song series featured Kyoko Toshino on single 03, “ミラクるゆるくる１・２・３”. Catalogue number PCCG-70123.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-04": {
+    "ja": {
+      "title": "吉川ちなつ「まるごと！」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第4弾。吉川ちなつの楽曲「まるごと！」を収録する。発売元はポニーキャニオン、品番はPCCG-70124。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Chinatsu Yoshikawa · character single 04",
+      "description": "Pony Canyon’s first-season character song series featured Chinatsu Yoshikawa on single 04, “まるごと！”. Catalogue number PCCG-70124.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-05": {
+    "ja": {
+      "title": "大室櫻子「きらいじゃないもん」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第5弾。大室櫻子の楽曲「きらいじゃないもん」を収録する。発売元はポニーキャニオン、品番はPCCG-70125。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Sakurako Ōmuro · character single 05",
+      "description": "Pony Canyon’s first-season character song series featured Sakurako Ōmuro on single 05, “きらいじゃないもん”. Catalogue number PCCG-70125.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-06": {
+    "ja": {
+      "title": "古谷向日葵「Day by day」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第6弾。古谷向日葵の楽曲「Day by day」を収録する。発売元はポニーキャニオン、品番はPCCG-70126。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Himawari Furutani · character single 06",
+      "description": "Pony Canyon’s first-season character song series featured Himawari Furutani on single 06, “Day by day”. Catalogue number PCCG-70126.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-07": {
+    "ja": {
+      "title": "杉浦綾乃「恋の罰金バッキンガム！」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第7弾。杉浦綾乃の楽曲「恋の罰金バッキンガム！」を収録する。発売元はポニーキャニオン、品番はPCCG-70127。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Ayano Sugiura · character single 07",
+      "description": "Pony Canyon’s first-season character song series featured Ayano Sugiura on single 07, “恋の罰金バッキンガム！”. Catalogue number PCCG-70127.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_character-song-2011-08": {
+    "ja": {
+      "title": "池田千歳「あなたのシアワセ うちのシアワセ」ジャケット",
+      "description": "『ゆるゆりのうたシリーズ♪』第8弾。池田千歳の楽曲「あなたのシアワセ うちのシアワセ」を収録する。発売元はポニーキャニオン、品番はPCCG-70128。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Chitose Ikeda · character single 08",
+      "description": "Pony Canyon’s first-season character song series featured Chitose Ikeda on single 08, “あなたのシアワセ うちのシアワセ”. Catalogue number PCCG-70128.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_season-one-opening": {
+    "ja": {
+      "title": "「ゆりゆららららゆるゆり大事件」第1期オープニング ジャケット",
+      "description": "ポニーキャニオンが発売した第1期オープニング「ゆりゆららららゆるゆり大事件」のCDジャケット。品番はPCCG-01197。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Season one opening theme · cover art",
+      "description": "The official cover for the season one opening theme, “ゆりゆららららゆるゆり大事件”, released by Pony Canyon. Catalogue number PCCG-01197.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_season-one-ending": {
+    "ja": {
+      "title": "「マイペースでいきましょう」第1期エンディング ジャケット",
+      "description": "ポニーキャニオンが発売した第1期エンディング「マイペースでいきましょう」のCDジャケット。品番はPCCG-70120。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Season one ending theme · cover art",
+      "description": "The official cover for the season one ending theme, “マイペースでいきましょう”, released by Pony Canyon. Catalogue number PCCG-70120.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_ai-kawarazu": {
+    "ja": {
+      "title": "「あい♥かわらず…。」キャラクターソングアルバム ジャケット",
+      "description": "ポニーキャニオンが発売したキャラクターソングアルバム「あい♥かわらず…。」のCDジャケット。品番はPCCG-01234。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Character song album · cover art",
+      "description": "The official cover for the character song album, “あい♥かわらず…。”, released by Pony Canyon. Catalogue number PCCG-01234.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_duet-sakuhima": {
+    "ja": {
+      "title": "「恋のダブルパンチ」さくひま盤 ジャケット",
+      "description": "大室櫻子・古谷向日葵によるデュエットシングル「恋のダブルパンチ」は2012年5月30日に2形態で発売された。こちらはさくひま盤のジャケット。品番はPCCG-01276。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Sakurako and Himawari duet · SakuHima edition · cover art",
+      "description": "The voice actors for Sakurako and Himawari recorded “Koi no Double Punch” as a duet. This is the SakuHima edition cover, one of two issued on May 30, 2012. Catalogue number PCCG-01276.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_duet-himasaku": {
+    "ja": {
+      "title": "「恋のダブルパンチ」ひまさく盤 ジャケット",
+      "description": "大室櫻子・古谷向日葵によるデュエットシングル「恋のダブルパンチ」は2012年5月30日に2形態で発売された。こちらはひまさく盤のジャケット。品番はPCCG-70130。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Sakurako and Himawari duet · HimaSaku edition · cover art",
+      "description": "The voice actors for Sakurako and Himawari recorded “Koi no Double Punch” as a duet. This is the HimaSaku edition cover, one of two issued on May 30, 2012. Catalogue number PCCG-70130.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_season-one-soundtrack": {
+    "ja": {
+      "title": "「YURUYURI ORIGINAL SOUNDTRACK」第1期サウンドトラック ジャケット",
+      "description": "ポニーキャニオンが発売した第1期サウンドトラック「YURUYURI ORIGINAL SOUNDTRACK」のCDジャケット。品番はPCCG-01200。",
+      "badge": "CDジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "Season one soundtrack · cover art",
+      "description": "The official cover for the season one soundtrack, “YURUYURI ORIGINAL SOUNDTRACK”, released by Pony Canyon. Catalogue number PCCG-01200.",
+      "badge": "Record cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_film_village-vanguard": {
+    "ja": {
+      "title": "ヴィレッジヴァンガード ×『大室家』スチームパンクの司書",
+      "description": "大室三姉妹がスチームパンク風の司書に扮する、ヴィレッジヴァンガード限定企画の描き下ろし。映画公式サイトで2026年5月1日に公開された。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "コラボビジュアル"
+    },
+    "en": {
+      "title": "Village Vanguard × Oomuro-ke — Steampunk Librarians",
+      "description": "The three Omuro sisters appear as steampunk librarians in new promotional artwork for Village Vanguard’s May 2026 collaboration.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Collaboration visual"
+    }
+  },
+  "extra_film_volks-maids": {
+    "ja": {
+      "title": "ボークス秋葉原 ×『大室家』メイド衣装ビジュアル",
+      "description": "秋葉原のボークス ホビー天国2で2024年8月31日から9月16日まで開催されたポップアップショップの、メイド衣装をテーマにした描き下ろしビジュアル。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "コラボビジュアル"
+    },
+    "en": {
+      "title": "VOLKS Akihabara × Oomuro-ke — Maid Costumes",
+      "description": "This maid-costume illustration was made for the pop-up shop at VOLKS Akihabara Hobby Tengoku 2, held from August 31 to September 16, 2024.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Collaboration visual"
+    }
+  },
+  "extra_film_hanako-wonderland": {
+    "ja": {
+      "title": "アニメガ×ソフマップ「花子 in ワンダーランド」",
+      "description": "2024年7月19日から8月5日にかけて開催されたアニメガ×ソフマップのフェアに合わせて描き下ろされた「花子 in ワンダーランド」の告知ビジュアル。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "コラボビジュアル"
+    },
+    "en": {
+      "title": "Animega × Sofmap — Hanako in Wonderland",
+      "description": "The film’s Hanako in Wonderland artwork introduced an Animega and Sofmap fair that ran from July 19 to August 5, 2024.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Collaboration visual"
+    }
+  },
+  "extra_film_akiba-china-dress": {
+    "ja": {
+      "title": "『大室家 dear friends』チャイナ服ビジュアル",
+      "description": "チャイナ服を着た三姉妹の描き下ろし。映画の公開に合わせ、2024年6月21日から7月7日までAKIBAカルチャーズZONEで開催されたポップアップショップのビジュアル。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "コラボビジュアル"
+    },
+    "en": {
+      "title": "Oomuro-ke: Dear Friends — Akihabara Pop-up",
+      "description": "A new illustration of the three sisters in qipao for the film’s Akihabara pop-up, which ran from June 21 to July 7, 2024 at AKIBA Cultures Zone.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Collaboration visual"
+    }
+  },
+  "extra_film_ohmuroke-teaser": {
+    "ja": {
+      "title": "映画『大室家』2作品のティザーポスター",
+      "description": "『dear sisters』と『dear friends』の劇場アニメ化が発表された2023年8月4日に、両作品のティザービジュアルとして公開された。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "ティザーポスター"
+    },
+    "en": {
+      "title": "Oomuro-ke — Two-Film Announcement Poster",
+      "description": "The first poster appeared on August 4, 2023, when Dear Sisters and Dear Friends were announced together as a pair of theatrical films.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Teaser poster"
+    }
+  },
+  "extra_film_dear-friends-icon-sakurako": {
+    "ja": {
+      "title": "大室櫻子｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、大室櫻子の絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Sakurako Omuro — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Sakurako Omuro.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-nadeshiko": {
+    "ja": {
+      "title": "大室撫子｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、大室撫子の絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Nadeshiko Omuro — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Nadeshiko Omuro.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-hanako": {
+    "ja": {
+      "title": "大室花子｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、大室花子の絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Hanako Omuro — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Hanako Omuro.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-kokoro": {
+    "ja": {
+      "title": "小川こころ｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、小川こころの絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Kokoro Ogawa — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Kokoro Ogawa.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-mirai": {
+    "ja": {
+      "title": "相馬未来｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、相馬未来の絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Mirai Soma — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Mirai Soma.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-misaki": {
+    "ja": {
+      "title": "高崎みさき｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、高崎みさきの絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Misaki Takasaki — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Misaki Takasaki.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-megumi": {
+    "ja": {
+      "title": "園川めぐみ｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、園川めぐみの絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Megumi Sonokawa — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Megumi Sonokawa.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-ai": {
+    "ja": {
+      "title": "三輪藍｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、三輪藍の絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Ai Miwa — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Ai Miwa.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-miho": {
+    "ja": {
+      "title": "八重野美穂｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、八重野美穂の絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Miho Yaeno — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Miho Yaeno.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
+    }
+  },
+  "extra_film_dear-friends-icon-himawari": {
+    "ja": {
+      "title": "古谷向日葵｜『大室家 dear friends』公式SNSアイコン",
+      "description": "2024年6月18日に映画公式サイトで配布が始まった、『dear friends』公開記念の描き下ろしSNSアイコン全10種のうち、古谷向日葵の絵柄。",
+      "sourceLabel": "映画『大室家』公式サイト",
+      "badge": "公式SNSアイコン"
+    },
+    "en": {
+      "title": "Himawari Furutani — Dear Friends Profile Icon",
+      "description": "The official film site released ten newly drawn chibi profile icons on June 18, 2024 to mark the opening of Dear Friends. This is the portrait of Himawari Furutani.",
+      "sourceLabel": "Official Oomuro-ke film site",
+      "badge": "Official profile icon"
     }
   }
 }

@@ -33,6 +33,10 @@ export function GalleryView({ route }: { route: Route }) {
     pendingReviewItems,
     itemMap,
     annotations,
+    hasGalleryText,
+    setGalleryTextNeeded,
+    galleryTextError,
+    retryGalleryText,
     tags,
     collections,
     storylines,
@@ -135,16 +139,44 @@ export function GalleryView({ route }: { route: Route }) {
         ? confirmedDiaryItems
         : [...items, ...excludedItems]
 
+  const needsText = IS_PUBLIC && route.name === 'gallery' && Boolean(filter.keyword.trim())
+  const waitingForText = needsText && !hasGalleryText
+  useEffect(() => {
+    if (!needsText) return
+    setGalleryTextNeeded(true)
+    return () => setGalleryTextNeeded(false)
+  }, [needsText, setGalleryTextNeeded])
+
   const filtered = useMemo(
-    () =>
+    () => waitingForText ? [] :
       applyFilters(
         { items: sourceItems, annotations, tags, collectionItemIds: collections.find((c) => c.id === filter.collectionId)?.itemIds },
         filter,
       ),
-    [sourceItems, annotations, tags, collections, filter],
+    [sourceItems, annotations, tags, collections, filter, waitingForText],
   )
 
   const groups = useMemo(() => groupByMonth(filtered, annotations), [filtered, annotations])
+
+  // Each month has its own masonry grid. Limit the number of mounted months as
+  // well, or a decade of short groups eagerly creates all their cards at once.
+  const [groupLimit, setGroupLimit] = useState(2)
+  const nextMonths = useRef<HTMLButtonElement>(null)
+  const moreMonths = IS_PUBLIC && groupLimit < groups.length
+  useEffect(() => setGroupLimit(2), [filter, showExcluded, diaryOnly])
+  useEffect(() => {
+    const button = nextMonths.current
+    if (!moreMonths || !button || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        observer.disconnect()
+        setGroupLimit((count) => count + 2)
+      }
+    }, { rootMargin: '700px 0px' })
+    observer.observe(button)
+    return () => observer.disconnect()
+  }, [moreMonths, groupLimit])
+  const visibleGroups = IS_PUBLIC ? groups.slice(0, groupLimit) : groups
 
   const toggleSelect = (id: string) => {
     setSelected((prev) => {
@@ -246,7 +278,7 @@ export function GalleryView({ route }: { route: Route }) {
             {showExcluded ? t('browse.gallery.excludedTitle') : t('shell.page.gallery.title')}
           </h2>
           <div className="page-sub">
-            {t('browse.gallery.summary', {
+            {waitingForText ? t(galleryTextError ? 'shell.error.boundaryTitle' : 'shell.app.loading') : t('browse.gallery.summary', {
               shown: filtered.length,
               total: sourceItems.length,
               months: groups.length,
@@ -474,7 +506,13 @@ export function GalleryView({ route }: { route: Route }) {
         </div>
       )}
 
-      {!groups.length ? (
+      {waitingForText ? (
+        <div className="empty" role="status" aria-live="polite">
+          {galleryTextError ? (
+            <button className="btn" onClick={retryGalleryText}>{t('shell.error.retry')}</button>
+          ) : <div className="spinner" aria-label={t('shell.app.loading')} />}
+        </div>
+      ) : !groups.length ? (
         !sourceItems.length ? (
           <Empty
             icon="image"
@@ -499,7 +537,7 @@ export function GalleryView({ route }: { route: Route }) {
         )
       ) : (
         <div className="gallery-groups">
-          {groups.map((group) => (
+          {visibleGroups.map((group) => (
             <section key={group.key} className="gallery-group">
               <div className="group-head">
                 <h3>
@@ -526,6 +564,11 @@ export function GalleryView({ route }: { route: Route }) {
               />
             </section>
           ))}
+          {moreMonths && (
+            <button className="btn" ref={nextMonths} onClick={() => setGroupLimit((count) => count + 2)}>
+              {t('browse.gallery.moreMonths')}
+            </button>
+          )}
         </div>
       )}
 

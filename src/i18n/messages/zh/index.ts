@@ -20,8 +20,8 @@ export const zh = {
   characters,
   storylines,
   stats,
-  adminData,
-  adminOrg,
+  adminData: __APP_MODE__ === 'public' ? null : adminData,
+  adminOrg: __APP_MODE__ === 'public' ? null : adminOrg,
   lib,
   about,
 }

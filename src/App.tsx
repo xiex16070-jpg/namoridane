@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useRoute } from './lib/router'
-import { navigate } from './lib/router'
 import { useStore } from './state/store'
 import { useI18n } from './i18n'
 import { applyItemSeo, applyRouteSeo } from './lib/seo'
@@ -11,19 +10,19 @@ import { Icon } from './components/Icon'
 import { ErrorBoundary, UnhandledRejectionBanner } from './components/ErrorBoundary'
 import { StorageBanner } from './components/StorageBanner'
 import { HomeView } from './views/HomeView'
-import { CalendarView } from './views/CalendarView'
-import { GalleryView } from './views/GalleryView'
-import { SearchView } from './views/SearchView'
-import { StorylineView } from './views/StorylineView'
-import { DateFindView } from './views/DateFindView'
-import { ReaderView } from './views/ReaderView'
-import { CharactersView } from './views/CharactersView'
-import { RelationsView } from './views/RelationsView'
 import { ExtrasView } from './views/ExtrasView'
-import { StatsView } from './views/StatsView'
-import { AboutView } from './views/AboutView'
-import { DetailView } from './views/DetailView'
 
+const CalendarView = lazy(() => import('./views/CalendarView').then((m) => ({ default: m.CalendarView })))
+const GalleryView = lazy(() => import('./views/GalleryView').then((m) => ({ default: m.GalleryView })))
+const SearchView = lazy(() => import('./views/SearchView').then((m) => ({ default: m.SearchView })))
+const StorylineView = lazy(() => import('./views/StorylineView').then((m) => ({ default: m.StorylineView })))
+const DateFindView = lazy(() => import('./views/DateFindView').then((m) => ({ default: m.DateFindView })))
+const ReaderView = lazy(() => import('./views/ReaderView').then((m) => ({ default: m.ReaderView })))
+const CharactersView = lazy(() => import('./views/CharactersView').then((m) => ({ default: m.CharactersView })))
+const RelationsView = lazy(() => import('./views/RelationsView').then((m) => ({ default: m.RelationsView })))
+const StatsView = lazy(() => import('./views/StatsView').then((m) => ({ default: m.StatsView })))
+const AboutView = lazy(() => import('./views/AboutView').then((m) => ({ default: m.AboutView })))
+const DetailView = lazy(() => import('./views/DetailView').then((m) => ({ default: m.DetailView })))
 // 管理端视图只在 admin 构建中打包；public 构建会把下面的分支整体折叠掉。
 const ReviewView =
   __APP_MODE__ === 'public' ? null : lazy(() => import('./views/ReviewView').then((m) => ({ default: m.ReviewView })))
@@ -46,18 +45,18 @@ const CharacterTaggingView =
         import('./views/CharacterTaggingView').then((m) => ({ default: m.CharacterTaggingView })),
       )
 
-function AdminFallback() {
+function ViewFallback({ admin = false }: { admin?: boolean }) {
   const { t } = useI18n()
   return (
     <div className="loading-screen">
       <div className="spinner" />
-      {t('shell.app.adminLoading')}
+      {t(admin ? 'shell.app.adminLoading' : 'shell.app.loading')}
     </div>
   )
 }
 
 function adminOnly(view: JSX.Element | null, fallback: JSX.Element = <HomeView />) {
-  return view ? <Suspense fallback={<AdminFallback />}>{view}</Suspense> : fallback
+  return view ? <Suspense fallback={<ViewFallback admin />}>{view}</Suspense> : fallback
 }
 
 function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
@@ -81,7 +80,7 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
     case 'relations':
       return <RelationsView />
     case 'extras':
-      return <ExtrasView />
+      return <ExtrasView route={route} />
     case 'character-tagging':
       return adminOnly(CharacterTaggingView ? <CharacterTaggingView /> : null)
     case 'collections':
@@ -108,7 +107,7 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
 }
 
 export default function App() {
-  const { loading, error, toasts, dismissToast, items, itemMap, getDate, annotations, tagMap, storylines } = useStore()
+  const { loading, error, toasts, dismissToast, openRandom, itemMap, getDate, annotations, tagMap, storylines } = useStore()
   const { t, locale } = useI18n()
   const route = useRoute()
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
@@ -142,16 +141,14 @@ export default function App() {
       } else if (e.key === '?' && !typing) {
         setShortcutsOpen(true)
       } else if (e.key.toLowerCase() === 'r' && !typing && !e.ctrlKey && !e.metaKey) {
-        if (!items.length) return
-        const pick = items[Math.floor(Math.random() * items.length)]
-        navigate(`/item/${pick.id}`)
+        openRandom()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [items])
+  }, [openRandom])
 
-  if (loading) {
+  if (loading && !error) {
     return (
       <div className="loading-screen">
         <div className="spinner" />
@@ -176,7 +173,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <Suspense fallback={<ViewFallback />}>
       <Layout route={route} onShowShortcuts={() => setShortcutsOpen(true)}>
         <ErrorBoundary key={`${route.name}:${route.param}`}>
           <CurrentView route={route} />
@@ -191,7 +188,7 @@ export default function App() {
       <Toasts toasts={toasts} onDismiss={dismissToast} />
       {!IS_PUBLIC && <StorageBanner />}
       <UnhandledRejectionBanner />
-    </>
+    </Suspense>
   )
 }
 
