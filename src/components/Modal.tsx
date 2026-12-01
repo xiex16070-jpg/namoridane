@@ -68,8 +68,8 @@ export function Modal({
               {title && <h3 id={titleId}>{title}</h3>}
               {subtitle && <div className="page-sub">{subtitle}</div>}
             </div>
-            <button className="icon-btn" onClick={onClose} aria-label={t('shell.modal.close')}>
-              <Icon name="close" />
+            <button className="icon-btn close-icon-btn" onClick={onClose} aria-label={t('shell.modal.close')}>
+              <Icon name="close" size={16} />
             </button>
           </div>
         )}

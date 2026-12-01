@@ -202,9 +202,9 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
     <div className="detail-overlay">
       <div className="detail-shell">
         <div className="detail-topbar">
-          <button className="btn btn-ghost btn-sm" onClick={closeItem}>
-            <Icon name="close" size={15} />
-            {t('common.close')}
+          <button className="btn btn-sm exit-pill-btn" onClick={closeItem}>
+            <Icon name="backArrow" size={14} />
+            <span>{t('common.close')}</span>
           </button>
           <span className="detail-position num">
             {index + 1} / {ordered.length}

@@ -194,8 +194,8 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
               <div className="brand-sub">{t('shell.brandSub')}</div>
             </div>
           </a>
-          <button className="icon-btn sidebar-close" onClick={() => setMobileOpen(false)} aria-label={t('shell.aria.closeNav')}>
-            <Icon name="close" />
+          <button className="icon-btn close-icon-btn is-compact sidebar-close" onClick={() => setMobileOpen(false)} aria-label={t('shell.aria.closeNav')}>
+            <Icon name="close" size={15} />
           </button>
         </div>
         <nav style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -314,8 +314,8 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
                   }
                 }}
               />
-              <button className="icon-btn" onClick={() => setSearchOpen(false)} aria-label={t('shell.aria.closeSearch')}>
-                <Icon name="close" size={16} />
+              <button className="icon-btn close-icon-btn is-compact" onClick={() => setSearchOpen(false)} aria-label={t('shell.aria.closeSearch')}>
+                <Icon name="close" size={15} />
               </button>
             </div>
           )}
@@ -391,7 +391,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
             <Icon name="check" size={13} />
             {t('shell.undo.action')}
           </button>
-          <button className="icon-btn" onClick={() => setUndoVisible(false)} aria-label={t('shell.aria.close')}>
+          <button className="icon-btn close-icon-btn is-compact" onClick={() => setUndoVisible(false)} aria-label={t('shell.aria.close')}>
             <Icon name="close" size={13} />
           </button>
         </div>

@@ -209,16 +209,33 @@
   font-weight: 650;
 }
 
+.oe-field > span,
+.oe-field > label {
+  line-height: 20px;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+}
+
 .oe-field > .input,
 .oe-field > .cselect-trigger {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  min-height: 40px;
 }
 
-.oe-field textarea {
+.oe-field > input.input,
+.oe-field > .cselect-trigger {
+  height: 40px;
+}
+
+.oe-field textarea.input {
+  height: auto;
+  min-height: 92px;
   resize: vertical;
-  line-height: 1.65;
+  padding: 10px 13px;
+  line-height: 1.72;
   white-space: pre-wrap;
 }
 
@@ -483,23 +500,75 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  gap: 8px;
-  margin: 10px 0 14px;
+  gap: 10px;
+  margin: 12px 0 16px;
 }
 
 .oe-field-row .oe-remove {
-  border: 0;
-  background: transparent;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
   color: var(--muted);
-  padding: 4px 6px;
-  min-height: 28px;
-  border-radius: 7px;
   cursor: pointer;
+  opacity: 0.72;
+  transition:
+    opacity 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    transform 0.22s var(--ease-spring),
+    box-shadow 0.2s var(--ease-out);
 }
 
-.oe-remove:hover {
+.oe-field-row .oe-remove svg {
+  transition: transform 0.28s var(--ease-spring);
+}
+
+/* 与不同控件垂直中线精确对齐（Label 20px + gap 6px + Input 40px 中心 = 46px，34px 按钮顶距 29px） */
+.oe-field-row:has(> .oe-field) > .oe-remove {
+  margin-top: 29px;
+}
+
+.oe-field-row:has(> .oe-branch) > .oe-remove {
+  margin-top: 4px;
+}
+
+.oe-field-row:has(> .oe-check) > .oe-remove {
+  align-self: center;
+  margin-top: 0;
+}
+
+.oe-field-row:hover > .oe-remove,
+.oe-field-row:focus-within > .oe-remove {
+  opacity: 1;
+}
+
+.oe-field-row .oe-remove:hover:not(:disabled) {
+  opacity: 1;
   color: var(--danger);
   background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 42%, var(--line));
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--danger) 16%, transparent);
+  transform: scale(1.05);
+}
+
+.oe-field-row .oe-remove:hover:not(:disabled) svg {
+  transform: rotate(90deg);
+}
+
+.oe-field-row .oe-remove:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+@media (hover: none) {
+  .oe-field-row .oe-remove {
+    opacity: 0.92;
+  }
 }
 
 .oe-branch {
@@ -512,6 +581,7 @@
 
 .oe-branch-toggle {
   width: 100%;
+  min-height: 40px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -520,7 +590,7 @@
   background: var(--surface-2);
   font: inherit;
   font-size: 13px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   text-align: start;
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -601,7 +671,10 @@
 }
 
 .oe-json {
+  height: auto;
   min-height: 360px;
+  padding: 12px 14px;
+  line-height: 1.6;
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12.5px;
 }

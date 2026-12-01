@@ -481,8 +481,9 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
           </div>
           <div className="row" style={{ gap: 8 }}>
             <span className="faint num">{scenes.length ? safePage + 1 : 0} / {scenes.length}</span>
-            <button className="btn btn-sm" onClick={() => navigate(`/storyline/${story.id}`)}>
-              <Icon name="close" size={13} />{t('storylines.detail.exitReading')}
+            <button className="btn btn-sm exit-pill-btn" onClick={() => navigate(`/storyline/${story.id}`)}>
+              <Icon name="backArrow" size={14} />
+              <span>{t('storylines.detail.exitReading')}</span>
             </button>
           </div>
         </div>

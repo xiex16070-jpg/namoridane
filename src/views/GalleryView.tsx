@@ -674,7 +674,7 @@ export function GalleryView({ route }: { route: Route }) {
             <Icon name="trash" size={13} />
             {t('common.delete')}
           </button>
-          <button className="icon-btn" onClick={clearSelection} aria-label={t('browse.gallery.clearSelection')}>
+          <button className="icon-btn close-icon-btn is-compact" onClick={clearSelection} aria-label={t('browse.gallery.clearSelection')}>
             <Icon name="close" size={14} />
           </button>
             </>

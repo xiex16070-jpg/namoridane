@@ -555,8 +555,8 @@ export function RelationsView() {
                   >
                     {RELATION_KIND_META[selectedEdge.kind].label[locale]}
                   </span>
-                  <button className="btn btn-ghost btn-sm" aria-label={ui.close} onClick={() => setSelectedEdgeId(null)}>
-                    <Icon name="close" size={13} />
+                  <button className="icon-btn close-icon-btn is-compact" aria-label={ui.close} onClick={() => setSelectedEdgeId(null)}>
+                    <Icon name="close" size={14} />
                   </button>
                 </div>
 

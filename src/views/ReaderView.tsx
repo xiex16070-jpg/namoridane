@@ -266,9 +266,9 @@ export function ReaderView({ route }: { route: Route }) {
   return (
     <div className={`reader${chrome ? '' : ' chrome-hidden'}`} ref={shellRef}>
       <div className="reader-chrome reader-top">
-        <button className="btn btn-ghost btn-sm" onClick={() => navigate('/gallery')}>
-          <Icon name="close" size={14} />
-          {t('browse.reader.exit')}
+        <button className="btn btn-sm exit-pill-btn reader-exit-btn" onClick={() => navigate('/gallery')}>
+          <Icon name="backArrow" size={14} />
+          <span>{t('browse.reader.exit')}</span>
         </button>
 
         <div className={`reader-scrubber${dragging ? ' is-dragging' : ''}`}>
@@ -429,7 +429,7 @@ export function ReaderView({ route }: { route: Route }) {
                 </button>
                 <button
                   type="button"
-                  className="icon-btn"
+                  className="icon-btn close-icon-btn is-compact"
                   onClick={() => setDrawerOpen(false)}
                   aria-label={t('shell.aria.close')}
                 >

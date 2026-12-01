@@ -152,7 +152,7 @@ export function ReviewView() {
             >
               {t('adminOrg.review.bulk.suggested')}
             </button>
-            <button className="icon-btn" onClick={() => setSelected(new Set())}>
+            <button className="icon-btn close-icon-btn is-compact" onClick={() => setSelected(new Set())}>
               <Icon name="close" size={14} />
             </button>
           </div>

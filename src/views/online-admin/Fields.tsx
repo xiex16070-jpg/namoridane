@@ -128,7 +128,7 @@ export function Fields({ name, value, onChange, root = false }: Props) {
         return <div className="oe-field-row" key={key}>
           <Fields name={label} value={child} onChange={(next) => changeChild(key, next)} />
           <button type="button" className="oe-remove" title={tr('remove')} aria-label={tr('remove') + ' ' + (names[label] ? local(names[label], locale) : label)}
-            onClick={() => removeChild(key)}><Icon name="close" size={13} /></button>
+            onClick={() => removeChild(key)}><Icon name="close" size={14} /></button>
         </div>
       })}
       {adding ? <div className="oe-add-field">

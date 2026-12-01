@@ -76,7 +76,7 @@ export function UnhandledRejectionBanner() {
     <div className="global-error-banner" role="alert">
       <Icon name="info" size={14} />
       <span className="global-error-text">{t('shell.error.unhandled', { message })}</span>
-      <button className="icon-btn" onClick={() => setMessage(null)} aria-label={t('shell.error.dismiss')}>
+      <button className="icon-btn close-icon-btn is-compact" onClick={() => setMessage(null)} aria-label={t('shell.error.dismiss')}>
         <Icon name="close" size={14} />
       </button>
     </div>

@@ -95,7 +95,18 @@ const PATHS: Record<string, JSX.Element> = {
   right: <path d="m9.5 5.5 6 6.5-6 6.5" />,
   up: <path d="m5.5 14.5 6.5-6 6.5 6" />,
   down: <path d="m5.5 9.5 6.5 6 6.5-6" />,
-  close: <path d="M6 6l12 12M18 6 6 18" />,
+  close: (
+    <>
+      <path d="M7.5 7.5 16.5 16.5" strokeWidth="1.9" />
+      <path d="M16.5 7.5 7.5 16.5" strokeWidth="1.9" />
+    </>
+  ),
+  backArrow: (
+    <>
+      <path d="M19 12H5.8" />
+      <path d="M11.2 6.8 5.8 12l5.4 5.2" />
+    </>
+  ),
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
   heart: (

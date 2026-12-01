@@ -198,7 +198,7 @@ export function CollectionsView({ route }: { route: Route }) {
                         <Icon name="heart" size={12} />
                       </button>
                       <button
-                        className="icon-btn"
+                        className="icon-btn close-icon-btn is-compact"
                         title={t('adminOrg.collections.detail.remove')}
                         onClick={() => removeFromCollection(detail.id, [item.id])}
                       >
