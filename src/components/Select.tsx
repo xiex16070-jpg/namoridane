@@ -15,6 +15,7 @@ import { Icon } from './Icon'
 export interface SelectOption<T extends string = string> {
   value: T
   label: string
+  group?: string
   disabled?: boolean
 }
 
@@ -344,30 +345,33 @@ export function Select<T extends string = string>({
             {options.map((option, index) => {
               const isSelected = option.value === value
               const isActive = index === activeIndex
+              const showGroup = Boolean(option.group && (index === 0 || options[index - 1]?.group !== option.group))
               return (
-                <button
-                  key={`${option.value}-${index}`}
-                  id={`${listId}-opt-${index}`}
-                  type="button"
-                  role="option"
-                  aria-selected={isSelected}
-                  disabled={option.disabled}
-                  data-index={index}
-                  data-selected={isSelected ? 'true' : undefined}
-                  data-active={isActive ? 'true' : undefined}
-                  className={`cselect-option${isSelected ? ' is-selected' : ''}${isActive ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onMouseDown={(event) => {
-                    // 阻止触发器提前失焦闪烁
-                    event.preventDefault()
-                  }}
-                  onClick={() => commitOption(option)}
-                >
-                  <span className="cselect-option-label">{option.label}</span>
-                  <span className="cselect-option-check" aria-hidden="true">
-                    {isSelected && <Icon name="tick" size={size === 'mini' ? 12 : 14} strokeWidth={2.2} />}
-                  </span>
-                </button>
+                <div key={`${option.value}-${index}`} role="presentation">
+                  {showGroup && <div className="cselect-group-label">{option.group}</div>}
+                  <button
+                    id={`${listId}-opt-${index}`}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    disabled={option.disabled}
+                    data-index={index}
+                    data-selected={isSelected ? 'true' : undefined}
+                    data-active={isActive ? 'true' : undefined}
+                    className={`cselect-option${isSelected ? ' is-selected' : ''}${isActive ? ' is-active' : ''}`}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onMouseDown={(event) => {
+                      // 阻止触发器提前失焦闪烁
+                      event.preventDefault()
+                    }}
+                    onClick={() => commitOption(option)}
+                  >
+                    <span className="cselect-option-label">{option.label}</span>
+                    <span className="cselect-option-check" aria-hidden="true">
+                      {isSelected && <Icon name="tick" size={size === 'mini' ? 12 : 14} strokeWidth={2.2} />}
+                    </span>
+                  </button>
+                </div>
               )
             })}
           </div>,

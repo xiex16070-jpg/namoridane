@@ -57,6 +57,16 @@ export const copy = {
   related: ['关联资料', '関連する資料', 'Related records'],
   emptyFile: ['该部分尚无条目', 'まだ項目がありません', 'This collection is empty'],
   unavailable: ['无法读取该部分。请检查网络并重试。', '読み込めません。接続を確認してもう一度お試しください。', 'Unable to read this collection. Check your connection and try again.'],
+  deleteRecord: ['删除此条目', 'この項目を削除', 'Delete record'],
+  confirmDelete: ['确定从仓库中永久删除当前条目？删除后将立即提交到 GitHub。', 'この項目をリポジトリから削除してコミットしますか？', 'Delete this record and commit the removal to GitHub?'],
+  deleted: ['已删除并提交至 GitHub 仓库。', '削除してリポジトリに保存しました。', 'Deleted and committed to GitHub.'],
+  syncGit: ['拉取 Git 最新', 'Git から最新を取得', 'Pull latest from Git'],
+  syncing: ['正在同步…', '同期中…', 'Syncing…'],
+  synced: ['已从 GitHub 拉取最新数据并刷新预览', 'GitHub から最新データを取得しました', 'Synced latest content from GitHub'],
+  recentCommits: ['最近提交记录', '最近のコミット', 'Recent commits'],
+  staySignedIn: ['已保持登录 · 下次免重登', 'ログイン維持中', 'Stay signed in'],
+  sessionOnly: ['仅本次会话有效', 'このタブのみ有効', 'This tab only'],
+  dropImage: ['拖拽图片到此处，或点击选择替换图片', '画像をドラッグ＆ドロップ、またはクリックして選択', 'Drop an image here or click to choose'],
 } satisfies Record<string, Words>
 export type CopyKey = keyof typeof copy
 

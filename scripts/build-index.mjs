@@ -541,11 +541,10 @@ async function main() {
       (/^[A-Za-z0-9_-]{11}$/.test(e.parsed.shortcode)
         ? `https://www.instagram.com/p/${e.parsed.shortcode}/`
         : null)
-    items.push({
+    const entry = {
       id,
       shortcode: meta?.shortcode ?? e.parsed.shortcode,
       file: e.name,
-      sourceFile: sourceNames[e.name] ?? null,
       caption: meta?.caption ?? null,
       permalink,
       postIndex,
@@ -555,22 +554,6 @@ async function main() {
       includedInPublic: !isOther,
       publishedAt: e.parsed.publishedAt,
       dateKnown: e.parsed.dateKnown,
-      // 日记日期的初始建议：OCR 图内日期 > 发布日期前一天；没有发布日期时为 0，等待人工确认
-      inferredMonth: isPublic ? 0 : inferred.month,
-      inferredDay: isPublic ? 0 : inferred.day,
-      inferredYear: isPublic ? 0 : inferred.year,
-      rollover,
-      ocr: isPublic
-        ? null
-        : ocrEntry
-          ? {
-              rawText: ocrEntry.rawText ?? '',
-              candidates: ocrEntry.candidates ?? [],
-            }
-          : null,
-      suggestedDiaryDate: isPublic || !ocrBest
-        ? null
-        : { year: ocrBest.year, month: ocrBest.month, day: ocrBest.day },
       thumb: e.thumb,
       large: e.large,
       original: `images/original/${e.name}`,
@@ -579,7 +562,25 @@ async function main() {
       h: e.h,
       palette: e.palette,
       color: e.color,
-    })
+    }
+    if (!isPublic) {
+      entry.sourceFile = sourceNames[e.name] ?? null
+      // 日记日期的初始建议：OCR 图内日期 > 发布日期前一天；没有发布日期时为 0，等待人工确认
+      entry.inferredMonth = inferred.month
+      entry.inferredDay = inferred.day
+      entry.inferredYear = inferred.year
+      entry.rollover = rollover
+      entry.ocr = ocrEntry
+        ? {
+            rawText: ocrEntry.rawText ?? '',
+            candidates: ocrEntry.candidates ?? [],
+          }
+        : null
+      entry.suggestedDiaryDate = ocrBest
+        ? { year: ocrBest.year, month: ocrBest.month, day: ocrBest.day }
+        : null
+    }
+    items.push(entry)
   }
 
   items.sort((a, b) => {

@@ -6,6 +6,7 @@ import { randomPublishedPick, type DailyPick, type LandingSummary } from '../lib
 import type { Tag } from '../types'
 import { parseISO, effectiveDate } from '../lib/dates'
 import { navigate, openItem } from '../lib/router'
+import { prefetchRoute } from '../lib/prefetch'
 import { IS_PUBLIC } from '../lib/appMode'
 import { useI18n } from '../i18n'
 
@@ -164,11 +165,32 @@ interface HomeContentProps {
 }
 
 function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUses, topTags, collectionCount }: HomeContentProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [shuffled, setShuffled] = useState(false)
   const dailyDate = daily ? parseISO(daily.iso || '0-0-0') : null
   const todayYear = new Date().getFullYear()
   const yearMax = Math.max(1, ...Object.values(yearCounts))
+  const extraQuickDesc = {
+    storylines:
+      locale === 'en'
+        ? 'Read themed multi-day arcs like a picture book'
+        : locale === 'ja'
+          ? 'テーマ別の連続エピソードを絵本感覚で読む'
+          : '按主题连载翻阅多日小故事与原作者注释',
+    extras:
+      locale === 'en'
+        ? 'Manga covers, anime visuals, greetings & exhibitions'
+        : locale === 'ja'
+          ? '単行本表紙・アニメ・記念イラスト・展示アーカイブ'
+          : '单行本封面、动画视觉图、贺图与纪念展别册',
+    relations:
+      locale === 'en'
+        ? 'Interactive relationship map across all 20 characters'
+        : locale === 'ja'
+          ? '20人のつながりと共演回数を相関図でたどる'
+          : '可视化浏览 20 位角色羁绊与绘日记共现次数',
+  }
+  const openHint = locale === 'en' ? 'View details' : locale === 'ja' ? '詳細・訳文' : '查看译文与详情'
 
   return (
     <div className="home">
@@ -181,15 +203,30 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
           </h1>
           <p className="hero-lead">{t('home.hero.lead', { count })}</p>
           <div className="row row-wrap" style={{ gap: 10, marginTop: 22 }}>
-            <button className="btn btn-primary btn-lg" onClick={() => navigate2('/reader')}>
+            <button
+              className="btn btn-primary btn-lg"
+              onPointerEnter={() => prefetchRoute('/reader')}
+              onFocus={() => prefetchRoute('/reader')}
+              onClick={() => navigate2('/reader')}
+            >
               <Icon name="book" size={16} />
               {t('home.hero.startReading')}
             </button>
-            <button className="btn btn-lg" onClick={() => navigate2('/calendar')}>
+            <button
+              className="btn btn-lg"
+              onPointerEnter={() => prefetchRoute('/calendar')}
+              onFocus={() => prefetchRoute('/calendar')}
+              onClick={() => navigate2('/calendar')}
+            >
               <Icon name="calendar" size={16} />
               {t('home.hero.openCalendar')}
             </button>
-            <button className="btn btn-lg btn-ghost" onClick={() => navigate2('/gallery')}>
+            <button
+              className="btn btn-lg btn-ghost"
+              onPointerEnter={() => prefetchRoute('/gallery')}
+              onFocus={() => prefetchRoute('/gallery')}
+              onClick={() => navigate2('/gallery')}
+            >
               {t('home.hero.openGallery')}
               <Icon name="right" size={14} />
             </button>
@@ -210,6 +247,10 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
                 src={`${BASE}${daily.thumb}`}
                 alt={t('home.daily.imageAlt', { date: daily.iso })}
               />
+              <span className="daily-open-hint" aria-hidden="true">
+                <Icon name="expand" size={12} />
+                {openHint}
+              </span>
             </button>
             <div className="daily-foot">
               <span className="faint">
@@ -379,10 +420,28 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
               to="/gallery"
             />
             <QuickCard
+              icon="storyline"
+              title={t('shell.nav.storylines')}
+              desc={extraQuickDesc.storylines}
+              to="/storylines"
+            />
+            <QuickCard
+              icon="artwork"
+              title={t('shell.page.extras.title')}
+              desc={extraQuickDesc.extras}
+              to="/extras"
+            />
+            <QuickCard
               icon="users"
               title={t('home.quick.characters.title')}
               desc={t('home.quick.characters.desc')}
               to="/characters"
+            />
+            <QuickCard
+              icon="network"
+              title={t('shell.page.relations.title')}
+              desc={extraQuickDesc.relations}
+              to="/relations"
             />
             {!IS_PUBLIC && (
               <>
@@ -440,11 +499,16 @@ function StatCard({
 
 function QuickCard({ icon, title, desc, to }: { icon: string; title: string; desc: string; to: string }) {
   return (
-    <button className="quick-card" onClick={() => navigate(to)}>
+    <button
+      className="quick-card"
+      onPointerEnter={() => prefetchRoute(to)}
+      onFocus={() => prefetchRoute(to)}
+      onClick={() => navigate(to)}
+    >
       <span className="quick-icon">
         <Icon name={icon} size={18} />
       </span>
-      <span>
+      <span className="quick-text">
         <span className="quick-title">{title}</span>
         <span className="quick-desc">{desc}</span>
       </span>

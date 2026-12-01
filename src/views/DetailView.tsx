@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../state/store'
+import { useAdminAuth } from '../state/adminAuth'
 import { navigate, closeItem, siteHref } from '../lib/router'
+import { parseStructuredZh } from '../lib/translation-format'
 import { formatFullDate, formatMonthDay, weekdayLabel } from '../lib/dates'
 import { similarItems } from '../lib/filtering'
 import { studyFields, EMPTY_STUDY } from '../lib/constants'
@@ -24,7 +26,8 @@ const BASE = import.meta.env.BASE_URL
 type Tab = 'info' | 'translate' | 'study'
 
 export function DetailView({ itemId, showTranslation }: { itemId: string; showTranslation: boolean }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const { isAuthenticated: adminSignedIn } = useAdminAuth()
   const {
     itemMap,
     items,
@@ -223,6 +226,15 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
             <Icon name="share" size={14} />
             {t('detail.topbar.share')}
           </button>
+          {IS_PUBLIC && adminSignedIn && (
+            <button
+              className="btn btn-soft btn-sm"
+              onClick={() => navigate(`/admin?section=translations&id=${encodeURIComponent(item.id)}`)}
+            >
+              <Icon name="edit" size={14} />
+              {locale === 'en' ? 'Edit in admin' : locale === 'ja' ? '管理画面で編集' : '后台编辑'}
+            </button>
+          )}
           <button className="btn btn-sm" onClick={() => navigate(`/reader?start=${item.id}`)}>
             <Icon name="book" size={14} />
             {t('detail.topbar.reader')}
@@ -930,34 +942,6 @@ function openAdjacentItem(id: string, tab: Tab) {
   navigate(`/item/${id}/${tab === 'translate' ? '?tab=translate' : ''}`)
 }
 
-function parseTranslationSections(text: string): { kind: 'dialogue' | 'caption' | 'context' | 'pun' | 'plain'; title?: string; body: string }[] {
-  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
-  const sections: { kind: 'dialogue' | 'caption' | 'context' | 'pun' | 'plain'; title?: string; body: string }[] = []
-  const patterns: [RegExp, 'dialogue' | 'caption' | 'context' | 'pun'][] = [
-    [/^【(图内台词|画面台词|台词|图内文字|作中の台詞|Dialogue)】\s*(.*)$/, 'dialogue'],
-    [/^【(作者文案|原帖文案|文案|作者コメント|Artist’s caption)】\s*(.*)$/, 'caption'],
-    [/^【(情境与补充|画面情景|故事上下文|背景与上下文|情景与上下文|場面と背景|Scene notes)】\s*(.*)$/, 'context'],
-    [/^【(谐音梗\s*\/\s*注释|谐音梗|注释|梗解析|冷笑话解析|言葉遊び・注釈|Wordplay and notes)】\s*(.*)$/, 'pun'],
-  ]
-  for (const line of lines) {
-    let matched = false
-    for (const [re, kind] of patterns) {
-      const m = re.exec(line)
-      if (m) {
-        sections.push({ kind, title: m[1], body: m[2] })
-        matched = true
-        break
-      }
-    }
-    if (!matched) {
-      const prev = sections[sections.length - 1]
-      if (prev) prev.body = `${prev.body}\n${line}`
-      else sections.push({ kind: 'plain', body: line })
-    }
-  }
-  return sections
-}
-
 function TranslationPanel({
   item,
   value,
@@ -972,6 +956,7 @@ function TranslationPanel({
   readOnly?: boolean
 }) {
   const { t, locale } = useI18n()
+  const { isAuthenticated: adminSignedIn, saveInlineTranslation } = useAdminAuth()
   const [source, setSource] = useState(value?.source ?? '')
   const [slots, setSlots] = useState(
     value?.slots?.length ? value.slots : DEFAULT_TRANSLATION_SLOTS.map((s) => ({ ...s, text: '' })),
@@ -979,6 +964,11 @@ function TranslationPanel({
   const [draftOpen, setDraftOpen] = useState(false)
   const [correctOpen, setCorrectOpen] = useState(false)
   const [suggestion, setSuggestion] = useState('')
+  const [inlineEditOpen, setInlineEditOpen] = useState(false)
+  const [inlineSource, setInlineSource] = useState(value?.source ?? '')
+  const [inlineZh, setInlineZh] = useState(value?.slots?.find((s) => s.lang === 'zh')?.text ?? '')
+  const [inlineSaving, setInlineSaving] = useState(false)
+  const [inlineCommitUrl, setInlineCommitUrl] = useState('')
   const draft = value?.sourceDraft ?? ''
   const valueUpdatedAt = value?.updatedAt ?? ''
 
@@ -990,6 +980,10 @@ function TranslationPanel({
     setDraftOpen(false)
     setCorrectOpen(false)
     setSuggestion('')
+    setInlineEditOpen(false)
+    setInlineSource(value?.source ?? '')
+    setInlineZh(value?.slots?.find((s) => s.lang === 'zh')?.text ?? '')
+    setInlineCommitUrl('')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.id, valueUpdatedAt])
 
@@ -1013,10 +1007,60 @@ function TranslationPanel({
     setSlots((prev) => [...prev, { lang: nextLang, label, text: '' }])
   }
 
-  // 公开端只读展示结构化译文、上下文与谐音梗注释，并提供浏览者纠错/补充入口
+  // 公开端只读展示结构化译文、上下文与谐音梗注释，并提供浏览者纠错/补充入口（管理员登录后可直接就地提交 GitHub）
   if (readOnly) {
     const localizedText = effectiveSlots.find((s) => s.lang === locale)?.text.trim() ?? ''
-    const structured = parseTranslationSections(localizedText)
+    const structured = parseStructuredZh(localizedText)
+    const adminCopy =
+      locale === 'en'
+        ? {
+            editBtn: 'Edit & commit',
+            title: 'Direct GitHub translation edit',
+            sourceLabel: 'Japanese source',
+            zhLabel: 'Chinese translation & notes',
+            save: 'Commit to GitHub',
+            saving: 'Committing…',
+            saved: 'Committed to GitHub and applied live!',
+            workbench: 'Full editor',
+            viewCommit: 'View commit',
+          }
+        : locale === 'ja'
+          ? {
+              editBtn: '直接編集して保存',
+              title: 'GitHub へ翻訳を直接保存',
+              sourceLabel: '日本語原文',
+              zhLabel: '中国語訳・注釈',
+              save: 'GitHub にコミット',
+              saving: '保存中…',
+              saved: 'GitHub に保存し、画面に即時反映しました',
+              workbench: '管理画面で開く',
+              viewCommit: 'コミットを見る',
+            }
+          : {
+              editBtn: '直接编辑译文',
+              title: '管理员就地编辑（直接提交至 GitHub 仓库并即时生效）',
+              sourceLabel: '日文原文（图内 / 文案）',
+              zhLabel: '中文译文与注释（支持【图内台词】【作者文案】【情境与补充】【谐音梗 / 注释】）',
+              save: '提交到 GitHub',
+              saving: '正在提交…',
+              saved: '已提交到 GitHub 仓库并即时刷新当前页',
+              workbench: '在工作台打开',
+              viewCommit: '查看提交',
+            }
+    const handleInlineSave = async () => {
+      if (inlineSaving || !inlineZh.trim()) return
+      setInlineSaving(true)
+      try {
+        const res = await saveInlineTranslation(item.id, inlineSource, inlineZh)
+        setInlineCommitUrl(res.url ?? '')
+        setInlineEditOpen(false)
+        onNotify(adminCopy.saved, 'success')
+      } catch (err) {
+        onNotify(err instanceof Error ? err.message : String(err), 'error')
+      } finally {
+        setInlineSaving(false)
+      }
+    }
     const originalText = effectiveSource.replace(/【图中文字】|图内：/g, '【作中の台詞】')
       .replace(/【作者文案】|文案：|【IG】/g, '【作者コメント】')
       .replace(/（纯画面插画，无文字）|（无文字）|画面无对白/g, '（文字なし）')
@@ -1086,19 +1130,102 @@ function TranslationPanel({
 
     return (
       <div className="translation-panel">
-        <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
+        <div className="row row-wrap" style={{ justifyContent: 'space-between', gap: 8 }}>
           <span className={`badge ${translated ? 'badge-sage' : 'badge-accent'}`}>
             {translated ? t('detail.translation.translated') : t('detail.translation.untranslated')}
           </span>
-          <button
-            type="button"
-            className={`btn btn-sm ${correctOpen ? 'btn-primary' : 'btn-soft'}`}
-            onClick={() => setCorrectOpen((v) => !v)}
-          >
-            <Icon name="feedback" size={13} />
-            {labels.suggestBtn}
-          </button>
+          <div className="row" style={{ gap: 6 }}>
+            {adminSignedIn && (
+              <button
+                type="button"
+                className={`btn btn-sm ${inlineEditOpen ? 'btn-primary' : 'btn-soft'}`}
+                onClick={() => {
+                  setInlineEditOpen((v) => !v)
+                  setCorrectOpen(false)
+                }}
+              >
+                <Icon name="edit" size={13} />
+                {adminCopy.editBtn}
+              </button>
+            )}
+            <button
+              type="button"
+              className={`btn btn-sm ${correctOpen ? 'btn-primary' : 'btn-soft'}`}
+              onClick={() => {
+                setCorrectOpen((v) => !v)
+                setInlineEditOpen(false)
+              }}
+            >
+              <Icon name="feedback" size={13} />
+              {labels.suggestBtn}
+            </button>
+          </div>
         </div>
+
+        {inlineCommitUrl && !inlineEditOpen && (
+          <div className="inline-admin-banner" role="status">
+            <span>{adminCopy.saved}</span>
+            <a href={inlineCommitUrl} target="_blank" rel="noopener noreferrer">
+              {adminCopy.viewCommit} ↗
+            </a>
+          </div>
+        )}
+
+        {adminSignedIn && inlineEditOpen && (
+          <div className="translation-correct-box is-admin-inline">
+            <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
+              <div className="translation-correct-head">
+                <Icon name="github" size={13} /> {adminCopy.title}
+              </div>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => navigate(`/admin?section=translations&id=${encodeURIComponent(item.id)}`)}
+              >
+                {adminCopy.workbench}
+              </button>
+            </div>
+            <label className="field">
+              <span className="field-label">{adminCopy.sourceLabel}</span>
+              <textarea
+                className="textarea"
+                rows={2}
+                value={inlineSource}
+                onChange={(e) => setInlineSource(e.target.value)}
+                disabled={inlineSaving}
+              />
+            </label>
+            <label className="field">
+              <span className="field-label">{adminCopy.zhLabel}</span>
+              <textarea
+                className="textarea"
+                rows={6}
+                value={inlineZh}
+                onChange={(e) => setInlineZh(e.target.value)}
+                disabled={inlineSaving}
+              />
+            </label>
+            <div className="row row-wrap" style={{ gap: 6 }}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={inlineSaving || !inlineZh.trim()}
+                onClick={() => void handleInlineSave()}
+              >
+                <Icon name="check" size={13} />
+                {inlineSaving ? adminCopy.saving : adminCopy.save}
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                disabled={inlineSaving}
+                onClick={() => setInlineEditOpen(false)}
+              >
+                {t('common.cancel')}
+              </button>
+            </div>
+          </div>
+        )}
 
         {correctOpen && (
           <div className="translation-correct-box">
@@ -1163,8 +1290,8 @@ function TranslationPanel({
             {structured.length > 0 && (
               <div className="translation-sections" lang={locale}>
                 {structured.map((sec, idx) => (
-                  <div key={`${sec.kind}-${idx}`} className={`translation-section is-${sec.kind}`}>
-                    {sec.title && <div className="translation-section-title">{sec.title}</div>}
+                  <div key={`${sec.tone}-${idx}`} className={`translation-section is-${sec.tone}`}>
+                    {sec.tag && <div className="translation-section-title">{sec.tag}</div>}
                     <p className="translation-section-body">{sec.body}</p>
                   </div>
                 ))}

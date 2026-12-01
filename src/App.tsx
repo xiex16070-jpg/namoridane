@@ -10,8 +10,9 @@ import { Icon } from './components/Icon'
 import { ErrorBoundary, UnhandledRejectionBanner } from './components/ErrorBoundary'
 import { StorageBanner } from './components/StorageBanner'
 import { HomeView } from './views/HomeView'
-import { ExtrasView } from './views/ExtrasView'
+import { warmCommonRoutesOnIdle } from './lib/prefetch'
 
+const ExtrasView = lazy(() => import('./views/ExtrasView').then((m) => ({ default: m.ExtrasView })))
 const CalendarView = lazy(() => import('./views/CalendarView').then((m) => ({ default: m.CalendarView })))
 const GalleryView = lazy(() => import('./views/GalleryView').then((m) => ({ default: m.GalleryView })))
 const SearchView = lazy(() => import('./views/SearchView').then((m) => ({ default: m.SearchView })))
@@ -49,9 +50,22 @@ const CharacterTaggingView =
 function ViewFallback({ admin = false }: { admin?: boolean }) {
   const { t } = useI18n()
   return (
-    <div className="loading-screen">
-      <div className="spinner" />
-      {t(admin ? 'shell.app.adminLoading' : 'shell.app.loading')}
+    <div className="view-skeleton" role="status" aria-live="polite">
+      <div className="view-skeleton-head">
+        <span className="skeleton" style={{ width: 92, height: 20, borderRadius: 7 }} />
+        <span className="skeleton" style={{ width: 'min(260px, 60%)', height: 34, borderRadius: 10 }} />
+        <span className="skeleton" style={{ width: 'min(420px, 85%)', height: 15, borderRadius: 6 }} />
+      </div>
+      <div className="view-skeleton-grid" aria-hidden="true">
+        {Array.from({ length: 6 }).map((_, idx) => (
+          <div key={idx} className="view-skeleton-card">
+            <div className="skeleton view-skeleton-media" />
+            <div className="skeleton" style={{ width: '68%', height: 14, borderRadius: 6 }} />
+            <div className="skeleton" style={{ width: '44%', height: 11, borderRadius: 5 }} />
+          </div>
+        ))}
+      </div>
+      <span className="sr-only">{t(admin ? 'shell.app.adminLoading' : 'shell.app.loading')}</span>
     </div>
   )
 }
@@ -101,7 +115,7 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
     case 'about':
       return <AboutView />
     case 'admin':
-      return <AdminAccessView />
+      return <AdminAccessView route={route} />
     case 'item':
       return <GalleryView route={route} />
     default:
@@ -152,14 +166,9 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [openRandom, route.name])
 
-  if (loading && !error) {
-    return (
-      <div className="loading-screen">
-        <div className="spinner" />
-        {t('shell.app.loading')}
-      </div>
-    )
-  }
+  useEffect(() => {
+    warmCommonRoutesOnIdle()
+  }, [])
 
   if (error) {
     return (
@@ -177,22 +186,30 @@ export default function App() {
   }
 
   return (
-    <Suspense fallback={<ViewFallback />}>
+    <>
       <Layout route={route} onShowShortcuts={() => setShortcutsOpen(true)}>
-        <ErrorBoundary key={`${route.name}:${route.param}`}>
-          <CurrentView route={route} />
-        </ErrorBoundary>
+        {loading ? (
+          <ViewFallback />
+        ) : (
+          <Suspense fallback={<ViewFallback />}>
+            <ErrorBoundary key={`${route.name}:${route.param}`}>
+              <CurrentView route={route} />
+            </ErrorBoundary>
+          </Suspense>
+        )}
       </Layout>
-      {route.name === 'item' && route.param && (
-        <ErrorBoundary key={`detail:${route.param}`}>
-          <DetailView itemId={route.param} showTranslation={route.query.get('tab') === 'translate'} />
-        </ErrorBoundary>
+      {!loading && route.name === 'item' && route.param && (
+        <Suspense fallback={null}>
+          <ErrorBoundary key={`detail:${route.param}`}>
+            <DetailView itemId={route.param} showTranslation={route.query.get('tab') === 'translate'} />
+          </ErrorBoundary>
+        </Suspense>
       )}
       {shortcutsOpen && <ShortcutPanel onClose={() => setShortcutsOpen(false)} />}
       <Toasts toasts={toasts} onDismiss={dismissToast} />
       {!IS_PUBLIC && <StorageBanner />}
       <UnhandledRejectionBanner />
-    </Suspense>
+    </>
   )
 }
 

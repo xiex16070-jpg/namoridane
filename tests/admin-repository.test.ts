@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ADMIN_REPOSITORY, loginToRepository } from '../src/lib/admin-repository'
+import { deleteRecord, sections } from '../src/views/online-admin/catalogue'
 
 const base = `https://api.github.com/repos/${ADMIN_REPOSITORY}`
 const path = 'data/tag-locales.json'
@@ -108,5 +109,40 @@ describe('online editor GitHub transport', () => {
     await repository.writeArtwork(doc, originalSha, 'extra_new_test', translations)
     expect(sentTrees[0].map((change) => change.path)).toEqual([artPath, langPath])
     expect(refUpdates).toEqual([{ sha: 'commit', force: false }])
+  })
+
+  it('returns administrator profile metadata, lists recent commits, and deletes records cleanly', async () => {
+    mockGitHub((url) => {
+      if (url.includes('/commits?')) {
+        return json([
+          {
+            sha: '1234567890abcdef1234567890abcdef12345678',
+            html_url: 'https://github.com/example/commit/1234567',
+            commit: { message: 'Update overlay\n\ndetails', author: { name: 'Akari', date: '2026-12-01T12:00:00Z' } },
+          },
+        ])
+      }
+      return json({})
+    })
+    const session = await loginToRepository('fixture', () => 'zh')
+    expect(session.profile.login).toBe('maintainer')
+    expect(session.repoInfo.fullName).toBe(ADMIN_REPOSITORY)
+    const commits = await session.repository.listCommits(5)
+    expect(commits).toEqual([
+      {
+        sha: '1234567',
+        message: 'Update overlay',
+        date: '2026-12-01T12:00:00Z',
+        author: 'Akari',
+        url: 'https://github.com/example/commit/1234567',
+      },
+    ])
+
+    const artSection = sections.find((s) => s.id === 'art')!
+    const mapSection = sections.find((s) => s.id === 'translations')!
+    expect(deleteRecord({ items: [{ id: 'a' }, { id: 'b' }] }, artSection, '0')).toEqual({ items: [{ id: 'b' }] })
+    expect(deleteRecord({ translations: { a: { source: 'x' }, b: { source: 'y' } } }, mapSection, 'a')).toEqual({
+      translations: { b: { source: 'y' } },
+    })
   })
 })

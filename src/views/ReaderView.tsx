@@ -12,6 +12,7 @@ import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
 import { hasTranslation } from '../lib/filtering'
+import { parseStructuredZh } from '../lib/translation-format'
 import { formatFullDate, weekdayLabel } from '../lib/dates'
 import { IS_PUBLIC } from '../lib/appMode'
 import { useI18n } from '../i18n'
@@ -27,7 +28,7 @@ const dateValue = (iso: string) => {
 }
 
 export function ReaderView({ route }: { route: Route }) {
-  const { items, confirmedDiaryItems, getDate, annotations, toggleFavorite, notify } = useStore()
+  const { items, confirmedDiaryItems, getDate, annotations, ensureTranslation, toggleFavorite, notify } = useStore()
   const { t, locale } = useI18n()
   const [scope, setScope] = useState<Scope>(() => (localStorage.getItem(SCOPE_KEY) === 'all' ? 'all' : 'diary'))
   const ordered = useMemo(() => {
@@ -55,8 +56,11 @@ export function ReaderView({ route }: { route: Route }) {
   const [chrome, setChrome] = useState(true)
   const [hoverIdx, setHoverIdx] = useState<number | null>(null)
   const [dragging, setDragging] = useState(false)
+  const [turnDir, setTurnDir] = useState<-1 | 0 | 1>(0)
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const shellRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const swipeRef = useRef<{ x: number; y: number } | null>(null)
 
   const safeIndex = ordered.length ? Math.min(Math.max(0, index), ordered.length - 1) : 0
   const item = ordered[safeIndex]
@@ -65,6 +69,26 @@ export function ReaderView({ route }: { route: Route }) {
   const markReady = useCallback(() => setReadyId(itemId), [itemId])
   const date = item ? getDate(item) : null
   const ann = item ? annotations[item.id] : undefined
+  const localizedSlot =
+    ann?.translation?.slots?.find((s) => s.lang === locale && s.text.trim())?.text?.trim() ??
+    ann?.translation?.slots?.find((s) => s.lang === 'zh' && s.text.trim())?.text?.trim() ??
+    ''
+  const structuredSections = useMemo(
+    () => (localizedSlot ? parseStructuredZh(localizedSlot) : []),
+    [localizedSlot],
+  )
+
+  const stepPage = useCallback(
+    (delta: -1 | 1) => {
+      setTurnDir(delta)
+      setIndex((i) => Math.min(Math.max(0, ordered.length - 1), Math.max(0, i + delta)))
+    },
+    [ordered.length],
+  )
+
+  useEffect(() => {
+    if (drawerOpen && itemId) ensureTranslation(itemId)
+  }, [drawerOpen, itemId, ensureTranslation])
 
   // 计算年份刻度位置，方便用户在时间轴上快速跳转到各年起点
   const yearMarks = useMemo(() => {
@@ -106,21 +130,26 @@ export function ReaderView({ route }: { route: Route }) {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName)) return
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        setIndex((i) => Math.max(0, i - 1))
+        stepPage(-1)
       } else if (e.key === 'ArrowRight') {
         e.preventDefault()
-        setIndex((i) => Math.min(ordered.length - 1, i + 1))
+        stepPage(1)
+      } else if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault()
+        setDrawerOpen((open) => !open)
+      } else if (e.key === 'Escape' && drawerOpen) {
+        setDrawerOpen(false)
       } else if (e.key.toLowerCase() === 'f' && item) {
         toggleFavorite([item.id])
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [ordered.length, item, toggleFavorite])
+  }, [stepPage, drawerOpen, item, toggleFavorite])
 
-  // 鼠标静止 3.5 秒后淡出控制条（拖拽进度条时保持常显）
+  // 鼠标静止 3.5 秒后淡出控制条（拖拽进度条或展开译文便签时保持常显）
   useEffect(() => {
-    if (dragging || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (dragging || drawerOpen || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       setChrome(true)
       return
     }
@@ -135,7 +164,7 @@ export function ReaderView({ route }: { route: Route }) {
       window.clearTimeout(timer)
       window.removeEventListener('mousemove', onMove)
     }
-  }, [dragging])
+  }, [dragging, drawerOpen])
 
   const indexFromClientX = useCallback(
     (clientX: number) => {
@@ -226,7 +255,13 @@ export function ReaderView({ route }: { route: Route }) {
     openItem(item.id, hasTrans)
   }
   const detailBtnLabel =
-    locale === 'en' ? (hasTrans ? 'Translation & details' : 'Details') : locale === 'ja' ? (hasTrans ? '翻訳・詳細' : '詳細') : hasTrans ? '查看译文与详情' : '查看详情'
+    locale === 'en' ? 'Full details' : locale === 'ja' ? '詳細を開く' : '查看详情'
+  const noteBtnLabel =
+    locale === 'en' ? 'Translation (T)' : locale === 'ja' ? '訳文メモ (T)' : '译文便签 (T)'
+  const noteLoadingLabel =
+    locale === 'en' ? 'Loading translation…' : locale === 'ja' ? '訳文を読み込み中…' : '正在加载译文…'
+  const noteEmptyLabel =
+    locale === 'en' ? 'No translation recorded for this page yet.' : locale === 'ja' ? 'このページの訳文はまだありません。' : '本页暂未录入译文。'
 
   return (
     <div className={`reader${chrome ? '' : ' chrome-hidden'}`} ref={shellRef}>
@@ -332,19 +367,43 @@ export function ReaderView({ route }: { route: Route }) {
 
       <button
         className="reader-nav left"
-        onClick={() => setIndex((i) => Math.max(0, i - 1))}
+        onClick={() => stepPage(-1)}
         disabled={safeIndex === 0}
         aria-label={t('browse.reader.prevPage')}
       >
         <Icon name="left" size={22} />
       </button>
 
-      <div className="reader-page">
-        <div className="reader-frame" style={{
-          background: item.color,
-          aspectRatio: `${item.w} / ${item.h}`,
-          width: `min(100%, ${item.w}px, calc((100vh - 220px) * ${item.w / item.h}))`,
-        }}>
+      <div
+        className={`reader-page${drawerOpen ? ' has-drawer' : ''}`}
+        onTouchStart={(event) => {
+          const touch = event.touches[0]
+          swipeRef.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+        }}
+        onTouchCancel={() => {
+          swipeRef.current = null
+        }}
+        onTouchEnd={(event) => {
+          const start = swipeRef.current
+          swipeRef.current = null
+          if (!start || event.touches.length > 0) return
+          const touch = event.changedTouches[0]
+          const dx = touch.clientX - start.x
+          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(touch.clientY - start.y) * 1.4) {
+            stepPage(dx < 0 ? 1 : -1)
+          }
+        }}
+      >
+        <div
+          key={item.id}
+          className="reader-frame"
+          data-turn={turnDir}
+          style={{
+            background: item.color,
+            aspectRatio: `${item.w} / ${item.h}`,
+            width: `min(100%, ${item.w}px, calc((100vh - 220px) * ${item.w / item.h}))`,
+          }}
+        >
           <SmartImage
             key={item.id}
             src={`${BASE}${item.large}`}
@@ -357,11 +416,50 @@ export function ReaderView({ route }: { route: Route }) {
             eager
           />
         </div>
+        {drawerOpen && (
+          <aside className="reader-note-drawer" aria-label={noteBtnLabel}>
+            <div className="reader-note-head">
+              <span className="reader-note-title">
+                <Icon name="translate" size={14} />
+                {noteBtnLabel.replace(' (T)', '')}
+              </span>
+              <div className="row" style={{ gap: 6 }}>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={openReaderDetails}>
+                  {detailBtnLabel}
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label={t('shell.aria.close')}
+                >
+                  <Icon name="close" size={14} />
+                </button>
+              </div>
+            </div>
+            <div className="reader-note-body">
+              {structuredSections.length > 0 ? (
+                <div className="translation-structured">
+                  {structuredSections.map((sec, sIdx) => (
+                    <div key={sIdx} className={`translation-section is-${sec.tone}`}>
+                      {sec.tag && <span className="translation-section-tag">{sec.tag}</span>}
+                      <p className="translation-section-body">{sec.body}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : hasTrans ? (
+                <div className="faint" style={{ fontSize: 13 }}>{noteLoadingLabel}</div>
+              ) : (
+                <div className="faint" style={{ fontSize: 13 }}>{noteEmptyLabel}</div>
+              )}
+            </div>
+          </aside>
+        )}
       </div>
 
       <button
         className="reader-nav right"
-        onClick={() => setIndex((i) => Math.min(ordered.length - 1, i + 1))}
+        onClick={() => stepPage(1)}
         disabled={safeIndex === ordered.length - 1}
         aria-label={t('browse.reader.nextPage')}
       >
@@ -377,6 +475,13 @@ export function ReaderView({ route }: { route: Route }) {
           </span>
         </div>
         <div className="reader-bottom-actions">
+          <button
+            className={`btn btn-sm${drawerOpen ? ' btn-primary' : ' btn-soft'}`}
+            onClick={() => setDrawerOpen((open) => !open)}
+          >
+            <Icon name="translate" size={13} />
+            {noteBtnLabel}
+          </button>
           <button className="btn btn-soft btn-sm" onClick={openReaderDetails}>
             <Icon name="info" size={13} />
             {detailBtnLabel}

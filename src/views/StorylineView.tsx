@@ -7,7 +7,9 @@ import { downloadBlob } from '../lib/image'
 import { IS_PUBLIC } from '../lib/appMode'
 import { navigate, openItem, siteHref, type Route } from '../lib/router'
 import { downloadJson } from '../lib/storage'
+import { parseStructuredZh } from '../lib/translation-format'
 import { useStore } from '../state/store'
+import { useAdminAuth } from '../state/adminAuth'
 import { useI18n } from '../i18n'
 import type { DiaryItem, Storyline, StorylineBlock } from '../types'
 
@@ -48,7 +50,8 @@ export function StorylineView({ route }: { route: Route }) {
 
 function StorylineList() {
   const { storylines, allItems, addStoryline, notify } = useStore()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const readCta = locale === 'en' ? 'Read story →' : locale === 'ja' ? '読む →' : '开始翻阅 →'
   const itemMap = useMemo(() => new Map(allItems.map((item) => [item.id, item])), [allItems])
   const [title, setTitle] = useState('')
   const [builderOpen, setBuilderOpen] = useState(false)
@@ -125,6 +128,7 @@ function StorylineList() {
                     </span>
                   )}
                   <span className="storyline-count num">{t('common.itemCount', { count })}</span>
+                  <span className="storyline-read-cta" aria-hidden="true">{readCta}</span>
                 </div>
                 <div className="storyline-body">
                   <div className="storyline-title">{story.title}</div>
@@ -390,7 +394,13 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
     notify,
   } = useStore()
   const { t, locale } = useI18n()
+  const { isAuthenticated: adminSignedIn } = useAdminAuth()
   const story = storylines.find((s) => s.id === id)
+  const nextStory = useMemo(() => {
+    if (!story || storylines.length < 2) return null
+    const idx = storylines.findIndex((s) => s.id === story.id)
+    return idx >= 0 ? storylines[(idx + 1) % storylines.length] : null
+  }, [story, storylines])
   const itemMap = useMemo(() => new Map(allItems.map((item) => [item.id, item])), [allItems])
   const [dragging, setDragging] = useState<string | null>(null)
   const [note, setNote] = useState('')
@@ -511,12 +521,26 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                 {scene.notes.map((text, idx) => (
                   <div key={idx} className="storyline-reader-note-card">{text}</div>
                 ))}
-                {translation && (
-                  <div className="storyline-trans-box">
-                    <div className="storyline-quote-label">{transLabel}</div>
-                    <p lang={locale}>{translation}</p>
-                  </div>
-                )}
+                {translation && (() => {
+                  const sections = parseStructuredZh(translation)
+                  return (
+                    <div className="storyline-trans-box">
+                      <div className="storyline-quote-label">{transLabel}</div>
+                      {sections.length > 0 ? (
+                        <div className="translation-sections is-compact" lang={locale}>
+                          {sections.map((sec, sIdx) => (
+                            <div key={`${sec.tone}-${sIdx}`} className={`translation-section is-${sec.tone}`}>
+                              {sec.tag && <div className="translation-section-title">{sec.tag}</div>}
+                              <p className="translation-section-body">{sec.body}</p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p lang={locale}>{translation}</p>
+                      )}
+                    </div>
+                  )
+                })()}
                 {item && (authorCaption || item.permalink) && (
                   <div className="storyline-author-quote">
                     <div className="storyline-quote-head">
@@ -659,9 +683,15 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
           )}
         </div>
         <div className="page-actions">
-          <button className="btn" onClick={() => navigate(`/storyline/${story.id}?read=1`)}>
+          <button className="btn btn-primary" onClick={() => navigate(`/storyline/${story.id}?read=1`)}>
             <Icon name="eye" size={14} />{t('storylines.detail.readMode')}
           </button>
+          {IS_PUBLIC && adminSignedIn && (
+            <button className="btn btn-soft" onClick={() => navigate(`/admin?section=stories&id=${encodeURIComponent(story.id)}`)}>
+              <Icon name="edit" size={14} />
+              {locale === 'en' ? 'Edit story' : locale === 'ja' ? 'ストーリー編集' : '编辑故事线'}
+            </button>
+          )}
           <button className="btn" onClick={copyShare}>
             <Icon name="share" size={14} />{t('storylines.detail.shareLink')}
           </button>
@@ -754,12 +784,26 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                         </div>
                       </div>
 
-                      {translation && (
-                        <div className="storyline-trans-box">
-                          <div className="storyline-quote-label">{transLabel}</div>
-                          <p lang={locale}>{translation}</p>
-                        </div>
-                      )}
+                      {translation && (() => {
+                        const sections = parseStructuredZh(translation)
+                        return (
+                          <div className="storyline-trans-box">
+                            <div className="storyline-quote-label">{transLabel}</div>
+                            {sections.length > 0 ? (
+                              <div className="translation-sections is-compact" lang={locale}>
+                                {sections.map((sec, sIdx) => (
+                                  <div key={`${sec.tone}-${sIdx}`} className={`translation-section is-${sec.tone}`}>
+                                    {sec.tag && <div className="translation-section-title">{sec.tag}</div>}
+                                    <p className="translation-section-body">{sec.body}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <p lang={locale}>{translation}</p>
+                            )}
+                          </div>
+                        )
+                      })()}
 
                       {authorCaption && (
                         <div className="storyline-author-quote">
@@ -786,6 +830,28 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
             )
           })}
           {!scenes.length && <div className="faint">{t('storylines.detail.emptyBlocks')}</div>}
+          {nextStory && (
+            <div className="storybook-next-card">
+              <div>
+                <div className="storybook-next-eyebrow">
+                  {locale === 'en' ? 'Next storyline' : locale === 'ja' ? '次のストーリー' : '继续翻阅下一篇'}
+                </div>
+                <div className="storybook-next-title">{nextStory.title}</div>
+                {nextStory.description && <p className="storybook-next-desc">{nextStory.description}</p>}
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  navigate(`/storyline/${nextStory.id}`)
+                }}
+              >
+                {locale === 'en' ? 'Read next' : locale === 'ja' ? '次を読む' : '翻阅下一篇'}
+                <Icon name="right" size={14} />
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="storyline-blocks">

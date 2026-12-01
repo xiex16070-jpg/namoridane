@@ -131,13 +131,17 @@ export function GalleryView({ route }: { route: Route }) {
     !IS_PUBLIC && !diaryOnly,
   ].filter(Boolean).length
 
-  const sourceItems = showExcluded
-    ? excludedItems
-    : IS_PUBLIC
-      ? items
-      : diaryOnly
-        ? confirmedDiaryItems
-        : [...items, ...excludedItems]
+  const sourceItems = useMemo(
+    () =>
+      showExcluded
+        ? excludedItems
+        : IS_PUBLIC
+          ? items
+          : diaryOnly
+            ? confirmedDiaryItems
+            : [...items, ...excludedItems],
+    [showExcluded, excludedItems, items, diaryOnly, confirmedDiaryItems],
+  )
 
   const needsText = IS_PUBLIC && route.name === 'gallery' && Boolean(filter.keyword.trim())
   const waitingForText = needsText && !hasGalleryText

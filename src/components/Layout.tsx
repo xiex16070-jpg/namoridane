@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './Icon'
 import { LocaleSwitch } from './LocaleSwitch'
 import { useStore } from '../state/store'
+import { useAdminAuth } from '../state/adminAuth'
 import { navigate, type Route } from '../lib/router'
 import { effectiveDate, parseDateQuery, dayQueryOf } from '../lib/dates'
 import { IS_PUBLIC } from '../lib/appMode'
 import { restoreFilesFromTrash } from '../lib/trash'
+import { prefetchRoute } from '../lib/prefetch'
 import { useI18n } from '../i18n'
 import { siteFooterLinks } from '../site-config'
 import { adminLabel } from '../lib/admin-route'
@@ -38,6 +40,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
     notify,
   } = useStore()
   const { t, locale } = useI18n()
+  const adminAuth = useAdminAuth()
   const searchRef = useRef<HTMLInputElement>(null)
   const [term, setTerm] = useState(route.query.get('q') ?? '')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -199,21 +202,32 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
           {visibleGroups.map((group) => (
             <div className="nav-group" key={group.label}>
               <div className="nav-label">{group.label}</div>
-              {group.items.map((entry) => (
-                <a
-                  key={entry.path}
-                  href={`#${entry.path}`}
-                  className={`nav-item${activePath === entry.path ? ' active' : ''}`}
-                  title={entry.label}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <Icon name={entry.icon} className="nav-icon" size={17} />
-                  <span className="nav-text">{entry.label}</span>
-                  {typeof entry.count === 'number' && entry.count > 0 && (
-                    <span className="nav-badge">{entry.count > 999 ? `${Math.floor(entry.count / 100) / 10}k` : entry.count}</span>
-                  )}
-                </a>
-              ))}
+              {group.items.map((entry) => {
+                const isAdminItem = entry.path === '/admin'
+                return (
+                  <a
+                    key={entry.path}
+                    href={`#${entry.path}`}
+                    className={`nav-item${activePath === entry.path ? ' active' : ''}${isAdminItem && adminAuth.isAuthenticated ? ' is-admin-live' : ''}`}
+                    title={isAdminItem && adminAuth.isAuthenticated && adminAuth.account ? `${entry.label} · @${adminAuth.account}` : entry.label}
+                    onPointerEnter={() => prefetchRoute(entry.path)}
+                    onFocus={() => prefetchRoute(entry.path)}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <Icon name={isAdminItem && adminAuth.isAuthenticated ? 'shield' : entry.icon} className="nav-icon" size={17} />
+                    <span className="nav-text">
+                      {isAdminItem && adminAuth.isAuthenticated && adminAuth.account
+                        ? `@${adminAuth.account}`
+                        : entry.label}
+                    </span>
+                    {isAdminItem && adminAuth.isAuthenticated ? (
+                      <span className="admin-live-dot" aria-hidden="true" />
+                    ) : typeof entry.count === 'number' && entry.count > 0 ? (
+                      <span className="nav-badge">{entry.count > 999 ? `${Math.floor(entry.count / 100) / 10}k` : entry.count}</span>
+                    ) : null}
+                  </a>
+                )
+              })}
             </div>
           ))}
         </nav>
@@ -305,6 +319,31 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
               </button>
             </div>
           )}
+          {adminAuth.isAuthenticated && adminAuth.account && (
+            <button
+              type="button"
+              className="topbar-admin-pill"
+              onClick={() => navigate('/admin')}
+              onPointerEnter={() => prefetchRoute('/admin')}
+              title={`${adminLabel[locale]} · @${adminAuth.account}`}
+            >
+              {adminAuth.profile?.avatarUrl ? (
+                <img src={adminAuth.profile.avatarUrl} alt="" className="topbar-admin-avatar" />
+              ) : (
+                <Icon name="github" size={14} />
+              )}
+              <span className="topbar-admin-name">@{adminAuth.account}</span>
+              <span className="admin-live-dot" aria-hidden="true" />
+            </button>
+          )}
+          <button
+            className="icon-btn topbar-theme-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? t('shell.theme.switchToLight') : t('shell.theme.switchToDark')}
+            aria-label={t('shell.theme.toggle')}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+          </button>
           <button className="icon-btn" onClick={openRandom} title={t('shell.random')} aria-label={t('shell.random')}>
             <Icon name="dice" />
           </button>
@@ -363,7 +402,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
           { path: '/', label: t('shell.nav.home'), icon: 'home' },
           { path: '/calendar', label: t('shell.nav.calendar'), icon: 'calendar' },
           { path: '/gallery', label: t('shell.nav.gallery'), icon: 'gallery' },
-          { path: '/search', label: t('shell.nav.search'), icon: 'search' },
+          { path: '/extras', label: t('shell.page.extras.title'), icon: 'artwork' },
           { path: '/characters', label: t('shell.nav.characters'), icon: 'users' },
         ].map((entry) => (
           <a
@@ -371,6 +410,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
             href={`#${entry.path}`}
             className={activePath === entry.path ? 'active' : ''}
             aria-current={activePath === entry.path ? 'page' : undefined}
+            onPointerEnter={() => prefetchRoute(entry.path)}
           >
             <Icon name={entry.icon} size={19} />
             <span>{entry.label}</span>

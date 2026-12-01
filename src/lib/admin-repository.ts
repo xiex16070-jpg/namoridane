@@ -82,6 +82,35 @@ function imageFiles(row: ArtworkFiles) {
   return row.localSource ? [`images/original/${row.localSource}`] : [`public/${row.thumb}`, `public/${row.large}`]
 }
 
+export interface AdminAccountProfile {
+  login: string
+  name: string
+  avatarUrl: string
+  htmlUrl: string
+}
+
+export interface AdminRepoInfo {
+  fullName: string
+  defaultBranch: string
+  pushedAt: string
+  htmlUrl: string
+}
+
+export interface AdminCommitSummary {
+  sha: string
+  message: string
+  date: string
+  author: string
+  url: string
+}
+
+export interface AdminDeployStatus {
+  status: string
+  conclusion: string | null
+  updatedAt: string
+  url: string
+}
+
 export async function loginToRepository(token: string, locale: () => Locale) {
   const copy = () => messages[locale()]
   const snapshots = new Map<string, { sha: string; text: string }>()
@@ -108,11 +137,23 @@ export async function loginToRepository(token: string, locale: () => Locale) {
     return res.json() as Promise<T>
   }
   const [who, repository] = await Promise.all([
-    request<{ login: string }>('/user'),
-    request<{ full_name: string; permissions?: { admin: boolean } }>(repo),
+    request<{ login: string; name?: string | null; avatar_url?: string; html_url?: string }>('/user'),
+    request<{ full_name: string; default_branch?: string; pushed_at?: string; html_url?: string; permissions?: { admin: boolean } }>(repo),
   ])
   if (!who.login || repository.full_name.toLowerCase() !== ADMIN_REPOSITORY.toLowerCase() || !repository.permissions?.admin) {
     throw new RepositoryError(403, copy().denied)
+  }
+  const profile: AdminAccountProfile = {
+    login: who.login,
+    name: who.name?.trim() || who.login,
+    avatarUrl: who.avatar_url || '',
+    htmlUrl: who.html_url || `https://github.com/${who.login}`,
+  }
+  const repoInfo: AdminRepoInfo = {
+    fullName: repository.full_name,
+    defaultBranch: repository.default_branch || branch,
+    pushedAt: repository.pushed_at || '',
+    htmlUrl: repository.html_url || `https://github.com/${ADMIN_REPOSITORY}`,
   }
 
   function endpoint(path: string) {
@@ -251,8 +292,50 @@ export async function loginToRepository(token: string, locale: () => Locale) {
     validateContentDocument(langPath, updated, all)
     return write(path, value, sha, { path: langPath, text: JSON.stringify(updated, null, 2) + '\n', sha: original.sha })
   }
+  async function listCommits(limit = 6): Promise<AdminCommitSummary[]> {
+    const rows = await request<
+      {
+        sha: string
+        html_url: string
+        commit: { message: string; author?: { name?: string; date?: string } }
+      }[]
+    >(`${repo}/commits?sha=${branch}&per_page=${Math.min(20, Math.max(1, limit))}`)
+    return rows.map((row) => ({
+      sha: row.sha.slice(0, 7),
+      message: (row.commit.message || '').split('\n')[0],
+      date: row.commit.author?.date || '',
+      author: row.commit.author?.name || profile.login,
+      url: row.html_url,
+    }))
+  }
+  async function latestDeploy(): Promise<AdminDeployStatus | null> {
+    try {
+      const data = await request<{
+        workflow_runs?: { status: string; conclusion: string | null; updated_at: string; html_url: string }[]
+      }>(`${repo}/actions/workflows/deploy.yml/runs?per_page=1`)
+      const run = data.workflow_runs?.[0]
+      if (!run) return null
+      return {
+        status: run.status,
+        conclusion: run.conclusion,
+        updatedAt: run.updated_at,
+        url: run.html_url,
+      }
+    } catch {
+      return null
+    }
+  }
   return {
     account: who.login,
-    repository: { read, write: (path: string, value: unknown, sha: string) => write(path, value, sha), writeArtwork, prepareArtworkImage },
+    profile,
+    repoInfo,
+    repository: {
+      read,
+      write: (path: string, value: unknown, sha: string) => write(path, value, sha),
+      writeArtwork,
+      prepareArtworkImage,
+      listCommits,
+      latestDeploy,
+    },
   }
 }

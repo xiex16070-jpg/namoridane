@@ -52,6 +52,7 @@ import {
 import { uid } from '../lib/utils'
 import { translate } from '../i18n/core'
 import { useI18n } from '../i18n'
+import { useAdminAuth } from './adminAuth'
 import { localizeCatalogue } from '../data/catalogue-locales'
 import type { CropParams } from '../types'
 
@@ -80,6 +81,7 @@ interface StoreValue {
   galleryTextError: string | null
   setGalleryTextNeeded: (needed: boolean) => void
   retryGalleryText: () => void
+  ensureTranslation: (itemId: string) => void
   openRandom: () => void
   index: LibraryIndex | null
   items: DiaryItem[]
@@ -187,6 +189,7 @@ function currentTheme(): Theme {
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const { locale } = useI18n()
+  const { liveOverlay } = useAdminAuth()
   const [index, setIndex] = useState<LibraryIndex | null>(null)
   const [libraryLoading, setLoading] = useState(true)
   const route = useRoute()
@@ -205,6 +208,30 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [translations, setTranslations] = useState<{ parts: string[]; records: Record<string, Translation> }>({
     parts: [], records: {},
   })
+  const loadingPartsRef = useRef(new Set<string>())
+  const ensureTranslation = useCallback((itemId: string) => {
+    if (!IS_PUBLIC || !itemId) return
+    const part = translationPart('item', itemId)
+    if (!part || loadingPartsRef.current.has(part)) return
+    loadingPartsRef.current.add(part)
+    fetch(`${import.meta.env.BASE_URL}data/translations/${part}.json`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((json: Record<string, unknown>) => {
+        const records: Record<string, Translation> = {}
+        for (const [id, raw] of Object.entries(json)) {
+          const translation = normalizeTranslation(raw)
+          if (translation) records[id] = translation
+        }
+        setTranslations((prev) =>
+          prev.parts.includes('all') || prev.parts.includes(part)
+            ? prev
+            : { parts: [...prev.parts, part], records: { ...prev.records, ...records } },
+        )
+      })
+      .catch(() => {
+        loadingPartsRef.current.delete(part)
+      })
+  }, [])
   const [translationError, setTranslationError] = useState<{ part: string; message: string } | null>(null)
   const missingPart = requiredPart && !translations.parts.includes('all') && !translations.parts.includes(requiredPart)
   const hasGalleryText = !IS_PUBLIC || translations.parts.includes('all')
@@ -218,13 +245,62 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [initialLoad] = useState(loadLocalUserData)
   const [baseData, setData] = useState<UserData>(() => initialLoad.data ?? emptyUserData())
   const data = useMemo(() => {
-    if (!IS_PUBLIC || !translations.parts.length) return baseData
+    if (!IS_PUBLIC) return baseData
+    const hasShards = translations.parts.length > 0
+    if (!hasShards && !liveOverlay) return baseData
     const items = { ...baseData.items }
-    for (const [id, translation] of Object.entries(translations.records)) {
-      if (items[id]) items[id] = { ...items[id], translation }
+    if (hasShards) {
+      for (const [id, translation] of Object.entries(translations.records)) {
+        if (items[id]) items[id] = { ...items[id], translation }
+      }
     }
-    return { ...baseData, items }
-  }, [baseData, translations])
+    let storylines = baseData.storylines
+    let characters = baseData.characters
+    if (liveOverlay) {
+      if (liveOverlay.translations) {
+        for (const [id, raw] of Object.entries(liveOverlay.translations)) {
+          const translation = normalizeTranslation(raw)
+          if (translation && items[id]) {
+            items[id] = { ...items[id], translation, hasTranslation: true }
+          }
+        }
+      }
+      if (liveOverlay.dateFixes) {
+        for (const [id, fix] of Object.entries(liveOverlay.dateFixes)) {
+          if (items[id] && fix) items[id] = { ...items[id], date: fix }
+        }
+      }
+      if (liveOverlay.itemTags) {
+        for (const [id, extraTags] of Object.entries(liveOverlay.itemTags)) {
+          if (items[id] && Array.isArray(extraTags)) {
+            items[id] = { ...items[id], tags: [...new Set([...items[id].tags, ...extraTags])] }
+          }
+        }
+      }
+      if (Array.isArray(liveOverlay.storylines) && liveOverlay.storylines.length) {
+        const byId = new Map(storylines.map((s) => [s.id, s]))
+        for (const story of liveOverlay.storylines) {
+          if (story?.published) byId.set(story.id, story)
+        }
+        storylines = [...byId.values()]
+      }
+      if (liveOverlay.characters) {
+        characters = characters.map((char) => {
+          const patch = liveOverlay.characters?.[char.id]
+          if (!patch) return char
+          return {
+            ...char,
+            profile: {
+              cv: patch.cv ?? char.profile?.cv ?? '',
+              role: patch.role ?? char.profile?.role ?? '',
+              traits: patch.traits ?? char.profile?.traits ?? '',
+            },
+          }
+        })
+      }
+    }
+    return { ...baseData, items, storylines, characters }
+  }, [baseData, translations, liveOverlay])
   const [storageIssue, setStorageIssue] = useState<StorageIssue | null>(initialLoad.issue)
   const [lastDeletion, setLastDeletion] = useState<string[] | null>(null)
   const [theme, setTheme] = useState<Theme>(currentTheme)
@@ -291,7 +367,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const controller = new AbortController()
     const indexPromise = fetch(`${import.meta.env.BASE_URL}data/index.json`, {
       signal: controller.signal,
-      cache: 'no-cache',
     }).then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       return res.json() as Promise<LibraryIndex>
@@ -1113,6 +1188,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       galleryTextError,
       setGalleryTextNeeded,
       retryGalleryText,
+      ensureTranslation,
       openRandom,
       items,
       allItems,
@@ -1204,6 +1280,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       galleryTextError,
       setGalleryTextNeeded,
       retryGalleryText,
+      ensureTranslation,
       openRandom,
       items,
       allItems,

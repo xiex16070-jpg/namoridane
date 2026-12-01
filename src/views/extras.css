@@ -44,9 +44,11 @@
   overflow: hidden;
   text-align: start;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: 15px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+  content-visibility: auto;
+  contain-intrinsic-size: 240px 340px;
 }
 .extra-cover, .extra-modal-stage {
   position: relative;

@@ -86,6 +86,21 @@ export function updateRecord(document: Json, section: Section, key: string, valu
   return section.path && isMap(document) ? { ...document, [section.path]: result } : result
 }
 
+export function deleteRecord(document: Json, section: Section, key: string): Json {
+  const old = collection(document, section)
+  let result: Json
+  if (Array.isArray(old)) {
+    const idx = Number(key)
+    result = old.filter((_, i) => i !== idx)
+  } else {
+    if (!isMap(old)) throw new Error('Invalid document structure')
+    const next = { ...old }
+    delete next[key]
+    result = next
+  }
+  return section.path && isMap(document) ? { ...document, [section.path]: result } : result
+}
+
 export function blankValue(example?: Json): Json {
   if (Array.isArray(example)) return []
   if (isMap(example)) return Object.fromEntries(Object.entries(example).map(([k, v]) => [k, blankValue(v)]))

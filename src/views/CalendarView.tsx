@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Route } from '../lib/router'
 import { navigate } from '../lib/router'
 import { useStore } from '../state/store'
@@ -105,7 +105,7 @@ export function CalendarView({ route }: { route: Route }) {
   const [positioned, setPositioned] = useState(initial.explicit)
   const [filter, setFilter] = useState<CalFilter>('all')
 
-  const selectMonth = (nextYear: number, nextMonth: number) => {
+  const selectMonth = useCallback((nextYear: number, nextMonth: number) => {
     setPositioned(true)
     setYear(nextYear)
     setMonth(nextMonth)
@@ -114,7 +114,7 @@ export function CalendarView({ route }: { route: Route }) {
     } catch {
       // 本地存储不可用时仍然允许浏览
     }
-  }
+  }, [])
 
   // 索引与公开种子异步载入：两者都就绪后只自动定位一次；用户已选择过则跳过
   useEffect(() => {
@@ -166,13 +166,16 @@ export function CalendarView({ route }: { route: Route }) {
     return Array.from({ length: max - min + 1 }, (_, index) => min + index)
   }, [years])
 
-  const stepYear = (delta: number) => {
-    const min = yearOptions[0]
-    const max = yearOptions[yearOptions.length - 1]
-    const next = year + delta
-    if (!Number.isInteger(next) || next < min || next > max) return
-    selectMonth(next, month)
-  }
+  const stepYear = useCallback(
+    (delta: number) => {
+      const min = yearOptions[0]
+      const max = yearOptions[yearOptions.length - 1]
+      const next = year + delta
+      if (!Number.isInteger(next) || next < min || next > max) return
+      selectMonth(next, month)
+    },
+    [year, month, yearOptions, selectMonth],
+  )
 
   // 日历页快捷键：← → 切换年份（与标题两侧按钮一致）；输入框/下拉聚焦时不拦截
   useEffect(() => {
@@ -194,7 +197,7 @@ export function CalendarView({ route }: { route: Route }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [year, month, yearOptions])
+  }, [stepYear])
 
   // 月份统计
   const monthCounts = useMemo(() => {

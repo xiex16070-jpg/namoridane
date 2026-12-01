@@ -7,6 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import { useStore } from '../state/store'
+import { useAdminAuth } from '../state/adminAuth'
 import { useI18n } from '../i18n'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
@@ -14,6 +15,7 @@ import { Empty, Modal } from '../components/Modal'
 import { effectiveDate } from '../lib/dates'
 import { navigate } from '../lib/router'
 import { CHARACTER_PRESETS, presetAvatarPath, presetCharacterProfile, sortCharacterTags } from '../lib/constants'
+import { FACTIONS, RELATION_NODES, belongsToGroup, type FactionId } from '../data/relations'
 import { IS_PUBLIC } from '../lib/appMode'
 import type { Character, Tag } from '../types'
 import type { Route } from '../lib/router'
@@ -34,16 +36,19 @@ export function CharactersView({ route }: { route: Route }) {
     updateCharacter,
     notify,
   } = useStore()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const { isAuthenticated: adminSignedIn } = useAdminAuth()
   const characterDim = dimensions.find((d) => d.id === 'character')
   const charTags = useMemo(
     () => sortCharacterTags(tags.filter((t) => t.dimensionId === (characterDim?.id ?? 'character'))),
     [tags, characterDim],
   )
   const characterMap = useMemo(() => new Map(characters.map((c) => [c.id, c])), [characters])
+  const relationNodeMap = useMemo(() => new Map(RELATION_NODES.map((n) => [n.id, n])), [])
 
   const [editing, setEditing] = useState<Tag | null>(null)
   const [creating, setCreating] = useState(false)
+  const [faction, setFaction] = useState<FactionId | 'all'>('all')
   const highlightId = route.query.get('char') ?? ''
 
   const data = useMemo(() => {
@@ -89,6 +94,17 @@ export function CharactersView({ route }: { route: Route }) {
     notify(t('characters.list.coversRestored', { count: coverOverrideCount }), 'success')
   }
 
+  const visibleData = useMemo(
+    () =>
+      faction === 'all'
+        ? data
+        : data.filter((entry) => belongsToGroup(relationNodeMap.get(entry.tag.id), faction)),
+    [data, faction, relationNodeMap],
+  )
+  const allGroupLabel = locale === 'en' ? 'All groups' : locale === 'ja' ? 'すべてのグループ' : '全部角色'
+  const mapBtnLabel = locale === 'en' ? 'Relations' : locale === 'ja' ? '相関図' : '关系网'
+  const galleryBtnLabel = locale === 'en' ? 'Gallery' : locale === 'ja' ? '絵日記' : '看图'
+
   return (
     <div className="characters-view">
       <div className="page-head">
@@ -104,6 +120,10 @@ export function CharactersView({ route }: { route: Route }) {
           </div>
         </div>
         <div className="page-actions">
+          <button className="btn btn-soft btn-sm" onClick={() => navigate('/relations')}>
+            <Icon name="network" size={14} />
+            {t('shell.page.relations.title')}
+          </button>
           {!IS_PUBLIC && (
             <button className="btn" onClick={() => setCreating(true)}>
               <Icon name="plus" size={14} />{t('characters.list.newCharacter')}
@@ -132,9 +152,41 @@ export function CharactersView({ route }: { route: Route }) {
         </div>
       </div>
 
-      {data.length ? (
+      {data.length > 0 && (
+        <div className="characters-filter-bar" role="tablist" aria-label={t('shell.page.characters.title')}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={faction === 'all'}
+            className={`chip${faction === 'all' ? ' active' : ''}`}
+            onClick={() => setFaction('all')}
+          >
+            {allGroupLabel}
+            <span className="chip-count num">{data.length}</span>
+          </button>
+          {FACTIONS.map((f) => {
+            const count = data.filter((entry) => belongsToGroup(relationNodeMap.get(entry.tag.id), f.id)).length
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={faction === f.id}
+                className={`chip${faction === f.id ? ' active' : ''}`}
+                onClick={() => setFaction(f.id)}
+              >
+                <span className="char-faction-dot" style={{ background: f.color }} aria-hidden="true" />
+                {f.name[locale]}
+                <span className="chip-count num">{count}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {visibleData.length ? (
         <div className="character-grid">
-          {data.map(({ tag, character, count, cover }, idx) => {
+          {visibleData.map(({ tag, character, count, cover }, idx) => {
             const characterCover = characterCovers.get(tag.id)
             const avatarItem = character?.avatarItemId
               ? items.find((item) => item.id === character.avatarItemId)
@@ -165,11 +217,13 @@ export function CharactersView({ route }: { route: Route }) {
                 : undefined
             const profile = character?.profile ?? presetCharacterProfile(tag.id)
             const hasProfile = Boolean(profile && (profile.cv || profile.role || profile.traits))
+            const inRelations = relationNodeMap.has(tag.id)
             return (
               <div
                 key={tag.id}
                 id={`character-${tag.id}`}
                 className={`character-card${tag.id === highlightId ? ' is-highlight' : ''}`}
+                style={{ '--char-tint': tag.color } as React.CSSProperties}
               >
                 <button
                   className="character-cover"
@@ -191,13 +245,24 @@ export function CharactersView({ route }: { route: Route }) {
                   <span className="character-count num">{t('common.itemCount', { count })}</span>
                 </button>
                 <div className="character-body">
-                  <div className="row" style={{ justifyContent: 'space-between' }}>
-                    <div className="character-name">{tag.name}</div>
-                    {!IS_PUBLIC && (
+                  <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}>
+                    <div className="character-name">
+                      <span className="character-swatch" style={{ background: tag.color }} aria-hidden="true" />
+                      {tag.name}
+                    </div>
+                    {!IS_PUBLIC ? (
                       <button className="btn btn-ghost btn-sm" onClick={() => setEditing(tag)}>
                         {t('common.edit')}
                       </button>
-                    )}
+                    ) : adminSignedIn ? (
+                      <button
+                        className="btn btn-ghost btn-sm character-admin-edit"
+                        onClick={() => navigate(`/admin?section=profile-base&id=${encodeURIComponent(tag.id)}`)}
+                        title={t('common.edit')}
+                      >
+                        <Icon name="edit" size={12} />
+                      </button>
+                    ) : null}
                   </div>
                   {hasProfile && profile && (
                     <div className="character-profile">
@@ -210,6 +275,26 @@ export function CharactersView({ route }: { route: Route }) {
                       {profile.traits && <p className="character-traits">{profile.traits}</p>}
                     </div>
                   )}
+                  <div className="character-card-actions">
+                    <button
+                      type="button"
+                      className="character-link-pill"
+                      onClick={() => navigate(`/gallery?tag=${tag.id}`)}
+                    >
+                      <Icon name="gallery" size={12} />
+                      {galleryBtnLabel}
+                    </button>
+                    {inRelations && (
+                      <button
+                        type="button"
+                        className="character-link-pill"
+                        onClick={() => navigate(`/relations?char=${encodeURIComponent(tag.id)}`)}
+                      >
+                        <Icon name="network" size={12} />
+                        {mapBtnLabel}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             )

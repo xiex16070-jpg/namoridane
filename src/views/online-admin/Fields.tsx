@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { Icon } from '../../components/Icon'
+import { Select } from '../../components/Select'
 import { blankValue, isMap, local, validKey, type Json, type Words } from './catalogue'
 import { copy, names, type CopyKey } from './copy'
 
@@ -38,9 +39,17 @@ export function Fields({ name, value, onChange, root = false }: Props) {
   const [error, setError] = useState(false)
 
   if (value === null) {
-    return <label className="oe-field"><span>{title}</span><select className="input" value="null" onChange={(e) => onChange(emptyValues[e.target.value])}>
-      {types.map((type) => <option key={type} value={type}>{tr(type)}</option>)}
-    </select></label>
+    return (
+      <div className="oe-field">
+        <span>{title}</span>
+        <Select
+          ariaLabel={title}
+          value="null"
+          onChange={(nextType) => onChange(emptyValues[nextType])}
+          options={types.map((type) => ({ value: type, label: tr(type) }))}
+        />
+      </div>
+    )
   }
   if (typeof value === 'boolean') {
     return <label className="oe-check"><input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} />{title}</label>
@@ -52,10 +61,20 @@ export function Fields({ name, value, onChange, root = false }: Props) {
   if (typeof value === 'string') {
     const choices = choiceFields[name]
     if (choices && (value === '' || Object.prototype.hasOwnProperty.call(choices, value))) {
-      return <label className="oe-field"><span>{title}</span><select className="input" value={value} onChange={(event) => onChange(event.target.value)}>
-        {!value && <option value="">—</option>}
-        {Object.entries(choices).map(([id, label]) => <option key={id} value={id}>{local(label, locale)}</option>)}
-      </select></label>
+      return (
+        <div className="oe-field">
+          <span>{title}</span>
+          <Select
+            ariaLabel={title}
+            value={value}
+            onChange={(next) => onChange(next)}
+            options={[
+              ...(!value ? [{ value: '', label: '—' }] : []),
+              ...Object.entries(choices).map(([id, label]) => ({ value: id, label: local(label, locale) })),
+            ]}
+          />
+        </div>
+      )
     }
     const long = longFields.has(name) || value.length > 90 || value.includes('\n')
     return <div className="oe-field">
@@ -115,9 +134,15 @@ export function Fields({ name, value, onChange, root = false }: Props) {
       {adding ? <div className="oe-add-field">
         {!sequence && <label className="oe-field"><span>{tr('fieldName')}</span><input className="input" autoFocus
           value={newName} onChange={(e) => { setNewName(e.target.value); setError(false) }} /></label>}
-        <label className="oe-field"><span>{tr('type')}</span><select className="input" value={newType} onChange={(e) => setNewType(e.target.value)}>
-          {types.map((type) => <option key={type} value={type}>{tr(type)}</option>)}
-        </select></label>
+        <div className="oe-field">
+          <span>{tr('type')}</span>
+          <Select
+            ariaLabel={tr('type')}
+            value={newType}
+            onChange={(next) => setNewType(next)}
+            options={types.map((type) => ({ value: type, label: tr(type) }))}
+          />
+        </div>
         <button type="button" className="btn btn-sm" onClick={addChild}>{tr(sequence ? 'addValue' : 'addField')}</button>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setAdding(false); setError(false) }}>{tr('cancel')}</button>
         {error && <span role="alert">{tr('invalidId')}</span>}

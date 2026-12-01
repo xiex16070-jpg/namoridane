@@ -7,6 +7,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
 import { useI18n } from '../i18n'
+import { useAdminAuth } from '../state/adminAuth'
 import siteCopy from '../../data/site-copy.json'
 import { interpolate, type Locale } from '../i18n/core'
 import { Icon } from '../components/Icon'
@@ -127,6 +128,7 @@ function localizeArtwork(item: ExtraArtwork, locale: Locale) {
 
 export function ExtrasView({ route }: { route: Route }) {
   const { locale } = useI18n()
+  const { isAuthenticated: adminSignedIn, liveExtras } = useAdminAuth()
   const [items, setItems] = useState<ExtraArtwork[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [attempt, setAttempt] = useState(0)
@@ -138,9 +140,10 @@ export function ExtrasView({ route }: { route: Route }) {
   const [direction, setDirection] = useState<-1 | 0 | 1>(0)
   const gesture = useRef<{ x: number; y: number } | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
+  const sourceItems = liveExtras?.items ?? items
   const artworks = useMemo(
-    () => items.map((item) => localizeArtwork(item, locale)),
-    [items, locale],
+    () => sourceItems.map((item) => localizeArtwork(item, locale)),
+    [sourceItems, locale],
   )
 
   useEffect(() => {
@@ -174,10 +177,10 @@ export function ExtrasView({ route }: { route: Route }) {
   }
 
   const counts = useMemo(() => {
-    const map: Record<string, number> = { all: items.length }
-    for (const item of items) map[item.category] = (map[item.category] ?? 0) + 1
+    const map: Record<string, number> = { all: sourceItems.length }
+    for (const item of sourceItems) map[item.category] = (map[item.category] ?? 0) + 1
     return map
-  }, [items])
+  }, [sourceItems])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -269,6 +272,27 @@ export function ExtrasView({ route }: { route: Route }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [active, move])
 
+  // 灯箱翻页预取相邻原图，左右切换近乎 0 延迟
+  useEffect(() => {
+    if (!active || activeIdx < 0) return
+    const neighbors = [sequence[activeIdx + 1], sequence[activeIdx - 1]]
+    const preloads: HTMLImageElement[] = []
+    for (const target of neighbors) {
+      if (!target) continue
+      const img = new Image()
+      img.decoding = 'async'
+      img.fetchPriority = 'low'
+      img.src = `${BASE}${target.large}`
+      preloads.push(img)
+    }
+    return () => {
+      preloads.length = 0
+    }
+  }, [active, activeIdx, sequence])
+
+  const adminAddLabel = locale === 'en' ? 'Add artwork' : locale === 'ja' ? '作品を追加' : '新增画作'
+  const adminEditLabel = locale === 'en' ? 'Edit in admin' : locale === 'ja' ? 'この作品を編集' : '编辑此画作'
+
   return (
     <div className="extras-view">
       <div className="page-head">
@@ -290,6 +314,16 @@ export function ExtrasView({ route }: { route: Route }) {
               aria-label={ui.searchPlaceholder}
             />
           </div>
+          {adminSignedIn && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => navigate('/admin?section=art&action=new')}
+            >
+              <Icon name="plus" size={14} />
+              {adminAddLabel}
+            </button>
+          )}
         </div>
       </div>
 
@@ -465,15 +499,27 @@ export function ExtrasView({ route }: { route: Route }) {
                   <Icon name="right" size={13} />
                 </button>
               </div>
-              <a
-                className="btn btn-primary btn-sm"
-                href={active.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {active.sourceLabel || ui.openSource}
-                <Icon name="share" size={13} />
-              </a>
+              <div className="row row-wrap" style={{ gap: 8 }}>
+                {adminSignedIn && (
+                  <button
+                    type="button"
+                    className="btn btn-soft btn-sm"
+                    onClick={() => navigate(`/admin?section=art&id=${encodeURIComponent(active.id)}`)}
+                  >
+                    <Icon name="edit" size={13} />
+                    {adminEditLabel}
+                  </button>
+                )}
+                <a
+                  className="btn btn-primary btn-sm"
+                  href={active.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {active.sourceLabel || ui.openSource}
+                  <Icon name="share" size={13} />
+                </a>
+              </div>
             </div>
           }
         >

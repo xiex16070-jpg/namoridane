@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import type { Route } from '../lib/router'
 import { navigate, siteHref } from '../lib/router'
 import { useStore } from '../state/store'
@@ -45,16 +45,19 @@ export function DateFindView({ route }: { route: Route }) {
   const [tagModal, setTagModal] = useState(false)
   const [pickTags, setPickTags] = useState<string[]>([])
 
-  const dateOf = (item: DiaryItem) => {
-    const ann = annotations[item.id]
-    if (ann?.date?.confirmed) {
-      return { year: ann.date.year, month: ann.date.month, day: ann.date.day, confirmed: true }
-    }
-    if (!includeInferred) return null
-    const eff = effectiveDate(item, ann)
-    if (!eff.iso) return null
-    return { year: eff.year, month: eff.month, day: eff.day, confirmed: false }
-  }
+  const dateOf = useCallback(
+    (item: DiaryItem) => {
+      const ann = annotations[item.id]
+      if (ann?.date?.confirmed) {
+        return { year: ann.date.year, month: ann.date.month, day: ann.date.day, confirmed: true }
+      }
+      if (!includeInferred) return null
+      const eff = effectiveDate(item, ann)
+      if (!eff.iso) return null
+      return { year: eff.year, month: eff.month, day: eff.day, confirmed: false }
+    },
+    [annotations, includeInferred],
+  )
 
   const matched = useMemo(() => {
     if (!valid) return []
@@ -64,8 +67,7 @@ export function DateFindView({ route }: { route: Route }) {
       const d = dateOf(item)
       return Boolean(d && d.month === month && d.day === day)
     })
-    // dateOf 依赖 includeInferred / annotations
-  }, [allItems, annotations, includeInferred, month, day, valid])
+  }, [allItems, annotations, dateOf, month, day, valid])
 
   const selectedByDim = useMemo(() => {
     const map = new Map<string, string[]>()

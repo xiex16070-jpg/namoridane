@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import './relations.css'
 import siteCopy from '../../data/site-copy.json'
 import { useStore } from '../state/store'
+import { useAdminAuth } from '../state/adminAuth'
 import { useI18n } from '../i18n'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
-import { navigate } from '../lib/router'
+import { navigate, useRoute } from '../lib/router'
 import { presetAvatarPath, presetCharacterProfile } from '../lib/constants'
 import { localizedCharacterName, localizedCharacterProfile } from '../data/character-locales'
 import {
@@ -47,13 +48,28 @@ function edgePath(
 
 export function RelationsView() {
   const { tags, characters, characterCovers, confirmedDiaryItems, annotations } = useStore()
+  const { isAuthenticated: adminSignedIn } = useAdminAuth()
   const { locale } = useI18n()
+  const route = useRoute()
+  const queryChar = route.query.get('char')
   const [activeKinds, setActiveKinds] = useState<Set<RelationKind>>(
     () => new Set(Object.keys(RELATION_KIND_META)),
   )
   const [factionFilter, setFactionFilter] = useState<FactionId | 'all'>('all')
-  const [selectedNodeId, setSelectedNodeId] = useState(() => RELATION_NODES.find((node) => node.id === 'char_oomuro_sakurako')?.id ?? RELATION_NODES[0]?.id ?? '')
+  const [selectedNodeId, setSelectedNodeId] = useState(
+    () =>
+      (queryChar && RELATION_NODES.some((n) => n.id === queryChar) ? queryChar : '') ||
+      RELATION_NODES.find((node) => node.id === 'char_oomuro_sakurako')?.id ||
+      RELATION_NODES[0]?.id ||
+      '',
+  )
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null)
+  useEffect(() => {
+    if (queryChar && RELATION_NODES.some((n) => n.id === queryChar)) {
+      setSelectedEdgeId(null)
+      setSelectedNodeId(queryChar)
+    }
+  }, [queryChar])
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph')
   const [zoom, setZoom] = useState(1)
   const canvasRef = useRef<HTMLDivElement>(null)
@@ -564,13 +580,24 @@ export function RelationsView() {
                   <strong className="num">{getPairCount(selectedEdge.from, selectedEdge.to)}</strong>
                 </div>
 
-                <button
-                  className="btn btn-primary btn-sm"
-                  onClick={() => openSharedGallery(selectedEdge.from, selectedEdge.to)}
-                >
-                  <Icon name="search" size={13} />
-                  {ui.viewPairDiary}
-                </button>
+                <div className="row row-wrap" style={{ gap: 8 }}>
+                  <button
+                    className="btn btn-primary btn-sm"
+                    onClick={() => openSharedGallery(selectedEdge.from, selectedEdge.to)}
+                  >
+                    <Icon name="search" size={13} />
+                    {ui.viewPairDiary}
+                  </button>
+                  {adminSignedIn && (
+                    <button
+                      className="btn btn-soft btn-sm"
+                      onClick={() => navigate(`/admin?section=edges&id=${encodeURIComponent(selectedEdge.id)}`)}
+                    >
+                      <Icon name="edit" size={13} />
+                      {locale === 'en' ? 'Edit link' : locale === 'ja' ? '関係を編集' : '编辑此关系'}
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               <div className="relation-person-detail" key={selectedNodeId}>
@@ -601,11 +628,20 @@ export function RelationsView() {
                   <p className="relation-detail-desc">{selectedProfile.traits}</p>
                 )}
 
-                <div className="row" style={{ gap: 8 }}>
+                <div className="row row-wrap" style={{ gap: 8 }}>
                   <button className="btn btn-soft btn-sm" onClick={() => navigate(`/gallery?tag=${encodeURIComponent(selectedNodeId)}`)}>
                     <Icon name="gallery" size={13} />
                     {ui.viewGallery}
                   </button>
+                  {adminSignedIn && (
+                    <button
+                      className="btn btn-soft btn-sm"
+                      onClick={() => navigate(`/admin?section=profile-base&id=${encodeURIComponent(selectedNodeId)}`)}
+                    >
+                      <Icon name="edit" size={13} />
+                      {locale === 'en' ? 'Edit' : locale === 'ja' ? '編集' : '编辑资料'}
+                    </button>
+                  )}
                 </div>
 
                 <div className="divider" />
