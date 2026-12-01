@@ -22,6 +22,7 @@ const CharactersView = lazy(() => import('./views/CharactersView').then((m) => (
 const RelationsView = lazy(() => import('./views/RelationsView').then((m) => ({ default: m.RelationsView })))
 const StatsView = lazy(() => import('./views/StatsView').then((m) => ({ default: m.StatsView })))
 const AboutView = lazy(() => import('./views/AboutView').then((m) => ({ default: m.AboutView })))
+const AdminAccessView = lazy(() => import('./views/AdminAccessView').then((m) => ({ default: m.AdminAccessView })))
 const DetailView = lazy(() => import('./views/DetailView').then((m) => ({ default: m.DetailView })))
 // 管理端视图只在 admin 构建中打包；public 构建会把下面的分支整体折叠掉。
 const ReviewView =
@@ -99,6 +100,8 @@ function CurrentView({ route }: { route: ReturnType<typeof useRoute> }) {
       return adminOnly(DataView ? <DataView /> : null)
     case 'about':
       return <AboutView />
+    case 'admin':
+      return <AdminAccessView />
     case 'item':
       return <GalleryView route={route} />
     default:
@@ -130,6 +133,7 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (route.name === 'admin') return
       const target = e.target as HTMLElement
       const typing =
         ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName) ||
@@ -146,7 +150,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [openRandom])
+  }, [openRandom, route.name])
 
   if (loading && !error) {
     return (

@@ -1,29 +1,20 @@
-import { common } from './common'
-import { shell } from './shell'
-import { home } from './home'
-import { browse } from './browse'
-import { detail } from './detail'
-import { characters } from './characters'
-import { storylines } from './storylines'
-import { stats } from './stats'
+import copy from '../../../../data/site-copy.json'
 import { adminData } from './adminData'
 import { adminOrg } from './adminOrg'
-import { lib } from './lib'
-import { about } from './about'
 
 export const zh = {
-  common,
-  shell,
-  home,
-  browse,
-  detail,
-  characters,
-  storylines,
-  stats,
+  home: copy.zh.home,
+  browse: copy.zh.browse,
+  detail: copy.zh.detail,
+  common: copy.zh.common,
+  characters: copy.zh.characters,
+  shell: copy.zh.shell,
+  stats: copy.zh.stats,
+  lib: copy.zh.lib,
+  storylines: copy.zh.storylines,
+  about: copy.zh.about,
   adminData: __APP_MODE__ === 'public' ? null : adminData,
   adminOrg: __APP_MODE__ === 'public' ? null : adminOrg,
-  lib,
-  about,
 }
 
 export type Messages = typeof zh

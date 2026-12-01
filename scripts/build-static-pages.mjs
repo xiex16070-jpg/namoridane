@@ -15,58 +15,12 @@ const DIST = path.join(ROOT, 'dist')
 const SITE_URL = 'https://xiex16070-jpg.github.io/namoridane/'
 const COVER = `${SITE_URL}og-cover.jpg`
 
-const ROUTES = [
-  {
-    dir: 'gallery',
-    title: '图库 · 水母绘日记 Namori Diary',
-    description: '按年份与月份浏览 Namori 的全部手绘水母绘日记，可按标签、角色与翻译状态筛选。',
-  },
-  {
-    dir: 'calendar',
-    title: '日历 · 水母绘日记 Namori Diary',
-    description: '用日历方式翻阅 Namori 的水母绘日记，看看每一天画了什么。',
-  },
-  {
-    dir: 'reader',
-    title: '翻阅 · 水母绘日记 Namori Diary',
-    description: '沉浸式逐页翻阅 Namori 的手绘绘日记，支持键盘切换与连续阅读。',
-  },
-  {
-    dir: 'search',
-    title: '搜索与筛选 · 水母绘日记 Namori Diary',
-    description: '按关键词、日期、标签、角色与翻译状态搜索 Namori 的水母绘日记插画。',
-  },
-  {
-    dir: 'characters',
-    title: '角色图鉴 · 水母绘日记 Namori Diary',
-    description: '按角色聚合 Namori 绘日记中的全部出场，查看每个角色的作品与头像。',
-  },
-  {
-    dir: 'relations',
-    title: '人物关系网 · 水母绘日记 Namori Diary',
-    description: '直观呈现《摇曳百合》与《大室家》全部 20 位角色的羁绊、姐妹亲属、社团与师生关系网。',
-  },
-  {
-    dir: 'extras',
-    title: '其他画作 · 水母绘日记 Namori Diary',
-    description: '收录与《摇曳百合》及其衍生作《大室家》相关的其他主要插图，包括漫画封面、周年贺图和活动插画。',
-  },
-  {
-    dir: 'stats',
-    title: '统计 · 水母绘日记 Namori Diary',
-    description: '查看水母绘日记的收录数量、年份分布、标签与角色出场统计。',
-  },
-  {
-    dir: 'storylines',
-    title: '故事线 · 水母绘日记 Namori Diary',
-    description: '把绘日记按主题串成故事线，按顺序重读 Namori 的手绘日常。',
-  },
-  {
-    dir: 'about',
-    title: '关于 · 水母绘日记 Namori Diary',
-    description: '了解由 Akari Akaza 独立维护的水母绘日记，查看站点更新、作品来源和联系方式。',
-  },
-]
+const { zh: copy, settings } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site-copy.json'), 'utf8'))
+const ROUTES = ['gallery', 'calendar', 'reader', 'search', 'characters', 'relations', 'extras', 'stats', 'storylines', 'about'].map((dir) => ({
+  dir,
+  title: copy.shell.page[dir].title + ' · ' + copy.shell.siteTitle,
+  description: copy.lib.seo.routes[dir].replaceAll('{ownerName}', () => settings.ownerName),
+}))
 
 const META_RE = (kind, key) => new RegExp(`<meta\\s+${kind}="${escapeRegExp(key)}"[\\s\\S]*?/>`, 'i')
 
@@ -89,13 +43,14 @@ function escapeXml(value) {
 function replaceMeta(html, kind, key, value) {
   const tag = `<meta ${kind}="${key}" content="${escapeHtml(value)}" />`
   const re = META_RE(kind, key)
-  if (re.test(html)) return html.replace(re, tag)
-  return html.replace('</head>', `    ${tag}\n  </head>`)
+  if (re.test(html)) return html.replace(re, () => tag)
+  return html.replace('</head>', () => `    ${tag}\n  </head>`)
 }
 
 function replaceHead(html, { title, description, url, image, imageAlt, imageWidth, imageHeight, type }) {
-  let next = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
+  let next = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(title)}</title>`)
   next = replaceMeta(next, 'name', 'description', description)
+  next = replaceMeta(next, 'property', 'og:site_name', copy.shell.siteTitle)
   next = replaceMeta(next, 'property', 'og:type', type)
   next = replaceMeta(next, 'property', 'og:title', title)
   next = replaceMeta(next, 'property', 'og:description', description)
@@ -110,20 +65,42 @@ function replaceHead(html, { title, description, url, image, imageAlt, imageWidt
   next = replaceMeta(next, 'name', 'twitter:image:alt', imageAlt)
   next = next.replace(
     /<link rel="canonical" href="[^"]*"\s*\/?>/i,
-    `<link rel="canonical" href="${escapeHtml(url)}" />`,
+    () => `<link rel="canonical" href="${escapeHtml(url)}" />`,
   )
   return next
 }
 
 function replaceNoscript(html, content) {
   const re = /<noscript>[\s\S]*?<\/noscript>/i
-  if (re.test(html)) return html.replace(re, `<noscript>${content}</noscript>`)
-  return html.replace('<div id="root"></div>', `<div id="root"></div>\n    <noscript>${content}</noscript>`)
+  if (re.test(html)) return html.replace(re, () => `<noscript>${content}</noscript>`)
+  return html.replace('<div id="root"></div>', () => `<div id="root"></div>\n    <noscript>${content}</noscript>`)
+}
+
+function jsonLd(payload) {
+  return JSON.stringify(payload).replace(/</g, '\\u003c')
+}
+
+function updateSiteSchema(html) {
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (_, text) => {
+    const schema = JSON.parse(text)
+    const updates = {
+      website: { name: copy.shell.siteTitle, description: copy.lib.seo.routes.home },
+      publisher: { name: settings.ownerName, url: settings.githubProfile, sameAs: [settings.githubRepository] },
+      namori: { sameAs: [settings.namoriInstagram] },
+      webpage: { name: copy.lib.seo.homeTitle, description: copy.lib.seo.routes.home },
+      cover: { caption: copy.lib.seo.coverAlt },
+    }
+    for (const entity of schema['@graph']) {
+      const id = entity['@id']?.split('#')[1]
+      if (Object.hasOwn(updates, id)) Object.assign(entity, updates[id])
+    }
+    return `<script type="application/ld+json">${jsonLd(schema)}</script>`
+  })
 }
 
 function insertJsonLd(html, payload) {
-  const script = `<script type="application/ld+json" id="page-seo-jsonld">${JSON.stringify(payload)}</script>`
-  return html.replace('</head>', `    ${script}\n  </head>`)
+  const script = `<script type="application/ld+json" id="page-seo-jsonld">${jsonLd(payload)}</script>`
+  return html.replace('</head>', () => `    ${script}\n  </head>`)
 }
 
 function normalizeDate(annotation, item) {
@@ -157,7 +134,7 @@ function preloadData(html, files) {
   const tags = files.map((file) =>
     `<link rel="preload" as="fetch" crossorigin href="${base}data/${file}.json" />`,
   ).join('\n')
-  return html.replace('</head>', `${tags}\n</head>`)
+  return html.replace('</head>', () => `${tags}\n</head>`)
 }
 
 // Warm the actual Vite entry and its dependencies while the public data is
@@ -177,7 +154,7 @@ function preloadViews(html, manifest, names) {
     ...[...files].map((file) => `<link rel="modulepreload" crossorigin href="${base}${file}" />`),
     ...[...styles].map((file) => `<link rel="preload" as="style" href="${base}${file}" />`),
   ]
-  return html.replace('</head>', `${tags.join('\n')}\n</head>`)
+  return html.replace('</head>', () => `${tags.join('\n')}\n</head>`)
 }
 
 function routeData(name, id) {
@@ -193,7 +170,10 @@ function main() {
     throw new Error('找不到 dist/index.html 或 dist/data/index.json，请先执行公开构建')
   }
 
-  const template = fs.readFileSync(templatePath, 'utf8')
+  const template = replaceHead(updateSiteSchema(fs.readFileSync(templatePath, 'utf8')), {
+    title: copy.lib.seo.homeTitle, description: copy.lib.seo.routes.home, url: SITE_URL,
+    image: COVER, imageAlt: copy.lib.seo.coverAlt, imageWidth: 1200, imageHeight: 630, type: 'website',
+  })
   const manifest = JSON.parse(fs.readFileSync(path.join(DIST, '.vite', 'manifest.json'), 'utf8'))
   const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'))
   const seedPath = path.join(DIST, 'data', 'userdata.seed.json')
@@ -209,7 +189,7 @@ function main() {
     if (!/^[\w-]+$/.test(story.id)) throw new Error(`无法生成故事线路径：${story.id}`)
     return {
       dir: `storyline/${story.id}`,
-      title: `${story.title} · 水母绘日记 Namori Diary`,
+      title: `${story.title} · ${copy.shell.siteTitle}`,
       description: story.description || `按顺序翻阅「${story.title}」中的绘日记。`,
     }
   })
@@ -221,7 +201,7 @@ function main() {
       description: route.description,
       url,
       image: COVER,
-      imageAlt: '三张 Namori 水母绘日记手绘插画拼贴',
+      imageAlt: copy.lib.seo.coverAlt,
       imageWidth: 1200,
       imageHeight: 630,
       type: 'website',
@@ -264,7 +244,7 @@ function main() {
       page,
       `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>` +
         `<p><img src="${escapeHtml(thumb)}" alt="${escapeHtml(`Namori 水母绘日记 ${date.iso} 手绘插画`)}" /></p>` +
-        `<p>收录于 <a href="${SITE_URL}">水母绘日记 · Namori Diary</a>` +
+        `<p>收录于 <a href="${SITE_URL}">${escapeHtml(copy.shell.siteTitle)}</a>` +
         (item.permalink ? ` · <a href="${escapeHtml(item.permalink)}">Instagram 原帖</a>` : '') +
         '</p><p>本站浏览需要启用 JavaScript。</p>',
     )
@@ -280,7 +260,7 @@ function main() {
           name: title,
           caption: description,
           datePublished: item.publishedAt || undefined,
-          creator: { '@type': 'Person', name: 'Namori', sameAs: 'https://www.instagram.com/namoridane' },
+          creator: { '@type': 'Person', name: 'Namori', sameAs: settings.namoriInstagram },
           isPartOf: { '@id': `${SITE_URL}#website` },
           width: item.w,
           height: item.h,
@@ -289,7 +269,7 @@ function main() {
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '水母绘日记 · Namori Diary', item: SITE_URL },
+            { '@type': 'ListItem', position: 1, name: copy.shell.siteTitle, item: SITE_URL },
             { '@type': 'ListItem', position: 2, name: title, item: url },
           ],
         },
@@ -299,7 +279,16 @@ function main() {
     writeFile(path.join(DIST, 'item', item.id, 'index.html'), preloadData(page, routeData('item', item.id)))
   }
 
-  writeFile(templatePath, preloadData(template, ['landing']))
+  const adminPage = replaceHead(template, {
+    title: '管理员入口 · Namori Diary', description: '维护者登录后可编辑档案和网站文案。',
+    url: `${SITE_URL}admin/`, image: COVER, imageAlt: 'Namori Diary',
+    imageWidth: 1200, imageHeight: 630, type: 'website',
+  })
+  writeFile(path.join(DIST, 'admin', 'index.html'), preloadData(adminPage, ['landing']))
+  const home = replaceNoscript(template,
+    `<main><h1>${escapeHtml(copy.shell.siteTitle)}</h1><p>${escapeHtml(copy.lib.seo.routes.home)}</p><p>本站浏览需要启用 JavaScript。</p></main>`,
+  )
+  writeFile(templatePath, preloadData(home, ['landing']))
 
   // sitemap：首页 + 主要页面 + 每张作品
   const urls = [

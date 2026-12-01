@@ -1364,5 +1364,319 @@
       "sourceLabel": "Official Oomuro-ke film site",
       "badge": "Official profile icon"
     }
+  },
+  "extra_sanrio-2023-sketch-amusement-club": {
+    "ja": {
+      "title": "サンリオコラボ衣装ラフ2023・ごらく部",
+      "description": "2023年7月29日になもりが公開した衣装ラフ。左から、あかりとポムポムプリン、京子とマイメロディ、ちなつとクロミ、結衣とタキシードサム。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "なもりのラフ公開投稿"
+    },
+    "en": {
+      "title": "Sanrio Costume Sketches, 2023 — Amusement Club",
+      "description": "Namori shared this costume study on July 29, 2023. From left to right, Akari is paired with Pompompurin, Kyoko with My Melody, Chinatsu with Kuromi, and Yui with Tuxedosam.",
+      "badge": "Costume sketch",
+      "sourceLabel": "Namori’s original sketch post"
+    }
+  },
+  "extra_sanrio-2023-sketch-student-council": {
+    "ja": {
+      "title": "サンリオコラボ衣装ラフ2023・生徒会",
+      "description": "なもりが公開した2枚目のラフ。左から、杉浦綾乃とリトルツインスターズ、池田千歳とけろけろけろっぴ、古谷向日葵とポチャッコ、大室櫻子とハンギョドンの全身衣装を描いている。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "なもりのラフ公開投稿"
+    },
+    "en": {
+      "title": "Sanrio Costume Sketches, 2023 — Student Council",
+      "description": "Namori’s second sheet shows Ayano Sugiura with Little Twin Stars and Chitose Ikeda with Keroppi. On the right are Himawari Furutani holding Pochacco and Sakurako Omuro holding Hangyodon.",
+      "badge": "Costume sketch",
+      "sourceLabel": "Namori’s original sketch post"
+    }
+  },
+  "extra_sanrio-2023-sketch-omuro-sisters": {
+    "ja": {
+      "title": "サンリオコラボ衣装ラフ2023・大室三姉妹",
+      "description": "なもりが公開した3枚目のラフ。花子はシナモロール、撫子はハローキティ、櫻子はバッドばつ丸と一緒。櫻子は生徒会のラフと異なるエプロン姿で登場する。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "なもりのラフ公開投稿"
+    },
+    "en": {
+      "title": "Sanrio Costume Sketches, 2023 — The Omuro Sisters",
+      "description": "In Namori’s third sheet, Hanako appears with Cinnamoroll, Nadeshiko with Hello Kitty, and Sakurako with Badtz-maru. Sakurako wears a character-print apron for this second design.",
+      "badge": "Costume sketch",
+      "sourceLabel": "Namori’s original sketch post"
+    }
+  },
+  "extra_character-song-2012-01": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく01・赤座あかり",
+      "subtitle": "しあわせギフト",
+      "description": "赤座あかりのキャラクターソング「しあわせギフト」のCDジャケット。発売日は2012-07-18、発売元はポニーキャニオン、品番はPCCG-70141。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 01 — Akari Akaza",
+      "subtitle": "しあわせギフト",
+      "description": "The cover of Akari Akaza’s single “しあわせギフト” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-07-18 under catalogue number PCCG-70141.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-02": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく02・吉川ちなつ",
+      "subtitle": "あのねっ！",
+      "description": "吉川ちなつのキャラクターソング「あのねっ！」のCDジャケット。発売日は2012-07-18、発売元はポニーキャニオン、品番はPCCG-70142。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 02 — Chinatsu Yoshikawa",
+      "subtitle": "あのねっ！",
+      "description": "The cover of Chinatsu Yoshikawa’s single “あのねっ！” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-07-18 under catalogue number PCCG-70142.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-03": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく03・歳納京子",
+      "subtitle": "はしゃいでみたり悩んでみたり恋する乙女はゆるゆり",
+      "description": "歳納京子のキャラクターソング「はしゃいでみたり悩んでみたり恋する乙女はゆるゆり」のCDジャケット。発売日は2012-08-01、発売元はポニーキャニオン、品番はPCCG-70143。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 03 — Kyoko Toshino",
+      "subtitle": "はしゃいでみたり悩んでみたり恋する乙女はゆるゆり",
+      "description": "The cover of Kyoko Toshino’s single “はしゃいでみたり悩んでみたり恋する乙女はゆるゆり” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-08-01 under catalogue number PCCG-70143.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-04": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく04・船見結衣",
+      "subtitle": "Eかげん☆YUIかげん",
+      "description": "船見結衣のキャラクターソング「Eかげん☆YUIかげん」のCDジャケット。発売日は2012-08-01、発売元はポニーキャニオン、品番はPCCG-70144。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 04 — Yui Funami",
+      "subtitle": "Eかげん☆YUIかげん",
+      "description": "The cover of Yui Funami’s single “Eかげん☆YUIかげん” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-08-01 under catalogue number PCCG-70144.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-05": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく05・杉浦綾乃",
+      "subtitle": "ない・ない・ナイアガラ！",
+      "description": "杉浦綾乃のキャラクターソング「ない・ない・ナイアガラ！」のCDジャケット。発売日は2012-08-29、発売元はポニーキャニオン、品番はPCCG-70145。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 05 — Ayano Sugiura",
+      "subtitle": "ない・ない・ナイアガラ！",
+      "description": "The cover of Ayano Sugiura’s single “ない・ない・ナイアガラ！” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-08-29 under catalogue number PCCG-70145.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-06": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく06・池田千歳",
+      "subtitle": "あいのDelusion",
+      "description": "池田千歳のキャラクターソング「あいのDelusion」のCDジャケット。発売日は2012-08-29、発売元はポニーキャニオン、品番はPCCG-70146。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 06 — Chitose Ikeda",
+      "subtitle": "あいのDelusion",
+      "description": "The cover of Chitose Ikeda’s single “あいのDelusion” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-08-29 under catalogue number PCCG-70146.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-07": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく07・大室櫻子",
+      "subtitle": "きらいっぱい×すきいっぱい",
+      "description": "大室櫻子のキャラクターソング「きらいっぱい×すきいっぱい」のCDジャケット。発売日は2012-09-19、発売元はポニーキャニオン、品番はPCCG-70147。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 07 — Sakurako Omuro",
+      "subtitle": "きらいっぱい×すきいっぱい",
+      "description": "The cover of Sakurako Omuro’s single “きらいっぱい×すきいっぱい” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-09-19 under catalogue number PCCG-70147.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-08": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく08・古谷向日葵",
+      "subtitle": "それは恋ではないですの？",
+      "description": "古谷向日葵のキャラクターソング「それは恋ではないですの？」のCDジャケット。発売日は2012-09-19、発売元はポニーキャニオン、品番はPCCG-70148。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 08 — Himawari Furutani",
+      "subtitle": "それは恋ではないですの？",
+      "description": "The cover of Himawari Furutani’s single “それは恋ではないですの？” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-09-19 under catalogue number PCCG-70148.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2012-00": {
+    "ja": {
+      "title": "ゆるゆり♪♪みゅ～じっく00・魔女っ娘ミラクるん",
+      "subtitle": "よんでミラクるん！",
+      "description": "魔女っ娘ミラクるんのキャラクターソング「よんでミラクるん！」のCDジャケット。発売日は2012-08-11、発売元はポニーキャニオン、品番はBRCG-00013。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 2 Character Song 00 — Magical Girl Mirakurun",
+      "subtitle": "よんでミラクるん！",
+      "description": "The cover of Magical Girl Mirakurun’s single “よんでミラクるん！” in YuruYuri’s season 2 character song series. Pony Canyon released the CD on 2012-08-11 under catalogue number BRCG-00013.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-01": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！01・赤座あかり",
+      "subtitle": "ハイっ！アッカリーン",
+      "description": "赤座あかりのキャラクターソング「ハイっ！アッカリーン」のCDジャケット。発売日は2015-11-04、発売元はポニーキャニオン、品番はPCCG-70270。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 01 — Akari Akaza",
+      "subtitle": "ハイっ！アッカリーン",
+      "description": "The cover of Akari Akaza’s single “ハイっ！アッカリーン” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-11-04 under catalogue number PCCG-70270.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-02": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！02・吉川ちなつ",
+      "subtitle": "ぴんぶら☆ピン -Pink★Black☆Pink-",
+      "description": "吉川ちなつのキャラクターソング「ぴんぶら☆ピン -Pink★Black☆Pink-」のCDジャケット。発売日は2015-11-04、発売元はポニーキャニオン、品番はPCCG-70271。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 02 — Chinatsu Yoshikawa",
+      "subtitle": "ぴんぶら☆ピン -Pink★Black☆Pink-",
+      "description": "The cover of Chinatsu Yoshikawa’s single “ぴんぶら☆ピン -Pink★Black☆Pink-” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-11-04 under catalogue number PCCG-70271.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-03": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！03・船見結衣",
+      "subtitle": "ついておいでよ",
+      "description": "船見結衣のキャラクターソング「ついておいでよ」のCDジャケット。発売日は2015-11-18、発売元はポニーキャニオン、品番はPCCG-70281。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 03 — Yui Funami",
+      "subtitle": "ついておいでよ",
+      "description": "The cover of Yui Funami’s single “ついておいでよ” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-11-18 under catalogue number PCCG-70281.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-04": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！04・歳納京子",
+      "subtitle": "GO！GO！ミラクる",
+      "description": "歳納京子のキャラクターソング「GO！GO！ミラクる」のCDジャケット。発売日は2015-11-18、発売元はポニーキャニオン、品番はPCCG-70282。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 04 — Kyoko Toshino",
+      "subtitle": "GO！GO！ミラクる",
+      "description": "The cover of Kyoko Toshino’s single “GO！GO！ミラクる” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-11-18 under catalogue number PCCG-70282.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-05": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！05・杉浦綾乃",
+      "subtitle": "そわそわ!?ワンスモア",
+      "description": "杉浦綾乃のキャラクターソング「そわそわ!?ワンスモア」のCDジャケット。発売日は2015-12-02、発売元はポニーキャニオン、品番はPCCG-70283。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 05 — Ayano Sugiura",
+      "subtitle": "そわそわ!?ワンスモア",
+      "description": "The cover of Ayano Sugiura’s single “そわそわ!?ワンスモア” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-12-02 under catalogue number PCCG-70283.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-06": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！06・池田千歳",
+      "subtitle": "イッツハッピーデイ!!",
+      "description": "池田千歳のキャラクターソング「イッツハッピーデイ!!」のCDジャケット。発売日は2015-12-02、発売元はポニーキャニオン、品番はPCCG-70284。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 06 — Chitose Ikeda",
+      "subtitle": "イッツハッピーデイ!!",
+      "description": "The cover of Chitose Ikeda’s single “イッツハッピーデイ!!” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-12-02 under catalogue number PCCG-70284.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-07": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！07・大室櫻子",
+      "subtitle": "サクラコ☆いんとろでゅーす",
+      "description": "大室櫻子のキャラクターソング「サクラコ☆いんとろでゅーす」のCDジャケット。発売日は2015-12-16、発売元はポニーキャニオン、品番はPCCG-70285。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 07 — Sakurako Omuro",
+      "subtitle": "サクラコ☆いんとろでゅーす",
+      "description": "The cover of Sakurako Omuro’s single “サクラコ☆いんとろでゅーす” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-12-16 under catalogue number PCCG-70285.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
+  },
+  "extra_character-song-2015-08": {
+    "ja": {
+      "title": "ゆるゆり うた♪ソロ！08・古谷向日葵",
+      "subtitle": "恋はあまのじゃくですわ",
+      "description": "古谷向日葵のキャラクターソング「恋はあまのじゃくですわ」のCDジャケット。発売日は2015-12-16、発売元はポニーキャニオン、品番はPCCG-70286。",
+      "sourceLabel": "アニメ公式サイトのCD情報",
+      "badge": "キャラクターソング"
+    },
+    "en": {
+      "title": "Season 3 Character Song 08 — Himawari Furutani",
+      "subtitle": "恋はあまのじゃくですわ",
+      "description": "The cover of Himawari Furutani’s single “恋はあまのじゃくですわ” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-12-16 under catalogue number PCCG-70286.",
+      "sourceLabel": "Official anime music catalogue",
+      "badge": "Character song cover"
+    }
   }
 }

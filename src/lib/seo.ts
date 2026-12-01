@@ -1,6 +1,8 @@
 import type { DiaryItem, EffectiveDate } from '../types'
 import { getLocale, localeTag, translate } from '../i18n/core'
 import type { Route } from './router'
+import { SITE_CONFIG } from '../site-config'
+import { adminDescription, adminLabel } from './admin-route'
 
 export const SITE_URL = 'https://xiex16070-jpg.github.io/namoridane/'
 export const OG_COVER = `${SITE_URL}og-cover.jpg`
@@ -78,12 +80,12 @@ function applyMetadata(meta: PageMetadata): void {
 export function applyRouteSeo(route: Route, story?: { title: string; description?: string }): void {
   const routeKey = route.name === 'storyline' ? 'storylines' : route.name === 'collection' ? 'collections' : route.name
   const site = translate('shell.siteTitle')
-  const title = story?.title || (routeKey === 'item' ? translate('detail.missing.title') : translate(`shell.page.${routeKey}.title`))
-  const descriptionKey = routeKey === 'review' || routeKey === 'diary-review' || routeKey === 'character-tagging' || routeKey === 'data'
+  const title = routeKey === 'admin' ? adminLabel[getLocale()] : story?.title || (routeKey === 'item' ? translate('detail.missing.title') : translate(`shell.page.${routeKey}.title`))
+  const descriptionKey = routeKey === 'review' || routeKey === 'diary-review' || routeKey === 'character-tagging' || routeKey === 'data' || routeKey === 'admin'
     ? 'home' : routeKey
   applyMetadata({
     title: route.name === 'home' ? translate('lib.seo.homeTitle') : `${title} · ${site}`,
-    description: story?.description || translate(`lib.seo.routes.${descriptionKey}`),
+    description: routeKey === 'admin' ? adminDescription[getLocale()] : story?.description || translate(`lib.seo.routes.${descriptionKey}`, SITE_CONFIG),
     url: route.name === 'home' ? SITE_URL
       : `${SITE_URL}${route.name}/${route.param ? encodeURIComponent(route.param) + '/' : ''}`,
     type: 'website',

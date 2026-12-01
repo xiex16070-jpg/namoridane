@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import './relations.css'
+import siteCopy from '../../data/site-copy.json'
 import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { Icon } from '../components/Icon'
@@ -19,89 +20,7 @@ import {
 } from '../data/relations'
 
 const BASE = import.meta.env.BASE_URL
-const UI = {
-  zh: {
-    eyebrow: "人物图鉴",
-    title: "人物关系网",
-    sub: "从学校社团到家中的姐妹，沿着连线查看两人的关系和共同出场的绘日记。",
-    allFactions: "全部分区",
-    graphView: "关系图",
-    listView: "关系清单",
-    appearances: "篇出场",
-    coAppearances: "篇共同出场",
-    viewGallery: "查看角色绘日记",
-    viewPairDiary: "查看共同出场的绘日记",
-    relationsTitle: "相关人物",
-    clickHint: "选择头像或连线查看详情。",
-    kinds: "关系类型",
-    groups: "人物分区",
-    zoomOut: "缩小",
-    zoomIn: "放大",
-    zoomReset: "重置缩放",
-    close: "返回角色档案",
-    voice: "声优",
-    clear: "显示所有关系类型",
-    noEdges: "当前筛选下没有关系。",
-    back: "返回关系图",
-    switchView: "切换显示方式",
-    affiliations: "所属分区",
-    council: "学生会",
-  },
-  ja: {
-    eyebrow: "人物図鑑",
-    title: "人物相関図",
-    sub: "学校の仲間や家族を結ぶ線をたどると、二人の関係や一緒に登場する絵日記を見られます。",
-    allFactions: "すべてのグループ",
-    graphView: "相関図",
-    listView: "関係リスト",
-    appearances: "件の絵日記に登場",
-    coAppearances: "件の絵日記で共演",
-    viewGallery: "この人物の絵日記",
-    viewPairDiary: "二人の絵日記を見る",
-    relationsTitle: "つながりのある人物",
-    clickHint: "人物や線を選ぶと、詳しい関係が表示されます。",
-    kinds: "関係の種類",
-    groups: "グループ",
-    zoomOut: "縮小",
-    zoomIn: "拡大",
-    zoomReset: "拡大率を戻す",
-    close: "人物紹介に戻る",
-    voice: "声の出演",
-    clear: "すべての種類を表示",
-    noEdges: "条件に合う関係はありません。",
-    back: "相関図に戻る",
-    switchView: "表示形式",
-    affiliations: "所属グループ",
-    council: "生徒会",
-  },
-  en: {
-    eyebrow: "Character guide",
-    title: "Character relationships",
-    sub: "Follow a connection to see how two characters know each other and find diary entries featuring them together.",
-    allFactions: "All groups",
-    graphView: "Map",
-    listView: "Directory",
-    appearances: "diary appearances",
-    coAppearances: "shared entries",
-    viewGallery: "View diary entries",
-    viewPairDiary: "View shared entries",
-    relationsTitle: "Connections",
-    clickHint: "Select a portrait or a line to explore a connection.",
-    kinds: "Connection type",
-    groups: "Character group",
-    zoomOut: "Zoom out",
-    zoomIn: "Zoom in",
-    zoomReset: "Reset zoom",
-    close: "Back to character profile",
-    voice: "Voiced by",
-    clear: "Show all connection types",
-    noEdges: "No connections match these filters.",
-    back: "Back to map",
-    switchView: "View mode",
-    affiliations: "Group membership",
-    council: "Council",
-  },
-}
+
 
 
 function edgePath(
@@ -130,10 +49,10 @@ export function RelationsView() {
   const { tags, characters, characterCovers, confirmedDiaryItems, annotations } = useStore()
   const { locale } = useI18n()
   const [activeKinds, setActiveKinds] = useState<Set<RelationKind>>(
-    () => new Set<RelationKind>(['bond', 'family', 'club', 'school']),
+    () => new Set(Object.keys(RELATION_KIND_META)),
   )
   const [factionFilter, setFactionFilter] = useState<FactionId | 'all'>('all')
-  const [selectedNodeId, setSelectedNodeId] = useState<string>('char_oomuro_sakurako')
+  const [selectedNodeId, setSelectedNodeId] = useState(() => RELATION_NODES.find((node) => node.id === 'char_oomuro_sakurako')?.id ?? RELATION_NODES[0]?.id ?? '')
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph')
   const [zoom, setZoom] = useState(1)
@@ -141,7 +60,7 @@ export function RelationsView() {
   const inspectorRef = useRef<HTMLElement>(null)
   const [compact, setCompact] = useState(false)
   const layout = useMemo(() => relationLayout(compact), [compact])
-  const ui = UI[locale]
+  const ui = siteCopy[locale].relations
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -288,7 +207,7 @@ export function RelationsView() {
   const selectedChar = charMap.get(selectedNodeId)
   const selectedProfile = localizedCharacterProfile(selectedNodeId, locale, selectedChar?.profile ?? presetCharacterProfile(selectedNodeId))
   const selectedNodePos = nodeMap.get(selectedNodeId)
-  const role = selectedNodeId === 'char_oomuro_sakurako' ? localizedCharacterProfile(selectedNodeId, locale)?.role : selectedProfile?.role
+  const role = selectedProfile?.role
 
   return (
     <div className="relations-view">

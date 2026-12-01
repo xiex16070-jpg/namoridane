@@ -190,7 +190,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState<LibraryIndex | null>(null)
   const [libraryLoading, setLoading] = useState(true)
   const route = useRoute()
-  const standalone = IS_PUBLIC && !index && (route.name === 'home' || route.name === 'extras')
+  const standalone = IS_PUBLIC && !index && (route.name === 'home' || route.name === 'extras' || route.name === 'admin')
   const showHome = standalone && route.name === 'home'
   const [landing, setLanding] = useState<LandingSummary | null>(null)
   const [monthData, setMonthData] = useState<{ month: number; picks: DailyPick[] } | null>(null)
@@ -209,10 +209,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const missingPart = requiredPart && !translations.parts.includes('all') && !translations.parts.includes(requiredPart)
   const hasGalleryText = !IS_PUBLIC || translations.parts.includes('all')
   const galleryTextError = galleryTextRequested && translationError?.part === 'all' ? translationError.message : null
-  const loading = standalone ? !landing || (showHome && !dailyPicks) : libraryLoading || (Boolean(missingPart) && !galleryTextRequested)
+  const onlineAdmin = IS_PUBLIC && route.name === 'admin'
+  const loading = !onlineAdmin && (standalone ? !landing || (showHome && !dailyPicks) : libraryLoading || (Boolean(missingPart) && !galleryTextRequested))
   const [seedReady, setSeedReady] = useState(false)
   const [libraryError, setError] = useState<string | null>(null)
-  const error = standalone ? landingError : libraryError ?? (!galleryTextRequested && translationError?.part === requiredPart ? translationError.message : null)
+  const error = onlineAdmin ? null : standalone ? landingError : libraryError ?? (!galleryTextRequested && translationError?.part === requiredPart ? translationError.message : null)
   // 只读一次本地缓存：同时拿到数据与加载状态，避免损坏/禁用时无声重置
   const [initialLoad] = useState(loadLocalUserData)
   const [baseData, setData] = useState<UserData>(() => initialLoad.data ?? emptyUserData())

@@ -1,0 +1,4164 @@
+{
+  "zh": {
+    "common": {
+      "save": "保存",
+      "cancel": "取消",
+      "close": "关闭",
+      "delete": "删除",
+      "remove": "移除",
+      "edit": "编辑",
+      "add": "添加",
+      "create": "新建",
+      "confirm": "确认",
+      "back": "返回",
+      "previous": "上一张",
+      "next": "下一张",
+      "all": "全部",
+      "none": "无",
+      "any": "任一",
+      "search": "搜索",
+      "filter": "筛选",
+      "reset": "重置",
+      "apply": "应用",
+      "clear": "清空",
+      "copy": "复制",
+      "copied": "已复制",
+      "download": "下载",
+      "upload": "上传",
+      "refresh": "刷新",
+      "loading": "正在载入…",
+      "empty": "暂无内容",
+      "unknown": "未知",
+      "optional": "可选",
+      "total": "合计",
+      "date": "日期",
+      "year": "年",
+      "month": "月",
+      "day": "日",
+      "settings": "设置",
+      "language": "语言",
+      "theme": "主题",
+      "favorite": "收藏",
+      "favorites": "收藏",
+      "tags": "标签",
+      "characters": "角色",
+      "collections": "合集",
+      "works": "作品",
+      "more": "更多",
+      "viewAll": "查看全部",
+      "select": "选择",
+      "selected": "已选择",
+      "deselect": "取消选择",
+      "expand": "展开",
+      "collapse": "收起",
+      "name": "名称",
+      "color": "颜色",
+      "note": "备注",
+      "notes": "备注",
+      "status": "状态",
+      "actions": "操作",
+      "yes": "是",
+      "no": "否",
+      "dateUnknown": "日期待定",
+      "justNow": "刚刚",
+      "publishedOn": "{date} 发布",
+      "itemCount": "{count} 张",
+      "selectedCount": "已选 {count} 张",
+      "yearLabel": "{year} 年",
+      "monthDay": "{month} 月 {day} 日",
+      "fullDate": "{year} 年 {month} 月 {day} 日"
+    },
+    "shell": {
+      "siteName": "水母绘日记",
+      "siteTitle": "水母绘日记 · Namori Diary",
+      "brandSub": "Namori Diary",
+      "footerCopy": "水母绘日记 · Namori Diary",
+      "localeSwitch": "语言",
+      "nav": {
+        "browse": "浏览",
+        "organize": "整理",
+        "tools": "工具",
+        "home": "概览",
+        "calendar": "日历",
+        "gallery": "图库",
+        "storylines": "故事线",
+        "reader": "翻阅",
+        "search": "搜索",
+        "stats": "统计",
+        "tags": "标签",
+        "characters": "角色图鉴",
+        "characterTagging": "人物标注",
+        "collections": "合集",
+        "diaryReview": "绘日记审核",
+        "dateReview": "日期校对",
+        "data": "数据与设置",
+        "about": "关于",
+        "works": "作品",
+        "pendingReview": "待审核",
+        "mobileLabel": "常用功能"
+      },
+      "page": {
+        "extras": {
+          "eyebrow": "插画集",
+          "title": "其他画作"
+        },
+        "relations": {
+          "eyebrow": "角色图鉴",
+          "title": "人物关系网"
+        },
+        "home": {
+          "eyebrow": "站点概览",
+          "title": "概览"
+        },
+        "calendar": {
+          "eyebrow": "按日期浏览",
+          "title": "日历"
+        },
+        "gallery": {
+          "eyebrow": "作品归档",
+          "title": "图库"
+        },
+        "reader": {
+          "eyebrow": "绘日记",
+          "title": "翻阅"
+        },
+        "search": {
+          "eyebrow": "作品检索",
+          "title": "搜索与筛选"
+        },
+        "tags": {
+          "eyebrow": "分类索引",
+          "title": "标签"
+        },
+        "character-tagging": {
+          "eyebrow": "作品整理",
+          "title": "人物标注"
+        },
+        "characters": {
+          "eyebrow": "人物资料",
+          "title": "角色图鉴"
+        },
+        "collections": {
+          "eyebrow": "作品整理",
+          "title": "合集"
+        },
+        "collection": {
+          "eyebrow": "作品整理",
+          "title": "合集详情"
+        },
+        "storylines": {
+          "eyebrow": "主题阅读",
+          "title": "故事线"
+        },
+        "storyline": {
+          "eyebrow": "主题阅读",
+          "title": "故事线编辑"
+        },
+        "datefind": {
+          "eyebrow": "日记检索",
+          "title": "按日期查绘日记"
+        },
+        "review": {
+          "eyebrow": "作品整理",
+          "title": "日期校对"
+        },
+        "diary-review": {
+          "eyebrow": "作品整理",
+          "title": "绘日记审核"
+        },
+        "stats": {
+          "eyebrow": "馆藏数据",
+          "title": "统计"
+        },
+        "data": {
+          "eyebrow": "站点管理",
+          "title": "数据与设置"
+        },
+        "about": {
+          "eyebrow": "站点信息",
+          "title": "关于"
+        },
+        "item": {
+          "eyebrow": "绘日记",
+          "title": "作品详情"
+        }
+      },
+      "theme": {
+        "switchToLight": "亮色主题",
+        "switchToDark": "暗色主题",
+        "toggle": "切换主题"
+      },
+      "sidebar": {
+        "expand": "展开侧栏",
+        "collapse": "收起侧栏"
+      },
+      "aria": {
+        "closeNav": "关闭导航菜单",
+        "openNav": "打开全部功能菜单",
+        "openSearch": "展开搜索",
+        "closeSearch": "关闭搜索",
+        "close": "关闭",
+        "shortcuts": "快捷键"
+      },
+      "search": {
+        "placeholder": "搜索标签、备注、日期…"
+      },
+      "random": "随机抽一张",
+      "shortcuts": {
+        "title": "快捷键",
+        "prevNext": "上一张 / 下一张",
+        "close": "关闭详情或弹层",
+        "focusSearch": "聚焦搜索框",
+        "random": "随机抽一张",
+        "favorite": "收藏当前作品",
+        "tabs": "详情中切换「信息 / 翻译」",
+        "adminTabs": "详情中切换「信息 / 临摹拆解」",
+        "panel": "打开本快捷键面板"
+      },
+      "undo": {
+        "deleted": "已删除 {count} 张，原图在回收站",
+        "restored": "已恢复 {count} 张",
+        "action": "撤销"
+      },
+      "app": {
+        "loading": "正在载入水母绘日记…",
+        "adminLoading": "正在载入管理功能…",
+        "noIndexTitle": "没有找到图片索引",
+        "noIndexHintBefore": "请在项目目录运行",
+        "noIndexHintAfter": "生成索引与衍生图，然后刷新页面。（{error}）"
+      },
+      "error": {
+        "boundaryTitle": "该页渲染失败",
+        "boundaryHint": "页面渲染时出现异常，可以重试，或先回到首页继续浏览。",
+        "retry": "重试",
+        "goHome": "回到首页",
+        "unhandled": "出现未处理的错误：{message}",
+        "unknown": "未知错误",
+        "dismiss": "关闭提示"
+      },
+      "storage": {
+        "quotaTitle": "本次修改未保存",
+        "quotaHint": "浏览器本地存储空间已满，新改动只在当前页面有效。请先导出 JSON 备份，或清理空间后重试保存。",
+        "corruptTitle": "本地标注缓存已损坏，未载入",
+        "corruptHint": "为避免覆盖，原始缓存已单独保留。请下载原始副本排查，或到「数据与设置」导入 JSON 备份恢复。",
+        "unavailableTitle": "浏览器禁用了本地存储",
+        "unavailableHint": "当前无法写入本地存储，标注不会自动保存。请导出 JSON 备份后继续。",
+        "exportData": "导出完整标注 JSON",
+        "exportCorrupt": "下载损坏缓存原始数据",
+        "retry": "重试保存",
+        "goData": "前往数据与设置",
+        "exportDone": "已导出完整标注 JSON",
+        "corruptExported": "已下载损坏缓存原始数据",
+        "corruptMissing": "找不到损坏缓存的原始副本",
+        "retryDone": "标注已保存到本地",
+        "retryFailed": "仍然保存失败，请先导出 JSON 备份"
+      },
+      "modal": {
+        "close": "关闭"
+      },
+      "card": {
+        "imageAlt": "绘日记 {date}",
+        "datePending": "日期待校对"
+      },
+      "characterPicker": {
+        "placeholder": "搜索或新建角色，Enter 添加…",
+        "createAndSelect": "新建并选上",
+        "select": "选上",
+        "created": "已新建角色「{name}」",
+        "noMatch": "没有匹配的角色，输入名字后按 Enter 即可新建。",
+        "mark": "标记 {name}",
+        "unmark": "取消标记 {name}"
+      },
+      "dateEditor": {
+        "title": "日记日期",
+        "confirmed": "已确认",
+        "pending": "待校对",
+        "year": "年",
+        "month": "月",
+        "day": "日",
+        "confirm": "确认",
+        "invalid": "日期不合法，请检查月份和天数",
+        "saved": "日期已确认",
+        "usePublished": "沿用发布日 {date}",
+        "useSuggested": "采用推断 {date}",
+        "restoreInferred": "恢复推断",
+        "restored": "已恢复为推断日期",
+        "hint": "发布日期 {date} · 手写日记通常比发布早一天，年份按发布年推断，可手动调整。"
+      },
+      "tagPicker": {
+        "removeTag": "移除 {name}",
+        "filterPlaceholder": "筛选标签…",
+        "newTag": "新建",
+        "tagName": "标签名称",
+        "createAndSelect": "创建并选中",
+        "colorLabel": "颜色 {color}",
+        "noTags": "暂无标签",
+        "noMatch": "没有匹配的标签，可以直接新建。",
+        "duplicate": "同维度下已有同名标签",
+        "created": "已创建标签「{name}」"
+      },
+      "footer": {
+        "githubProfile": "GitHub 主页",
+        "repository": "站点仓库",
+        "xiaohongshu": "小红书 · @PayaYa",
+        "xiaohongshuAlt": "小红书 · @PayayaKamo"
+      }
+    },
+    "home": {
+      "hero": {
+        "eyebrow": "Namori · 水母绘日记 2021 — 2025",
+        "srTitle": "水母绘日记 · Namori Diary · ",
+        "title": "把每一天，画成一页。",
+        "lead": "收录 Namori 老师发布在 Instagram 的 {count} 张手绘日记。在这里按日历翻阅、按角色与场景整理，也可以记录临摹拆解与出场人物。",
+        "startReading": "开始翻阅",
+        "openCalendar": "看日历",
+        "openGallery": "进入图库"
+      },
+      "daily": {
+        "label": "每日一图",
+        "imageAlt": "Namori 水母绘日记 {date} 每日一图",
+        "fromPastYear": "往年今日 · {date} 发布",
+        "shuffle": "换一张"
+      },
+      "empty": {
+        "publicTitle": "内容正在整理",
+        "publicHint": "绘日记还在整理中，稍后再来看看。",
+        "localTitle": "还没有图片",
+        "localHintBefore": "把重新解压的 Instagram 保存页目录导入：",
+        "localHintAfterImport": "，再运行 ",
+        "localHintAfterData": "（或 ",
+        "localHintAfterDev": "）生成索引和衍生图。标注会绑定当前数据集版本，换数据后旧记录自动作废。"
+      },
+      "stats": {
+        "total": "总张数",
+        "totalHint": "按图内日记日期整理，已排除非绘日记",
+        "years": "覆盖年份",
+        "tagged": "已打标签",
+        "taggedHint": "共 {count} 个标签，{uses} 次使用",
+        "pending": "待校对日期",
+        "pendingHint": "已确认 {count} 张",
+        "favoritesHint": "在详情页点按爱心",
+        "collectionsHint": "临摹参考 / 场景分组"
+      },
+      "years": {
+        "title": "各年份收录",
+        "viewStats": "查看统计",
+        "barTitle": "{year} · {count} 张"
+      },
+      "topTags": {
+        "title": "常用标签",
+        "manage": "管理"
+      },
+      "quick": {
+        "title": "快捷入口",
+        "calendar": {
+          "title": "日历",
+          "desc": "按月份查看每天画了什么"
+        },
+        "gallery": {
+          "title": "图库",
+          "desc": "瀑布流浏览与批量整理"
+        },
+        "characters": {
+          "title": "角色图鉴",
+          "desc": "按人物聚合的所有出场"
+        },
+        "review": {
+          "title": "日期校对",
+          "desc": "核对手写日期与发布日"
+        },
+        "collections": {
+          "title": "合集",
+          "desc": "把喜欢的收进同一本册子"
+        }
+      }
+    },
+    "browse": {
+      "calendar": {
+        "prevYear": "上一年",
+        "prevYearHint": "上一年（←）",
+        "nextYear": "下一年",
+        "nextYearHint": "下一年（→）",
+        "heading": "{year} 年 {month}",
+        "summary": "本月 {days} 天有画 · 共 {total} 张 · 缺 {missing} 天",
+        "today": "今天",
+        "print": "打印月历",
+        "printHint": "打印当前月历",
+        "printTitle": "Namori 水母绘日记 · {year} 年 {month}",
+        "printSummary": "本月 {days} 天有画 · 共 {total} 张",
+        "monthTooltip": "{month} · {count} 张",
+        "filterFilled": "有图",
+        "filterMissing": "缺图",
+        "filterFavorite": "收藏",
+        "filterPending": "待校对",
+        "pendingHint": "有未校对日期",
+        "thumbAlt": "Namori 水母绘日记 {date} 第 {count} 张",
+        "emptyPublicTitle": "内容正在整理",
+        "emptyPublicHint": "绘日记还在整理中，稍后再来看看。",
+        "emptyTitle": "还没有图片",
+        "emptyHintBefore": "运行",
+        "importPlaceholder": "<解压目录>",
+        "emptyHintMiddle": "导入图片，再执行",
+        "emptyHintAfter": "生成索引后，日历会按确认的日期填充。"
+      },
+      "gallery": {
+        "excludedEyebrow": "Excluded",
+        "excludedTitle": "非绘日记排除区",
+        "summary": "{shown} / {total} 张 · {months} 个月份",
+        "summaryDiaryOnly": " · 仅绘日记",
+        "summaryAll": " · 全部条目（含非绘日记与待确认）",
+        "summaryDefaultSort": " · 默认按图内日记日期排列",
+        "summaryTagFilter": " · 已筛选 {count} 个标签",
+        "reviewDiary": "绘日记审核 · {count}",
+        "backToGallery": "返回图库",
+        "excludedToggle": "排除区 {count}",
+        "enterSelect": "多选整理",
+        "exitSelect": "退出多选",
+        "advancedFilter": "高级筛选",
+        "excludedBannerTitle": "这里只放你标记的「非绘日记」",
+        "excludedBannerHint": "这里只修改浏览器中的审核标注，不会修改、移动或删除原始图片；构建和原图 ZIP 仍包含全部图片。",
+        "exportExcluded": "导出非绘日记名单",
+        "toolbarToggle": "筛选与排序",
+        "searchPlaceholder": "搜索标签 / 备注 / 日期",
+        "allYears": "全部年份",
+        "allMonths": "全年",
+        "sortPublishedAsc": "发布日 · 早→晚",
+        "sortPublishedDesc": "发布日 · 晚→早",
+        "sortDiaryAsc": "日记日 · 早→晚",
+        "sortDiaryDesc": "日记日 · 晚→早",
+        "sortUpdatedDesc": "最近整理",
+        "translationAny": "翻译不限",
+        "translationNone": "未翻译",
+        "translationTranslated": "已翻译",
+        "diaryOnly": "只看绘日记",
+        "diaryOnlyHint": "开启时只显示已确认的绘日记",
+        "favoriteOnly": "只看收藏",
+        "pendingOnly": "待校对",
+        "tagsWithCount": "标签 {count}",
+        "addFilteredToStoryline": "当前筛选加入故事线",
+        "addFilteredToStorylineHint": "把当前筛选结果的顺序保存为故事线",
+        "selectAll": "全选当前",
+        "tagFilterLabel": "按标签过滤",
+        "noTags": "还没有标签，先去标签页创建吧。",
+        "clearTags": "清空标签",
+        "emptyNoItemsTitle": "还没有图片",
+        "emptyNoItemsPublic": "公开站还没有发布任何绘日记。",
+        "emptyNoItemsHint": "把解压后的 Instagram 保存页目录导入：npm run import -- \"<解压目录>\"，然后运行 npm run data 生成索引。",
+        "emptyExcludedTitle": "排除区是空的",
+        "emptyFilteredTitle": "没有符合条件的作品",
+        "emptyExcludedHint": "在详情中点「非绘日记」，图片就会集中到这里；原始文件始终保留。",
+        "emptyFilteredHint": "试试清除关键词、年份或标签筛选。",
+        "resetFilters": "重置筛选",
+        "groupTitle": "{year} 年 {month}",
+        "moreMonths": "显示更多月份",
+        "viewInCalendar": "在日历中查看",
+        "zipButton": "原图 ZIP",
+        "zipCancel": "取消",
+        "zipVolume": "第 {volume} / {volumes} 卷",
+        "zipConfirmTitle": "打包 {count} 张原图？",
+        "zipConfirmBody": "预计压缩包体积约 {size}。",
+        "zipConfirmVolumes": "数量较多时会拆成 {volumes} 个 ZIP，逐个打包下载，避免一次占用过多内存。",
+        "zipConfirmStart": "开始打包",
+        "tagAction": "打标签",
+        "charactersAction": "出场人物",
+        "unfavorite": "取消收藏",
+        "confirmInferred": "确认推断日期",
+        "addToCollection": "加入合集",
+        "addToStoryline": "加入故事线",
+        "confirmDiary": "确认绘日记",
+        "restoreDiary": "恢复为绘日记",
+        "markNotDiary": "标记非绘日记",
+        "clearSelection": "清除选择",
+        "toastZipDone": "已打包 {count} 张原始 JPG",
+        "toastZipFailed": "原图打包失败，请稍后重试",
+        "toastZipCanceled": "已取消，已处理 {done} / {total} 张",
+        "toastZipPartial": "已打包 {done} 张；{failed} 张失败：{files}",
+        "toastExported": "已导出 {count} 个非绘日记文件名",
+        "toastFavorited": "已收藏 {count} 张",
+        "toastUnfavorited": "已取消收藏",
+        "toastConfirmedInferred": "已按推断日期确认 {count} 张",
+        "toastConfirmedDiary": "已确认 {count} 张绘日记，原始图片保持不变",
+        "toastRestoredDiary": "已恢复 {count} 张绘日记",
+        "toastMarkedNotDiary": "已标记 {count} 张非绘日记，原始图片仍保留",
+        "deleteTitle": "删除 {count} 张图？",
+        "deleteBodyBeforeTrash": "确认后立即从图库、索引和公开数据中移除，并把原图移入",
+        "deleteBodyBeforeDev": "。底部提示条可短时间撤销；彻底清理需在本地管理端执行（",
+        "deleteBodyBetween": " 的「待清理」或 ",
+        "deleteBodyAfter": "），清理后不可恢复。",
+        "confirmDelete": "确认删除",
+        "toastMovedToTrash": "已把 {count} 张移入回收站，可在底部撤销",
+        "toastRemoved": "已移除 {count} 张；原图清理需在本地管理端执行（npm run dev）",
+        "tagModalTitle": "批量打标签 · {count} 张",
+        "removeFirstTag": "移除第一个",
+        "toastTagRemoved": "已移除标签",
+        "toastTagsAdded": "已为 {count} 张添加 {tags} 个标签",
+        "addTags": "添加标签",
+        "characterModalTitle": "批量标注出场人物 · {count} 张",
+        "removeCharacters": "移除所选角色",
+        "toastCharactersRemoved": "已从 {count} 张移除所选角色",
+        "toastCharactersAdded": "已为 {count} 张添加 {characters} 个角色",
+        "addCharacters": "添加所选角色",
+        "done": "完成",
+        "newCollectionPlaceholder": "新建合集名称",
+        "createAndAdd": "新建并加入",
+        "collectionTotal": "当前本地共有 {count} 个合集。",
+        "toastAddedToCollection": "已加入「{name}」",
+        "toastCollectionCreated": "已创建「{name}」并加入 {count} 张",
+        "storylineModalTitle": "加入故事线 · {count} 张",
+        "newStorylinePlaceholder": "新建故事线标题",
+        "storylineHint": "图片顺序会按当前筛选 / 选择顺序写入，之后可在故事线里拖动调整。",
+        "toastStorylineCreated": "已创建「{name}」并加入 {count} 张"
+      },
+      "search": {
+        "eyebrow": "作品检索",
+        "summary": "共 {count} 张结果 · 跨维度条件为 AND，维度内可切换任一 / 全部",
+        "resetAll": "重置全部",
+        "yearLabel": "年份",
+        "monthLabel": "月份",
+        "fromLabel": "起始日期",
+        "toLabel": "结束日期",
+        "allWorks": "全部作品",
+        "collectionOption": "{name}（{count}）",
+        "unconfirmedOnly": "只看未校对",
+        "tagDimensions": "标签维度",
+        "selectedTags": "已选 {count}",
+        "dimAnyHint": "维度内任一标签",
+        "dimAllHint": "维度内同时满足",
+        "noTagsPublic": "还没有可筛选的标签。",
+        "noTags": "还没有标签，先到标签页建立自己的维度标签。",
+        "sortLabel": "排序",
+        "sortPublishedAsc": "发布日 · 早→晚",
+        "sortPublishedDesc": "发布日 · 晚→早",
+        "sortDiaryAsc": "日记日 · 早→晚",
+        "sortDiaryDesc": "日记日 · 晚→早",
+        "sortUpdatedDesc": "最近整理",
+        "worksUnit": "张作品",
+        "keywordNote": " · 关键词「{keyword}」",
+        "filterCountNote": " · {count} 个筛选条件",
+        "relevanceNote": " · 按相关度排序",
+        "allKeywords": "全部关键词",
+        "anyKeyword": "任一关键词",
+        "emptyTitle": "没有找到作品",
+        "partialHint": "有 {count} 张作品只命中了部分关键词。可以改为「任一关键词」，或者放宽筛选条件。",
+        "noKeywordHint": "换个关键词、减少几个关键词，或放宽筛选条件试试。",
+        "filtersOnlyHint": "换一个关键词，或者减少几个筛选条件。",
+        "suggestSimilar": "相近关键词",
+        "keepOneKeyword": "只保留一个关键词",
+        "clearOtherFilters": "清空其他筛选条件",
+        "clearKeyword": "清空关键词",
+        "bar": {
+          "placeholder": "搜索文案、短码、日期、标签、人物…",
+          "clearQuery": "清空关键词",
+          "recent": "最近搜索",
+          "clearRecent": "清空",
+          "dateRow": "按日期查看 {date}",
+          "noResults": "没有找到「{keyword}」",
+          "trySuggestions": "，试试：",
+          "viewAll": "查看全部 {count} 条结果"
+        }
+      },
+      "datefind": {
+        "title": "{date}的绘日记",
+        "summary": "{count} 张 · 默认只统计人工确认的日期",
+        "includedInferred": " · 已包含推测日期",
+        "focusYear": " · 聚焦 {year} 年",
+        "includeInferred": "包含推测日期（发布日 - 1）",
+        "share": "分享查询",
+        "shareCopied": "日期查询链接已复制",
+        "clearFilters": "清除筛选",
+        "emptyTitle": "{date} 暂无已确认的绘日记",
+        "emptyPublicHint": "这个日期暂无已确认的绘日记，可以换一天或调整筛选条件。",
+        "emptyInferredHint": "可以到「绘日记审核」确认日期，或检查标签筛选条件。",
+        "emptyHint": "可打开「包含推测日期」查看发布日 - 1 的推测结果。",
+        "includeInferredAction": "包含推测日期",
+        "goReview": "去审核日期",
+        "invalidTitle": "没有识别出有效日期",
+        "invalidHint": "在顶部搜索框输入 20261117、2026-11-17、11-17 或 11/17 即可按日期查画。",
+        "goCalendar": "去日历挑一天",
+        "enterSelect": "多选",
+        "exitSelect": "退出多选",
+        "addToStoryline": "加入故事线",
+        "batchTag": "批量打标签",
+        "inferred": "推测",
+        "publishedAt": "发布于 {date}",
+        "postIndex": " · 第 {index}/{total} 张",
+        "copyShortcode": "复制 shortcode",
+        "shortcodeCopied": "已复制 shortcode：{code}",
+        "originalPost": "原帖",
+        "xiaohongshu": "小红书",
+        "wechat": "公众号",
+        "expandCaption": "展开原文案",
+        "collapseCaption": "收起原文案",
+        "tagsApplied": "已为 {count} 张作品打上 {tags} 个标签",
+        "storylineModalTitle": "把 {count} 张加入故事线",
+        "pickStoryline": "选择已有故事线",
+        "noStorylines": "还没有故事线，可以直接新建。",
+        "orNewStoryline": "或新建故事线",
+        "storylinePlaceholder": "故事线标题",
+        "create": "创建",
+        "addedToStoryline": "已加入「{name}」",
+        "createdStoryline": "已创建「{name}」并加入 {count} 张",
+        "tagModalTitle": "为 {count} 张批量打标签",
+        "applyTags": "应用标签"
+      },
+      "reader": {
+        "emptyPublic": "绘日记正在整理中，敬请期待。",
+        "empty": "还没有可以翻阅的作品。",
+        "backHome": "回到首页",
+        "goGallery": "去图库",
+        "exit": "退出翻阅",
+        "scopeAria": "翻阅范围",
+        "scopeDiary": "绘日记",
+        "favorite": "收藏（F）",
+        "fullscreen": "全屏",
+        "prevPage": "上一页",
+        "nextPage": "下一页",
+        "imageAlt": "Namori 水母绘日记 {date} 手绘插画",
+        "published": "发布 {date}",
+        "hint": "← → 翻页 · F 收藏 · Esc 退出全屏",
+        "fullscreenUnsupported": "当前浏览器不支持全屏，可用 F11"
+      }
+    },
+    "detail": {
+      "missing": {
+        "title": "找不到这张作品。"
+      },
+      "share": {
+        "copied": "分享链接已复制（含作品标签信息）",
+        "link": "链接：{url}"
+      },
+      "topbar": {
+        "prev": "上一张（←）",
+        "next": "下一张（→）",
+        "download": "下载原图",
+        "downloadTitle": "下载未经压缩的原始 JPG",
+        "share": "分享链接",
+        "reader": "翻阅模式"
+      },
+      "media": {
+        "grid": "网格参考线",
+        "gray": "灰度查看",
+        "mirror": "水平镜像",
+        "compare": "并排对比",
+        "imageAlt": "Namori 水母绘日记 {date} 手绘插画"
+      },
+      "excluded": {
+        "notice": "这张已确认为「非绘日记」，默认不会出现在图库、日历和统计中；原始 JPG 仍完整保留。"
+      },
+      "date": {
+        "unmarked": "日期未标注",
+        "confirmed": "日期已确认",
+        "pending": "日期待校对",
+        "published": "发布于 {date}",
+        "postPosition": "第 {index}/{count} 张"
+      },
+      "review": {
+        "confirmed": "已确认绘日记",
+        "notDiary": "非绘日记",
+        "pending": "类型待确认",
+        "markDiary": "是绘日记",
+        "restore": "移回待确认",
+        "confirmedNotice": "已确认为绘日记，原始图片保持不变",
+        "restoreNotice": "已移回待确认，图片重新显示",
+        "notDiaryNotice": "已确认为非绘日记，原始图片仍保留"
+      },
+      "actions": {
+        "favorite": "收藏",
+        "favorited": "已收藏",
+        "addToCollection": "加入合集"
+      },
+      "tabs": {
+        "info": "信息",
+        "translation": "翻译",
+        "study": "拆解笔记"
+      },
+      "caption": {
+        "title": "原文案",
+        "empty": "这条帖子没有文案。",
+        "missing": "未找到这条帖子的原文案（导入时可能缺少元数据）。",
+        "openOriginal": "在 Instagram 查看原帖"
+      },
+      "otherPlatforms": {
+        "title": "其他平台",
+        "xiaohongshu": "小红书",
+        "wechat": "微信公众号"
+      },
+      "tags": {
+        "empty": "还没有标签"
+      },
+      "characters": {
+        "title": "出场人物",
+        "count": "{count} 位",
+        "viewAll": "查看 {name} 的全部作品",
+        "emptyPublic": "这张图还没有标注出场人物。",
+        "emptyLocal": "还没有标注人物，在下方点选角色即可。"
+      },
+      "dateReview": {
+        "title": "日期校对"
+      },
+      "note": {
+        "autoSave": "自动保存",
+        "placeholder": "记录这张画的心情、出处或临时想法…"
+      },
+      "links": {
+        "title": "同步链接",
+        "hint": "粘贴分享文案即可自动提取",
+        "xiaohongshuLabel": "小红书链接",
+        "xiaohongshuPlaceholder": "粘贴小红书分享文案或链接",
+        "wechatLabel": "公众号链接",
+        "wechatPlaceholder": "粘贴公众号文章链接",
+        "xiaohongshuInvalid": "未识别到小红书链接，请粘贴分享链接",
+        "wechatInvalid": "未识别到公众号链接，请粘贴文章链接"
+      },
+      "palette": {
+        "title": "主色板",
+        "hint": "点击复制",
+        "copied": "已复制 {color}"
+      },
+      "similar": {
+        "title": "相似作品",
+        "hint": "标签 + 色板",
+        "sharedTags": "{count} 标签"
+      },
+      "original": {
+        "title": "原图与出处",
+        "size": "原始 JPG · {size}",
+        "download": "下载原图",
+        "view": "查看原图",
+        "instagram": "Instagram 原帖"
+      },
+      "meta": {
+        "title": "图片信息",
+        "sourceManual": "手动日期",
+        "sourcePublished": "沿用发布日",
+        "sourceInferred": "推断日期",
+        "diaryDate": "日记日期",
+        "publishedDate": "发布日期",
+        "dimensions": "原图尺寸",
+        "fileSize": "文件大小",
+        "postImages": "同帖图片",
+        "postImagesValue": "第 {index} / {count} 张",
+        "sourceFile": "原始文件名",
+        "notRecorded": "未记录",
+        "fileName": "导入后文件名",
+        "inferredDate": "推断日记日",
+        "footnote": "发布日期来自帖子元数据；文件名是导入时按发布日期重命名的，原始 CDN 文件名保留在上方。"
+      },
+      "study": {
+        "intro": "把这张画拆成可模仿的步骤，记下构图、配色与线条的处理方式。",
+        "save": "保存笔记",
+        "palette": "配色参考",
+        "similar": "适合对照临摹"
+      },
+      "delete": {
+        "title": "删除这张图？",
+        "bodyBefore": "确认后会立即从图库、索引和公开数据中移除，并把原图移入",
+        "bodyAfterTrash": " 保留恢复入口。底部提示条可短时间撤销；彻底清理需在本地管理端执行（",
+        "bodyAfterDev": " 的「待清理」或 ",
+        "bodyAfterPurge": "），清理后不可恢复。",
+        "confirm": "确认删除",
+        "moved": "已移入回收站，可在底部提示条撤销",
+        "removed": "已从所有视图移除；原图清理需在本地管理端执行（npm run dev）"
+      },
+      "collections": {
+        "added": "已加入「{name}」",
+        "emptyBefore": "还没有合集，去",
+        "emptyLink": " 合集页 ",
+        "emptyAfter": "创建一个，比如「临摹参考」「场景分组」。",
+        "manage": "管理合集"
+      },
+      "compare": {
+        "title": "并排对比",
+        "pickHint": "选择另一张（按相似度推荐）",
+        "currentAlt": "当前作品",
+        "current": "当前 · {date}",
+        "otherAlt": "对比作品",
+        "empty": "从上方选择一张作品",
+        "other": "对比",
+        "gray": "灰度",
+        "mirror": "镜像"
+      },
+      "translation": {
+        "translated": "已翻译",
+        "untranslated": "未翻译",
+        "emptyPublic": "暂无翻译。",
+        "save": "保存翻译",
+        "saved": "翻译已保存",
+        "cleared": "已清空这张图的翻译",
+        "sourceLabel": "原文（日文）",
+        "sourcePlaceholder": "录入图上的日文原文；也可以从下方草稿填入后再校对",
+        "showDraft": "查看原文草稿",
+        "hideDraft": "收起原文草稿",
+        "fillSource": "填入原文",
+        "removeLanguage": "移除语言",
+        "slotPlaceholder": "{label}译文",
+        "addLanguage": "添加语言"
+      }
+    },
+    "characters": {
+      "eyebrow": "人物资料",
+      "list": {
+        "summary": "{count} 位角色 · 累计 {total} 次出场 · 名称与颜色来自「{dimension}」维度",
+        "newCharacter": "新建角色",
+        "addPresets": "补齐 {count} 位角色预置",
+        "presetsReady": "{count} 位角色已就绪",
+        "addPresetsDone": "已补齐 {count} 位预置角色",
+        "presetsAllReady": "预置角色已全部就绪",
+        "manageTags": "管理人物标签",
+        "resetCovers": "全部恢复默认封面",
+        "resetCoversCount": "全部恢复默认封面（{count}）",
+        "noCoverOverrides": "当前没有封面覆盖，所有角色都是默认显示",
+        "clearCoversConfirm": "将清空 {count} 个角色的封面来源与焦点/缩放，全部恢复默认封面。继续？",
+        "coversRestored": "已恢复 {count} 个角色的默认封面",
+        "coverSaved": "封面已保存",
+        "created": "已创建角色「{name}」",
+        "emptyPublicTitle": "角色资料正在整理中",
+        "emptyPublicHint": "敬请期待，之后会补上角色介绍与出场作品。",
+        "emptyTitle": "还没有人物/角色标签",
+        "emptyHint": "可以一键加入《摇曳百合》《大室家》及相关角色，再到作品详情或图库批量整理中人工选择出场人物。",
+        "joinPresets": "加入 {count} 位预置角色",
+        "manageManually": "手动管理角色"
+      },
+      "editor": {
+        "title": "设置封面 · {name}",
+        "previewAria": "角色封面预览，可拖动或用方向键调整焦点",
+        "dragHint": "拖动或方向键调整焦点",
+        "source": "封面来源",
+        "sourceAria": "封面来源，点击切换预览",
+        "defaultSource": "默认：预置头像 / 最近作品",
+        "default": "默认",
+        "horizontal": "水平",
+        "vertical": "垂直",
+        "zoom": "缩放",
+        "reset": "恢复默认"
+      },
+      "create": {
+        "title": "新建角色",
+        "namePlaceholder": "例如：赤座灯里"
+      },
+      "tagging": {
+        "progress": "{done} / {total}",
+        "labeled": "已标注",
+        "remaining": "还差 {count} 张",
+        "current": "当前 {count} 张",
+        "scopeTodo": "未标注",
+        "scopeLabeled": "已标注",
+        "filterPlaceholder": "按角色筛选…",
+        "option": "{name}（{count}）",
+        "emptyForCharacter": "这个角色下还没有标注过的绘日记。",
+        "emptyDone": "全部绘日记都标完了。",
+        "emptyLabeled": "还没有已标注的绘日记。",
+        "emptyNoConfirmed": "还没有已确认的绘日记，请先到「绘日记审核」确认。",
+        "prevTitle": "上一张（←，第一张时跳到末尾）",
+        "hintClick": "点选芯片标记或取消",
+        "hintNext": "下一张",
+        "hintPrev": "上一张",
+        "hintQuick": "快速点选",
+        "confirmTitle": "确认并看下一张（Enter / →）"
+      }
+    },
+    "storylines": {
+      "list": {
+        "sub": "把零散的画串成连续的故事。同一张图可以属于多条故事线，删除故事线不会影响图片本身。",
+        "titlePlaceholder": "新故事线标题",
+        "createEmpty": "新建空故事线",
+        "buildByShortcode": "按 shortcode 建线",
+        "noDescription": "还没有简介",
+        "noDate": "暂无日期",
+        "updatedAt": "更新于 {date}",
+        "emptyPublicTitle": "故事线正在整理中",
+        "emptyPublicHint": "敬请期待，之后会按主题整理成可以连续翻阅的小故事。",
+        "emptyTitle": "还没有故事线",
+        "emptyHint": "在图库多选图片，点「加入故事线」即可开始；也可以先建一条空故事线，再往里加图和章节备注。",
+        "goGallery": "去图库选图",
+        "created": "故事线已创建",
+        "createdCount": "已创建故事线，共 {count} 张",
+        "createdCountSkipped": "已创建故事线，共 {count} 张；跳过 {skipped} 个未匹配 shortcode"
+      },
+      "builder": {
+        "title": "按 shortcode 建线",
+        "subtitle": "按粘贴顺序排列；支持每行一个、空格 / 逗号 / 顿号分隔，也可直接粘贴 instagram.com/p/<shortcode>/ 链接或分享文本。",
+        "titleLabel": "故事线标题",
+        "titlePlaceholder": "例如：樱花季节的一周",
+        "inputLabel": "Shortcode / 帖子链接",
+        "matchedPrefix": "可匹配",
+        "matchedSuffix": "个 shortcode",
+        "totalPrefix": "共",
+        "totalSuffix": "张图",
+        "missingCount": "未匹配 {count} 个",
+        "duplicates": "重复的 shortcode 已忽略：{codes}",
+        "missingHint": "以下 shortcode 在图库中找不到，可点 × 删除后再创建：",
+        "removeCode": "删除 {code}",
+        "removeCodeTitle": "从输入中删除",
+        "create": "创建故事线（{count} 张）"
+      },
+      "detail": {
+        "readerEyebrow": "主题阅读",
+        "notFoundTitle": "故事线不存在",
+        "notFoundHint": "它可能已被删除，或链接里的 id 不正确。",
+        "backToList": "返回故事线列表",
+        "exitReading": "退出阅读",
+        "readerEmpty": "这条故事线还没有内容",
+        "prevPage": "上一页",
+        "nextPage": "下一页",
+        "titleAria": "故事线标题",
+        "descriptionPlaceholder": "写一段简介",
+        "tagsPlaceholder": "标签，用逗号分隔",
+        "publish": "公开此故事线（会出现在发布数据与公开站）",
+        "readMode": "阅读模式",
+        "shareLink": "分享链接",
+        "shareCopied": "阅读链接已复制",
+        "exportJson": "导出 JSON",
+        "exportHtml": "导出 HTML",
+        "deleted": "故事线已删除，图片本身不受影响",
+        "stats": "{images} 张图片 · {notes} 段备注 · 最后编辑 {date}",
+        "emptyBlocks": "还没有内容，可从图库选图加入，或在下面插入备注。",
+        "addNotePlaceholder": "插入一段章节备注",
+        "addNote": "插入备注",
+        "goGallery": "去图库选图",
+        "galleryTip": "在图库多选后使用「加入故事线」批量补充"
+      },
+      "block": {
+        "notePlaceholder": "章节说明 / 备注",
+        "imageMissing": "图片不存在",
+        "coverCurrent": "当前封面",
+        "setCover": "设为封面",
+        "view": "查看",
+        "moveUp": "上移",
+        "moveDown": "下移"
+      }
+    },
+    "stats": {
+      "overview": {
+        "subtitle": "{from} — {to} · 共 {count} 张（{posts} 个帖子）"
+      },
+      "cards": {
+        "works": "作品",
+        "multiPosts": "其中多图帖 {count} 张",
+        "drawingDays": "有画的日子",
+        "longestStreak": "最长连续 {count} 天",
+        "tagged": "已归类",
+        "tagsCount": "{count} 个标签",
+        "tagsAndCollections": "{tags} 个标签 · {collections} 个合集",
+        "characters": "人物出场",
+        "charactersHint": "{count} 位角色有出场记录",
+        "confirmedDates": "日期已确认",
+        "pendingReview": "待校对 {count}",
+        "favorites": "收藏 / 笔记",
+        "favoritesHint": "拆解或备注 {count} 张"
+      },
+      "monthly": {
+        "title": "月度张数",
+        "barTooltip": "{month} · {count} 张 · {days} 天",
+        "hint": "深色柱为作品数，悬停可看当月有画的天数。"
+      },
+      "yearly": {
+        "title": "年度概览",
+        "average": "平均每天",
+        "span": "覆盖跨度",
+        "localNotes": "本地标注",
+        "records": "{count} 条记录"
+      },
+      "tags": {
+        "title": "标签分布",
+        "subtitle": "按维度分组 · 人物见角色出场榜",
+        "groupCount": "{items} 项 · {uses} 次",
+        "barTooltip": "{name} · {count} 次 · 点击查看相关作品",
+        "emptyPublic": "目前还没有可展示的标签分布。",
+        "empty": "还没有使用标签。去图库多选作品批量打标签后，这里会出现分布。",
+        "emptyOthersPublic": "目前除人物外还没有可展示的标签分布。",
+        "emptyOthers": "除人物维度外还没有使用标签。"
+      },
+      "castRank": {
+        "title": "角色出场榜",
+        "subtitle": "{characters} 位角色 · 累计 {count} 次出场 · 人物维度仅在此展示",
+        "count": "{count} 次 · {percent}",
+        "empty": "目前还没有公开的角色出场记录。"
+      },
+      "cast": {
+        "title": "人物组合",
+        "subtitlePublic": "仅统计公开的绘日记 · 共 {count} 张有人物标注",
+        "subtitle": "仅统计已确认的绘日记 · 共 {count} 张有人物标注",
+        "chartAria": "人物组合占比环形图",
+        "centerHint": "有人物标注",
+        "single": "单人",
+        "singleHint": "仅一人出镜",
+        "double": "双人",
+        "doubleHint": "CP 两两配对",
+        "multi": "多人",
+        "multiHint": "3 人及以上",
+        "countPercent": "{count} 张 · {percent}",
+        "singleNote": "口径：按角色统计「该图仅此一人出镜」的张数，每张图只计一次；与双人、多人合计等于 {total} 张有人物标注的绘日记。",
+        "doubleNote": "口径：同一张图内的角色两两配对，3 人及以上会拆成多组（如 3 人 = 3 组），所以占比以「有 2 人及以上标注的 {count} 张」为分母，合计可能超过 100%。完整群像请切到「多人」。",
+        "multiNote": "口径：按整组统计（如 A × B × C 记为一组，一张图只计一次），与「双人」页签里把 3 人拆成 3 组的两两配对不同。",
+        "singleEmptyPublic": "目前还没有单人出镜的公开标注。",
+        "singleEmpty": "还没有「单人出镜」的标注。给只有一位角色的绘日记标上人物后，这里会按角色排名。",
+        "doubleEmptyPublic": "目前还没有可展示的双人组合。",
+        "doubleEmpty": "暂时没有可配对的出场标注。至少需要一张已确认绘日记标注了 2 位及以上角色，组合才会出现在这里。",
+        "multiEmptyPublic": "目前还没有 3 人及以上的公开群像。",
+        "multiEmpty": "还没有 3 人及以上的群像标注。标注多位角色后，完整组合会按张数排在这里。"
+      },
+      "timeline": {
+        "title": "时间轴概览",
+        "subtitle": "{days} 个有画的日子 · {years} 个年份",
+        "topMonth": "最活跃月份",
+        "monthValue": "{count} 张",
+        "topYear": "最活跃年份",
+        "longestGap": "最长断更",
+        "gapValue": "{days} 天",
+        "gapRange": "{from} → {to}",
+        "gapNone": "没有断更",
+        "noData": "暂无数据",
+        "weekdayTooltip": "{weekday} · {count} 张"
+      },
+      "dateBasis": {
+        "public": "仅统计已确认日期的绘日记。",
+        "inferred": "日期未确认的条目按推断日期计入（共 {count} 张），相关结论仅供参考。"
+      },
+      "cooc": {
+        "title": "角色共现",
+        "subtitle": "同框最多的角色两两组合",
+        "limitLabel": "角色范围",
+        "modeMajor": "主要（{count}）",
+        "modeAll": "全部（{count}）",
+        "hintMajor": "行列为主要角色（出场不少于全部绘日记的 5%，共 {count} 位）；数字为同框张数，颜色越深同框越多。点击非对角线格子可筛选出两人同框的绘日记。",
+        "hintAll": "行列为全部出场过的角色（共 {count} 位）；数字为同框张数，颜色越深同框越多。点击非对角线格子可筛选出两人同框的绘日记。",
+        "cellTooltip": "{a} × {b} · {count} 张 · 点击筛选",
+        "diagTooltip": "{name} · 累计出场 {count} 次 · 点击查看角色",
+        "topPair": "最高同框：{a} × {b} · {count} 张",
+        "topPairTied": "最高同框 {count} 张：{pairs}（并列）",
+        "topPairMany": "{count} 张 · {pairs} 对并列",
+        "pairSeparator": "、",
+        "empty": "至少需要 2 位角色的出场记录才能生成共现矩阵。"
+      },
+      "relation": {
+        "title": "人物关系热度",
+        "subtitle": "节点大小按出场张数，连线按同框数",
+        "aria": "角色同框关系图",
+        "layoutLabel": "布局",
+        "layoutRing": "环形",
+        "layoutPlanet": "星球",
+        "hint": "环形便于比较出场与同框，星球看角色聚集；悬停角色可高亮相邻关系，点击可筛选相关作品。",
+        "nodeTooltip": "{name} · 出场 {count} 张 · 点击筛选",
+        "edgeTooltip": "{a} × {b} · {count} 张"
+      },
+      "debut": {
+        "title": "首末登场",
+        "subtitle": "每位角色第一次与最近一次出场",
+        "first": "首次",
+        "last": "最近",
+        "occurrences": "{count} 次",
+        "open": "打开 {date} 的作品",
+        "emptyPublic": "目前还没有可展示的首末登场记录。",
+        "empty": "还没有足够的角色出场记录。"
+      },
+      "evolution": {
+        "title": "标签演变",
+        "subtitle": "各维度标签随年份的消长 · 每维度显示前 8 个",
+        "tag": "标签",
+        "total": "合计",
+        "cellTooltip": "{tag} · {year} 年 · {count} 次",
+        "empty": "该维度还没有跨年份的标签记录。"
+      },
+      "text": {
+        "title": "文本画像",
+        "subtitle": "基于 Instagram 原文案",
+        "captionLength": "文案长度分布",
+        "words": "高频词",
+        "emoji": "常用 emoji",
+        "bucket": {
+          "none": "无文案",
+          "short": "1–20 字",
+          "medium": "21–50 字",
+          "long": "51–100 字",
+          "veryLong": "100 字以上"
+        },
+        "count": "{count} 次",
+        "empty": "还没有可分析的文案。",
+        "emptyWords": "文案还不够多，暂时没有高频词。",
+        "emptyEmoji": "这些文案里没有出现 emoji。"
+      },
+      "trust": {
+        "title": "数据可信度",
+        "subtitle": "日期确认情况与跨月/跨年提示",
+        "barAria": "日期确认比例：已确认 {confirmed}，推断 {inferred}，无日期 {missing}",
+        "confirmed": "已确认 {count} 张 · {percent}",
+        "inferred": "推断 {count} 张 · {percent}",
+        "missing": "无日期 {count} 张 · {percent}",
+        "rolloverMonth": "跨月提示",
+        "rolloverYear": "跨年提示",
+        "note": "时间轴、首末登场、标签演变等按日期统计的结论包含推断日期，仅供参考；请以已确认日期为准。"
+      },
+      "characterTooltip": "查看「{name}」的角色图鉴"
+    },
+    "lib": {
+      "newCharacter": "新角色",
+      "newCollection": "未命名合集",
+      "newStoryline": "未命名故事线",
+      "seedNotFound": "没有找到种子数据（public/data/userdata.seed.json）",
+      "seedMerged": "已合并仓库种子标注",
+      "annotationsCleared": "本地标注已清空",
+      "imageLoadFailed": "图片加载失败：{src}",
+      "originalLoadFailed": "原图读取失败：{file}",
+      "seo": {
+        "homeTitle": "水母绘日记 · Namori Diary — Namori 手绘绘日记插画集",
+        "coverAlt": "三张 Namori 水母绘日记手绘插画拼贴",
+        "itemIntro": "Namori 的手绘绘日记。",
+        "itemIntroDated": "Namori 手绘绘日记，日期为 {date}。",
+        "itemTags": "相关标签有{tags}。",
+        "itemMore": "可查看大图、原帖与翻译。",
+        "itemAlt": "Namori 的手绘绘日记插画",
+        "itemAltDated": "Namori 的手绘绘日记插画（{date}）",
+        "routes": {
+          "home": "收录 Namori（@namoridane）发布在 Instagram 的手绘绘日记。可按日历、角色与标签浏览，查看原帖与翻译。",
+          "gallery": "按年月浏览 Namori 的手绘绘日记，也可以用标签与角色筛选作品，打开大图或原帖。",
+          "calendar": "在日历上选择日期，看看 Namori 那一天画了什么。",
+          "reader": "逐页翻阅 Namori 的手绘绘日记，支持键盘翻页。",
+          "search": "按关键词、日期、标签或角色搜索 Namori 的绘日记。",
+          "characters": "查阅角色资料、头像与登场作品。",
+          "relations": "查看《摇曳百合》和《大室家》角色间的亲友、社团与师生关系，以及他们共同出现的绘日记。",
+          "extras": "浏览其他画作，包括漫画封面、周年贺图和活动插画，查看各作品的来源与署名。",
+          "storylines": "沿着选定的主题，依次阅读 Namori 的手绘绘日记。",
+          "stats": "查看收录的绘日记数量、年份分布、标签与角色出场统计。",
+          "datefind": "输入日期或月日，查找 Namori 在这一天画下的绘日记。",
+          "collections": "按主题整理绘日记合集。",
+          "tags": "浏览绘日记的标签与使用情况。",
+          "about": "了解由 {ownerName} 独立维护的水母绘日记，查看站点更新、作品来源和联系方式。",
+          "item": "按日期、角色或标签继续浏览 Namori 的手绘绘日记。"
+        },
+        "itemTitle": "Namori 绘日记 {date} · {site}",
+        "itemTitleNoDate": "Namori 绘日记 · {site}"
+      },
+      "search": {
+        "date": "日期",
+        "publishedAt": "发布日",
+        "source": "原文",
+        "sourceDraft": "原文草稿",
+        "translation": "翻译",
+        "translationSlot": "翻译 · {name}",
+        "caption": "文案",
+        "shortcode": "短码",
+        "file": "文件名",
+        "character": "人物",
+        "tag": "标签",
+        "note": "备注",
+        "collection": "合集",
+        "study": "拆解备注"
+      },
+      "studyFields": {
+        "composition": {
+          "label": "构图",
+          "hint": "主体位置、留白、视线引导、视角"
+        },
+        "palette": {
+          "label": "配色",
+          "hint": "主色、辅助色、冷暖对比"
+        },
+        "linework": {
+          "label": "线条",
+          "hint": "粗细变化、笔触、收尾方式"
+        },
+        "expression": {
+          "label": "表情 / 神态",
+          "hint": "五官比例、情绪、动态"
+        },
+        "memo": {
+          "label": "自由备注",
+          "hint": "其他想记下的点"
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "站点信息",
+      "title": "关于本站",
+      "lead": "水母绘日记（Namori Diary）收录 Namori（なもり）在 Instagram 发布的《摇曳百合》绘日记。你可以按日期、角色或标签找图，也可以循着故事线重读这些日常。",
+      "updates": {
+        "title": "本站更新",
+        "reading": {
+          "title": "界面与阅读",
+          "body": "更新了桌面和手机布局，提供浅色与深色主题。两季共 1,037 篇绘日记可逐日翻阅，另有 12 条主题故事线供连续阅读。"
+        },
+        "translations": {
+          "title": "中文、日语与英语",
+          "body": "绘日记保留日文原文，提供中文和英文译文，并按所选语言显示场景说明与双关注释。故事线、人物资料和画作简介也已补齐三种语言。"
+        },
+        "relations": {
+          "title": "角色图鉴与关系网",
+          "body": "整理了 20 位角色和 29 段关系。大室三姐妹单列，其他亲友标明各自的家庭关系。关系网可查看角色在绘日记中的共同出场。"
+        },
+        "extras": {
+          "title": "其他画作与来源",
+          "body": "可查阅 34 卷漫画的发售日期和 ISBN，也可按主题浏览联动插画与电影宣传图。なもり画业二十周年展「七森中美術部」与她为一迅社二十周年绘制的贺图各有独立条目，均附官方出处。"
+        }
+      },
+      "findMe": "维护者与联系方式",
+      "links": {
+        "github": {
+          "label": "GitHub 主页",
+          "desc": "账号主页与日常更新"
+        },
+        "repository": {
+          "label": "站点仓库",
+          "desc": "本站源码与数据管线"
+        },
+        "xiaohongshu": {
+          "label": "小红书 · @PayaYa",
+          "desc": "绘日记归档与资源分享"
+        },
+        "xiaohongshuAlt": {
+          "label": "小红书 · @PayayaKamo",
+          "desc": "网站开发、科技与绘画"
+        },
+        "wechat": {
+          "label": "微信公众号 · @PayapayaYa",
+          "desc": "更新提醒与幕后记录",
+          "hint": "悬浮或点击查看二维码",
+          "qrAlt": "PayapayaYa 微信公众号二维码"
+        }
+      },
+      "site": {
+        "title": "本站信息",
+        "version": "版本号",
+        "buildTime": "构建时间",
+        "works": "收录作品",
+        "years": "覆盖年份",
+        "characters": "角色",
+        "tags": "标签",
+        "note": "数据来自 Instagram 公开帖文，仅供浏览、学习与临摹参考。"
+      }
+    },
+    "relations": {
+      "eyebrow": "人物图鉴",
+      "title": "人物关系网",
+      "sub": "从学校社团到家中的姐妹，沿着连线查看两人的关系和共同出场的绘日记。",
+      "allFactions": "全部分区",
+      "graphView": "关系图",
+      "listView": "关系清单",
+      "appearances": "篇出场",
+      "coAppearances": "篇共同出场",
+      "viewGallery": "查看角色绘日记",
+      "viewPairDiary": "查看共同出场的绘日记",
+      "relationsTitle": "相关人物",
+      "clickHint": "选择头像或连线查看详情。",
+      "kinds": "关系类型",
+      "groups": "人物分区",
+      "zoomOut": "缩小",
+      "zoomIn": "放大",
+      "zoomReset": "重置缩放",
+      "close": "返回角色档案",
+      "voice": "声优",
+      "clear": "显示所有关系类型",
+      "noEdges": "当前筛选下没有关系。",
+      "back": "返回关系图",
+      "switchView": "切换显示方式",
+      "affiliations": "所属分区",
+      "council": "学生会"
+    },
+    "extras": {
+      "eyebrow": "插画集",
+      "title": "其他画作 · 封面与特辑别册",
+      "sub": "这里收录与《摇曳百合》及其衍生作《大室家》相关的其他主要插图，包括漫画封面、周年贺图和活动插画。",
+      "searchPlaceholder": "搜索卷数、联动活动、关键词或年份…",
+      "count": "共 {count} 项",
+      "openSource": "前往官方页 / 原帖",
+      "authorNote": "原作者附言",
+      "translation": "中文译文",
+      "animeCredit": "动画宣传图 · 原作漫画作者为 Namori",
+      "namoriCredit": "插画由 Namori 绘制",
+      "loadError": "暂时无法加载作品目录。",
+      "retry": "重新加载",
+      "noResults": "当前分类下没有符合搜索条件的作品。",
+      "clear": "清除筛选",
+      "prev": "上一张",
+      "next": "下一张",
+      "more": "查看更多画作",
+      "categories": "画作分类",
+      "cats": {
+        "all": "全部收录",
+        "yuruyuri-manga": "摇曳百合单行本封面",
+        "oomuroke-manga": "大室家单行本封面",
+        "anime-visual": "动画与剧场版视觉",
+        "celebration": "新年与节庆贺图",
+        "collab-event": "联动与画展视觉",
+        "sketch-making": "封面线稿与点图"
+      },
+      "dates": {
+        "publication": "出版",
+        "post": "原帖",
+        "announcement": "公告",
+        "exhibition": "展出",
+        "release": "首发",
+        "exhibitionDates": "展期"
+      },
+      "viewOriginal": "查看官方原图"
+    },
+    "site": {
+      "contacts": [
+        {
+          "id": "github",
+          "href": "{githubProfile}",
+          "icon": "share",
+          "label": "GitHub 主页 · @{githubHandle}",
+          "desc": "{ownerName} 的个人主页与项目动态",
+          "external": true
+        },
+        {
+          "id": "repository",
+          "href": "{githubRepository}",
+          "icon": "layers",
+          "label": "本站仓库",
+          "desc": "本站的源码与收录数据",
+          "external": true
+        },
+        {
+          "id": "email",
+          "href": "mailto:{contactEmail}",
+          "icon": "mail",
+          "label": "联系邮箱 · {contactEmail}",
+          "desc": "问题反馈、内容勘误与交流联系",
+          "external": false
+        }
+      ],
+      "positioning": {
+        "sectionTitle": "项目定位与许可声明",
+        "cards": [
+          {
+            "id": "positioning",
+            "icon": "spark",
+            "badge": "非营利同好档案",
+            "title": "项目来源与维护",
+            "body": "本站基于 PayayaKamo/namoridane 的 MIT 开源代码开发，现由 {ownerName}（@{githubHandle}）独立维护。本站已停止与原项目同步，后续更新由本站仓库发布。",
+            "linkLabel": "查看原始开源项目",
+            "linkHref": "{originalRepository}"
+          },
+          {
+            "id": "license",
+            "icon": "layers",
+            "badge": "MIT License · 仅限源码",
+            "title": "代码开源许可与二次创作",
+            "body": "站点源代码采用 MIT 许可证（Copyright © 2026 PayayaKamo）。使用、修改或再分发源码时需保留原始版权与许可声明。",
+            "linkLabel": "查看仓库 LICENSE 全文",
+            "linkHref": "{licenseUrl}"
+          },
+          {
+            "id": "copyright",
+            "icon": "info",
+            "badge": "© Namori（@namoridane）",
+            "title": "插画版权与使用边界",
+            "body": "绘日记插画的著作权归原作者 Namori（なもり）所有。漫画封面、合作插画和动画宣传图的来源与署名请见各作品详情。本站收录的图像仅供个人非营利浏览与学习。",
+            "linkLabel": "前往 Namori 的 Instagram",
+            "linkHref": "{namoriInstagram}"
+          }
+        ]
+      },
+      "footer": [
+        {
+          "label": "GitHub 主页 (@{githubHandle})",
+          "href": "{githubProfile}",
+          "external": true
+        },
+        {
+          "label": "站点仓库",
+          "href": "{githubRepository}",
+          "external": true
+        },
+        {
+          "label": "邮箱 · {contactEmail}",
+          "href": "mailto:{contactEmail}",
+          "external": false
+        }
+      ],
+      "attribution": {
+        "prefix": "绘日记插画由 ",
+        "namoriLabel": "Namori（@namoridane）",
+        "suffix": " 在 Instagram 公开发布。"
+      }
+    }
+  },
+  "ja": {
+    "common": {
+      "save": "保存",
+      "cancel": "キャンセル",
+      "close": "閉じる",
+      "delete": "削除",
+      "remove": "外す",
+      "edit": "編集",
+      "add": "追加",
+      "create": "新規作成",
+      "confirm": "確定",
+      "back": "戻る",
+      "previous": "前へ",
+      "next": "次へ",
+      "all": "すべて",
+      "none": "なし",
+      "any": "いずれか",
+      "search": "検索",
+      "filter": "絞り込み",
+      "reset": "リセット",
+      "apply": "適用",
+      "clear": "クリア",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "download": "ダウンロード",
+      "upload": "アップロード",
+      "refresh": "更新",
+      "loading": "読み込み中…",
+      "empty": "まだありません",
+      "unknown": "不明",
+      "optional": "任意",
+      "total": "合計",
+      "date": "日付",
+      "year": "年",
+      "month": "月",
+      "day": "日",
+      "settings": "設定",
+      "language": "言語",
+      "theme": "テーマ",
+      "favorite": "お気に入り",
+      "favorites": "お気に入り",
+      "tags": "タグ",
+      "characters": "キャラクター",
+      "collections": "コレクション",
+      "works": "作品",
+      "more": "もっと見る",
+      "viewAll": "すべて見る",
+      "select": "選択",
+      "selected": "選択済み",
+      "deselect": "選択解除",
+      "expand": "展開",
+      "collapse": "折りたたむ",
+      "name": "名前",
+      "color": "色",
+      "note": "メモ",
+      "notes": "メモ",
+      "status": "状態",
+      "actions": "操作",
+      "yes": "はい",
+      "no": "いいえ",
+      "dateUnknown": "日付未定",
+      "justNow": "たった今",
+      "publishedOn": "{date} 投稿",
+      "itemCount": "{count} 枚",
+      "selectedCount": "{count} 枚選択",
+      "yearLabel": "{year} 年",
+      "monthDay": "{month} 月 {day} 日",
+      "fullDate": "{year} 年 {month} 月 {day} 日"
+    },
+    "shell": {
+      "siteName": "なもり絵日記",
+      "siteTitle": "なもり絵日記",
+      "brandSub": "Namori Diary",
+      "footerCopy": "なもり絵日記 · Namori Diary",
+      "localeSwitch": "言語",
+      "nav": {
+        "browse": "見る",
+        "organize": "整理",
+        "tools": "ツール",
+        "home": "概要",
+        "calendar": "カレンダー",
+        "gallery": "ギャラリー",
+        "storylines": "ストーリー",
+        "reader": "めくる",
+        "search": "検索",
+        "stats": "統計",
+        "tags": "タグ",
+        "characters": "キャラクター図鑑",
+        "characterTagging": "人物タグ付け",
+        "collections": "コレクション",
+        "diaryReview": "絵日記レビュー",
+        "dateReview": "日付校正",
+        "data": "データと設定",
+        "about": "このサイト",
+        "works": "作品",
+        "pendingReview": "承認待ち",
+        "mobileLabel": "よく使う機能"
+      },
+      "page": {
+        "extras": {
+          "eyebrow": "イラスト集",
+          "title": "その他のイラスト"
+        },
+        "relations": {
+          "eyebrow": "人物図鑑",
+          "title": "人物相関図"
+        },
+        "home": {
+          "eyebrow": "サイト案内",
+          "title": "概要"
+        },
+        "calendar": {
+          "eyebrow": "日付から探す",
+          "title": "カレンダー"
+        },
+        "gallery": {
+          "eyebrow": "作品一覧",
+          "title": "ギャラリー"
+        },
+        "reader": {
+          "eyebrow": "絵日記",
+          "title": "めくる"
+        },
+        "search": {
+          "eyebrow": "作品検索",
+          "title": "検索と絞り込み"
+        },
+        "tags": {
+          "eyebrow": "分類索引",
+          "title": "タグ"
+        },
+        "character-tagging": {
+          "eyebrow": "作品の整理",
+          "title": "人物タグ付け"
+        },
+        "characters": {
+          "eyebrow": "登場人物",
+          "title": "キャラクター図鑑"
+        },
+        "collections": {
+          "eyebrow": "作品の整理",
+          "title": "コレクション"
+        },
+        "collection": {
+          "eyebrow": "作品の整理",
+          "title": "コレクション詳細"
+        },
+        "storylines": {
+          "eyebrow": "テーマ別に読む",
+          "title": "ストーリー"
+        },
+        "storyline": {
+          "eyebrow": "テーマ別に読む",
+          "title": "ストーリー編集"
+        },
+        "datefind": {
+          "eyebrow": "絵日記を探す",
+          "title": "日付で探す"
+        },
+        "review": {
+          "eyebrow": "作品の整理",
+          "title": "日付校正"
+        },
+        "diary-review": {
+          "eyebrow": "作品の整理",
+          "title": "絵日記レビュー"
+        },
+        "stats": {
+          "eyebrow": "アーカイブの記録",
+          "title": "統計"
+        },
+        "data": {
+          "eyebrow": "サイト管理",
+          "title": "データと設定"
+        },
+        "about": {
+          "eyebrow": "サイト案内",
+          "title": "このサイトについて"
+        },
+        "item": {
+          "eyebrow": "絵日記",
+          "title": "作品詳細"
+        }
+      },
+      "theme": {
+        "switchToLight": "ライトテーマ",
+        "switchToDark": "ダークテーマ",
+        "toggle": "テーマを切り替え"
+      },
+      "sidebar": {
+        "expand": "サイドバーを展開",
+        "collapse": "サイドバーを折りたたむ"
+      },
+      "aria": {
+        "closeNav": "ナビゲーションを閉じる",
+        "openNav": "メニューを開く",
+        "openSearch": "検索を開く",
+        "closeSearch": "検索を閉じる",
+        "close": "閉じる",
+        "shortcuts": "ショートカット"
+      },
+      "search": {
+        "placeholder": "タグ・メモ・日付を検索…"
+      },
+      "random": "ランダムに1枚",
+      "shortcuts": {
+        "title": "ショートカット",
+        "prevNext": "前へ / 次へ",
+        "close": "詳細やダイアログを閉じる",
+        "focusSearch": "検索欄に移動",
+        "random": "ランダムに1枚",
+        "favorite": "この作品をお気に入り",
+        "tabs": "詳細で「情報 / 翻訳」を切り替え",
+        "adminTabs": "作品詳細の情報・模写メモを切り替える",
+        "panel": "このショートカット一覧を開く"
+      },
+      "undo": {
+        "deleted": "{count} 枚を削除しました。元画像はゴミ箱にあります",
+        "restored": "{count} 枚を元に戻しました",
+        "action": "元に戻す"
+      },
+      "app": {
+        "loading": "Namori Diary を読み込み中…",
+        "adminLoading": "管理機能を読み込み中…",
+        "noIndexTitle": "画像インデックスが見つかりません",
+        "noIndexHintBefore": "プロジェクトのディレクトリで",
+        "noIndexHintAfter": "を実行してインデックスと派生画像を生成し、ページを再読み込みしてください。（{error}）"
+      },
+      "error": {
+        "boundaryTitle": "このページの描画に失敗しました",
+        "boundaryHint": "ページの描画中にエラーが発生しました。再試行するか、概要に戻ってください。",
+        "retry": "再試行",
+        "goHome": "概要に戻る",
+        "unhandled": "未処理のエラーが発生しました：{message}",
+        "unknown": "不明なエラー",
+        "dismiss": "閉じる"
+      },
+      "storage": {
+        "quotaTitle": "今回の変更は保存されていません",
+        "quotaHint": "ブラウザのローカル保存領域が満杯のため、変更は現在のページ内でのみ有効です。JSON バックアップを書き出すか、空き容量を確保して再試行してください。",
+        "corruptTitle": "ローカル注釈キャッシュが破損しているため読み込めませんでした",
+        "corruptHint": "上書きを避けるため、元のキャッシュは別途保持しています。元データをダウンロードして確認するか、「データと設定」から JSON バックアップを読み込んで復元してください。",
+        "unavailableTitle": "ブラウザのローカル保存が無効です",
+        "unavailableHint": "ローカル保存に書き込めないため、注釈は自動保存されません。JSON バックアップを書き出してください。",
+        "exportData": "注釈 JSON をすべて書き出す",
+        "exportCorrupt": "破損キャッシュの元データをダウンロード",
+        "retry": "保存を再試行",
+        "goData": "データと設定へ",
+        "exportDone": "注釈 JSON を書き出しました",
+        "corruptExported": "破損キャッシュの元データをダウンロードしました",
+        "corruptMissing": "破損キャッシュの元データが見つかりません",
+        "retryDone": "注釈をローカルに保存しました",
+        "retryFailed": "まだ保存できません。先に JSON バックアップを書き出してください"
+      },
+      "modal": {
+        "close": "閉じる"
+      },
+      "card": {
+        "imageAlt": "絵日記 {date}",
+        "datePending": "日付未確認"
+      },
+      "characterPicker": {
+        "placeholder": "キャラクターを検索または新規作成、Enter で追加…",
+        "createAndSelect": "作成して選択",
+        "select": "選択",
+        "created": "キャラクター「{name}」を作成しました",
+        "noMatch": "一致するキャラクターがありません。名前を入力して Enter で作成できます。",
+        "mark": "{name} をマーク",
+        "unmark": "{name} のマークを解除"
+      },
+      "dateEditor": {
+        "title": "日記の日付",
+        "confirmed": "確認済み",
+        "pending": "要確認",
+        "year": "年",
+        "month": "月",
+        "day": "日",
+        "confirm": "確定",
+        "invalid": "日付が正しくありません。月と日を確認してください",
+        "saved": "日付を確認しました",
+        "usePublished": "投稿日 {date} を使用",
+        "useSuggested": "推定 {date} を採用",
+        "restoreInferred": "推定に戻す",
+        "restored": "推定日付に戻しました",
+        "hint": "投稿日 {date} · 手書きの日記は通常投稿日の前日です。年は投稿年から推定しており、手動で調整できます。"
+      },
+      "tagPicker": {
+        "removeTag": "{name} を外す",
+        "filterPlaceholder": "タグを絞り込み…",
+        "newTag": "新規",
+        "tagName": "タグ名",
+        "createAndSelect": "作成して選択",
+        "colorLabel": "色 {color}",
+        "noTags": "タグなし",
+        "noMatch": "一致するタグがありません。新規作成できます。",
+        "duplicate": "同じ分類に同名のタグがあります",
+        "created": "タグ「{name}」を作成しました"
+      },
+      "footer": {
+        "githubProfile": "GitHub プロフィール",
+        "repository": "リポジトリ",
+        "xiaohongshu": "小红书 · @PayaYa",
+        "xiaohongshuAlt": "小红书 · @PayayaKamo"
+      }
+    },
+    "home": {
+      "hero": {
+        "eyebrow": "Namori Diary · 2021 — 2025",
+        "srTitle": "Namori Diary · ",
+        "title": "毎日を、1ページの絵に。",
+        "lead": "Namori 先生が Instagram に投稿した手描き日記 {count} 枚を収録。カレンダーからめくったり、キャラクターや場面で整理したり、模写の分解や登場人物を書き留めることもできます。",
+        "startReading": "めくりはじめる",
+        "openCalendar": "カレンダーを見る",
+        "openGallery": "ギャラリーへ"
+      },
+      "daily": {
+        "label": "今日の1枚",
+        "imageAlt": "Namori Diary {date} の今日の1枚",
+        "fromPastYear": "過去の今日 · {date} 投稿",
+        "shuffle": "別の1枚"
+      },
+      "empty": {
+        "publicTitle": "内容を整理しています",
+        "publicHint": "絵日記はまだ整理中です。また後でのぞいてみてください。",
+        "localTitle": "まだ画像がありません",
+        "localHintBefore": "解凍し直した Instagram 保存ページのフォルダを取り込んでください：",
+        "localHintAfterImport": "、続けて ",
+        "localHintAfterData": "（または ",
+        "localHintAfterDev": "）を実行すると索引と派生画像が作られます。注釈は現在のデータセット版に紐づき、データを差し替えると古い記録は無効になります。"
+      },
+      "stats": {
+        "total": "総枚数",
+        "totalHint": "画像内の日記日付で整理、絵日記以外は除外済み",
+        "years": "収録年",
+        "tagged": "タグ付け済み",
+        "taggedHint": "全 {count} 個のタグ、{uses} 回使用",
+        "pending": "日付未校正",
+        "pendingHint": "{count} 枚確認済み",
+        "favoritesHint": "詳細ページでハートをタップ",
+        "collectionsHint": "模写参考 / 場面分け"
+      },
+      "years": {
+        "title": "年別の収録数",
+        "viewStats": "統計を見る",
+        "barTitle": "{year} · {count} 枚"
+      },
+      "topTags": {
+        "title": "よく使うタグ",
+        "manage": "管理"
+      },
+      "quick": {
+        "title": "クイックアクセス",
+        "calendar": {
+          "title": "カレンダー",
+          "desc": "月ごとに毎日何を描いたか見る"
+        },
+        "gallery": {
+          "title": "ギャラリー",
+          "desc": "無限スクロールで眺めてまとめて整理"
+        },
+        "characters": {
+          "title": "キャラクター図鑑",
+          "desc": "人物ごとにまとめた登場作品"
+        },
+        "review": {
+          "title": "日付の校正",
+          "desc": "手書きの日付と投稿日を照合"
+        },
+        "collections": {
+          "title": "コレクション",
+          "desc": "お気に入りを同じ冊子に"
+        }
+      }
+    },
+    "browse": {
+      "calendar": {
+        "prevYear": "前の年",
+        "prevYearHint": "前の年（←）",
+        "nextYear": "次の年",
+        "nextYearHint": "次の年（→）",
+        "heading": "{year} 年 {month}",
+        "summary": "今月は {days} 日分の絵 · 全 {total} 枚 · 空白 {missing} 日",
+        "today": "今日",
+        "print": "月間カレンダーを印刷",
+        "printHint": "表示中の月を印刷",
+        "printTitle": "Namori Diary · {year} 年 {month}",
+        "printSummary": "今月は {days} 日分の絵 · 全 {total} 枚",
+        "monthTooltip": "{month} · {count} 枚",
+        "filterFilled": "絵あり",
+        "filterMissing": "絵なし",
+        "filterFavorite": "お気に入り",
+        "filterPending": "日付未確認",
+        "pendingHint": "未確認の日付があります",
+        "thumbAlt": "Namori Diary {date} {count} 枚目",
+        "emptyPublicTitle": "準備中です",
+        "emptyPublicHint": "絵日記を整理しています。また後でのぞいてみてください。",
+        "emptyTitle": "まだ画像がありません",
+        "emptyHintBefore": "まず",
+        "importPlaceholder": "<解凍フォルダ>",
+        "emptyHintMiddle": "で画像を取り込み、続けて",
+        "emptyHintAfter": "を実行して索引を作ると、カレンダーが確認済みの日付で埋まります。"
+      },
+      "gallery": {
+        "excludedEyebrow": "Excluded",
+        "excludedTitle": "絵日記以外の除外エリア",
+        "summary": "{shown} / {total} 枚 · {months} か月分",
+        "summaryDiaryOnly": " · 絵日記のみ",
+        "summaryAll": " · すべての項目（絵日記以外と未確認を含む）",
+        "summaryDefaultSort": " · 初期表示は絵の中の日記日付順",
+        "summaryTagFilter": " · タグ {count} 件で絞り込み中",
+        "reviewDiary": "絵日記レビュー · {count}",
+        "backToGallery": "ギャラリーに戻る",
+        "excludedToggle": "除外エリア {count}",
+        "enterSelect": "まとめて選択",
+        "exitSelect": "選択を終了",
+        "advancedFilter": "詳細絞り込み",
+        "excludedBannerTitle": "ここには「絵日記以外」にしたものだけが入ります",
+        "excludedBannerHint": "ここで変わるのはブラウザ内のレビュー注記だけです。元の画像は変更・移動・削除されません。ビルドや元画像 ZIP にはすべての画像が含まれます。",
+        "exportExcluded": "絵日記以外のリストを書き出す",
+        "toolbarToggle": "絞り込みと並び替え",
+        "searchPlaceholder": "タグ / メモ / 日付を検索",
+        "allYears": "すべての年",
+        "allMonths": "通年",
+        "sortPublishedAsc": "投稿日 · 古→新",
+        "sortPublishedDesc": "投稿日 · 新→古",
+        "sortDiaryAsc": "日記日 · 古→新",
+        "sortDiaryDesc": "日記日 · 新→古",
+        "sortUpdatedDesc": "最近の整理",
+        "translationAny": "翻訳は問わない",
+        "translationNone": "未翻訳",
+        "translationTranslated": "翻訳済み",
+        "diaryOnly": "絵日記のみ",
+        "diaryOnlyHint": "オンにすると確認済みの絵日記だけを表示します",
+        "favoriteOnly": "お気に入りのみ",
+        "pendingOnly": "日付未確認",
+        "tagsWithCount": "タグ {count}",
+        "addFilteredToStoryline": "今の絞り込みをストーリーに追加",
+        "addFilteredToStorylineHint": "現在の絞り込み結果の順番をストーリーとして保存します",
+        "selectAll": "表示中をすべて選択",
+        "tagFilterLabel": "タグで絞り込む",
+        "noTags": "タグはまだありません。タグページで作成できます。",
+        "clearTags": "タグをクリア",
+        "emptyNoItemsTitle": "まだ画像がありません",
+        "emptyNoItemsPublic": "公開サイトにはまだ絵日記が公開されていません。",
+        "emptyNoItemsHint": "解凍した Instagram 保存ページのフォルダを取り込みます：npm run import -- \"<解凍フォルダ>\"、続けて npm run data で索引を生成してください。",
+        "emptyExcludedTitle": "除外エリアは空です",
+        "emptyFilteredTitle": "条件に合う作品がありません",
+        "emptyExcludedHint": "詳細で「絵日記以外」を押すとここにまとまります。元のファイルはそのまま残ります。",
+        "emptyFilteredHint": "キーワードや年、タグの絞り込みを外してみてください。",
+        "resetFilters": "絞り込みをリセット",
+        "groupTitle": "{year} 年 {month}",
+        "moreMonths": "ほかの月を表示",
+        "viewInCalendar": "カレンダーで見る",
+        "zipButton": "元画像 ZIP",
+        "zipCancel": "キャンセル",
+        "zipVolume": "{volume} / {volumes} 巻",
+        "zipConfirmTitle": "{count} 枚の元画像をまとめますか？",
+        "zipConfirmBody": "完成後の推定サイズは約 {size} です。",
+        "zipConfirmVolumes": "枚数が多い場合は {volumes} 個の ZIP に分割し、1 つずつ作成・ダウンロードします。",
+        "zipConfirmStart": "まとめる",
+        "tagAction": "タグ付け",
+        "charactersAction": "登場人物",
+        "unfavorite": "お気に入りを解除",
+        "confirmInferred": "推定日付で確定",
+        "addToCollection": "コレクションに追加",
+        "addToStoryline": "ストーリーに追加",
+        "confirmDiary": "絵日記として確定",
+        "restoreDiary": "絵日記に戻す",
+        "markNotDiary": "絵日記以外にする",
+        "clearSelection": "選択を解除",
+        "toastZipDone": "{count} 枚の元画像 JPG をまとめました",
+        "toastZipFailed": "元画像のまとめに失敗しました。しばらくしてから再試行してください",
+        "toastZipCanceled": "キャンセルしました（{done} / {total} 枚を処理済み）",
+        "toastZipPartial": "{done} 枚をまとめました。{failed} 枚失敗：{files}",
+        "toastExported": "{count} 件の絵日記以外ファイル名を書き出しました",
+        "toastFavorited": "{count} 枚をお気に入りに追加しました",
+        "toastUnfavorited": "お気に入りを解除しました",
+        "toastConfirmedInferred": "{count} 枚を推定日付で確定しました",
+        "toastConfirmedDiary": "{count} 枚を絵日記として確定しました。元画像は変わりません",
+        "toastRestoredDiary": "{count} 枚の絵日記を戻しました",
+        "toastMarkedNotDiary": "{count} 枚を絵日記以外にしました。元画像はそのまま残ります",
+        "deleteTitle": "{count} 枚を削除しますか？",
+        "deleteBodyBeforeTrash": "確定するとギャラリー・索引・公開データからすぐに外れ、元画像は",
+        "deleteBodyBeforeDev": " に移されます。画面下の通知からしばらくは取り消せます。完全な削除はローカル管理画面（",
+        "deleteBodyBetween": " の「削除待ち」または ",
+        "deleteBodyAfter": "）で行い、その後は元に戻せません。",
+        "confirmDelete": "削除する",
+        "toastMovedToTrash": "{count} 枚をごみ箱に移しました。画面下から元に戻せます",
+        "toastRemoved": "{count} 枚を外しました。元画像の削除はローカル管理画面（npm run dev）で行ってください",
+        "tagModalTitle": "まとめてタグ付け · {count} 枚",
+        "removeFirstTag": "最初のタグを外す",
+        "toastTagRemoved": "タグを外しました",
+        "toastTagsAdded": "{count} 枚に {tags} 個のタグを付けました",
+        "addTags": "タグを追加",
+        "characterModalTitle": "まとめて登場人物を付ける · {count} 枚",
+        "removeCharacters": "選んだ人物を外す",
+        "toastCharactersRemoved": "{count} 枚から選んだ人物を外しました",
+        "toastCharactersAdded": "{count} 枚に {characters} 人を追加しました",
+        "addCharacters": "選んだ人物を追加",
+        "done": "完了",
+        "newCollectionPlaceholder": "新しいコレクション名",
+        "createAndAdd": "作成して追加",
+        "collectionTotal": "ローカルには {count} 個のコレクションがあります。",
+        "toastAddedToCollection": "「{name}」に追加しました",
+        "toastCollectionCreated": "「{name}」を作成し、{count} 枚を追加しました",
+        "storylineModalTitle": "ストーリーに追加 · {count} 枚",
+        "newStorylinePlaceholder": "新しいストーリーのタイトル",
+        "storylineHint": "画像の順番は今の絞り込み・選択順で書き込まれます。あとからストーリー内で並べ替えられます。",
+        "toastStorylineCreated": "「{name}」を作成し、{count} 枚を追加しました"
+      },
+      "search": {
+        "eyebrow": "作品を探す",
+        "summary": "全 {count} 件 · 分類をまたぐ条件は AND、分類内は「いずれか / すべて」を切り替えできます",
+        "resetAll": "すべてリセット",
+        "yearLabel": "年",
+        "monthLabel": "月",
+        "fromLabel": "開始日",
+        "toLabel": "終了日",
+        "allWorks": "すべての作品",
+        "collectionOption": "{name}（{count}）",
+        "unconfirmedOnly": "未確認のみ",
+        "tagDimensions": "タグの分類",
+        "selectedTags": "選択中 {count}",
+        "dimAnyHint": "この分類のどれかに当てはまる",
+        "dimAllHint": "この分類のすべてを満たす",
+        "noTagsPublic": "絞り込めるタグはまだありません。",
+        "noTags": "タグはまだありません。タグページで自分の分類タグを作りましょう。",
+        "sortLabel": "並び替え",
+        "sortPublishedAsc": "投稿日 · 古→新",
+        "sortPublishedDesc": "投稿日 · 新→古",
+        "sortDiaryAsc": "日記日 · 古→新",
+        "sortDiaryDesc": "日記日 · 新→古",
+        "sortUpdatedDesc": "最近の整理",
+        "worksUnit": "件の作品",
+        "keywordNote": " · キーワード「{keyword}」",
+        "filterCountNote": " · {count} 個の条件",
+        "relevanceNote": " · 関連度順",
+        "allKeywords": "すべてのキーワード",
+        "anyKeyword": "いずれかのキーワード",
+        "emptyTitle": "作品が見つかりません",
+        "partialHint": "{count} 件はキーワードの一部だけが一致しました。「いずれかのキーワード」に切り替えるか、条件をゆるめてみてください。",
+        "noKeywordHint": "別のキーワードにするか、キーワードを減らす・条件をゆるめてみてください。",
+        "filtersOnlyHint": "キーワードを変えるか、絞り込み条件を減らしてみてください。",
+        "suggestSimilar": "近いキーワード",
+        "keepOneKeyword": "キーワードをひとつだけ残す",
+        "clearOtherFilters": "ほかの条件をクリア",
+        "clearKeyword": "キーワードをクリア",
+        "bar": {
+          "placeholder": "キャプション・ショートコード・日付・タグ・人物を検索…",
+          "clearQuery": "キーワードをクリア",
+          "recent": "最近の検索",
+          "clearRecent": "クリア",
+          "dateRow": "{date} を日付で見る",
+          "noResults": "「{keyword}」は見つかりませんでした",
+          "trySuggestions": "。こちらもどうぞ：",
+          "viewAll": "全 {count} 件の結果を見る"
+        }
+      },
+      "datefind": {
+        "title": "{date}の絵日記",
+        "summary": "{count} 枚 · 初期設定では人が確認した日付だけを数えます",
+        "includedInferred": " · 推定日付を含む",
+        "focusYear": " · {year} 年を表示",
+        "includeInferred": "推定日付を含む（投稿日の前日）",
+        "share": "この検索を共有",
+        "shareCopied": "日付検索のリンクをコピーしました",
+        "clearFilters": "絞り込みをクリア",
+        "emptyTitle": "{date} に確認済みの絵日記はありません",
+        "emptyPublicHint": "この日付に確認済みの絵日記はありません。別の日にするか絞り込みを変えてみてください。",
+        "emptyInferredHint": "「絵日記レビュー」で日付を確認するか、タグの絞り込みを見直してください。",
+        "emptyHint": "「推定日付を含む」をオンにすると、投稿日の前日で推定した結果を確認できます。",
+        "includeInferredAction": "推定日付を含む",
+        "goReview": "日付の確認へ",
+        "invalidTitle": "有効な日付が見つかりません",
+        "invalidHint": "上部の検索欄に 20261117、2026-11-17、11-17、11/17 の形で入力すると日付から探せます。",
+        "goCalendar": "カレンダーで日を選ぶ",
+        "enterSelect": "複数選択",
+        "exitSelect": "選択を終了",
+        "addToStoryline": "ストーリーに追加",
+        "batchTag": "まとめてタグ付け",
+        "inferred": "推定",
+        "publishedAt": "{date} に投稿",
+        "postIndex": " · {index}/{total} 枚目",
+        "copyShortcode": "ショートコードをコピー",
+        "shortcodeCopied": "ショートコードをコピーしました：{code}",
+        "originalPost": "元の投稿",
+        "xiaohongshu": "小紅書",
+        "wechat": "WeChat",
+        "expandCaption": "元の文案を開く",
+        "collapseCaption": "元の文案を閉じる",
+        "tagsApplied": "{count} 件の作品に {tags} 個のタグを付けました",
+        "storylineModalTitle": "{count} 枚をストーリーに追加",
+        "pickStoryline": "既存のストーリーを選ぶ",
+        "noStorylines": "ストーリーはまだありません。ここで新しく作れます。",
+        "orNewStoryline": "または新しく作る",
+        "storylinePlaceholder": "ストーリーのタイトル",
+        "create": "作成",
+        "addedToStoryline": "「{name}」に追加しました",
+        "createdStoryline": "「{name}」を作成し、{count} 枚を追加しました",
+        "tagModalTitle": "{count} 枚にまとめてタグ付け",
+        "applyTags": "タグを適用"
+      },
+      "reader": {
+        "emptyPublic": "絵日記を整理しています。もうしばらくお待ちください。",
+        "empty": "めくれる作品がまだありません。",
+        "backHome": "ホームへ戻る",
+        "goGallery": "ギャラリーへ",
+        "exit": "めくるのをやめる",
+        "scopeAria": "めくる範囲",
+        "scopeDiary": "絵日記",
+        "favorite": "お気に入り（F）",
+        "fullscreen": "全画面",
+        "prevPage": "前のページ",
+        "nextPage": "次のページ",
+        "imageAlt": "Namori Diary {date} 手描きイラスト",
+        "published": "{date} に投稿",
+        "hint": "← → でページ送り · F でお気に入り · Esc で全画面解除",
+        "fullscreenUnsupported": "このブラウザは全画面表示に対応していません。F11 をご利用ください"
+      }
+    },
+    "detail": {
+      "missing": {
+        "title": "この作品が見つかりません。"
+      },
+      "share": {
+        "copied": "共有リンクをコピーしました（作品タグ情報つき）",
+        "link": "リンク：{url}"
+      },
+      "topbar": {
+        "prev": "前の1枚（←）",
+        "next": "次の1枚（→）",
+        "download": "原図をダウンロード",
+        "downloadTitle": "圧縮されていない元の JPG をダウンロード",
+        "share": "共有リンク",
+        "reader": "めくるモード"
+      },
+      "media": {
+        "grid": "グリッドガイド",
+        "gray": "グレースケール表示",
+        "mirror": "左右反転",
+        "compare": "並べて比較",
+        "imageAlt": "Namori Diary {date} の手描きイラスト"
+      },
+      "excluded": {
+        "notice": "この画像は「絵日記以外」として確認済みです。ギャラリー・カレンダー・統計には表示されませんが、元の JPG はそのまま残ります。"
+      },
+      "date": {
+        "unmarked": "日付未記載",
+        "confirmed": "日付確認済み",
+        "pending": "日付未校正",
+        "published": "{date} に投稿",
+        "postPosition": "{index}/{count} 枚目"
+      },
+      "review": {
+        "confirmed": "絵日記と確認済み",
+        "notDiary": "絵日記以外",
+        "pending": "種類未確認",
+        "markDiary": "絵日記です",
+        "restore": "未確認に戻す",
+        "confirmedNotice": "絵日記として確認しました。元の画像はそのままです",
+        "restoreNotice": "未確認に戻しました。画像が再表示されます",
+        "notDiaryNotice": "絵日記以外として確認しました。元の画像は残ります"
+      },
+      "actions": {
+        "favorite": "お気に入り",
+        "favorited": "お気に入り済み",
+        "addToCollection": "コレクションに追加"
+      },
+      "tabs": {
+        "info": "情報",
+        "translation": "翻訳",
+        "study": "分解ノート"
+      },
+      "caption": {
+        "title": "元のキャプション",
+        "empty": "この投稿にはキャプションがありません。",
+        "missing": "この投稿の元キャプションが見つかりません（取り込み時にメタデータが欠けている可能性があります）。",
+        "openOriginal": "Instagram で元の投稿を見る"
+      },
+      "otherPlatforms": {
+        "title": "ほかのプラットフォーム",
+        "xiaohongshu": "小红书（RED）",
+        "wechat": "WeChat 公式アカウント"
+      },
+      "tags": {
+        "empty": "まだタグがありません"
+      },
+      "characters": {
+        "title": "登場人物",
+        "count": "{count} 人",
+        "viewAll": "{name} の作品をすべて見る",
+        "emptyPublic": "この画像にはまだ登場人物が登録されていません。",
+        "emptyLocal": "まだ人物が登録されていません。下からキャラクターを選べます。"
+      },
+      "dateReview": {
+        "title": "日付の校正"
+      },
+      "note": {
+        "autoSave": "自動保存",
+        "placeholder": "この絵の気持ちや出典、ふと思ったことを記録…"
+      },
+      "links": {
+        "title": "共有リンク",
+        "hint": "共有文を貼り付けると自動で抽出します",
+        "xiaohongshuLabel": "小红书リンク",
+        "xiaohongshuPlaceholder": "小红书の共有文またはリンクを貼り付け",
+        "wechatLabel": "公式アカウントリンク",
+        "wechatPlaceholder": "公式アカウントの記事リンクを貼り付け",
+        "xiaohongshuInvalid": "小红书のリンクを認識できません。共有リンクを貼り付けてください",
+        "wechatInvalid": "公式アカウントのリンクを認識できません。記事リンクを貼り付けてください"
+      },
+      "palette": {
+        "title": "メインカラー",
+        "hint": "クリックでコピー",
+        "copied": "{color} をコピーしました"
+      },
+      "similar": {
+        "title": "似ている作品",
+        "hint": "タグ + 配色",
+        "sharedTags": "{count} タグ"
+      },
+      "original": {
+        "title": "元画像と出典",
+        "size": "元の JPG · {size}",
+        "download": "原図をダウンロード",
+        "view": "原図を見る",
+        "instagram": "Instagram の元投稿"
+      },
+      "meta": {
+        "title": "画像情報",
+        "sourceManual": "手動の日付",
+        "sourcePublished": "投稿日を使用",
+        "sourceInferred": "推定日付",
+        "diaryDate": "日記の日付",
+        "publishedDate": "投稿日",
+        "dimensions": "元画像のサイズ",
+        "fileSize": "ファイルサイズ",
+        "postImages": "同じ投稿の画像",
+        "postImagesValue": "{index} / {count} 枚目",
+        "sourceFile": "元のファイル名",
+        "notRecorded": "記録なし",
+        "fileName": "取り込み後のファイル名",
+        "inferredDate": "推定した日記日",
+        "footnote": "投稿日は投稿メタデータによるものです。ファイル名は取り込み時に投稿日で付け直しており、元の CDN ファイル名は上に残しています。"
+      },
+      "study": {
+        "intro": "この絵をまねできる手順に分解して、構図・配色・線の扱いを書き留めましょう。",
+        "save": "ノートを保存",
+        "palette": "配色の参考",
+        "similar": "模写の参考に"
+      },
+      "delete": {
+        "title": "この画像を削除しますか？",
+        "bodyBefore": "確認するとすぐにギャラリー・索引・公開データから削除され、元画像は",
+        "bodyAfterTrash": " に移動して復元できます。下部の通知からしばらくは取り消せます。完全な削除はローカル管理画面（",
+        "bodyAfterDev": " の「未整理」または ",
+        "bodyAfterPurge": "）で行い、削除後は復元できません。",
+        "confirm": "削除する",
+        "moved": "ゴミ箱に移動しました。下部の通知から取り消せます",
+        "removed": "すべての表示から削除しました。元画像の整理はローカル管理画面（npm run dev）で行ってください"
+      },
+      "collections": {
+        "added": "「{name}」に追加しました",
+        "emptyBefore": "まだコレクションがありません。",
+        "emptyLink": "コレクションページ",
+        "emptyAfter": "で作成してみましょう（例：「模写参考」「場面分け」）。",
+        "manage": "コレクションを管理"
+      },
+      "compare": {
+        "title": "並べて比較",
+        "pickHint": "もう1枚を選ぶ（類似度順）",
+        "currentAlt": "現在の作品",
+        "current": "現在 · {date}",
+        "otherAlt": "比較する作品",
+        "empty": "上から作品を選んでください",
+        "other": "比較",
+        "gray": "グレースケール",
+        "mirror": "左右反転"
+      },
+      "translation": {
+        "translated": "翻訳済み",
+        "untranslated": "未翻訳",
+        "emptyPublic": "翻訳はまだありません。",
+        "save": "翻訳を保存",
+        "saved": "翻訳を保存しました",
+        "cleared": "この画像の翻訳を消去しました",
+        "sourceLabel": "原文（日本語）",
+        "sourcePlaceholder": "画像の日本語原文を入力。下の下書きから入れて校正することもできます",
+        "showDraft": "原文の下書きを見る",
+        "hideDraft": "原文の下書きを閉じる",
+        "fillSource": "原文に入れる",
+        "removeLanguage": "言語を削除",
+        "slotPlaceholder": "{label}の翻訳",
+        "addLanguage": "言語を追加"
+      }
+    },
+    "characters": {
+      "eyebrow": "登場人物",
+      "list": {
+        "summary": "{count} 人のキャラクター · 登場 {total} 回 · 名前と色は「{dimension}」の項目から",
+        "newCharacter": "キャラクターを作成",
+        "addPresets": "キャラクターを {count} 人追加",
+        "presetsReady": "{count} 人そろっています",
+        "addPresetsDone": "プリセットのキャラクターを {count} 人追加しました",
+        "presetsAllReady": "プリセットのキャラクターは全員そろっています",
+        "manageTags": "人物タグを管理",
+        "resetCovers": "すべての表紙を初期値に戻す",
+        "resetCoversCount": "すべての表紙を初期値に戻す（{count}）",
+        "noCoverOverrides": "変更された表紙はありません。すべて初期値のままです",
+        "clearCoversConfirm": "{count} 人の表紙の参照元と焦点・拡大をクリアし、すべて初期値に戻します。続けますか？",
+        "coversRestored": "{count} 人の表紙を初期値に戻しました",
+        "coverSaved": "表紙を保存しました",
+        "created": "キャラクター「{name}」を作成しました",
+        "emptyPublicTitle": "キャラクター情報を準備中です",
+        "emptyPublicHint": "もうしばらくお待ちください。プロフィールと登場作品を追加していきます。",
+        "emptyTitle": "人物・キャラクターのタグがまだありません",
+        "emptyHint": "『ゆるゆり』『大室家』と関連キャラクターをまとめて追加できます。そのあと作品詳細やギャラリーの一括整理で、登場人物を手動で選んでください。",
+        "joinPresets": "プリセットのキャラクター {count} 人を追加",
+        "manageManually": "キャラクターを手動で管理"
+      },
+      "editor": {
+        "title": "表紙を設定 · {name}",
+        "previewAria": "キャラクター表紙のプレビュー。ドラッグまたは矢印キーで焦点を調整できます",
+        "dragHint": "ドラッグまたは矢印キーで焦点を調整",
+        "source": "表紙の参照元",
+        "sourceAria": "表紙の参照元。クリックでプレビューを切り替え",
+        "defaultSource": "初期値：プリセットのアイコン / 最新の作品",
+        "default": "初期値",
+        "horizontal": "水平",
+        "vertical": "垂直",
+        "zoom": "拡大",
+        "reset": "初期値に戻す"
+      },
+      "create": {
+        "title": "キャラクターを作成",
+        "namePlaceholder": "例：赤座あかり"
+      },
+      "tagging": {
+        "progress": "{done} / {total}",
+        "labeled": "タグ付け済み",
+        "remaining": "あと {count} 枚",
+        "current": "現在 {count} 枚",
+        "scopeTodo": "未タグ付け",
+        "scopeLabeled": "タグ付け済み",
+        "filterPlaceholder": "キャラクターで絞り込み…",
+        "option": "{name}（{count}）",
+        "emptyForCharacter": "このキャラクターがタグ付けされた絵日記はまだありません。",
+        "emptyDone": "すべての絵日記にタグ付けできました。",
+        "emptyLabeled": "タグ付け済みの絵日記はまだありません。",
+        "emptyNoConfirmed": "確認済みの絵日記がまだありません。先に「絵日記レビュー」で確認してください。",
+        "prevTitle": "前へ（←。最初の一枚では末尾へ移動）",
+        "hintClick": "チップを押してタグ付け・解除",
+        "hintNext": "次へ",
+        "hintPrev": "前へ",
+        "hintQuick": "すばやく選択",
+        "confirmTitle": "確定して次へ（Enter / →）"
+      }
+    },
+    "storylines": {
+      "list": {
+        "sub": "ばらばらの絵を、ひとつの物語につなげましょう。同じ絵を複数のストーリーに入れられ、ストーリーを削除しても絵そのものは残ります。",
+        "titlePlaceholder": "新しいストーリーのタイトル",
+        "createEmpty": "空のストーリーを作成",
+        "buildByShortcode": "shortcode から作成",
+        "noDescription": "まだ紹介文がありません",
+        "noDate": "日付未定",
+        "updatedAt": "更新：{date}",
+        "emptyPublicTitle": "ストーリーを準備中です",
+        "emptyPublicHint": "お楽しみに。テーマごとに、続けて読める小さな物語としてまとめていく予定です。",
+        "emptyTitle": "まだストーリーがありません",
+        "emptyHint": "ギャラリーで絵を複数選び、「ストーリーに追加」から始められます。空のストーリーを作ってから、絵や章のメモを加えることもできます。",
+        "goGallery": "ギャラリーで選ぶ",
+        "created": "ストーリーを作成しました",
+        "createdCount": "ストーリーを作成しました（{count} 枚）",
+        "createdCountSkipped": "ストーリーを作成しました（{count} 枚）。一致しない shortcode を {skipped} 件スキップしました"
+      },
+      "builder": {
+        "title": "shortcode から作成",
+        "subtitle": "貼り付けた順に並びます。1 行に 1 件のほか、スペースやカンマ、読点区切りでも入力できます。instagram.com/p/<shortcode>/ のリンクや共有テキストもそのまま貼り付けられます。",
+        "titleLabel": "ストーリーのタイトル",
+        "titlePlaceholder": "例：桜の季節の一週間",
+        "inputLabel": "Shortcode / 投稿リンク",
+        "matchedPrefix": "一致",
+        "matchedSuffix": "件の shortcode",
+        "totalPrefix": "合計",
+        "totalSuffix": "枚",
+        "missingCount": "未一致 {count} 件",
+        "duplicates": "重複した shortcode は無視しました：{codes}",
+        "missingHint": "次の shortcode はギャラリーに見つかりません。× で削除してから作成できます：",
+        "removeCode": "{code} を削除",
+        "removeCodeTitle": "入力から削除",
+        "create": "ストーリーを作成（{count} 枚）"
+      },
+      "detail": {
+        "readerEyebrow": "テーマ別に読む",
+        "notFoundTitle": "ストーリーが見つかりません",
+        "notFoundHint": "削除されたか、リンクの id が正しくない可能性があります。",
+        "backToList": "ストーリー一覧に戻る",
+        "exitReading": "閲覧を終了",
+        "readerEmpty": "このストーリーにはまだ内容がありません",
+        "prevPage": "前のページ",
+        "nextPage": "次のページ",
+        "titleAria": "ストーリーのタイトル",
+        "descriptionPlaceholder": "紹介文を書く",
+        "tagsPlaceholder": "タグ（カンマ区切り）",
+        "publish": "このストーリーを公開する（公開データと公開サイトに表示されます）",
+        "readMode": "閲覧モード",
+        "shareLink": "リンクを共有",
+        "shareCopied": "閲覧リンクをコピーしました",
+        "exportJson": "JSON を書き出す",
+        "exportHtml": "HTML を書き出す",
+        "deleted": "ストーリーを削除しました。絵そのものには影響ありません",
+        "stats": "画像 {images} 枚 · メモ {notes} 件 · 最終編集 {date}",
+        "emptyBlocks": "まだ内容がありません。ギャラリーから絵を追加するか、下にメモを挿入してください。",
+        "addNotePlaceholder": "章のメモを挿入",
+        "addNote": "メモを挿入",
+        "goGallery": "ギャラリーで選ぶ",
+        "galleryTip": "ギャラリーで複数選び、「ストーリーに追加」でまとめて補充できます"
+      },
+      "block": {
+        "notePlaceholder": "章の説明 / メモ",
+        "imageMissing": "画像が見つかりません",
+        "coverCurrent": "現在の表紙",
+        "setCover": "表紙にする",
+        "view": "見る",
+        "moveUp": "上へ移動",
+        "moveDown": "下へ移動"
+      }
+    },
+    "stats": {
+      "overview": {
+        "subtitle": "{from} — {to} · 全 {count} 枚（{posts} 件の投稿）"
+      },
+      "cards": {
+        "works": "作品",
+        "multiPosts": "うち複数枚の投稿 {count} 枚",
+        "drawingDays": "絵を描いた日",
+        "longestStreak": "最長 {count} 日連続",
+        "tagged": "分類済み",
+        "tagsCount": "タグ {count} 個",
+        "tagsAndCollections": "タグ {tags} 個 · コレクション {collections} 個",
+        "characters": "キャラクター登場",
+        "charactersHint": "{count} 人のキャラクターが登場",
+        "confirmedDates": "日付確認済み",
+        "pendingReview": "要確認 {count}",
+        "favorites": "お気に入り / メモ",
+        "favoritesHint": "分解またはメモ {count} 枚"
+      },
+      "monthly": {
+        "title": "月別の枚数",
+        "barTooltip": "{month} · {count} 枚 · {days} 日",
+        "hint": "濃いバーは作品数。カーソルを合わせると、その月に絵を描いた日数が見られます。"
+      },
+      "yearly": {
+        "title": "年間の概要",
+        "average": "1 日あたり",
+        "span": "期間",
+        "localNotes": "ローカル注釈",
+        "records": "{count} 件の記録"
+      },
+      "tags": {
+        "title": "タグの分布",
+        "subtitle": "ディメンション別 · 人物は登場ランキング参照",
+        "groupCount": "{items} 件 · {uses} 回",
+        "barTooltip": "{name} · {count} 回 · クリックで関連作品へ",
+        "emptyPublic": "表示できるタグの分布はまだありません。",
+        "empty": "タグはまだ使われていません。ギャラリーで作品を複数選んでタグを付けると、ここに分布が表示されます。",
+        "emptyOthersPublic": "人物以外に表示できるタグの分布はまだありません。",
+        "emptyOthers": "人物以外のディメンションでは、まだタグが使われていません。"
+      },
+      "castRank": {
+        "title": "キャラクター登場ランキング",
+        "subtitle": "{characters} 人 · 累計 {count} 回登場 · 人物ディメンションはここだけで表示",
+        "count": "{count} 回 · {percent}",
+        "empty": "公開されているキャラクター登場記録はまだありません。"
+      },
+      "cast": {
+        "title": "キャラクターの組み合わせ",
+        "subtitlePublic": "公開の絵日記のみ集計 · 人物タグ付き {count} 枚",
+        "subtitle": "確認済みの絵日記のみ集計 · 人物タグ付き {count} 枚",
+        "chartAria": "キャラクター組み合わせの割合ドーナツグラフ",
+        "centerHint": "人物タグ付き",
+        "single": "一人",
+        "singleHint": "1 人だけ登場",
+        "double": "二人",
+        "doubleHint": "CP のペア",
+        "multi": "複数人",
+        "multiHint": "3 人以上",
+        "countPercent": "{count} 枚 · {percent}",
+        "singleNote": "定義：1 枚にそのキャラクターだけが登場する枚数を数え、1 枚につき 1 回とします。二人・複数人と合わせると、人物タグ付きの {total} 枚になります。",
+        "doubleNote": "定義：同じ絵の中のキャラクターを 2 人ずつ組み合わせます。3 人以上は複数の組に分かれる（3 人なら 3 組）ため、割合は「2 人以上タグ付きの {count} 枚」を分母とし、合計が 100% を超えることがあります。全体の群像は「複数人」で確認してください。",
+        "multiNote": "定義：組全体で数えます（A × B × C で 1 組、1 枚につき 1 回）。3 人を 3 組に分ける「二人」タブのペア集計とは異なります。",
+        "singleEmptyPublic": "1 人だけ登場する公開タグはまだありません。",
+        "singleEmpty": "「1 人だけ登場」のタグはまだありません。1 人のキャラクターだけの絵日記に人物タグを付けると、ここにランキングが表示されます。",
+        "doubleEmptyPublic": "表示できる二人の組み合わせはまだありません。",
+        "doubleEmpty": "ペアにできる登場タグがまだありません。確認済みの絵日記に 2 人以上のキャラクターが付くと、ここに組み合わせが表示されます。",
+        "multiEmptyPublic": "3 人以上の公開群像はまだありません。",
+        "multiEmpty": "3 人以上の群像タグはまだありません。複数のキャラクターをタグ付けすると、組全体が枚数順に表示されます。"
+      },
+      "timeline": {
+        "title": "タイムライン概要",
+        "subtitle": "絵を描いた日 {days} 日 · {years} 年分",
+        "topMonth": "最も多い月",
+        "monthValue": "{count} 枚",
+        "topYear": "最も多い年",
+        "longestGap": "最長の空白",
+        "gapValue": "{days} 日",
+        "gapRange": "{from} → {to}",
+        "gapNone": "空白なし",
+        "noData": "データなし",
+        "weekdayTooltip": "{weekday} · {count} 枚"
+      },
+      "dateBasis": {
+        "public": "確認済みの日付の絵日記のみを集計しています。",
+        "inferred": "日付未確認の項目は推定日付で集計しています（{count} 枚）。関連する結論は参考程度にご覧ください。"
+      },
+      "cooc": {
+        "title": "キャラクターの共演",
+        "subtitle": "同じ絵に登場した回数の多い組み合わせ",
+        "limitLabel": "表示するキャラクター",
+        "modeMajor": "主要（{count}）",
+        "modeAll": "すべて（{count}）",
+        "hintMajor": "行と列は主要キャラクター（全絵日記の 5% 以上に登場、計 {count} 名）です。数字は同じ絵に登場した枚数で、色が濃いほど多く共演しています。対角線以外のセルをクリックすると、2 人が同じ絵の絵日記に絞り込めます。",
+        "hintAll": "行と列は登場したすべてのキャラクター（計 {count} 名）です。数字は同じ絵に登場した枚数で、色が濃いほど多く共演しています。対角線以外のセルをクリックすると、2 人が同じ絵の絵日記に絞り込めます。",
+        "cellTooltip": "{a} × {b} · {count} 枚 · クリックで絞り込み",
+        "diagTooltip": "{name} · 累計 {count} 回登場 · クリックでキャラクターを見る",
+        "topPair": "最多共演：{a} × {b} · {count} 枚",
+        "topPairTied": "最多共演 {count} 枚：{pairs}（同率）",
+        "topPairMany": "{count} 枚 · {pairs} 組が同率",
+        "pairSeparator": "、",
+        "empty": "共演マトリクスを作るには、2 人以上のキャラクター登場記録が必要です。"
+      },
+      "relation": {
+        "title": "キャラクター関係の熱度",
+        "subtitle": "ノードの大きさは登場枚数、線は共演枚数",
+        "aria": "キャラクター共演関係の図",
+        "layoutLabel": "レイアウト",
+        "layoutRing": "リング",
+        "layoutPlanet": "プラネット",
+        "hint": "リングは登場と共演の比較に、プラネットはキャラクターの集まりを見るのに向いています。カーソルを合わせると隣接する関係が強調され、クリックすると関連作品に絞り込めます。",
+        "nodeTooltip": "{name} · 登場 {count} 枚 · クリックで絞り込み",
+        "edgeTooltip": "{a} × {b} · {count} 枚"
+      },
+      "debut": {
+        "title": "初登場と最新登場",
+        "subtitle": "各キャラクターの最初と最新の登場",
+        "first": "初登場",
+        "last": "最新",
+        "occurrences": "{count} 回",
+        "open": "{date} の作品を開く",
+        "emptyPublic": "表示できる初登場・最新登場の記録はまだありません。",
+        "empty": "キャラクター登場記録がまだ十分ではありません。"
+      },
+      "evolution": {
+        "title": "タグの推移",
+        "subtitle": "ディメンション別タグの年ごとの増減 · 各ディメンション上位 8 件",
+        "tag": "タグ",
+        "total": "合計",
+        "cellTooltip": "{tag} · {year} 年 · {count} 回",
+        "empty": "このディメンションには年をまたぐタグ記録がまだありません。"
+      },
+      "text": {
+        "title": "テキストプロフィール",
+        "subtitle": "Instagram の元キャプションに基づく",
+        "captionLength": "キャプションの長さ",
+        "words": "頻出語",
+        "emoji": "よく使う絵文字",
+        "bucket": {
+          "none": "キャプションなし",
+          "short": "1〜20 文字",
+          "medium": "21〜50 文字",
+          "long": "51〜100 文字",
+          "veryLong": "100 文字超"
+        },
+        "count": "{count} 回",
+        "empty": "分析できるキャプションがまだありません。",
+        "emptyWords": "キャプションがまだ少なく、頻出語はありません。",
+        "emptyEmoji": "これらのキャプションに絵文字はありません。"
+      },
+      "trust": {
+        "title": "データの信頼性",
+        "subtitle": "日付の確認状況と月・年またぎの目安",
+        "barAria": "日付確認の割合：確認済み {confirmed}、推定 {inferred}、日付なし {missing}",
+        "confirmed": "確認済み {count} 枚 · {percent}",
+        "inferred": "推定 {count} 枚 · {percent}",
+        "missing": "日付なし {count} 枚 · {percent}",
+        "rolloverMonth": "月またぎの目安",
+        "rolloverYear": "年またぎの目安",
+        "note": "タイムライン、初登場・最新登場、タグの推移など日付に基づく集計には推定日付が含まれます。参考程度にご覧ください。"
+      },
+      "characterTooltip": "「{name}」のキャラクター図鑑を見る"
+    },
+    "lib": {
+      "newCharacter": "新規キャラクター",
+      "newCollection": "無題のコレクション",
+      "newStoryline": "無題のストーリー",
+      "seedNotFound": "シードデータが見つかりません（public/data/userdata.seed.json）",
+      "seedMerged": "リポジトリのシード注釈を統合しました",
+      "annotationsCleared": "ローカル注釈をクリアしました",
+      "imageLoadFailed": "画像の読み込みに失敗しました：{src}",
+      "originalLoadFailed": "元画像の読み込みに失敗しました：{file}",
+      "seo": {
+        "homeTitle": "なもり絵日記｜なもりの手描き絵日記アーカイブ",
+        "coverAlt": "なもりの手描き絵日記を3枚並べた表紙",
+        "itemIntro": "なもりの手描き絵日記。",
+        "itemIntroDated": "{date}のなもり絵日記。",
+        "itemTags": "関連タグは{tags}。",
+        "itemMore": "イラストを拡大したり、元の投稿や翻訳を読んだりできます。",
+        "itemAlt": "なもりの手描き絵日記",
+        "itemAltDated": "なもりの手描き絵日記（{date}）",
+        "routes": {
+          "home": "なもり（@namoridane）がInstagramに投稿した手描き絵日記を収録。カレンダー、登場人物、タグから作品を探し、元の投稿や翻訳を読めます。",
+          "gallery": "なもりの絵日記を年月順に閲覧できます。タグや登場人物で絞り込んで、イラストの拡大表示や元の投稿へ。",
+          "calendar": "カレンダーから日付を選ぶと、その日のなもりの絵日記が読めます。",
+          "reader": "なもりの絵日記を一枚ずつゆっくり読み進められます。キーボードでのページ送りにも対応しています。",
+          "search": "キーワード、日付、タグ、登場人物からなもりの絵日記を検索できます。",
+          "characters": "キャラクターごとのプロフィールや顔イラスト、その人物が登場する絵日記を紹介します。",
+          "relations": "『ゆるゆり』と『大室家』の登場人物の家族・友人・部活動などの関係や、一緒に登場する絵日記をたどれます。",
+          "extras": "単行本の表紙、周年記念イラスト、イベントビジュアルなどを、各作品の出典やクレジットとともに紹介します。",
+          "storylines": "テーマに沿って選んだなもりの絵日記を順番に読めます。",
+          "stats": "収録した絵日記の数、年ごとの内訳、よく使われるタグ、キャラクターの登場回数を紹介します。",
+          "datefind": "日付や月日を指定して、その日のなもりの絵日記を探せます。",
+          "collections": "お気に入りの絵日記をテーマ別にまとめて閲覧できます。",
+          "tags": "絵日記に付けられたタグと作品数を一覧できます。",
+          "about": "{ownerName} が独立して運営する Namori Diary の更新内容、作品の出典、お問い合わせ先をご案内します。",
+          "item": "日付、登場人物、タグからなもりの絵日記を探せます。"
+        },
+        "itemTitle": "{date}の絵日記 · {site}",
+        "itemTitleNoDate": "手描き絵日記 · {site}"
+      },
+      "search": {
+        "date": "日付",
+        "publishedAt": "投稿日",
+        "source": "原文",
+        "sourceDraft": "原文の下書き",
+        "translation": "翻訳",
+        "translationSlot": "翻訳 · {name}",
+        "caption": "キャプション",
+        "shortcode": "ショートコード",
+        "file": "ファイル名",
+        "character": "人物",
+        "tag": "タグ",
+        "note": "メモ",
+        "collection": "コレクション",
+        "study": "模写メモ"
+      },
+      "studyFields": {
+        "composition": {
+          "label": "構図",
+          "hint": "被写体の位置、余白、視線誘導、視点"
+        },
+        "palette": {
+          "label": "配色",
+          "hint": "メインカラー、サブカラー、暖冷の対比"
+        },
+        "linework": {
+          "label": "線",
+          "hint": "太さの変化、筆致、線の終わり方"
+        },
+        "expression": {
+          "label": "表情 / 仕草",
+          "hint": "顔の比率、感情、動き"
+        },
+        "memo": {
+          "label": "自由メモ",
+          "hint": "その他メモしておきたいこと"
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "サイト案内",
+      "title": "このサイトについて",
+      "lead": "Namori Diary は、なもりがInstagramで公開した『ゆるゆり』の絵日記をまとめたアーカイブです。日付・登場人物・タグから絵を探し、テーマごとに読み返せます。",
+      "updates": {
+        "title": "サイトの更新内容",
+        "reading": {
+          "title": "画面と読み方",
+          "body": "パソコンとスマートフォン向けの画面を見直し、ライトとダークのテーマを用意しました。2期分の絵日記1,037日分を日付順に読めるほか、12のテーマ別ストーリーも楽しめます。"
+        },
+        "translations": {
+          "title": "中国語・日本語・英語",
+          "body": "絵日記は日本語の原文と中国語・英語の訳文を掲載しています。場面の補足や言葉遊びの注釈、テーマ別ストーリー、人物紹介、イラストの解説も3言語で読めます。"
+        },
+        "relations": {
+          "title": "登場人物と相関図",
+          "body": "20人の登場人物と29の関係を整理しました。大室三姉妹には専用の区画を設け、ほかの家族や親しい人たちもそれぞれの関係を明記しています。絵日記で一緒に登場した作品も確認できます。"
+        },
+        "extras": {
+          "title": "イラストと出典",
+          "body": "単行本34冊の発売日とISBNのほか、コラボイラストや映画の宣伝ビジュアルをテーマ別に探せます。なもり画業20周年記念作品展「七森中美術部」と、一迅社20周年に寄せたなもりのお祝いイラストを、それぞれ公式の出典とともに紹介しています。"
+        }
+      },
+      "findMe": "運営者・お問い合わせ",
+      "links": {
+        "github": {
+          "label": "GitHub プロフィール",
+          "desc": "アカウントと日々の更新"
+        },
+        "repository": {
+          "label": "サイトのリポジトリ",
+          "desc": "このサイトのソースとデータ処理"
+        },
+        "xiaohongshu": {
+          "label": "小红书 · @PayaYa",
+          "desc": "絵日記のアーカイブと素材共有"
+        },
+        "xiaohongshuAlt": {
+          "label": "小红书 · @PayayaKamo",
+          "desc": "Web 制作・テック・イラスト"
+        },
+        "wechat": {
+          "label": "WeChat 公式アカウント · @PayapayaYa",
+          "desc": "更新のお知らせと制作の裏側",
+          "hint": "ホバーまたはクリックで QR コードを表示",
+          "qrAlt": "PayapayaYa の WeChat 公式アカウント QR コード"
+        }
+      },
+      "site": {
+        "title": "サイト情報",
+        "version": "バージョン",
+        "buildTime": "ビルド日時",
+        "works": "収録作品",
+        "years": "収録年",
+        "characters": "キャラクター",
+        "tags": "タグ",
+        "note": "データは Instagram の公開投稿に基づくもので、閲覧・学習・模写の参考用です。"
+      }
+    },
+    "relations": {
+      "eyebrow": "人物図鑑",
+      "title": "人物相関図",
+      "sub": "学校の仲間や家族を結ぶ線をたどると、二人の関係や一緒に登場する絵日記を見られます。",
+      "allFactions": "すべてのグループ",
+      "graphView": "相関図",
+      "listView": "関係リスト",
+      "appearances": "件の絵日記に登場",
+      "coAppearances": "件の絵日記で共演",
+      "viewGallery": "この人物の絵日記",
+      "viewPairDiary": "二人の絵日記を見る",
+      "relationsTitle": "つながりのある人物",
+      "clickHint": "人物や線を選ぶと、詳しい関係が表示されます。",
+      "kinds": "関係の種類",
+      "groups": "グループ",
+      "zoomOut": "縮小",
+      "zoomIn": "拡大",
+      "zoomReset": "拡大率を戻す",
+      "close": "人物紹介に戻る",
+      "voice": "声の出演",
+      "clear": "すべての種類を表示",
+      "noEdges": "条件に合う関係はありません。",
+      "back": "相関図に戻る",
+      "switchView": "表示形式",
+      "affiliations": "所属グループ",
+      "council": "生徒会"
+    },
+    "extras": {
+      "eyebrow": "イラスト集",
+      "title": "その他のイラスト・表紙アーカイブ",
+      "sub": "『ゆるゆり』とスピンオフ『大室家』にまつわる主なイラストを集めました。単行本の表紙、周年のお祝いイラスト、イベントの描き下ろしなどを紹介します。",
+      "searchPlaceholder": "巻数・イベント名・年などで検索…",
+      "count": "{count} 点",
+      "openSource": "公式ページ・元投稿を見る",
+      "authorNote": "作者のコメント",
+      "translation": "訳文",
+      "animeCredit": "アニメ宣伝ビジュアル · 原作漫画：なもり",
+      "namoriCredit": "イラスト：なもり",
+      "loadError": "作品一覧を読み込めませんでした。",
+      "retry": "再読み込み",
+      "noResults": "この条件に一致する作品はありません。",
+      "clear": "絞り込みを解除",
+      "prev": "前へ",
+      "next": "次へ",
+      "more": "もっと見る",
+      "categories": "作品の分類",
+      "cats": {
+        "all": "すべて",
+        "yuruyuri-manga": "ゆるゆり表紙",
+        "oomuroke-manga": "大室家表紙",
+        "anime-visual": "アニメ・劇場版",
+        "celebration": "賀図・記念イラスト",
+        "collab-event": "コラボ・展示会",
+        "sketch-making": "ラフ・制作記録"
+      },
+      "dates": {
+        "publication": "発売",
+        "post": "投稿",
+        "announcement": "告知",
+        "exhibition": "展示",
+        "release": "公開",
+        "exhibitionDates": "会期"
+      },
+      "viewOriginal": "公式の原画を見る",
+      "series": {
+        "摇曳百合": "ゆるゆり",
+        "大室家": "大室家",
+        "摇曳百合 & 大室家": "ゆるゆり・大室家",
+        "创作手记": "制作ノート"
+      },
+      "mangaCover": {
+        "title": "『{series}』第{volume}巻 表紙",
+        "subtitle": "百合姫コミックス",
+        "description": "なもりによる第{volume}巻の表紙。一迅社より{date}発売。",
+        "sourceLabel": "一迅社の書誌情報"
+      }
+    },
+    "site": {
+      "contacts": [
+        {
+          "id": "github",
+          "href": "{githubProfile}",
+          "icon": "share",
+          "label": "GitHub · @{githubHandle}",
+          "desc": "{ownerName} の GitHub プロフィールと公開リポジトリ",
+          "external": true
+        },
+        {
+          "id": "repository",
+          "href": "{githubRepository}",
+          "icon": "layers",
+          "label": "サイトのリポジトリ",
+          "desc": "サイトのソースコードとアーカイブデータ",
+          "external": true
+        },
+        {
+          "id": "email",
+          "href": "mailto:{contactEmail}",
+          "icon": "mail",
+          "label": "メール · {contactEmail}",
+          "desc": "お問い合わせ・ご指摘・ご連絡",
+          "external": false
+        }
+      ],
+      "positioning": {
+        "sectionTitle": "プロジェクトの位置づけとライセンス",
+        "cards": [
+          {
+            "id": "positioning",
+            "icon": "spark",
+            "badge": "非営利ファンアーカイブ",
+            "title": "サイトの成り立ちと運営",
+            "body": "このサイトは MIT ライセンスの PayayaKamo/namoridane をもとに開発され、現在は {ownerName}（@{githubHandle}）が独立して運営しています。元のプロジェクトとの同期は終了し、更新は当サイトのリポジトリで管理しています。",
+            "linkLabel": "元のオープンソースプロジェクトを見る",
+            "linkHref": "{originalRepository}"
+          },
+          {
+            "id": "license",
+            "icon": "layers",
+            "badge": "MIT License（コードのみ）",
+            "title": "ソースコードの利用条件",
+            "body": "サイトのソースコードは MIT License（Copyright © 2026 PayayaKamo）で公開されています。コードの利用や再配布の際には、元の著作権表示とライセンス条文を保持してください。",
+            "linkLabel": "LICENSE 全文を見る",
+            "linkHref": "{licenseUrl}"
+          },
+          {
+            "id": "copyright",
+            "icon": "info",
+            "badge": "© なもり（@namoridane）",
+            "title": "イラスト著作権の範囲",
+            "body": "絵日記の著作権はなもり先生に帰属します。単行本の表紙やコラボイラスト、アニメの関連ビジュアルは、各作品の出典とクレジットをご覧ください。画像は個人による非営利の閲覧・学習のために掲載しています。",
+            "linkLabel": "なもり先生 Instagram",
+            "linkHref": "{namoriInstagram}"
+          }
+        ]
+      },
+      "footer": [
+        {
+          "label": "GitHub (@{githubHandle})",
+          "href": "{githubProfile}",
+          "external": true
+        },
+        {
+          "label": "リポジトリ",
+          "href": "{githubRepository}",
+          "external": true
+        },
+        {
+          "label": "{contactEmail}",
+          "href": "mailto:{contactEmail}",
+          "external": false
+        }
+      ],
+      "attribution": {
+        "prefix": "絵日記は",
+        "namoriLabel": "なもり先生（@namoridane）",
+        "suffix": "がInstagramで公開した作品です。"
+      }
+    }
+  },
+  "en": {
+    "common": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "delete": "Delete",
+      "remove": "Remove",
+      "edit": "Edit",
+      "add": "Add",
+      "create": "New",
+      "confirm": "Confirm",
+      "back": "Back",
+      "previous": "Previous",
+      "next": "Next",
+      "all": "All",
+      "none": "None",
+      "any": "Any",
+      "search": "Search",
+      "filter": "Filter",
+      "reset": "Reset",
+      "apply": "Apply",
+      "clear": "Clear",
+      "copy": "Copy",
+      "copied": "Copied",
+      "download": "Download",
+      "upload": "Upload",
+      "refresh": "Refresh",
+      "loading": "Loading…",
+      "empty": "Nothing here yet",
+      "unknown": "Unknown",
+      "optional": "Optional",
+      "total": "Total",
+      "date": "Date",
+      "year": "Year",
+      "month": "Month",
+      "day": "Day",
+      "settings": "Settings",
+      "language": "Language",
+      "theme": "Theme",
+      "favorite": "Favorite",
+      "favorites": "Favorites",
+      "tags": "Tags",
+      "characters": "Characters",
+      "collections": "Collections",
+      "works": "Works",
+      "more": "More",
+      "viewAll": "View all",
+      "select": "Select",
+      "selected": "Selected",
+      "deselect": "Deselect",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "name": "Name",
+      "color": "Color",
+      "note": "Note",
+      "notes": "Notes",
+      "status": "Status",
+      "actions": "Actions",
+      "yes": "Yes",
+      "no": "No",
+      "dateUnknown": "Date unknown",
+      "justNow": "Just now",
+      "publishedOn": "Posted {date}",
+      "itemCount": "{count} items",
+      "selectedCount": "{count} selected",
+      "yearLabel": "{year}",
+      "monthDay": "{month}/{day}",
+      "fullDate": "{year}-{month}-{day}"
+    },
+    "shell": {
+      "siteName": "Namori Diary",
+      "siteTitle": "Namori Diary",
+      "brandSub": "Illustrated diary archive",
+      "footerCopy": "Namori Diary",
+      "localeSwitch": "Language",
+      "nav": {
+        "browse": "Browse",
+        "organize": "Organize",
+        "tools": "Tools",
+        "home": "Overview",
+        "calendar": "Calendar",
+        "gallery": "Gallery",
+        "storylines": "Storylines",
+        "reader": "Reader",
+        "search": "Search",
+        "stats": "Insights",
+        "tags": "Tags",
+        "characters": "Characters",
+        "characterTagging": "Tagging",
+        "collections": "Collections",
+        "diaryReview": "Diary Review",
+        "dateReview": "Date Review",
+        "data": "Data & Settings",
+        "about": "About",
+        "works": "Works",
+        "pendingReview": "To review",
+        "mobileLabel": "Quick links"
+      },
+      "page": {
+        "extras": {
+          "eyebrow": "Artwork archive",
+          "title": "Other Artwork"
+        },
+        "relations": {
+          "eyebrow": "Character guide",
+          "title": "Relationships"
+        },
+        "home": {
+          "eyebrow": "Overview",
+          "title": "Overview"
+        },
+        "calendar": {
+          "eyebrow": "Calendar",
+          "title": "Calendar"
+        },
+        "gallery": {
+          "eyebrow": "Gallery",
+          "title": "Gallery"
+        },
+        "reader": {
+          "eyebrow": "Diary",
+          "title": "Reader"
+        },
+        "search": {
+          "eyebrow": "Search",
+          "title": "Search & Filter"
+        },
+        "tags": {
+          "eyebrow": "Tags",
+          "title": "Tags"
+        },
+        "character-tagging": {
+          "eyebrow": "Tagging",
+          "title": "Character Tagging"
+        },
+        "characters": {
+          "eyebrow": "Characters",
+          "title": "Characters"
+        },
+        "collections": {
+          "eyebrow": "Collections",
+          "title": "Collections"
+        },
+        "collection": {
+          "eyebrow": "Collections",
+          "title": "Collection"
+        },
+        "storylines": {
+          "eyebrow": "Storyline",
+          "title": "Storylines"
+        },
+        "storyline": {
+          "eyebrow": "Storyline",
+          "title": "Storyline Editor"
+        },
+        "datefind": {
+          "eyebrow": "Date Lookup",
+          "title": "Date Lookup"
+        },
+        "review": {
+          "eyebrow": "Date Review",
+          "title": "Date Review"
+        },
+        "diary-review": {
+          "eyebrow": "Diary Review",
+          "title": "Diary Review"
+        },
+        "stats": {
+          "eyebrow": "Insights",
+          "title": "Insights"
+        },
+        "data": {
+          "eyebrow": "Data",
+          "title": "Data & Settings"
+        },
+        "about": {
+          "eyebrow": "About",
+          "title": "About"
+        },
+        "item": {
+          "eyebrow": "Detail",
+          "title": "Item Detail"
+        }
+      },
+      "theme": {
+        "switchToLight": "Light theme",
+        "switchToDark": "Dark theme",
+        "toggle": "Toggle theme"
+      },
+      "sidebar": {
+        "expand": "Expand sidebar",
+        "collapse": "Collapse sidebar"
+      },
+      "aria": {
+        "closeNav": "Close navigation",
+        "openNav": "Open menu",
+        "openSearch": "Open search",
+        "closeSearch": "Close search",
+        "close": "Close",
+        "shortcuts": "Keyboard shortcuts"
+      },
+      "search": {
+        "placeholder": "Search tags, notes, dates…"
+      },
+      "random": "Random artwork",
+      "shortcuts": {
+        "title": "Keyboard shortcuts",
+        "prevNext": "Previous / next",
+        "close": "Close detail or dialog",
+        "focusSearch": "Focus search",
+        "random": "Random artwork",
+        "favorite": "Favorite this artwork",
+        "tabs": "Switch Info / Translation in detail",
+        "adminTabs": "Switch between artwork info and study notes",
+        "panel": "Open this shortcut panel"
+      },
+      "undo": {
+        "deleted": "Deleted {count} image(s). Originals are in the trash.",
+        "restored": "Restored {count} image(s)",
+        "action": "Undo"
+      },
+      "app": {
+        "loading": "Loading Namori Diary…",
+        "adminLoading": "Loading admin tools…",
+        "noIndexTitle": "Image index not found",
+        "noIndexHintBefore": "Run",
+        "noIndexHintAfter": "in the project directory to generate the index and derivatives, then reload the page. ({error})"
+      },
+      "error": {
+        "boundaryTitle": "This page failed to render",
+        "boundaryHint": "Something went wrong while rendering this page. Retry, or go back to the overview.",
+        "retry": "Retry",
+        "goHome": "Go to overview",
+        "unhandled": "Unhandled error: {message}",
+        "unknown": "Unknown error",
+        "dismiss": "Dismiss"
+      },
+      "storage": {
+        "quotaTitle": "This change was not saved",
+        "quotaHint": "Browser storage is full, so new changes only live on this page. Export a JSON backup first, or free up space and retry.",
+        "corruptTitle": "Local annotation cache is corrupt and was not loaded",
+        "corruptHint": "The original cache was preserved separately to avoid overwriting it. Download the raw copy for inspection, or import a JSON backup from Data & Settings.",
+        "unavailableTitle": "Browser storage is unavailable",
+        "unavailableHint": "Annotations cannot be written to local storage and will not be saved automatically. Export a JSON backup to keep your work.",
+        "exportData": "Export full annotation JSON",
+        "exportCorrupt": "Download raw corrupt cache",
+        "retry": "Retry save",
+        "goData": "Go to Data & Settings",
+        "exportDone": "Full annotation JSON exported",
+        "corruptExported": "Raw corrupt cache downloaded",
+        "corruptMissing": "No raw copy of the corrupt cache was found",
+        "retryDone": "Annotations saved locally",
+        "retryFailed": "Still failing — export a JSON backup first"
+      },
+      "modal": {
+        "close": "Close"
+      },
+      "card": {
+        "imageAlt": "Diary entry {date}",
+        "datePending": "Date not verified"
+      },
+      "characterPicker": {
+        "placeholder": "Search or create a character, press Enter to add…",
+        "createAndSelect": "Create & select",
+        "select": "Select",
+        "created": "Created character “{name}”",
+        "noMatch": "No matching character. Type a name and press Enter to create one.",
+        "mark": "Tag {name}",
+        "unmark": "Untag {name}"
+      },
+      "dateEditor": {
+        "title": "Diary date",
+        "confirmed": "Confirmed",
+        "pending": "To verify",
+        "year": "Year",
+        "month": "Month",
+        "day": "Day",
+        "confirm": "Confirm",
+        "invalid": "Invalid date. Check the month and day.",
+        "saved": "Date confirmed",
+        "usePublished": "Use posted date {date}",
+        "useSuggested": "Use guess {date}",
+        "restoreInferred": "Restore guess",
+        "restored": "Restored the inferred date",
+        "hint": "Posted {date} · Handwritten diaries are usually one day before posting. The year is inferred from the post date and can be adjusted."
+      },
+      "tagPicker": {
+        "removeTag": "Remove {name}",
+        "filterPlaceholder": "Filter tags…",
+        "newTag": "New",
+        "tagName": "Tag name",
+        "createAndSelect": "Create & select",
+        "colorLabel": "Color {color}",
+        "noTags": "No tags",
+        "noMatch": "No matching tags. You can create one.",
+        "duplicate": "A tag with this name already exists in this dimension",
+        "created": "Created tag “{name}”"
+      },
+      "footer": {
+        "githubProfile": "GitHub profile",
+        "repository": "Repository",
+        "xiaohongshu": "Xiaohongshu · @PayaYa",
+        "xiaohongshuAlt": "Xiaohongshu · @PayayaKamo"
+      }
+    },
+    "home": {
+      "hero": {
+        "eyebrow": "Namori · Jellyfish Diary 2021 — 2025",
+        "srTitle": "Jellyfish Diary · Namori Diary · ",
+        "title": "Turn every day into a page.",
+        "lead": "A collection of {count} hand-drawn diary pages that Namori posted on Instagram. Flip through by calendar, sort by character and scene, and note down study breakdowns and the characters in each page.",
+        "startReading": "Start browsing",
+        "openCalendar": "View calendar",
+        "openGallery": "Open gallery"
+      },
+      "daily": {
+        "label": "Daily pick",
+        "imageAlt": "Namori Jellyfish Diary {date}, daily pick",
+        "fromPastYear": "On this day · posted {date}",
+        "shuffle": "Another one"
+      },
+      "empty": {
+        "publicTitle": "Content in progress",
+        "publicHint": "The diary is still being organized — please check back soon.",
+        "localTitle": "No images yet",
+        "localHintBefore": "Import the extracted Instagram saved-pages folder: ",
+        "localHintAfterImport": ", then run ",
+        "localHintAfterData": " (or ",
+        "localHintAfterDev": ") to generate the index and derived images. Annotations are tied to the current dataset version, so older records are discarded when the data changes."
+      },
+      "stats": {
+        "total": "Total images",
+        "totalHint": "Organized by the date written in each page; non-diary posts excluded",
+        "years": "Years covered",
+        "tagged": "Tagged",
+        "taggedHint": "{count} tags, {uses} uses",
+        "pending": "Dates to review",
+        "pendingHint": "{count} confirmed",
+        "favoritesHint": "Tap the heart on the detail page",
+        "collectionsHint": "Study references / scene groups"
+      },
+      "years": {
+        "title": "Images by year",
+        "viewStats": "View stats",
+        "barTitle": "{year} · {count} images"
+      },
+      "topTags": {
+        "title": "Frequent tags",
+        "manage": "Manage"
+      },
+      "quick": {
+        "title": "Quick links",
+        "calendar": {
+          "title": "Calendar",
+          "desc": "See what was drawn each day"
+        },
+        "gallery": {
+          "title": "Gallery",
+          "desc": "Masonry browsing and batch organizing"
+        },
+        "characters": {
+          "title": "Character guide",
+          "desc": "Every appearance grouped by character"
+        },
+        "review": {
+          "title": "Date review",
+          "desc": "Check handwritten dates against post dates"
+        },
+        "collections": {
+          "title": "Collections",
+          "desc": "Gather favorites into one book"
+        }
+      }
+    },
+    "browse": {
+      "calendar": {
+        "prevYear": "Previous year",
+        "prevYearHint": "Previous year (←)",
+        "nextYear": "Next year",
+        "nextYearHint": "Next year (→)",
+        "heading": "{month} {year}",
+        "summary": "{days} days with drawings this month · {total} items · {missing} days empty",
+        "today": "Today",
+        "print": "Print month",
+        "printHint": "Print the current month",
+        "printTitle": "Namori Diary · {month} {year}",
+        "printSummary": "{days} days with drawings this month · {total} items",
+        "monthTooltip": "{month} · {count} items",
+        "filterFilled": "With art",
+        "filterMissing": "No art",
+        "filterFavorite": "Favorites",
+        "filterPending": "Date unconfirmed",
+        "pendingHint": "Some dates still need review",
+        "thumbAlt": "Namori Diary {date}, image {count}",
+        "emptyPublicTitle": "Still being put together",
+        "emptyPublicHint": "The diary is being organized. Please check back soon.",
+        "emptyTitle": "No images yet",
+        "emptyHintBefore": "Run",
+        "importPlaceholder": "<folder>",
+        "emptyHintMiddle": "to import images, then",
+        "emptyHintAfter": "to build the index — the calendar fills in with confirmed dates."
+      },
+      "gallery": {
+        "excludedEyebrow": "Excluded",
+        "excludedTitle": "Not-diary exclusion area",
+        "summary": "{shown} / {total} items · {months} months",
+        "summaryDiaryOnly": " · diary only",
+        "summaryAll": " · all entries (including non-diary and unconfirmed)",
+        "summaryDefaultSort": " · ordered by the date written in the drawing",
+        "summaryTagFilter": " · {count} tags filtered",
+        "reviewDiary": "Diary review · {count}",
+        "backToGallery": "Back to gallery",
+        "excludedToggle": "Excluded {count}",
+        "enterSelect": "Select and organize",
+        "exitSelect": "Exit selection",
+        "advancedFilter": "Advanced filters",
+        "excludedBannerTitle": "Only images you marked as \"not diary\" live here",
+        "excludedBannerHint": "Changes here only affect review notes in this browser. Original images are never edited, moved or deleted; builds and original ZIPs still include every image.",
+        "exportExcluded": "Export list of non-diary files",
+        "toolbarToggle": "Filters and sorting",
+        "searchPlaceholder": "Search tags / notes / dates",
+        "allYears": "All years",
+        "allMonths": "All months",
+        "sortPublishedAsc": "Posted · oldest first",
+        "sortPublishedDesc": "Posted · newest first",
+        "sortDiaryAsc": "Diary date · oldest first",
+        "sortDiaryDesc": "Diary date · newest first",
+        "sortUpdatedDesc": "Recently organized",
+        "translationAny": "Any translation",
+        "translationNone": "Not translated",
+        "translationTranslated": "Translated",
+        "diaryOnly": "Diary only",
+        "diaryOnlyHint": "When on, only confirmed diary entries are shown",
+        "favoriteOnly": "Favorites only",
+        "pendingOnly": "Needs review",
+        "tagsWithCount": "Tags {count}",
+        "addFilteredToStoryline": "Add current results to a storyline",
+        "addFilteredToStorylineHint": "Save the current results, in order, as a storyline",
+        "selectAll": "Select all shown",
+        "tagFilterLabel": "Filter by tag",
+        "noTags": "No tags yet — create some on the Tags page.",
+        "clearTags": "Clear tags",
+        "emptyNoItemsTitle": "No images yet",
+        "emptyNoItemsPublic": "Nothing has been published on the public site yet.",
+        "emptyNoItemsHint": "Import the unzipped Instagram saved-pages folder with npm run import -- \"<folder>\", then run npm run data to build the index.",
+        "emptyExcludedTitle": "The exclusion area is empty",
+        "emptyFilteredTitle": "No works match these filters",
+        "emptyExcludedHint": "Mark \"not diary\" on an item's detail page and it will collect here. Original files always stay put.",
+        "emptyFilteredHint": "Try clearing the keyword, year or tag filters.",
+        "resetFilters": "Reset filters",
+        "groupTitle": "{month} {year}",
+        "moreMonths": "Show more months",
+        "viewInCalendar": "View in calendar",
+        "zipButton": "Original ZIP",
+        "zipCancel": "Cancel",
+        "zipVolume": "Part {volume} / {volumes}",
+        "zipConfirmTitle": "Pack {count} original JPGs?",
+        "zipConfirmBody": "Estimated archive size: about {size}.",
+        "zipConfirmVolumes": "Large selections are split into {volumes} ZIP files, packed and downloaded one at a time to keep memory low.",
+        "zipConfirmStart": "Start packing",
+        "tagAction": "Tag",
+        "charactersAction": "Characters",
+        "unfavorite": "Remove favorite",
+        "confirmInferred": "Confirm inferred dates",
+        "addToCollection": "Add to collection",
+        "addToStoryline": "Add to storyline",
+        "confirmDiary": "Confirm as diary",
+        "restoreDiary": "Restore as diary",
+        "markNotDiary": "Mark as not diary",
+        "clearSelection": "Clear selection",
+        "toastZipDone": "Packed {count} original JPGs",
+        "toastZipFailed": "Could not pack the originals. Please try again",
+        "toastZipCanceled": "Canceled after {done} / {total} images",
+        "toastZipPartial": "Packed {done}; {failed} failed: {files}",
+        "toastExported": "Exported {count} non-diary file names",
+        "toastFavorited": "Added {count} to favorites",
+        "toastUnfavorited": "Removed from favorites",
+        "toastConfirmedInferred": "Confirmed {count} with inferred dates",
+        "toastConfirmedDiary": "Confirmed {count} as diary entries; original images untouched",
+        "toastRestoredDiary": "Restored {count} diary entries",
+        "toastMarkedNotDiary": "Marked {count} as not diary; originals are kept",
+        "deleteTitle": "Delete {count} images?",
+        "deleteBodyBeforeTrash": "This removes them from the gallery, index and public data right away and moves the originals to",
+        "deleteBodyBeforeDev": ". The toast at the bottom lets you undo for a short while. Permanent cleanup happens in the local admin (",
+        "deleteBodyBetween": " → \"pending cleanup\", or ",
+        "deleteBodyAfter": "), and after that it cannot be undone.",
+        "confirmDelete": "Delete",
+        "toastMovedToTrash": "Moved {count} to trash — undo from the bottom bar",
+        "toastRemoved": "Removed {count}; delete the originals from the local admin (npm run dev)",
+        "tagModalTitle": "Tag in bulk · {count} items",
+        "removeFirstTag": "Remove first",
+        "toastTagRemoved": "Tag removed",
+        "toastTagsAdded": "Added {tags} tags to {count} items",
+        "addTags": "Add tags",
+        "characterModalTitle": "Tag characters in bulk · {count} items",
+        "removeCharacters": "Remove selected characters",
+        "toastCharactersRemoved": "Removed the selected characters from {count} items",
+        "toastCharactersAdded": "Added {characters} characters to {count} items",
+        "addCharacters": "Add selected characters",
+        "done": "Done",
+        "newCollectionPlaceholder": "New collection name",
+        "createAndAdd": "Create and add",
+        "collectionTotal": "You have {count} collections stored locally.",
+        "toastAddedToCollection": "Added to \"{name}\"",
+        "toastCollectionCreated": "Created \"{name}\" with {count} items",
+        "storylineModalTitle": "Add to storyline · {count} items",
+        "newStorylinePlaceholder": "New storyline title",
+        "storylineHint": "Images are written in the current filter or selection order; you can rearrange them in the storyline later.",
+        "toastStorylineCreated": "Created \"{name}\" with {count} items"
+      },
+      "search": {
+        "eyebrow": "Search & Filter",
+        "summary": "{count} results · conditions across dimensions use AND; within a dimension switch between any / all",
+        "resetAll": "Reset all",
+        "yearLabel": "Year",
+        "monthLabel": "Month",
+        "fromLabel": "Start date",
+        "toLabel": "End date",
+        "allWorks": "All works",
+        "collectionOption": "{name} ({count})",
+        "unconfirmedOnly": "Unconfirmed only",
+        "tagDimensions": "Tag groups",
+        "selectedTags": "{count} selected",
+        "dimAnyHint": "Any tag in this group",
+        "dimAllHint": "All tags in this group",
+        "noTagsPublic": "No tags to filter by yet.",
+        "noTags": "No tags yet — head to Tags to build your own.",
+        "sortLabel": "Sort",
+        "sortPublishedAsc": "Posted · oldest first",
+        "sortPublishedDesc": "Posted · newest first",
+        "sortDiaryAsc": "Diary date · oldest first",
+        "sortDiaryDesc": "Diary date · newest first",
+        "sortUpdatedDesc": "Recently organized",
+        "worksUnit": "works",
+        "keywordNote": " · keyword \"{keyword}\"",
+        "filterCountNote": " · {count} filters",
+        "relevanceNote": " · sorted by relevance",
+        "allKeywords": "All keywords",
+        "anyKeyword": "Any keyword",
+        "emptyTitle": "No works found",
+        "partialHint": "{count} works matched only some of the keywords. Try \"any keyword\" or loosen the filters.",
+        "noKeywordHint": "Try another keyword, fewer keywords, or looser filters.",
+        "filtersOnlyHint": "Try another keyword or remove a few filters.",
+        "suggestSimilar": "Similar keywords",
+        "keepOneKeyword": "Keep just one keyword",
+        "clearOtherFilters": "Clear other filters",
+        "clearKeyword": "Clear keyword",
+        "bar": {
+          "placeholder": "Search captions, shortcodes, dates, tags, characters…",
+          "clearQuery": "Clear keyword",
+          "recent": "Recent searches",
+          "clearRecent": "Clear",
+          "dateRow": "View {date} by date",
+          "noResults": "No results for “{keyword}”",
+          "trySuggestions": ". Try:",
+          "viewAll": "View all {count} results"
+        }
+      },
+      "datefind": {
+        "title": "Diary for {date}",
+        "summary": "{count} items · only manually confirmed dates are counted by default",
+        "includedInferred": " · including inferred dates",
+        "focusYear": " · focused on {year}",
+        "includeInferred": "Include inferred dates (day before posting)",
+        "share": "Share this lookup",
+        "shareCopied": "Date lookup link copied",
+        "clearFilters": "Clear filters",
+        "emptyTitle": "No confirmed diary entries for {date}",
+        "emptyPublicHint": "There are no confirmed diary entries for this date. Try another day or adjust the filters.",
+        "emptyInferredHint": "Confirm dates in Diary review, or check your tag filters.",
+        "emptyHint": "Turn on \"include inferred dates\" to see results inferred as the day before posting.",
+        "includeInferredAction": "Include inferred dates",
+        "goReview": "Review dates",
+        "invalidTitle": "No valid date found",
+        "invalidHint": "Type 20261117, 2026-11-17, 11-17 or 11/17 into the search bar at the top to look up a date.",
+        "goCalendar": "Pick a day in the calendar",
+        "enterSelect": "Select",
+        "exitSelect": "Exit selection",
+        "addToStoryline": "Add to storyline",
+        "batchTag": "Tag in bulk",
+        "inferred": "Inferred",
+        "publishedAt": "Posted {date}",
+        "postIndex": " · {index}/{total}",
+        "copyShortcode": "Copy shortcode",
+        "shortcodeCopied": "Shortcode copied: {code}",
+        "originalPost": "Original post",
+        "xiaohongshu": "Xiaohongshu",
+        "wechat": "WeChat",
+        "expandCaption": "Show original caption",
+        "collapseCaption": "Hide original caption",
+        "tagsApplied": "Tagged {count} works with {tags} tags",
+        "storylineModalTitle": "Add {count} items to a storyline",
+        "pickStoryline": "Choose an existing storyline",
+        "noStorylines": "No storylines yet — you can create one here.",
+        "orNewStoryline": "Or create a new one",
+        "storylinePlaceholder": "Storyline title",
+        "create": "Create",
+        "addedToStoryline": "Added to \"{name}\"",
+        "createdStoryline": "Created \"{name}\" with {count} items",
+        "tagModalTitle": "Tag {count} items in bulk",
+        "applyTags": "Apply tags"
+      },
+      "reader": {
+        "emptyPublic": "The diary is still being organized — please check back soon.",
+        "empty": "There is nothing to leaf through yet.",
+        "backHome": "Back home",
+        "goGallery": "Go to gallery",
+        "exit": "Leave reader",
+        "scopeAria": "Reading scope",
+        "scopeDiary": "Diary",
+        "favorite": "Favorite (F)",
+        "fullscreen": "Fullscreen",
+        "prevPage": "Previous page",
+        "nextPage": "Next page",
+        "imageAlt": "Namori Diary {date}, hand-drawn illustration",
+        "published": "Posted {date}",
+        "hint": "← → to turn pages · F to favorite · Esc to leave fullscreen",
+        "fullscreenUnsupported": "This browser does not support fullscreen — try F11"
+      }
+    },
+    "detail": {
+      "missing": {
+        "title": "This piece could not be found."
+      },
+      "share": {
+        "copied": "Share link copied (with the work tags)",
+        "link": "Link: {url}"
+      },
+      "topbar": {
+        "prev": "Previous (←)",
+        "next": "Next (→)",
+        "download": "Download original",
+        "downloadTitle": "Download the uncompressed original JPG",
+        "share": "Share link",
+        "reader": "Reader mode"
+      },
+      "media": {
+        "grid": "Grid guides",
+        "gray": "Grayscale view",
+        "mirror": "Mirror horizontally",
+        "compare": "Compare side by side",
+        "imageAlt": "Namori Jellyfish Diary {date}, hand-drawn illustration"
+      },
+      "excluded": {
+        "notice": "This image is confirmed as “not a diary page”. It stays out of the gallery, calendar and stats, but the original JPG is kept intact."
+      },
+      "date": {
+        "unmarked": "Date not listed",
+        "confirmed": "Date confirmed",
+        "pending": "Date to review",
+        "published": "Posted {date}",
+        "postPosition": "Image {index} of {count}"
+      },
+      "review": {
+        "confirmed": "Confirmed diary page",
+        "notDiary": "Not a diary page",
+        "pending": "Type unconfirmed",
+        "markDiary": "It’s a diary page",
+        "restore": "Move back to pending",
+        "confirmedNotice": "Confirmed as a diary page; the original image is unchanged",
+        "restoreNotice": "Moved back to pending; the image shows again",
+        "notDiaryNotice": "Confirmed as not a diary page; the original image is kept"
+      },
+      "actions": {
+        "favorite": "Favorite",
+        "favorited": "Favorited",
+        "addToCollection": "Add to collection"
+      },
+      "tabs": {
+        "info": "Info",
+        "translation": "Translation",
+        "study": "Study notes"
+      },
+      "caption": {
+        "title": "Original caption",
+        "empty": "This post has no caption.",
+        "missing": "Original caption not found (metadata may be missing from the import).",
+        "openOriginal": "View the original post on Instagram"
+      },
+      "otherPlatforms": {
+        "title": "Other platforms",
+        "xiaohongshu": "Xiaohongshu",
+        "wechat": "WeChat official account"
+      },
+      "tags": {
+        "empty": "No tags yet"
+      },
+      "characters": {
+        "title": "Characters",
+        "count": "{count}",
+        "viewAll": "View all works with {name}",
+        "emptyPublic": "No characters are tagged in this image yet.",
+        "emptyLocal": "No characters tagged yet — pick them below."
+      },
+      "dateReview": {
+        "title": "Date review"
+      },
+      "note": {
+        "autoSave": "Auto-saved",
+        "placeholder": "Note the mood, source or passing thoughts about this page…"
+      },
+      "links": {
+        "title": "Linked posts",
+        "hint": "Paste share text and the link is extracted automatically",
+        "xiaohongshuLabel": "Xiaohongshu link",
+        "xiaohongshuPlaceholder": "Paste a Xiaohongshu share text or link",
+        "wechatLabel": "Official account link",
+        "wechatPlaceholder": "Paste the article link",
+        "xiaohongshuInvalid": "No Xiaohongshu link found — paste the share link",
+        "wechatInvalid": "No official account link found — paste the article link"
+      },
+      "palette": {
+        "title": "Main palette",
+        "hint": "Click to copy",
+        "copied": "Copied {color}"
+      },
+      "similar": {
+        "title": "Similar works",
+        "hint": "Tags + palette",
+        "sharedTags": "{count} tags"
+      },
+      "original": {
+        "title": "Original & source",
+        "size": "Original JPG · {size}",
+        "download": "Download original",
+        "view": "View original",
+        "instagram": "Instagram post"
+      },
+      "meta": {
+        "title": "Image details",
+        "sourceManual": "Manual date",
+        "sourcePublished": "Post date",
+        "sourceInferred": "Inferred date",
+        "diaryDate": "Diary date",
+        "publishedDate": "Posted",
+        "dimensions": "Original size",
+        "fileSize": "File size",
+        "postImages": "Images in post",
+        "postImagesValue": "Image {index} of {count}",
+        "sourceFile": "Original filename",
+        "notRecorded": "Not recorded",
+        "fileName": "Imported filename",
+        "inferredDate": "Inferred diary date",
+        "footnote": "The post date comes from the post metadata. Filenames are renamed on import using the post date; the original CDN filename is kept above."
+      },
+      "study": {
+        "intro": "Break this page into steps you can copy, noting composition, palette and linework.",
+        "save": "Save notes",
+        "palette": "Palette reference",
+        "similar": "Good for copying practice"
+      },
+      "delete": {
+        "title": "Delete this image?",
+        "bodyBefore": "Once confirmed it is removed from the gallery, index and public data right away, and the original is moved to",
+        "bodyAfterTrash": " where it can still be restored. The toast at the bottom lets you undo for a short while. Permanent cleanup happens in the local admin (",
+        "bodyAfterDev": " → “Pending cleanup”, or ",
+        "bodyAfterPurge": "), and cannot be undone.",
+        "confirm": "Delete",
+        "moved": "Moved to trash — undo from the toast below",
+        "removed": "Removed from all views; clean up originals in the local admin (npm run dev)"
+      },
+      "collections": {
+        "added": "Added to “{name}”",
+        "emptyBefore": "No collections yet. Open the",
+        "emptyLink": " collections page ",
+        "emptyAfter": "to create one — for example “Study references” or “Scene groups”.",
+        "manage": "Manage collections"
+      },
+      "compare": {
+        "title": "Compare side by side",
+        "pickHint": "Pick another work (recommended by similarity)",
+        "currentAlt": "Current work",
+        "current": "Current · {date}",
+        "otherAlt": "Comparison work",
+        "empty": "Choose a work above",
+        "other": "Comparison",
+        "gray": "Grayscale",
+        "mirror": "Mirror"
+      },
+      "translation": {
+        "translated": "Translated",
+        "untranslated": "Not translated",
+        "emptyPublic": "No translation yet.",
+        "save": "Save translation",
+        "saved": "Translation saved",
+        "cleared": "Translation cleared for this image",
+        "sourceLabel": "Japanese source",
+        "sourcePlaceholder": "Enter the Japanese text from the page, or fill it in from the draft below and proofread",
+        "showDraft": "Show source draft",
+        "hideDraft": "Hide source draft",
+        "fillSource": "Fill in source",
+        "removeLanguage": "Remove language",
+        "slotPlaceholder": "{label} translation",
+        "addLanguage": "Add language"
+      }
+    },
+    "characters": {
+      "eyebrow": "Character Codex",
+      "list": {
+        "summary": "{count} characters · {total} appearances · Names and colors come from the \"{dimension}\" dimension",
+        "newCharacter": "New character",
+        "addPresets": "Add {count} preset characters",
+        "presetsReady": "{count} characters ready",
+        "addPresetsDone": "Added {count} preset characters",
+        "presetsAllReady": "All preset characters are ready",
+        "manageTags": "Manage character tags",
+        "resetCovers": "Reset all covers",
+        "resetCoversCount": "Reset all covers ({count})",
+        "noCoverOverrides": "No cover overrides yet — every character uses its default cover",
+        "clearCoversConfirm": "This clears the cover source, focus and zoom for {count} characters and restores the default covers. Continue?",
+        "coversRestored": "Restored the default cover for {count} characters",
+        "coverSaved": "Cover saved",
+        "created": "Created character \"{name}\"",
+        "emptyPublicTitle": "Character profiles are on the way",
+        "emptyPublicHint": "Stay tuned — introductions and featured works are coming soon.",
+        "emptyTitle": "No character tags yet",
+        "emptyHint": "Add the cast of YuruYuri, Oomuro-ke and related characters in one go, then pick who appears in each work from the detail page or the gallery batch editor.",
+        "joinPresets": "Add {count} preset characters",
+        "manageManually": "Manage characters manually"
+      },
+      "editor": {
+        "title": "Set cover · {name}",
+        "previewAria": "Character cover preview. Drag or use the arrow keys to adjust the focus",
+        "dragHint": "Drag or use the arrow keys to adjust focus",
+        "source": "Cover source",
+        "sourceAria": "Cover sources. Click to switch the preview",
+        "defaultSource": "Default: preset avatar / latest work",
+        "default": "Default",
+        "horizontal": "Horizontal",
+        "vertical": "Vertical",
+        "zoom": "Zoom",
+        "reset": "Restore default"
+      },
+      "create": {
+        "title": "New character",
+        "namePlaceholder": "e.g. Akari Akaza"
+      },
+      "tagging": {
+        "progress": "{done} / {total}",
+        "labeled": "Tagged",
+        "remaining": "{count} left",
+        "current": "{count} in view",
+        "scopeTodo": "Untagged",
+        "scopeLabeled": "Tagged",
+        "filterPlaceholder": "Filter by character…",
+        "option": "{name} ({count})",
+        "emptyForCharacter": "No tagged diary entries for this character yet.",
+        "emptyDone": "Every diary entry is tagged.",
+        "emptyLabeled": "No tagged diary entries yet.",
+        "emptyNoConfirmed": "No confirmed diary entries yet. Confirm some in Diary Review first.",
+        "prevTitle": "Previous (←; wraps to the end from the first)",
+        "hintClick": "Tap a chip to tag or untag",
+        "hintNext": "next",
+        "hintPrev": "previous",
+        "hintQuick": "quick select",
+        "confirmTitle": "Confirm and view the next (Enter / →)"
+      }
+    },
+    "storylines": {
+      "list": {
+        "sub": "Turn scattered drawings into an ongoing story. An image can belong to several storylines, and deleting a storyline never touches the images themselves.",
+        "titlePlaceholder": "New storyline title",
+        "createEmpty": "New empty storyline",
+        "buildByShortcode": "Build from shortcodes",
+        "noDescription": "No description yet",
+        "noDate": "No date yet",
+        "updatedAt": "Updated {date}",
+        "emptyPublicTitle": "Storylines are being prepared",
+        "emptyPublicHint": "Stay tuned — they will be gathered into small, continuous stories by theme.",
+        "emptyTitle": "No storylines yet",
+        "emptyHint": "Select several images in the gallery and choose “Add to storyline” to begin, or create an empty storyline and add images and chapter notes later.",
+        "goGallery": "Pick in gallery",
+        "created": "Storyline created",
+        "createdCount": "Storyline created with {count} images",
+        "createdCountSkipped": "Storyline created with {count} images; skipped {skipped} unmatched shortcodes"
+      },
+      "builder": {
+        "title": "Build from shortcodes",
+        "subtitle": "Order follows your paste. One per line, or separated by spaces / commas / pauses; you can also paste instagram.com/p/<shortcode>/ links or share text.",
+        "titleLabel": "Storyline title",
+        "titlePlaceholder": "e.g. A week of cherry blossoms",
+        "inputLabel": "Shortcode / post link",
+        "matchedPrefix": "Matched",
+        "matchedSuffix": "shortcodes",
+        "totalPrefix": "total",
+        "totalSuffix": "images",
+        "missingCount": "{count} unmatched",
+        "duplicates": "Duplicate shortcodes were ignored: {codes}",
+        "missingHint": "These shortcodes are not in the gallery yet. Remove them with × to create the storyline:",
+        "removeCode": "Remove {code}",
+        "removeCodeTitle": "Remove from input",
+        "create": "Create storyline ({count} images)"
+      },
+      "detail": {
+        "readerEyebrow": "Storyline · Reading",
+        "notFoundTitle": "Storyline not found",
+        "notFoundHint": "It may have been deleted, or the id in the link is incorrect.",
+        "backToList": "Back to storylines",
+        "exitReading": "Exit reading",
+        "readerEmpty": "This storyline has no content yet",
+        "prevPage": "Previous page",
+        "nextPage": "Next page",
+        "titleAria": "Storyline title",
+        "descriptionPlaceholder": "Write a short description",
+        "tagsPlaceholder": "Tags, separated by commas",
+        "publish": "Publish this storyline (appears in published data and the public site)",
+        "readMode": "Reading mode",
+        "shareLink": "Share link",
+        "shareCopied": "Reading link copied",
+        "exportJson": "Export JSON",
+        "exportHtml": "Export HTML",
+        "deleted": "Storyline deleted — the images themselves are untouched",
+        "stats": "{images} images · {notes} notes · last edited {date}",
+        "emptyBlocks": "Nothing here yet. Add images from the gallery, or insert a note below.",
+        "addNotePlaceholder": "Insert a chapter note",
+        "addNote": "Insert note",
+        "goGallery": "Pick in gallery",
+        "galleryTip": "Select several in the gallery, then use “Add to storyline” to add them in bulk"
+      },
+      "block": {
+        "notePlaceholder": "Chapter description / note",
+        "imageMissing": "Image not found",
+        "coverCurrent": "Current cover",
+        "setCover": "Set as cover",
+        "view": "View",
+        "moveUp": "Move up",
+        "moveDown": "Move down"
+      }
+    },
+    "stats": {
+      "overview": {
+        "subtitle": "{from} — {to} · {count} images ({posts} posts)"
+      },
+      "cards": {
+        "works": "Works",
+        "multiPosts": "Including {count} from multi-image posts",
+        "drawingDays": "Days with art",
+        "longestStreak": "Longest streak: {count} days",
+        "tagged": "Classified",
+        "tagsCount": "{count} tags",
+        "tagsAndCollections": "{tags} tags · {collections} collections",
+        "characters": "Character appearances",
+        "charactersHint": "{count} characters have appeared",
+        "confirmedDates": "Dates confirmed",
+        "pendingReview": "{count} to review",
+        "favorites": "Favorites / notes",
+        "favoritesHint": "{count} with breakdowns or notes"
+      },
+      "monthly": {
+        "title": "Images per month",
+        "barTooltip": "{month} · {count} images · {days} days",
+        "hint": "Dark bars show the number of works; hover to see how many days had art that month."
+      },
+      "yearly": {
+        "title": "Year at a glance",
+        "average": "Average per day",
+        "span": "Span",
+        "localNotes": "Local annotations",
+        "records": "{count} records"
+      },
+      "tags": {
+        "title": "Tag distribution",
+        "subtitle": "Grouped by dimension · characters are in the ranking",
+        "groupCount": "{items} items · {uses} uses",
+        "barTooltip": "{name} · {count} uses · click to view related works",
+        "emptyPublic": "No tag distribution to show yet.",
+        "empty": "No tags in use yet. Select works in the gallery and tag them in bulk, and the distribution will appear here.",
+        "emptyOthersPublic": "No tag distribution to show outside characters yet.",
+        "emptyOthers": "No tags in use outside the character dimension yet."
+      },
+      "castRank": {
+        "title": "Character appearances",
+        "subtitle": "{characters} characters · {count} appearances in total · characters appear only here",
+        "count": "{count} times · {percent}",
+        "empty": "No public character appearances yet."
+      },
+      "cast": {
+        "title": "Character combinations",
+        "subtitlePublic": "Public diary entries only · {count} images with character tags",
+        "subtitle": "Confirmed diary entries only · {count} images with character tags",
+        "chartAria": "Donut chart of character combination shares",
+        "centerHint": "with character tags",
+        "single": "Solo",
+        "singleHint": "only one character",
+        "double": "Pairs",
+        "doubleHint": "CP pairings",
+        "multi": "Groups",
+        "multiHint": "3 or more",
+        "countPercent": "{count} images · {percent}",
+        "singleNote": "Definition: counts the images where this is the only character shown, once per image. Added to pairs and groups, this equals the {total} images with character tags.",
+        "doubleNote": "Definition: characters in the same image are paired two by two. Images with 3 or more characters split into several pairs (3 characters = 3 pairs), so the share uses “the {count} images with 2+ characters” as its denominator and may add up past 100%. See the “Groups” tab for full group portraits.",
+        "multiNote": "Definition: counts each whole group once per image (A × B × C is one group). This differs from the pair counts on the “Pairs” tab, where 3 characters become 3 pairs.",
+        "singleEmptyPublic": "No public solo tags yet.",
+        "singleEmpty": "No “solo” tags yet. Tag diary entries that feature a single character and they will rank here.",
+        "doubleEmptyPublic": "No pairs to show yet.",
+        "doubleEmpty": "No appearance tags to pair yet. Once a confirmed diary entry has 2 or more characters tagged, combinations will appear here.",
+        "multiEmptyPublic": "No public group portraits of 3 or more characters yet.",
+        "multiEmpty": "No group portraits of 3 or more characters yet. Tag multiple characters and whole groups will be ranked here by image count."
+      },
+      "timeline": {
+        "title": "Timeline",
+        "subtitle": "{days} days with art · {years} years",
+        "topMonth": "Busiest month",
+        "monthValue": "{count} images",
+        "topYear": "Busiest year",
+        "longestGap": "Longest gap",
+        "gapValue": "{days} days",
+        "gapRange": "{from} → {to}",
+        "gapNone": "No gaps",
+        "noData": "No data yet",
+        "weekdayTooltip": "{weekday} · {count} images"
+      },
+      "dateBasis": {
+        "public": "Counts only diary entries with confirmed dates.",
+        "inferred": "Entries without a confirmed date are counted by their inferred date ({count} images); treat related results as approximate."
+      },
+      "cooc": {
+        "title": "Character co-appearance",
+        "subtitle": "Which characters share the most images",
+        "limitLabel": "Character scope",
+        "modeMajor": "Major ({count})",
+        "modeAll": "All ({count})",
+        "hintMajor": "Rows and columns cover the major characters (appearing in at least 5% of all diary images, {count} in total). Numbers are images featuring both; darker means more. Click an off-diagonal cell to filter the diary entries where both appear.",
+        "hintAll": "Rows and columns cover every character that has appeared ({count} in total). Numbers are images featuring both; darker means more. Click an off-diagonal cell to filter the diary entries where both appear.",
+        "cellTooltip": "{a} × {b} · {count} images · click to filter",
+        "diagTooltip": "{name} · {count} appearances in total · click to view the character",
+        "topPair": "Top pair: {a} × {b} · {count} images",
+        "topPairTied": "Top co-appearance {count} images: {pairs} (tied)",
+        "topPairMany": "{count} images · {pairs} pairs tied",
+        "pairSeparator": ", ",
+        "empty": "At least two characters with appearances are needed to build the co-appearance matrix."
+      },
+      "relation": {
+        "title": "Relationship heat",
+        "subtitle": "Node size shows appearances; lines show shared images",
+        "aria": "Character co-appearance chart",
+        "layoutLabel": "Layout",
+        "layoutRing": "Ring",
+        "layoutPlanet": "Planet",
+        "hint": "Ring makes appearances and co-occurrence easy to compare; planet shows how characters cluster. Hover a character to highlight its connections; click to filter related images.",
+        "nodeTooltip": "{name} · {count} images · click to filter",
+        "edgeTooltip": "{a} × {b} · {count} images"
+      },
+      "debut": {
+        "title": "First and latest appearance",
+        "subtitle": "The first and most recent appearance of each character",
+        "first": "First",
+        "last": "Latest",
+        "occurrences": "{count} appearances",
+        "open": "Open the work from {date}",
+        "emptyPublic": "No first/latest appearance records to show yet.",
+        "empty": "Not enough character appearance records yet."
+      },
+      "evolution": {
+        "title": "Tag evolution",
+        "subtitle": "How tags in each dimension rise and fall by year · top 8 per dimension",
+        "tag": "Tag",
+        "total": "Total",
+        "cellTooltip": "{tag} · {year} · {count} uses",
+        "empty": "No tags in this dimension span multiple years yet."
+      },
+      "text": {
+        "title": "Text profile",
+        "subtitle": "Based on the original Instagram captions",
+        "captionLength": "Caption length",
+        "words": "Frequent words",
+        "emoji": "Emoji",
+        "bucket": {
+          "none": "No caption",
+          "short": "1–20 chars",
+          "medium": "21–50 chars",
+          "long": "51–100 chars",
+          "veryLong": "Over 100 chars"
+        },
+        "count": "{count} uses",
+        "empty": "No captions to analyse yet.",
+        "emptyWords": "Not enough captions for a word frequency list yet.",
+        "emptyEmoji": "No emoji found in these captions."
+      },
+      "trust": {
+        "title": "Data confidence",
+        "subtitle": "Date confirmation and month/year rollover hints",
+        "barAria": "Date confirmation share: {confirmed} confirmed, {inferred} inferred, {missing} without a date",
+        "confirmed": "{count} confirmed · {percent}",
+        "inferred": "{count} inferred · {percent}",
+        "missing": "{count} without a date · {percent}",
+        "rolloverMonth": "Month rollover",
+        "rolloverYear": "Year rollover",
+        "note": "Date-based results such as the timeline, first/latest appearances and tag evolution include inferred dates; treat them as approximate and rely on confirmed dates."
+      },
+      "characterTooltip": "View the character guide for “{name}”"
+    },
+    "lib": {
+      "newCharacter": "New character",
+      "newCollection": "Untitled collection",
+      "newStoryline": "Untitled storyline",
+      "seedNotFound": "Seed data not found (public/data/userdata.seed.json)",
+      "seedMerged": "Merged repository seed annotations",
+      "annotationsCleared": "Local annotations cleared",
+      "imageLoadFailed": "Failed to load image: {src}",
+      "originalLoadFailed": "Failed to read the original image: {file}",
+      "seo": {
+        "homeTitle": "Namori Diary — Illustrated Diary Archive",
+        "coverAlt": "A collage of three illustrated diary entries by Namori",
+        "itemIntro": "A hand-drawn diary entry by Namori.",
+        "itemIntroDated": "An illustrated diary entry by Namori, dated {date}.",
+        "itemTags": "Related tags include {tags}.",
+        "itemMore": "View the full illustration, read the translation, or visit the original post.",
+        "itemAlt": "Hand-drawn diary illustration by Namori",
+        "itemAltDated": "Hand-drawn diary illustration by Namori, dated {date}",
+        "routes": {
+          "home": "Explore the illustrated diaries Namori (@namoridane) shares on Instagram. Browse by date, character or tag, read translations, and visit the original posts.",
+          "gallery": "Browse Namori’s illustrated diaries by year and month. Filter by character or tag, enlarge an illustration, or visit the original post.",
+          "calendar": "Choose a day on the calendar to see what Namori drew that day.",
+          "reader": "Read Namori’s illustrated diaries one page at a time, with keyboard shortcuts for turning the page.",
+          "search": "Find entries in Namori’s illustrated diary by keyword, date, tag or character.",
+          "characters": "Browse character profiles and portraits, and find the diary entries in which each character appears.",
+          "relations": "Explore family ties, friendships and club connections in YuruYuri and Ohmuro-ke, and find diary entries where the characters appear together.",
+          "extras": "Browse manga covers, anniversary illustrations and event artwork, with credits and links to the original sources.",
+          "storylines": "Read selections from Namori’s illustrated diary in sequence, collected around a shared theme.",
+          "stats": "Explore the archive by year, most-used tags and character appearances.",
+          "datefind": "Enter a date or a month and day to find matching entries in Namori’s illustrated diary.",
+          "collections": "Organize favorite diary entries into themed collections.",
+          "tags": "Browse the tags used throughout the illustrated diary archive.",
+          "about": "Find site updates, artwork sources and contact details for Namori Diary, independently maintained by {ownerName}.",
+          "item": "Browse more of Namori’s illustrated diaries by date, character or tag."
+        },
+        "itemTitle": "Diary entry for {date} · {site}",
+        "itemTitleNoDate": "Illustrated diary entry · {site}"
+      },
+      "search": {
+        "date": "Date",
+        "publishedAt": "Posted",
+        "source": "Source",
+        "sourceDraft": "Source draft",
+        "translation": "Translation",
+        "translationSlot": "Translation · {name}",
+        "caption": "Caption",
+        "shortcode": "Shortcode",
+        "file": "File",
+        "character": "Character",
+        "tag": "Tag",
+        "note": "Note",
+        "collection": "Collection",
+        "study": "Study note"
+      },
+      "studyFields": {
+        "composition": {
+          "label": "Composition",
+          "hint": "Subject placement, negative space, sight lines, angle"
+        },
+        "palette": {
+          "label": "Palette",
+          "hint": "Main and accent colors, warm/cool contrast"
+        },
+        "linework": {
+          "label": "Linework",
+          "hint": "Width variation, brushwork, how strokes end"
+        },
+        "expression": {
+          "label": "Expression",
+          "hint": "Facial proportions, mood, movement"
+        },
+        "memo": {
+          "label": "Notes",
+          "hint": "Anything else worth remembering"
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "About",
+      "lead": "Namori Diary archives the YuruYuri picture diaries Namori shared on Instagram. Find an illustration by date, character or tag, or revisit these everyday scenes through themed storylines.",
+      "updates": {
+        "title": "Site updates",
+        "reading": {
+          "title": "Design and reading",
+          "body": "The refreshed desktop and mobile layouts offer light and dark themes. Read 1,037 daily entries across two seasons in date order, or follow one of 12 themed storylines."
+        },
+        "translations": {
+          "title": "Chinese, Japanese and English",
+          "body": "Diary entries include the original Japanese and Chinese and English translations. Scene notes, wordplay, storylines, character profiles and artwork descriptions are available in all three languages."
+        },
+        "relations": {
+          "title": "Characters and relationships",
+          "body": "Explore 20 characters and 29 relationships. The three Omuro sisters have their own group, and the map identifies relatives from other families and shows which characters appear together in the diary."
+        },
+        "extras": {
+          "title": "Other artwork and sources",
+          "body": "Look up release dates and ISBNs for 34 manga volumes, or browse collaborations and film artwork by theme. The exhibition celebrating 20 years of Namori’s career and her illustration for Ichijinsha’s 20th anniversary each have their own entry and official sources."
+        }
+      },
+      "findMe": "Maintainer and contact",
+      "links": {
+        "github": {
+          "label": "GitHub profile",
+          "desc": "Account and day-to-day updates"
+        },
+        "repository": {
+          "label": "Site repository",
+          "desc": "Source code and data pipeline"
+        },
+        "xiaohongshu": {
+          "label": "Xiaohongshu · @PayaYa",
+          "desc": "Diary archive and shared resources"
+        },
+        "xiaohongshuAlt": {
+          "label": "Xiaohongshu · @PayayaKamo",
+          "desc": "Web development, tech and illustration"
+        },
+        "wechat": {
+          "label": "WeChat official account · @PayapayaYa",
+          "desc": "Update notices and behind-the-scenes notes",
+          "hint": "Hover or click to show the QR code",
+          "qrAlt": "QR code for the PayapayaYa WeChat official account"
+        }
+      },
+      "site": {
+        "title": "Site information",
+        "version": "Version",
+        "buildTime": "Build time",
+        "works": "Artworks",
+        "years": "Years covered",
+        "characters": "Characters",
+        "tags": "Tags",
+        "note": "Data comes from public Instagram posts and is provided for browsing, learning and sketching reference."
+      }
+    },
+    "relations": {
+      "eyebrow": "Character guide",
+      "title": "Character relationships",
+      "sub": "Follow a connection to see how two characters know each other and find diary entries featuring them together.",
+      "allFactions": "All groups",
+      "graphView": "Map",
+      "listView": "Directory",
+      "appearances": "diary appearances",
+      "coAppearances": "shared entries",
+      "viewGallery": "View diary entries",
+      "viewPairDiary": "View shared entries",
+      "relationsTitle": "Connections",
+      "clickHint": "Select a portrait or a line to explore a connection.",
+      "kinds": "Connection type",
+      "groups": "Character group",
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in",
+      "zoomReset": "Reset zoom",
+      "close": "Back to character profile",
+      "voice": "Voiced by",
+      "clear": "Show all connection types",
+      "noEdges": "No connections match these filters.",
+      "back": "Back to map",
+      "switchView": "View mode",
+      "affiliations": "Group membership",
+      "council": "Council"
+    },
+    "extras": {
+      "eyebrow": "Gallery Extras",
+      "title": "Other Artworks & Covers",
+      "sub": "A selection of major illustrations related to YuruYuri and its spin-off Oomuro-ke, including manga covers, anniversary art and event visuals.",
+      "searchPlaceholder": "Search volume, title, event, year…",
+      "count": "{count} works",
+      "openSource": "Original source / official page",
+      "authorNote": "Namori's original note",
+      "translation": "English translation",
+      "animeCredit": "Anime promotional artwork · Original manga by Namori",
+      "namoriCredit": "Illustrated by Namori",
+      "loadError": "The artwork collection could not be loaded.",
+      "retry": "Try again",
+      "noResults": "No artworks match your search and category.",
+      "clear": "Clear filters",
+      "prev": "Previous",
+      "next": "Next",
+      "more": "Show more artworks",
+      "categories": "Artwork categories",
+      "cats": {
+        "all": "All",
+        "yuruyuri-manga": "YuruYuri Covers",
+        "oomuroke-manga": "Oomuro-ke Covers",
+        "anime-visual": "Anime & Movies",
+        "celebration": "Holiday & Greetings",
+        "collab-event": "Collabs & Exhibitions",
+        "sketch-making": "Sketches & Making-of"
+      },
+      "dates": {
+        "publication": "Published",
+        "post": "Posted",
+        "announcement": "Announced",
+        "exhibition": "Exhibited",
+        "release": "Released",
+        "exhibitionDates": "Exhibition dates"
+      },
+      "viewOriginal": "View original artwork",
+      "series": {
+        "摇曳百合": "YuruYuri",
+        "大室家": "Oomuro-ke",
+        "摇曳百合 & 大室家": "YuruYuri & Oomuro-ke",
+        "创作手记": "Artist’s notebook"
+      },
+      "mangaCover": {
+        "title": "{series}, Volume {volume} Cover",
+        "subtitle": "Yuri Hime Comics",
+        "description": "Namori’s cover for volume {volume}, published by Ichijinsha on {date}.",
+        "sourceLabel": "Ichijinsha book catalogue"
+      }
+    },
+    "site": {
+      "contacts": [
+        {
+          "id": "github",
+          "href": "{githubProfile}",
+          "icon": "share",
+          "label": "GitHub · @{githubHandle}",
+          "desc": "{ownerName} — GitHub profile & projects",
+          "external": true
+        },
+        {
+          "id": "repository",
+          "href": "{githubRepository}",
+          "icon": "layers",
+          "label": "Site repository",
+          "desc": "Source code and archive data for this site",
+          "external": true
+        },
+        {
+          "id": "email",
+          "href": "mailto:{contactEmail}",
+          "icon": "mail",
+          "label": "Email · {contactEmail}",
+          "desc": "Feedback, corrections or contact",
+          "external": false
+        }
+      ],
+      "positioning": {
+        "sectionTitle": "About the archive and its licenses",
+        "cards": [
+          {
+            "id": "positioning",
+            "icon": "spark",
+            "badge": "Nonprofit fan archive",
+            "title": "Project origins and maintenance",
+            "body": "This site is based on the MIT-licensed PayayaKamo/namoridane project. It is now independently maintained by {ownerName} (@{githubHandle}). Syncing with the original project has ended. Updates come from this site’s own repository.",
+            "linkLabel": "View the original open-source project",
+            "linkHref": "{originalRepository}"
+          },
+          {
+            "id": "license",
+            "icon": "layers",
+            "badge": "MIT License (Code Only)",
+            "title": "Source code license",
+            "body": "The site source code is released under the MIT License (Copyright © 2026 PayayaKamo). Forking, modifying, derivative development, public deployment and sharing of the code are permitted provided the original MIT copyright notice is retained.",
+            "linkLabel": "View LICENSE file",
+            "linkHref": "{licenseUrl}"
+          },
+          {
+            "id": "copyright",
+            "icon": "info",
+            "badge": "© Namori (@namoridane)",
+            "title": "Artwork credits",
+            "body": "Namori holds the copyright to the illustrated diary. Manga covers, collaborations and animation artwork carry their own credits on the artwork pages. The archive presents these images for personal, non-commercial browsing and study.",
+            "linkLabel": "Namori on Instagram",
+            "linkHref": "{namoriInstagram}"
+          }
+        ]
+      },
+      "footer": [
+        {
+          "label": "GitHub (@{githubHandle})",
+          "href": "{githubProfile}",
+          "external": true
+        },
+        {
+          "label": "Repository",
+          "href": "{githubRepository}",
+          "external": true
+        },
+        {
+          "label": "{contactEmail}",
+          "href": "mailto:{contactEmail}",
+          "external": false
+        }
+      ],
+      "attribution": {
+        "prefix": "The illustrated diary is by ",
+        "namoriLabel": "Namori (@namoridane)",
+        "suffix": " and was originally shared in the artist’s public Instagram posts."
+      }
+    }
+  },
+  "settings": {
+    "ownerName": "Akari Akaza",
+    "githubHandle": "xiex16070-jpg",
+    "githubProfile": "https://github.com/xiex16070-jpg",
+    "githubRepository": "https://github.com/xiex16070-jpg/namoridane",
+    "licenseUrl": "https://github.com/xiex16070-jpg/namoridane/blob/main/LICENSE",
+    "contactEmail": "xiex16070@gmail.com",
+    "originalRepository": "https://github.com/PayayaKamo/namoridane",
+    "namoriInstagram": "https://www.instagram.com/namoridane"
+  }
+}

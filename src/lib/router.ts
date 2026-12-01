@@ -21,6 +21,7 @@ export type RouteName =
   | 'diary-review'
   | 'data'
   | 'about'
+  | 'admin'
   | 'item'
 
 export interface Route {
@@ -50,6 +51,7 @@ const KNOWN: RouteName[] = [
   'diary-review',
   'data',
   'about',
+  'admin',
   'item',
 ]
 

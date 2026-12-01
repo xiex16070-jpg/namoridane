@@ -55,6 +55,86 @@ export const CHARACTER_PRESETS = [
 
 /** 预置角色资料；用户在编辑面板保存后写入 characters[].profile 覆盖这里 */
 export const CHARACTER_PROFILES: Readonly<Record<string, CharacterProfile>> = {
+  char_akaza_akari: {
+    cv: '三上枝织',
+    role: '一年级 · 娱乐部',
+    traits: '灯里性格温柔，常因存在感太弱而被同伴忽略。',
+  },
+  char_toshinou_kyouko: {
+    cv: '大坪由佳',
+    role: '二年级 · 娱乐部',
+    traits: '京子喜欢画同人漫画，也爱吃朗姆葡萄干冰淇淋。她的点子总能把大家卷进来。',
+  },
+  char_funami_yui: {
+    cv: '津田美波',
+    role: '二年级 · 娱乐部',
+    traits: '结衣是京子的青梅竹马。她独自生活，擅长料理和电子游戏。',
+  },
+  char_yoshikawa_chinatsu: {
+    cv: '大久保瑠美',
+    role: '一年级 · 娱乐部',
+    traits: '千夏一心向往结衣前辈，她独特的画风也让大家过目难忘。',
+  },
+  char_sugiura_ayano: {
+    cv: '藤田咲',
+    role: '二年级 · 学生会副会长',
+    traits: '绫乃做事认真，却很难向京子坦率地表达心意。她爱吃布丁，常说地名谐音梗。',
+  },
+  char_ikeda_chitose: {
+    cv: '丰崎爱生',
+    role: '二年级 · 学生会',
+    traits: '千岁操着关西口音，喜欢撮合绫乃与京子，也爱吃腌菜。',
+  },
+  char_matsumoto_rise: {
+    cv: '后藤沙绪里',
+    role: '三年级 · 学生会会长',
+    traits: '理世说话声音极轻，与能听懂她的西垣老师很亲近。',
+  },
+  char_furutani_himawari: {
+    cv: '三森铃子',
+    role: '一年级 · 学生会',
+    traits: '向日葵说话端庄，和邻居樱子从小一起长大。她很照顾妹妹枫。',
+  },
+  char_oomuro_nadeshiko: {
+    cv: '斋藤千和',
+    role: '大室家长女 · 高中生',
+    traits: '身为大姐，抚子常能冷静地应对樱子带来的骚动。',
+  },
+  char_oomuro_sakurako: {
+    cv: '加藤英美里',
+    role: '大室家次女 · 一年级学生会成员',
+    traits: '樱子在家排行第二，在学校参加学生会。她和青梅竹马向日葵争当下一任副会长。',
+  },
+  char_oomuro_hanako: {
+    cv: '日高里菜',
+    role: '大室家三女 · 小学生',
+    traits: '花子年纪最小，却很懂事，常常反过来照顾姐姐樱子。',
+  },
+  char_akaza_akane: {
+    cv: '堀江由衣',
+    role: '赤座家 · 灯里的姐姐',
+    traits: '茜和千夏的姐姐友子是朋友。她非常疼爱灯里，还收集了许多妹妹的照片。',
+  },
+  char_yoshikawa_tomoko: {
+    cv: '石川绫乃',
+    role: '吉川家 · 千夏的姐姐',
+    traits: '友子疼爱千夏，也常和好友赤座茜一起出门。',
+  },
+  char_funami_mari: {
+    cv: '内田真礼',
+    role: '船见家 · 结衣的小亲戚',
+    traits: '真理很喜欢小魔女米拉库露，也喜欢让结衣陪她一起看。',
+  },
+  char_ikeda_chizuru: {
+    cv: '仓口桃',
+    role: '池田家 · 千岁的双胞胎妹妹',
+    traits: '千鹤很在意姐姐，想象千岁和绫乃在一起时会流口水。',
+  },
+  char_furutani_kaede: {
+    cv: '内田彩',
+    role: '古谷家 · 向日葵的妹妹',
+    traits: '枫是向日葵的妹妹，和邻居花子也很要好。',
+  },
   char_nishigaki_nana: {
     cv: '白石凉子',
     role: '理科老师、科学家',
@@ -69,12 +149,12 @@ export const CHARACTER_PROFILES: Readonly<Record<string, CharacterProfile>> = {
   char_kitamiya_hatsumi: {
     cv: '新井里美',
     role: '家庭经济课老师',
-    traits: '',
+    traits: '初美负责七森中的家政课，绘日记里有她穿着围裙讲料理的画面。',
   },
   char_minamino_tsubasa: {
     cv: '渡部优衣',
-    role: '',
-    traits: '',
+    role: '七森中 · 体育老师',
+    traits: '翼负责七森中的体育课。绘日记里，她穿着运动外套，肩上扛着球棒。',
   },
 }
 

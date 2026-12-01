@@ -10,13 +10,19 @@
 
 本站基于 PayayaKamo/namoridane 的 MIT 开源代码开发，由 Akari Akaza（@xiex16070-jpg）独立维护。本站已停止与原项目同步，后续功能与档案更新均由本仓库发布。[原始开源项目](https://github.com/PayayaKamo/namoridane) · [维护者主页](https://github.com/xiex16070-jpg)
 
+## 在线管理
+
+打开站点菜单中的**管理员入口**，使用此仓库管理员的 GitHub 细粒度令牌登录。创建令牌时仅选择 `xiex16070-jpg/namoridane`，将 **Contents** 设为 **Read and write**。令牌保存在当前后台页面的内存中，刷新或离开后需要重新登录。[打开管理后台](https://xiex16070-jpg.github.io/namoridane/admin/)
+
+可按名称、ID 或正文找到条目，修改绘日记资料和译文、画作与出处、故事线、人物资料、关系以及网站文案。替换画作时可选择 JPEG、PNG 或 WebP，后台保留原始文件并生成缩略图。保存即提交到本站仓库的 `main` 分支，GitHub Pages 在构建通过后更新公开站。
+
 ## 档案内容
 
 - **绘日记**收录两季共 1,037 篇，可按日期、角色或标签查找，也可顺序翻阅。
 - **三语阅读**提供日文原文、中文和英文译文，以及三语场景说明和双关注释。
 - **故事线与人物**整理了 12 条主题故事线、20 位角色和 29 段关系。
 - **其他画作**收录《摇曳百合》和《大室家》的漫画封面、联动插画及电影宣传图。横滨「七森中美術部」展纪念なもり个人画业二十周年，她为一迅社二十周年绘制的贺图另有条目，两者均标有官方出处和署名。[待收录画作与官方线索](docs/artwork-source-leads.zh-CN.md)
-- **使用方式**支持桌面及手机布局、浅色和深色主题。同一套静态前端提供只读公开站点与本地管理端。
+- **使用方式**支持桌面和手机、浅色和深色主题。仓库管理员可在网站后台维护公开内容。
 
 ---
 
@@ -64,7 +70,7 @@ npm run lint         # ESLint 检查 src/、scripts/ 与 tests/
 npm run typecheck    # tsc -b
 npm test             # Vitest 运行
 npm run build:admin  # 本地管理端 -> dist/
-npm run build:public # 只读公开端 -> dist/
+npm run build:public # 含管理员入口的公开站 -> dist/
 npm run preview      # 预览上一次构建
 ```
 
@@ -97,7 +103,7 @@ npm run preview      # 预览上一次构建
 
 `vite build` 接收 `--mode admin|public`，模式以编译期常量 `__APP_MODE__` 暴露。
 
-| | `build:admin` | `build:public` |
+| | `build:admin` | `build:public`（访客视图） |
 | --- | --- | --- |
 | 面向 | 本地自用 | GitHub Pages 访客 |
 | 审核、手动日期、角色标注 | 有 | 无 |
@@ -110,7 +116,7 @@ npm run preview      # 预览上一次构建
 | 深链 | dev server 回退 | 每个栏目与作品都有预渲染 HTML，另有 `404.html` |
 | 未确认日期 | 作为推测供审核 | 只展示已确认日期 |
 
-管理端专属视图通过编译期守卫懒加载，公开包中不存在管理路由、表单、删除接口或本地写回代码；隐藏发生在组件层面，而不是 CSS。
+本地审核工具和本机文件写回接口仅在本地管理构建中启用。公开站的在线编辑器在打开管理员入口时按需加载。
 
 公开端的空状态一律使用访客文案（「正在整理中，敬请期待」），不出现面向管理员的指引。
 
@@ -118,7 +124,7 @@ npm run preview      # 预览上一次构建
 
 ## 界面语言
 
-所有界面文案都来自 `src/i18n/messages/` 下的中文、日文、英文词条。语言按以下顺序确定：已保存的 `namori.locale`，其次 `navigator.languages`，最后回退到中文。切换语言会立即更新 `<html lang>` 与页面标题，并写入 `localStorage`；侧栏底部是完整切换器，顶栏提供一个紧凑的循环切换。
+公开界面的中、日、英三语文案保存在 `data/site-copy.json`。语言按以下顺序确定：已保存的 `namori.locale`，其次 `navigator.languages`，最后回退到中文。切换语言会立即更新 `<html lang>` 与页面标题，并写入 `localStorage`；侧栏底部是完整切换器，顶栏提供一个紧凑的循环切换。
 
 中文界面站名为「水母绘日记」，日文与英文界面统一显示 **Namori Diary**。数字与日期按当前语言用 `Intl` 格式化，管理端与公开端共用同一套语言选择。
 

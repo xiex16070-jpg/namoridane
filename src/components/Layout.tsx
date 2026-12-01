@@ -8,8 +8,9 @@ import { IS_PUBLIC } from '../lib/appMode'
 import { restoreFilesFromTrash } from '../lib/trash'
 import { useI18n } from '../i18n'
 import { siteFooterLinks } from '../site-config'
+import { adminLabel } from '../lib/admin-route'
 
-const PUBLIC_PATHS = new Set(['/', '/calendar', '/gallery', '/storylines', '/reader', '/extras', '/relations', '/search', '/characters', '/stats', '/about'])
+const PUBLIC_PATHS = new Set(['/', '/calendar', '/gallery', '/storylines', '/reader', '/extras', '/relations', '/search', '/characters', '/stats', '/about', '/admin'])
 const SIDEBAR_KEY = 'namori.sidebar.collapsed'
 
 interface NavEntry {
@@ -139,6 +140,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
         ...(IS_PUBLIC ? [] : [{ path: '/stats', label: t('shell.nav.stats'), icon: 'chart' }]),
         { path: '/data', label: t('shell.nav.data'), icon: 'database' },
         { path: '/about', label: t('shell.nav.about'), icon: 'info' },
+        { path: '/admin', label: adminLabel[locale], icon: 'edit' },
       ],
     },
   ]
@@ -160,7 +162,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
             ? '/'
             : `/${route.name}`
 
-  const pageTitle = route.name === 'storyline' && IS_PUBLIC
+  const pageTitle = route.name === 'admin' ? adminLabel[locale] : route.name === 'storyline' && IS_PUBLIC
     ? t('shell.nav.storylines') : t(`shell.page.${route.name}.title`)
 
   const submitSearch = () => {

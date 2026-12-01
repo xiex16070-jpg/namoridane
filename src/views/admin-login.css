@@ -1,0 +1,18 @@
+.admin-login {
+  max-width: 32rem;
+  margin: clamp(1rem, 7vh, 5rem) auto;
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+}
+
+.admin-login > svg { color: var(--accent-deep); }
+.admin-login h1 { margin: 0.7rem 0; color: var(--ink); }
+.admin-login p, .admin-login small { color: var(--ink-2); line-height: 1.65; }
+.admin-login form { display: grid; gap: 0.6rem; margin: 1.5rem 0; }
+.admin-login form label { font-weight: 650; }
+.admin-login form input { min-width: 0; width: 100%; min-height: 44px; }
+.admin-login form button { min-height: 44px; margin-top: 0.4rem; }
+.admin-login .admin-login-error { color: var(--danger, #a73746); margin: 0; }
+.admin-token-help { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.admin-token-help a { color: var(--accent-deep); font-weight: 650; }
+.admin-token-help p { margin: 0.4rem 0; }
+.admin-token-help code { font-size: 0.8rem; }

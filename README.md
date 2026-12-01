@@ -10,13 +10,19 @@ Namori Diary is an unofficial, nonprofit YuruYuri fan archive of the hand-drawn 
 
 The site is based on the MIT-licensed source code of PayayaKamo/namoridane and is independently maintained by Akari Akaza (@xiex16070-jpg). Upstream syncing has ended. Site releases and archive updates come from this repository. [Original open-source project](https://github.com/PayayaKamo/namoridane) · [Maintainer profile](https://github.com/xiex16070-jpg)
 
+## Online editor
+
+Open **Admin access** in the site menu. Sign in with a fine-grained GitHub token for an administrator of `xiex16070-jpg/namoridane`. Select only this repository and grant **Contents → Read and write**. The token stays in memory until you leave the editor or refresh. [Open the editor](https://xiex16070-jpg.github.io/namoridane/admin/)
+
+Find a record by title, ID or text, edit its fields and save. You can edit diary annotations and translations, artwork and its sources, stories, character profiles, relationships and site copy. For an artwork, choosing a JPEG, PNG or WebP preserves the original and creates a thumbnail. Saving commits the update to `main`. GitHub Pages publishes it after the build passes.
+
 ## What’s in the archive
 
 - Browse **1,037 picture diary entries** across two seasons by date, character or tag, or read them in order.
 - Read the **original Japanese text and its Chinese and English translations**. Scene notes and wordplay explanations are available in all three languages.
 - Follow **12 themed storylines** and explore **20 characters and 29 relationships**.
 - Browse **other artwork** from YuruYuri and Oomuro-ke, including manga covers, collaborations and film illustrations. The Yokohama exhibition celebrating 20 years of Namori’s career and her drawing for Ichijinsha’s 20th anniversary have separate entries with official sources and credits. [Artwork still being researched (Chinese)](docs/artwork-source-leads.zh-CN.md)
-- Use the **read-only public site** on desktop or mobile, with light and dark themes. The same static frontend also provides a local admin app.
+- Browse on desktop or mobile with light and dark themes. Repository administrators can publish content updates from the online editor.
 
 ---
 
@@ -64,7 +70,7 @@ npm run lint         # ESLint over src/, scripts/ and tests/
 npm run typecheck    # tsc -b
 npm test             # Vitest run
 npm run build:admin  # local admin app  -> dist/
-npm run build:public # read-only public site -> dist/
+npm run build:public # public site with admin access -> dist/
 npm run preview      # preview the last build
 ```
 
@@ -97,7 +103,7 @@ The committed archive in `images/original/` already produces a full site. With a
 
 `vite build` receives `--mode admin|public`; the mode is exposed as the compile-time constant `__APP_MODE__`.
 
-| | `build:admin` | `build:public` |
+| | `build:admin` | `build:public` (visitor view) |
 | --- | --- | --- |
 | Audience | You, locally | Visitors, on GitHub Pages |
 | Review, manual dates, character tagging | Yes | No |
@@ -110,7 +116,7 @@ The committed archive in `images/original/` already produces a full site. With a
 | Deep links | Dev-server fallback | Prerendered HTML per route and per artwork, plus `404.html` |
 | Unconfirmed dates | Shown as guesses for review | Only confirmed dates are shown |
 
-Admin-only views are lazy-loaded behind a compile-time guard, so the public bundle contains no admin routes, forms, delete endpoints or local write-back code. Hiding is done at the component level, not with CSS.
+The local review tools and file-write endpoints are exclusive to the local admin build. The public site loads its online repository editor when an administrator opens it.
 
 Public empty states always use visitor-facing copy ("In preparation, stay tuned"), never admin instructions.
 
@@ -118,7 +124,7 @@ Public empty states always use visitor-facing copy ("In preparation, stay tuned"
 
 ## Interface languages
 
-All UI copy comes from message catalogs under `src/i18n/messages/` (Chinese, Japanese and English). The locale is resolved in this order: the saved `namori.locale` value, then `navigator.languages`, then a Chinese fallback. Switching updates `<html lang>` and the document title immediately and is remembered in `localStorage`; the full switch sits at the bottom of the sidebar, and the top bar offers a compact cycle for quick switching.
+Public interface text for Chinese, Japanese and English is maintained in `data/site-copy.json`. The locale is resolved in this order: the saved `namori.locale` value, then `navigator.languages`, then a Chinese fallback. Switching updates `<html lang>` and the document title immediately and is remembered in `localStorage`; the full switch sits at the bottom of the sidebar, and the top bar offers a compact cycle for quick switching.
 
 The Chinese UI shows 水母绘日记 as the site name, while the Japanese and English UIs show **Namori Diary**. Numbers and dates are formatted with `Intl` for the active locale, and the choice applies to both the admin app and the public site.
 

@@ -1,0 +1,362 @@
+{
+  "char_akaza_akari": {
+    "name": {
+      "ja": "赤座あかり",
+      "en": "Akari Akaza"
+    },
+    "cv": {
+      "ja": "三上枝織",
+      "en": "Shiori Mikami"
+    },
+    "role": {
+      "ja": "中学1年・ごらく部",
+      "en": "First year · Amusement Club"
+    },
+    "traits": {
+      "ja": "心優しいごらく部員。影が薄く、友達に気付いてもらえないこともある。",
+      "en": "A kind-hearted club member whose friends sometimes fail to notice she is there."
+    }
+  },
+  "char_toshinou_kyouko": {
+    "name": {
+      "ja": "歳納京子",
+      "en": "Kyoko Toshino"
+    },
+    "cv": {
+      "ja": "大坪由佳",
+      "en": "Yuka Otsubo"
+    },
+    "role": {
+      "ja": "中学2年・ごらく部",
+      "en": "Second year · Amusement Club"
+    },
+    "traits": {
+      "ja": "同人漫画を描くのが好きで、ラムレーズンアイスが大好物。思いつきにみんなを巻き込む。",
+      "en": "Kyoko draws fan comics, loves rum raisin ice cream and ropes her friends into her latest ideas."
+    }
+  },
+  "char_funami_yui": {
+    "name": {
+      "ja": "船見結衣",
+      "en": "Yui Funami"
+    },
+    "cv": {
+      "ja": "津田美波",
+      "en": "Minami Tsuda"
+    },
+    "role": {
+      "ja": "中学2年・ごらく部",
+      "en": "Second year · Amusement Club"
+    },
+    "traits": {
+      "ja": "京子の幼なじみで、一人暮らしをしている。料理とゲームが得意。",
+      "en": "Kyoko’s level-headed childhood friend lives on her own and is good at cooking and video games."
+    }
+  },
+  "char_yoshikawa_chinatsu": {
+    "name": {
+      "ja": "吉川ちなつ",
+      "en": "Chinatsu Yoshikawa"
+    },
+    "cv": {
+      "ja": "大久保瑠美",
+      "en": "Rumi Okubo"
+    },
+    "role": {
+      "ja": "中学1年・ごらく部",
+      "en": "First year · Amusement Club"
+    },
+    "traits": {
+      "ja": "結衣先輩に憧れるピンクのツインテールの女の子。絵には独特の迫力がある。",
+      "en": "Chinatsu adores Yui, her senior in the club. Her pink pigtails and startling drawings are both quite memorable."
+    }
+  },
+  "char_sugiura_ayano": {
+    "name": {
+      "ja": "杉浦綾乃",
+      "en": "Ayano Sugiura"
+    },
+    "cv": {
+      "ja": "藤田咲",
+      "en": "Saki Fujita"
+    },
+    "role": {
+      "ja": "中学2年・生徒会副会長",
+      "en": "Second year · Council vice president"
+    },
+    "traits": {
+      "ja": "生真面目な副会長。京子を意識しているが、なかなか素直になれない。プリンと地名を使ったダジャレが好き。",
+      "en": "The diligent vice president has a soft spot for pudding, place-name puns and Kyoko, though she finds that last one hard to admit."
+    }
+  },
+  "char_ikeda_chitose": {
+    "name": {
+      "ja": "池田千歳",
+      "en": "Chitose Ikeda"
+    },
+    "cv": {
+      "ja": "豊崎愛生",
+      "en": "Aki Toyosaki"
+    },
+    "role": {
+      "ja": "中学2年・生徒会",
+      "en": "Second year · Student Council"
+    },
+    "traits": {
+      "ja": "関西弁で話す綾乃の親友。京子と綾乃の仲を応援している。漬物が好き。",
+      "en": "Ayano’s gentle friend speaks in a Kansai dialect, loves pickles and would dearly like to see Ayano and Kyoko get together."
+    }
+  },
+  "char_matsumoto_rise": {
+    "name": {
+      "ja": "松本りせ",
+      "en": "Rise Matsumoto"
+    },
+    "cv": {
+      "ja": "後藤沙緒里",
+      "en": "Saori Goto"
+    },
+    "role": {
+      "ja": "中学3年・生徒会長",
+      "en": "Third year · Council president"
+    },
+    "traits": {
+      "ja": "とても小さな声で話す生徒会長。声を聞き取れる西垣先生と仲が良い。",
+      "en": "Rise speaks so softly that few people can hear her. Science teacher Nana is particularly good at understanding her."
+    }
+  },
+  "char_furutani_himawari": {
+    "name": {
+      "ja": "古谷向日葵",
+      "en": "Himawari Furutani"
+    },
+    "cv": {
+      "ja": "三森すずこ",
+      "en": "Suzuko Mimori"
+    },
+    "role": {
+      "ja": "中学1年・生徒会",
+      "en": "First year · Student Council"
+    },
+    "traits": {
+      "ja": "丁寧な言葉遣いの生徒会役員。お隣の櫻子とは幼なじみで、妹の楓の面倒もよく見る。",
+      "en": "A courteous council member, Himawari grew up next door to Sakurako and looks after her younger sister Kaede."
+    }
+  },
+  "char_oomuro_nadeshiko": {
+    "name": {
+      "ja": "大室撫子",
+      "en": "Nadeshiko Omuro"
+    },
+    "cv": {
+      "ja": "斎藤千和",
+      "en": "Chiwa Saito"
+    },
+    "role": {
+      "ja": "大室家の長女・高校生",
+      "en": "Eldest Omuro sister · High school"
+    },
+    "traits": {
+      "ja": "大室家の長女。櫻子が騒ぎを起こしても落ち着いて受け止める。",
+      "en": "The eldest Omuro sister usually keeps her cool, even when Sakurako causes a commotion."
+    }
+  },
+  "char_oomuro_sakurako": {
+    "name": {
+      "ja": "大室櫻子",
+      "en": "Sakurako Omuro"
+    },
+    "cv": {
+      "ja": "加藤英美里",
+      "en": "Emiri Kato"
+    },
+    "role": {
+      "ja": "大室家の次女・中学1年の生徒会役員",
+      "en": "Middle Omuro sister · First-year council member"
+    },
+    "traits": {
+      "ja": "大室家の次女。七森中の生徒会に所属し、幼なじみの向日葵と次期副会長の座を競う。",
+      "en": "At home, Sakurako is the middle sister. At school, she and her childhood friend Himawari are rivals for the next council vice presidency."
+    }
+  },
+  "char_oomuro_hanako": {
+    "name": {
+      "ja": "大室花子",
+      "en": "Hanako Omuro"
+    },
+    "cv": {
+      "ja": "日高里菜",
+      "en": "Rina Hidaka"
+    },
+    "role": {
+      "ja": "大室家の三女・小学生",
+      "en": "Youngest Omuro sister · Elementary school"
+    },
+    "traits": {
+      "ja": "大室家でいちばん年下のしっかり者。姉の櫻子の世話を焼くことも多い。",
+      "en": "The youngest sister is surprisingly self-reliant and often ends up looking after Sakurako."
+    }
+  },
+  "char_akaza_akane": {
+    "name": {
+      "ja": "赤座あかね",
+      "en": "Akane Akaza"
+    },
+    "cv": {
+      "ja": "堀江由衣",
+      "en": "Yui Horie"
+    },
+    "role": {
+      "ja": "赤座家・あかりの姉",
+      "en": "Akaza family · Akari’s older sister"
+    },
+    "traits": {
+      "ja": "あかりを溺愛する姉。妹の写真をたくさん持っている。ちなつの姉、ともことは友人同士。",
+      "en": "Akane adores her little sister Akari and keeps a collection of her photos. She is friends with Tomoko, Chinatsu’s older sister."
+    }
+  },
+  "char_yoshikawa_tomoko": {
+    "name": {
+      "ja": "吉川ともこ",
+      "en": "Tomoko Yoshikawa"
+    },
+    "cv": {
+      "ja": "石川綾乃",
+      "en": "Ayano Ishikawa"
+    },
+    "role": {
+      "ja": "吉川家・ちなつの姉",
+      "en": "Yoshikawa family · Chinatsu’s older sister"
+    },
+    "traits": {
+      "ja": "ちなつの穏やかな姉。赤座あかねと仲が良く、絵日記にも二人で登場する。",
+      "en": "Chinatsu’s gentle older sister is close to Akane Akaza. The two also appear together in the diary."
+    }
+  },
+  "char_funami_mari": {
+    "name": {
+      "ja": "船見まり",
+      "en": "Mari Funami"
+    },
+    "cv": {
+      "ja": "内田真礼",
+      "en": "Maaya Uchida"
+    },
+    "role": {
+      "ja": "船見家・結衣の親戚の子",
+      "en": "Funami family · Yui’s young relative"
+    },
+    "traits": {
+      "ja": "結衣の親戚の女の子。『魔女っ娘ミラクるん』が大好きで、結衣と一緒にDVDを見ることもある。",
+      "en": "Yui’s young relative loves the magical-girl series Mirakurun and asking Yui to watch it with her."
+    }
+  },
+  "char_ikeda_chizuru": {
+    "name": {
+      "ja": "池田千鶴",
+      "en": "Chizuru Ikeda"
+    },
+    "cv": {
+      "ja": "倉口桃",
+      "en": "Momo Kuraguchi"
+    },
+    "role": {
+      "ja": "池田家・千歳の双子の妹",
+      "en": "Ikeda family · Chitose’s younger twin"
+    },
+    "traits": {
+      "ja": "千歳の双子の妹。姉を大切に思っていて、千歳と綾乃のことを想像するとよだれが出てしまう。",
+      "en": "Devoted to her twin sister, Chizuru gets carried away imagining Chitose and Ayano together."
+    }
+  },
+  "char_furutani_kaede": {
+    "name": {
+      "ja": "古谷楓",
+      "en": "Kaede Furutani"
+    },
+    "cv": {
+      "ja": "内田彩",
+      "en": "Aya Uchida"
+    },
+    "role": {
+      "ja": "古谷家・向日葵の妹",
+      "en": "Furutani family · Himawari’s younger sister"
+    },
+    "traits": {
+      "ja": "向日葵の妹。お隣の大室家の花子とも仲が良い。",
+      "en": "Himawari’s little sister also enjoys spending time with Hanako, her neighbor from the Omuro family."
+    }
+  },
+  "char_nishigaki_nana": {
+    "name": {
+      "ja": "西垣奈々",
+      "en": "Nana Nishigaki"
+    },
+    "cv": {
+      "ja": "白石涼子",
+      "en": "Ryoko Shiraishi"
+    },
+    "role": {
+      "ja": "七森中・理科教師",
+      "en": "Nanamori · Science teacher"
+    },
+    "traits": {
+      "ja": "実験が大好きな理科教師。小さな声で話す生徒会長のりせと気が合う。",
+      "en": "Nana loves experiments and gets on particularly well with Rise, the soft-spoken student council president."
+    }
+  },
+  "char_toushi_hoko": {
+    "name": {
+      "ja": "東志帆子",
+      "en": "Shihoko Azuma"
+    },
+    "cv": {
+      "ja": "橋本ちなみ",
+      "en": "Chinami Hashimoto"
+    },
+    "role": {
+      "ja": "七森中・美術教師",
+      "en": "Nanamori · Art teacher"
+    },
+    "traits": {
+      "ja": "西垣先生とは高校時代の同級生。奈々に絵のモデルを頼みたいと思っている。",
+      "en": "Shihoko went to high school with Nana and would love to draw her old friend’s portrait."
+    }
+  },
+  "char_kitamiya_hatsumi": {
+    "name": {
+      "ja": "北宮初美",
+      "en": "Hatsumi Kitamiya"
+    },
+    "cv": {
+      "ja": "新井里美",
+      "en": "Satomi Arai"
+    },
+    "role": {
+      "ja": "七森中・家庭科教師",
+      "en": "Nanamori · Home economics teacher"
+    },
+    "traits": {
+      "ja": "七森中の家庭科教師。絵日記にはエプロン姿で料理について話す場面もある。",
+      "en": "Hatsumi teaches home economics. In the diary, she can be seen in her apron giving cooking advice."
+    }
+  },
+  "char_minamino_tsubasa": {
+    "name": {
+      "ja": "南野つばさ",
+      "en": "Tsubasa Minamino"
+    },
+    "cv": {
+      "ja": "渡部優衣",
+      "en": "Yui Watanabe"
+    },
+    "role": {
+      "ja": "七森中・体育教師",
+      "en": "Nanamori · PE teacher"
+    },
+    "traits": {
+      "ja": "七森中の体育教師。絵日記にはジャージを着てバットを肩に担ぐ姿も描かれている。",
+      "en": "Tsubasa teaches PE. One diary drawing shows her in a track jacket with a baseball bat resting on her shoulder."
+    }
+  }
+}

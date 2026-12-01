@@ -1,28 +1,19 @@
 import type { Messages } from '../zh'
-import { common } from './common'
-import { shell } from './shell'
-import { home } from './home'
-import { browse } from './browse'
-import { detail } from './detail'
-import { characters } from './characters'
-import { storylines } from './storylines'
-import { stats } from './stats'
+import copy from '../../../../data/site-copy.json'
 import { adminData } from './adminData'
 import { adminOrg } from './adminOrg'
-import { lib } from './lib'
-import { about } from './about'
 
 export const ja: Messages = {
-  common,
-  shell,
-  home,
-  browse,
-  detail,
-  characters,
-  storylines,
-  stats,
+  home: copy.ja.home,
+  browse: copy.ja.browse,
+  detail: copy.ja.detail,
+  common: copy.ja.common,
+  characters: copy.ja.characters,
+  shell: copy.ja.shell,
+  stats: copy.ja.stats,
+  lib: copy.ja.lib,
+  storylines: copy.ja.storylines,
+  about: copy.ja.about,
   adminData: __APP_MODE__ === 'public' ? null : adminData,
   adminOrg: __APP_MODE__ === 'public' ? null : adminOrg,
-  lib,
-  about,
 }

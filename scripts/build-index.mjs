@@ -23,6 +23,7 @@ import sharp from 'sharp'
 import { inferDiaryDate, parseName } from './lib/index-dates.mjs'
 import { TRANSLATION_PARTS, translationPart } from '../src/lib/translation-part.mjs'
 import { writeLandingData } from './lib/landing.mjs'
+import { validateContentDocument, validateArtworkTranslations } from '../src/lib/editable-content.mjs'
 import { applyPublicOverlay, overlayFingerprint } from './lib/overlay.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -298,6 +299,9 @@ async function loadOverlay() {
 async function buildExtrasAssets() {
   const manifest = JSON.parse(await fsp.readFile(EXTRAS_FILE, 'utf8'))
   const locales = JSON.parse(await fsp.readFile(path.join(ROOT, 'data', 'extras-locales.json'), 'utf8'))
+  validateContentDocument('data/extras.json', manifest)
+  validateContentDocument('data/extras-locales.json', locales)
+  validateArtworkTranslations(manifest, locales)
   await Promise.all([OUT_EXTRAS_THUMB, OUT_EXTRAS_LARGE].map((dir) => fsp.mkdir(dir, { recursive: true })))
   const items = await pool(manifest.items, CONCURRENCY, async ({ localSource, ...item }) => {
     const thumb = path.join(ROOT, 'public', item.thumb)
@@ -315,10 +319,8 @@ async function buildExtrasAssets() {
     } else {
       await Promise.all([fsp.access(thumb), fsp.access(large)])
     }
-    if (item.category.endsWith('-manga')) return item
     const copy = locales[item.id]
-    if (!copy?.en?.description || !copy?.ja?.description) throw new Error(`Missing artwork translations for ${item.id}`)
-    return { ...item, locales: copy }
+    return copy ? { ...item, locales: copy } : item
   })
   await fsp.writeFile(path.join(OUT_DATA, 'extras.json'), JSON.stringify({ ...manifest, items }))
   log(`其他画作别册：${items.length} 项`)
@@ -541,7 +543,7 @@ async function main() {
         : null)
     items.push({
       id,
-      shortcode: e.parsed.shortcode,
+      shortcode: meta?.shortcode ?? e.parsed.shortcode,
       file: e.name,
       sourceFile: sourceNames[e.name] ?? null,
       caption: meta?.caption ?? null,

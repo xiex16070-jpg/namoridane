@@ -7,7 +7,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
 import { useI18n } from '../i18n'
-import type { Locale } from '../i18n/core'
+import siteCopy from '../../data/site-copy.json'
+import { interpolate, type Locale } from '../i18n/core'
 import { Icon } from '../components/Icon'
 import { SmartImage } from '../components/SmartImage'
 import { Modal } from '../components/Modal'
@@ -44,9 +45,9 @@ export interface ExtraArtwork {
     Record<
       'en' | 'ja',
       {
-        title: string
+        title?: string
         subtitle?: string
-        description: string
+        description?: string
         badge?: string
         sourceLabel?: string
         authorNote?: string
@@ -77,13 +78,6 @@ const CATEGORY_ORDER: ('all' | ExtraCategory)[] = [
   'sketch-making',
 ]
 
-const seriesNames: Record<string, [string, string]> = {
-  摇曳百合: ['ゆるゆり', 'YuruYuri'],
-  大室家: ['大室家', 'Oomuro-ke'],
-  '摇曳百合 & 大室家': ['ゆるゆり・大室家', 'YuruYuri & Oomuro-ke'],
-  创作手记: ['制作ノート', 'Artist’s notebook'],
-}
-
 const coverDates = Object.fromEntries(
   ['ja', 'en'].map((lang) => [
     lang,
@@ -101,7 +95,10 @@ function localizeArtwork(item: ExtraArtwork, locale: Locale) {
     .filter(Boolean)
     .join(' ')
   if (locale === 'zh') return { ...item, source, translation: item.authorNoteZh }
-  const series = seriesNames[item.series]?.[locale === 'ja' ? 0 : 1] ?? item.series
+  const ui = siteCopy[locale].extras
+  const labels: Record<string, string> = ui.series
+  const series = Object.prototype.hasOwnProperty.call(labels, item.series) ? labels[item.series] : item.series
+  const copy = item.locales?.[locale]
   if (item.category === 'yuruyuri-manga' || item.category === 'oomuroke-manga') {
     const volume = Number(item.badge?.match(/\d+/)?.[0])
     const [year, month, day] = item.date.split('-').map(Number)
@@ -110,18 +107,14 @@ function localizeArtwork(item: ExtraArtwork, locale: Locale) {
       ...item,
       series,
       source,
-      translation: undefined,
-      title:
-        locale === 'ja' ? `『${series}』第${volume}巻 表紙` : `${series}, Volume ${volume} Cover`,
-      subtitle: locale === 'ja' ? '百合姫コミックス' : 'Yuri Hime Comics',
-      description:
-        locale === 'ja'
-          ? `なもりによる第${volume}巻の表紙。一迅社より${date}発売。`
-          : `Namori’s cover for volume ${volume}, published by Ichijinsha on ${date}.`,
-      sourceLabel: locale === 'ja' ? '一迅社の書誌情報' : 'Ichijinsha book catalogue',
+      translation: locale === 'en' ? copy?.authorNote : undefined,
+      title: copy?.title?.trim() || interpolate(ui.mangaCover.title, { series, volume }),
+      subtitle: copy?.subtitle?.trim() || ui.mangaCover.subtitle,
+      description: copy?.description?.trim() || interpolate(ui.mangaCover.description, { volume, date }),
+      sourceLabel: copy?.sourceLabel?.trim() || ui.mangaCover.sourceLabel,
+      badge: copy?.badge?.trim() || item.badge,
     }
   }
-  const copy = item.locales?.[locale]
   return {
     ...item,
     ...copy,
@@ -170,111 +163,14 @@ export function ExtrasView({ route }: { route: Route }) {
     return () => controller.abort()
   }, [attempt])
 
-  const ui =
-    locale === 'en'
-      ? {
-          eyebrow: 'Gallery Extras',
-          title: 'Other Artworks & Covers',
-          sub: 'A selection of major illustrations related to YuruYuri and its spin-off Oomuro-ke, including manga covers, anniversary art and event visuals.',
-          searchPlaceholder: 'Search volume, title, event, year…',
-          count: (n: number) => `${n} works`,
-          openSource: 'Original source / official page',
-          authorNote: "Namori's original note",
-          translation: 'English translation',
-          animeCredit: 'Anime promotional artwork · Original manga by Namori',
-          namoriCredit: 'Illustrated by Namori',
-          loadError: 'The artwork collection could not be loaded.',
-          retry: 'Try again',
-          noResults: 'No artworks match your search and category.',
-          clear: 'Clear filters',
-          prev: 'Previous',
-          next: 'Next',
-          more: 'Show more artworks',
-          categories: 'Artwork categories',
-          cats: {
-            all: 'All',
-            'yuruyuri-manga': 'YuruYuri Covers',
-            'oomuroke-manga': 'Oomuro-ke Covers',
-            'anime-visual': 'Anime & Movies',
-            celebration: 'Holiday & Greetings',
-            'collab-event': 'Collabs & Exhibitions',
-            'sketch-making': 'Sketches & Making-of',
-          } as Record<'all' | ExtraCategory, string>,
-        }
-      : locale === 'ja'
-        ? {
-            eyebrow: 'イラスト集',
-            title: 'その他のイラスト・表紙アーカイブ',
-            sub: '『ゆるゆり』とスピンオフ『大室家』にまつわる主なイラストを集めました。単行本の表紙、周年のお祝いイラスト、イベントの描き下ろしなどを紹介します。',
-            searchPlaceholder: '巻数・イベント名・年などで検索…',
-            count: (n: number) => `${n} 点`,
-            openSource: '公式ページ・元投稿を見る',
-            authorNote: '作者のコメント',
-            translation: '訳文',
-            animeCredit: 'アニメ宣伝ビジュアル · 原作漫画：なもり',
-            namoriCredit: 'イラスト：なもり',
-            loadError: '作品一覧を読み込めませんでした。',
-            retry: '再読み込み',
-            noResults: 'この条件に一致する作品はありません。',
-            clear: '絞り込みを解除',
-            prev: '前へ',
-            next: '次へ',
-            more: 'もっと見る',
-            categories: '作品の分類',
-            cats: {
-              all: 'すべて',
-              'yuruyuri-manga': 'ゆるゆり表紙',
-              'oomuroke-manga': '大室家表紙',
-              'anime-visual': 'アニメ・劇場版',
-              celebration: '賀図・記念イラスト',
-              'collab-event': 'コラボ・展示会',
-              'sketch-making': 'ラフ・制作記録',
-            } as Record<'all' | ExtraCategory, string>,
-          }
-        : {
-            eyebrow: '插画集',
-            title: '其他画作 · 封面与特辑别册',
-            sub: '这里收录与《摇曳百合》及其衍生作《大室家》相关的其他主要插图，包括漫画封面、周年贺图和活动插画。',
-            searchPlaceholder: '搜索卷数、联动活动、关键词或年份…',
-            count: (n: number) => `共 ${n} 项`,
-            openSource: '前往官方页 / 原帖',
-            authorNote: '原作者附言',
-            translation: '中文译文',
-            animeCredit: '动画宣传图 · 原作漫画作者为 Namori',
-            namoriCredit: '插画由 Namori 绘制',
-            loadError: '暂时无法加载作品目录。',
-            retry: '重新加载',
-            noResults: '当前分类下没有符合搜索条件的作品。',
-            clear: '清除筛选',
-            prev: '上一张',
-            next: '下一张',
-            more: '查看更多画作',
-            categories: '画作分类',
-            cats: {
-              all: '全部收录',
-              'yuruyuri-manga': '摇曳百合单行本封面',
-              'oomuroke-manga': '大室家单行本封面',
-              'anime-visual': '动画与剧场版视觉',
-              celebration: '新年与节庆贺图',
-              'collab-event': '联动与画展视觉',
-              'sketch-making': '封面线稿与点图',
-            } as Record<'all' | ExtraCategory, string>,
-          }
+  const ui = siteCopy[locale].extras
 
-  const dateLabels = {
-    publication: ['出版', '発売', 'Published'],
-    post: ['原帖', '投稿', 'Posted'],
-    announcement: ['公告', '告知', 'Announced'],
-    exhibition: ['展出', '展示', 'Exhibited'],
-    release: ['首发', '公開', 'Released'],
-  }
-  const langIndex = locale === 'zh' ? 0 : locale === 'ja' ? 1 : 2
   const dateLabel = (item: ExtraArtwork) => {
     if (item.dateEnd && item.dateType === 'exhibition') {
-      const label = ['展期', '会期', 'Exhibition dates'][langIndex]
+      const label = ui.dates.exhibitionDates
       return `${label} · ${item.date} – ${item.dateEnd}`
     }
-    return item.dateType ? `${dateLabels[item.dateType][langIndex]} · ${item.date}` : item.date
+    return item.dateType ? `${ui.dates[item.dateType]} · ${item.date}` : item.date
   }
 
   const counts = useMemo(() => {
@@ -423,7 +319,7 @@ export function ExtrasView({ route }: { route: Route }) {
           })}
         </div>
         <span className="extras-total num" aria-live="polite">
-          {status === 'ready' ? ui.count(filtered.length) : '\u00a0'}
+          {status === 'ready' ? interpolate(ui.count, { count: filtered.length }) : '\u00a0'}
         </span>
       </div>
 
@@ -623,7 +519,7 @@ export function ExtrasView({ route }: { route: Route }) {
               <p className="extra-modal-desc">{active.description}</p>
               {active.imageSourceUrl && (
                 <a href={active.imageSourceUrl} target="_blank" rel="noopener noreferrer">
-                  {['查看官方原图', '公式の原画を見る', 'View original artwork'][langIndex]} ↗
+                  {ui.viewOriginal} ↗
                 </a>
               )}
               {active.additionalSources?.map((source) => (
