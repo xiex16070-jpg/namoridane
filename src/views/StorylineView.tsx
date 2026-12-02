@@ -11,7 +11,7 @@ import { parseStructuredZh } from '../lib/translation-format'
 import { useStore } from '../state/store'
 import { useAdminAuth } from '../state/adminAuth'
 import { useI18n } from '../i18n'
-import type { DiaryItem, Storyline, StorylineBlock } from '../types'
+import type { DiaryItem, ItemAnnotation, StorylineBlock } from '../types'
 
 const BASE = import.meta.env.BASE_URL
 const SHORTCODE_RE = /^[A-Za-z0-9_-]{5,}$/
@@ -49,7 +49,7 @@ export function StorylineView({ route }: { route: Route }) {
 }
 
 function StorylineList() {
-  const { storylines, allItems, addStoryline, notify } = useStore()
+  const { storylines, allItems, annotations, addStoryline, notify } = useStore()
   const { t, locale } = useI18n()
   const readCta = locale === 'en' ? 'Read story →' : locale === 'ja' ? '読む →' : '开始翻阅 →'
   const itemMap = useMemo(() => new Map(allItems.map((item) => [item.id, item])), [allItems])
@@ -110,8 +110,8 @@ function StorylineList() {
 
       {cards.length ? (
         <div className="storyline-grid">
-          {cards.map(({ story, count, cover }, idx) => {
-            const range = storylineDateRange(story, itemMap)
+          {cards.map(({ story, count, cover, images }, idx) => {
+            const range = storylineDateRange(images, annotations)
             return (
               <button key={story.id} className="storyline-card" onClick={() => navigate(`/storyline/${story.id}`)}>
                 <div className="storyline-cover">
@@ -331,12 +331,9 @@ function ShortcodeBuilder({
   )
 }
 
-function storylineDateRange(story: Storyline, itemMap: Map<string, DiaryItem>): string {
-  const dates = story.blocks
-    .filter((b) => b.type === 'image' && b.itemId)
-    .map((b) => itemMap.get(b.itemId as string))
-    .filter((x): x is DiaryItem => Boolean(x))
-    .map((item) => item.publishedAt.slice(0, 7))
+function storylineDateRange(images: DiaryItem[], annotations: Record<string, ItemAnnotation>): string {
+  const dates = images
+    .map((item) => effectiveDate(item, annotations[item.id]).iso.slice(0, 7))
     .filter(Boolean)
     .sort()
   if (!dates.length) return ''
@@ -345,13 +342,31 @@ function storylineDateRange(story: Storyline, itemMap: Map<string, DiaryItem>): 
   return first === last ? first : `${first} → ${last}`
 }
 
-function cleanAuthorCaption(caption: string | null | undefined): string {
-  if (!caption) return ''
-  const stripped = caption
-    .replace(/#[^\s#]+/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-  return stripped
+function diaryOriginal(item: DiaryItem | undefined, annotation?: ItemAnnotation) {
+  const caption = item?.caption?.replace(/#[^\s#]+/g, '').trim()
+  if (caption) return { kind: 'caption' as const, text: caption }
+  // Early posts often contain only hashtags. Their lettering is transcribed separately.
+  const source = annotation?.translation?.source?.trim()
+  if (!source || !/^(?:图内[：:]|【图中文字】)/.test(source)) return null
+  const text = source.replace(/^(?:图内[：:]|【图中文字】)/, '').split(/(?:【作者文案】|(?:^|\n)文案[：:]|【IG】)/)[0].trim()
+  return text ? { kind: 'lettering' as const, text } : null
+}
+
+function noteParts(text: string) {
+  const parts: { label: string; url?: string }[] = []
+  let offset = 0
+  for (const match of text.matchAll(/\[([^\]\n]+)\]\((https:\/\/[^\s()<>"']+)\)/g)) {
+    parts.push({ label: text.slice(offset, match.index) }, { label: match[1], url: match[2] })
+    offset = match.index + match[0].length
+  }
+  parts.push({ label: text.slice(offset) })
+  return parts
+}
+
+function StoryNote({ text }: { text: string }) {
+  return <>{noteParts(text).map(({ label, url }, index) => url
+    ? <a key={index} href={url} target="_blank" rel="noopener noreferrer">{label}</a>
+    : label)}</>
 }
 
 interface StoryScene {
@@ -455,10 +470,10 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
     )
   }
 
-  const authorWordsLabel =
-    locale === 'en' ? "Namori's words" : locale === 'ja' ? '作者のことば' : '原作者的话（Namori）'
-  const igPostLabel = locale === 'en' ? 'Instagram Post' : locale === 'ja' ? 'Instagram 元投稿' : 'Instagram 原帖'
-  const transLabel = locale === 'en' ? 'Translation & context' : locale === 'ja' ? '訳文・補足' : '译文与上下文'
+  const authorWordsLabel = t('storylines.detail.originalCaption')
+  const letteringLabel = t('storylines.detail.originalLettering')
+  const igPostLabel = t('storylines.detail.instagramPost')
+  const transLabel = t('storylines.detail.translationContext')
   const translationFor = (item: DiaryItem | undefined) =>
     item && annotations[item.id]?.translation?.slots?.find((slot) => slot.lang === locale)?.text?.trim()
 
@@ -467,7 +482,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
     const scene = scenes[safePage]
     const item = scene?.item
     const date = item ? effectiveDate(item, annotations[item.id]) : null
-    const authorCaption = cleanAuthorCaption(item?.caption)
+    const original = diaryOriginal(item, item && annotations[item.id])
     const translation = translationFor(item)
     const pct = scenes.length > 1 ? (safePage / (scenes.length - 1)) * 100 : 100
 
@@ -520,7 +535,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                   </div>
                 )}
                 {scene.notes.map((text, idx) => (
-                  <div key={idx} className="storyline-reader-note-card">{text}</div>
+                  <div key={idx} className="storyline-reader-note-card"><StoryNote text={text} /></div>
                 ))}
                 {translation && (() => {
                   const sections = parseStructuredZh(translation)
@@ -542,10 +557,10 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                     </div>
                   )
                 })()}
-                {item && (authorCaption || item.permalink) && (
+                {item && (original || item.permalink) && (
                   <div className="storyline-author-quote">
                     <div className="storyline-quote-head">
-                      {authorCaption && <span className="storyline-quote-label">{authorWordsLabel}</span>}
+                      {original && <span className="storyline-quote-label">{original.kind === 'caption' ? authorWordsLabel : letteringLabel}</span>}
                       {item.permalink && (
                         <a href={item.permalink} target="_blank" rel="noopener noreferrer" className="storyline-ig-pill">
                           {igPostLabel}
@@ -553,7 +568,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                         </a>
                       )}
                     </div>
-                    {authorCaption && <p lang="ja">{authorCaption}</p>}
+                    {original && <p lang="ja">{original.text}</p>}
                   </div>
                 )}
               </div>
@@ -611,7 +626,11 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
   const exportHtml = () => {
     const rows = blocks
       .map((block) => {
-        if (block.type === 'note') return `<p class="note">${escapeHtml(block.text ?? '')}</p>`
+        if (block.type === 'note') {
+          const html = noteParts(block.text ?? '').map(({ label, url }) => url
+            ? `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>` : escapeHtml(label)).join('')
+          return `<p class="note">${html}</p>`
+        }
         const item = block.itemId ? itemMap.get(block.itemId) : undefined
         if (!item) return ''
         const date = effectiveDate(item, annotations[item.id])
@@ -730,13 +749,13 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
           {scenes.map((scene, idx) => {
             const item = scene.item
             const date = item ? effectiveDate(item, annotations[item.id]) : null
-            const authorCaption = cleanAuthorCaption(item?.caption)
+            const original = diaryOriginal(item, item && annotations[item.id])
             const translation = translationFor(item)
             return (
               <article key={scene.id} className="storybook-scene">
                 {scene.notes.map((text, nIdx) => (
                   <div key={nIdx} className="storyline-note-prose storybook-narration">
-                    {text}
+                    <StoryNote text={text} />
                   </div>
                 ))}
                 {item && (
@@ -806,10 +825,10 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                         )
                       })()}
 
-                      {authorCaption && (
+                      {original && (
                         <div className="storyline-author-quote">
                           <div className="storyline-quote-head">
-                            <span className="storyline-quote-label">{authorWordsLabel}</span>
+                            <span className="storyline-quote-label">{original.kind === 'caption' ? authorWordsLabel : letteringLabel}</span>
                             {item.permalink && (
                               <a
                                 href={item.permalink}
@@ -821,7 +840,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                               </a>
                             )}
                           </div>
-                          <p lang="ja">{authorCaption}</p>
+                          <p lang="ja">{original.text}</p>
                         </div>
                       )}
                     </div>

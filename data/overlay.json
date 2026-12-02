@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T06:24:02.421Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z",
   "dateFixes": {
     "CQi7_i7tqsa": {
       "year": 2021,
@@ -223,7 +223,7 @@
     {
       "id": "story_diary_chronicle",
       "title": "水母绘日记 · 两季 1,037 天的创作足迹",
-      "description": "循着 Namori 老师亲笔留下的幕后感言与关键节点，重温《ゆるゆり活動日記》从 2021 年 5 月 31 日起笔、历经一年续更、两年暂别、闰年回归直至 2024 年除夕圆满完结的完整旅程。",
+      "description": "从 2021 年 5 月 31 日千夏拍周边，到 2024 年 12 月 31 日灯里挥手。沿途读なもり写下的几封长帖，看看为什么原订一年的绘日记多画了一年，又为什么在闰日重新拿起画笔。",
       "coverItemId": "DEPhR6FTZaz",
       "blocks": [
         {
@@ -269,7 +269,7 @@
         {
           "id": "story_diary_chronicle_b9",
           "type": "note",
-          "text": "【一周年续更宣言 · 2022 年 5 月】原定一年限定的企划临近收官，老师在 2022 年 5 月 1 日宣布决定再多画一年！同年除夕还画下了娱乐部四人穿睡衣的跨年大合影，并顺手安利了《健身拳击 北斗神拳》。"
+          "text": "2022 年 5 月 1 日，画里向日葵说自己已经提醒过两次。真正的消息写在画外：原订五月底结束的日记，なもり决定再画一年。12 月 31 日的帖文里，除了给读者的年末问候，她还聊起自己在玩的《健身拳击 北斗神拳》。"
         },
         {
           "id": "story_diary_chronicle_b10",
@@ -284,7 +284,7 @@
         {
           "id": "story_diary_chronicle_b12",
           "type": "note",
-          "text": "【线下活动纪念与第一期完结】2023 年 2 月单行本纪念活动「暖桌会议」落幕后，第一期在 2023 年 5 月 30 日画满整整两年（730 天），以灯里灿烂的一句「好开心！」暂告段落，并开启了绘日记 LINE 贴图企划。"
+          "text": "2023 年 2 月 26 日的暖桌图，是给前一天到场读者和演出者的谢礼。5 月 30 日，灯里笑着比出剪刀手，なもり在帖里却说已经开始舍不得了。再忙的一天，这项企划也会留给她半小时喘口气。她想试试日记框架以外的画，这才决定先停下来。"
         },
         {
           "id": "story_diary_chronicle_b13",
@@ -299,7 +299,7 @@
         {
           "id": "story_diary_chronicle_b15",
           "type": "note",
-          "text": "【闰年回归与圆满完走 · 2024 年】休更九个月后，2024 年 2 月 29 日京子笑着喊出「2月也辛苦啦！」重启第二期，原本打算不定期更新，却依然每天坚持画到除夕，最终以灯里的「2024年也谢谢大家！」为两季 1,037 天绘日记画下温柔句点。"
+          "text": "闰日那篇帖文以「我回来啦」与读者重逢。なもり说这次要配合原稿进度，先当作不定期更新。翻过这 307 篇，最后一格落在 12 月 31 日：灯里挥手拜年，作者则说绘日记暂且在这里告一段落，以后还会更新些别的。"
         },
         {
           "id": "story_diary_chronicle_b16",
@@ -321,7 +321,7 @@
       ],
       "published": true,
       "createdAt": "2026-11-26T12:10:00.000Z",
-      "updatedAt": "2026-11-26T12:10:00.000Z"
+      "updatedAt": "2026-12-02T00:00:00.000Z"
     },
     {
       "id": "story_himawari_boxing",
@@ -571,7 +571,7 @@
         {
           "id": "story_kyouaya_sweet_b11",
           "type": "note",
-          "text": "【并肩看电影与互赠心意】2024 年两人更加默契：分享趣事、一起看电影、互相夸奖、害羞收下礼物，直到年末那句干脆利落的「我现在就过去哦！」。"
+          "text": "2023 年 3 月 7 日，京子手舞足蹈地讲，绫乃托着下巴听。一年后的同一天，轮到京子等绫乃点头。4 月 10 日她提议看电影，那一格只画出绫乃一惊；9 月 12 日她挥手送出礼盒，绫乃才小心地问可不可以收下。到了 12 月，京子的脸和一句「我现在过去」一起出现在手机旁。"
         },
         {
           "id": "story_kyouaya_sweet_b12",
@@ -612,7 +612,7 @@
       ],
       "published": true,
       "createdAt": "2026-11-26T12:07:00.000Z",
-      "updatedAt": "2026-11-26T12:07:00.000Z"
+      "updatedAt": "2026-12-02T00:00:00.000Z"
     },
     {
       "id": "story_gorakubu_days",
@@ -804,7 +804,7 @@
         {
           "id": "story_little_sisters_b1",
           "type": "note",
-          "text": "【大室家的悠闲客串】去便利店买三块全家炸鸡的帅气长女抚子，以及直勾勾盯着灯里手里的抹茶星冰乐、眼馋不已的花子。"
+          "text": "8 月 8 日，抚子伸出三根手指点炸鸡，身后的京子看着眼馋。原画给炸鸡取了个改过音的名字「ハミチキ」。なもり说，一直想让抚子和花子以《摇曳百合》的方式出场，所以让大家等了一阵。她答应花子也会来。8 月 23 日，花子果然出现了，这次眼馋的是灯里手里的饮料。"
         },
         {
           "id": "story_little_sisters_b2",
@@ -893,18 +893,18 @@
       ],
       "published": true,
       "createdAt": "2026-11-26T12:04:00.000Z",
-      "updatedAt": "2026-11-26T12:04:00.000Z"
+      "updatedAt": "2026-12-02T00:00:00.000Z"
     },
     {
       "id": "story_winter_holidays",
-      "title": "岁时记 · 从立冬到圣诞与除夕",
+      "title": "七森的冬日历 · 从立冬到跨年",
       "description": "翻开秋冬的绘日记，就像翻开一本贴满季节贴纸的日历：立冬的寒意、早早盼望的圣诞树、温暖的被炉、跨年倒数、新年问候与节分鬼面具。",
       "coverItemId": "DCgUz3mzmPF",
       "blocks": [
         {
           "id": "story_winter_holidays_b1",
           "type": "note",
-          "text": "【立冬入寒】2022 与 2024 年的 11 月 7 日都准时画下“立冬”主题；京子更是意气风发地喊出「冬天！随时尽管放马过来吧！」。"
+          "text": "同样的读错音，相隔整整两年。2022 年 11 月 7 日，樱子把立冬念成「りっぷゆ」，向日葵纠正她，说是「りっとう」。2024 年的同一天，樱子对着灯里又念出了老读法。次日京子已经裹好外套，只等冬天上门。"
         },
         {
           "id": "story_winter_holidays_b2",
@@ -924,7 +924,7 @@
         {
           "id": "story_winter_holidays_b5",
           "type": "note",
-          "text": "【圣诞期盼与平安夜】早在 11 月中旬大家就盼起圣诞树，到了 12 月下旬平安夜与圣诞节更是仪式感拉满。"
+          "text": "2022 年 11 月，灯里已经在看姐姐的圣诞树。两年后，11 月 17 日又有人在问圣诞节怎么还不来。到平安夜，樱子戴上白胡子，なもり的帖文只有一个圣诞老人。圣诞节当天，捧着信的灯里才开口。"
         },
         {
           "id": "story_winter_holidays_b6",
@@ -990,7 +990,7 @@
       ],
       "published": true,
       "createdAt": "2026-11-26T12:03:00.000Z",
-      "updatedAt": "2026-11-26T12:03:00.000Z"
+      "updatedAt": "2026-12-02T00:00:00.000Z"
     },
     {
       "id": "story_sweets_and_tea",
@@ -1305,6 +1305,668 @@
       ],
       "published": true,
       "updatedAt": "2026-11-28T06:20:28.974Z"
+    },
+    {
+      "id": "story_diary_to_stickers",
+      "title": "从灯里的食指，到一套 LINE 贴图",
+      "description": "先看灯里摇动的食指和樱子拢在耳边的手，再听なもり向读者征集想做成贴图的日记。隔年发行的《ゆるゆり Everyday》里，还认得出这两个手势。",
+      "coverItemId": "CUKp3kjvCT_",
+      "blocks": [
+        {
+          "id": "story_diary_to_stickers_b1",
+          "type": "note",
+          "text": "2021 年 9 月 22 日，灯里鼓着脸，摇摇食指，提醒对方有条线可不能越过。画里的「ちっちっ」给手势配上了声音。"
+        },
+        {
+          "id": "story_diary_to_stickers_b2",
+          "type": "image",
+          "itemId": "CUKp3kjvCT_"
+        },
+        {
+          "id": "story_diary_to_stickers_b3",
+          "type": "note",
+          "text": "10 月 12 日，换樱子把手拢到耳边。头顶只有一句「なんて？」。两年后作者征集贴图点子时，读者已经有整整两年的这种小动作可以挑。"
+        },
+        {
+          "id": "story_diary_to_stickers_b4",
+          "type": "image",
+          "itemId": "CU91rnkFGVF"
+        },
+        {
+          "id": "story_diary_to_stickers_b5",
+          "type": "note",
+          "text": "2023 年 5 月 30 日，灯里在画里比着剪刀手。帖文的末尾，なもり请大家留言说说想把哪篇做成 LINE 贴图，也欢迎只报上自己最喜欢的一篇。"
+        },
+        {
+          "id": "story_diary_to_stickers_b6",
+          "type": "image",
+          "itemId": "Cs5HR2cvpo0"
+        },
+        {
+          "id": "story_diary_to_stickers_b7",
+          "type": "note",
+          "text": "2024 年闰日，京子挥手迎接读者。なもり也带来进展：贴图已经画好，发行时间还在协调，第二弹当时仍在计划中。"
+        },
+        {
+          "id": "story_diary_to_stickers_b8",
+          "type": "image",
+          "itemId": "C39U558vgW8"
+        },
+        {
+          "id": "story_diary_to_stickers_b9",
+          "type": "note",
+          "text": "4 月 5 日，漫画官方账号公布《ゆるゆり Everyday》上线。把[发行宣传图](https://x.com/yryr_yhc/status/1776082344543199482)和故事开头两页并排看，灯里的食指和樱子的手势都保留了，两句台词也重新排成了适合聊天的大字。[一迅社的 40 款贴图](https://store.line.me/stickershop/product/26097531/ja)"
+        }
+      ],
+      "tags": [
+        "赤座灯里",
+        "大室樱子",
+        "作者手记",
+        "LINE 贴图"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_yui_game_diary",
+      "title": "结衣又买游戏了",
+      "description": "一句「ゲーム買った」画了两次。第一次结衣低头看着自己的购物袋，第二次多了一个替她高兴的人。再往后翻，还有一份消失的数据和一桌用光的道具。",
+      "coverItemId": "DBgC4zizGhv",
+      "blocks": [
+        {
+          "id": "story_yui_game_diary_early_b1",
+          "type": "note",
+          "text": "2021 年 11 月 19 日，结衣抱着购物袋，说自己买了游戏。12 月 1 日，她和京子挨着坐，一人握一台掌机。京子只问玩到哪儿了，结衣回了四个字：下一个镇。"
+        },
+        {
+          "id": "story_yui_game_diary_early_b2",
+          "type": "image",
+          "itemId": "CYGwROnlymw"
+        },
+        {
+          "id": "story_yui_game_diary_early_b3",
+          "type": "image",
+          "itemId": "CYHPlaYPZaQ"
+        },
+        {
+          "id": "story_yui_game_diary_early_b4",
+          "type": "note",
+          "text": "2022 年 1 月 28 日，结衣又说起买游戏的事。这回旁边是灯里。她笑着听完，只说了一声「真好呀」。"
+        },
+        {
+          "id": "story_yui_game_diary_early_b5",
+          "type": "image",
+          "itemId": "CZULgN0vNAm"
+        },
+        {
+          "id": "story_yui_game_diary_early_b6",
+          "type": "note",
+          "text": "2 月 13 日，结衣戴着熊猫兜帽，握着手柄宣布 107 个全收齐了。两天后她又拿到了护符。这两回都陪在旁边的千夏，第二次把话说得尤其坦白：她也不知道那是什么，还是很替结衣高兴。"
+        },
+        {
+          "id": "story_yui_game_diary_early_b7",
+          "type": "image",
+          "itemId": "CZ9P1PbP6eX"
+        },
+        {
+          "id": "story_yui_game_diary_early_b8",
+          "type": "image",
+          "itemId": "CaCQMF2vhlr"
+        },
+        {
+          "id": "story_yui_game_diary_b4",
+          "type": "note",
+          "text": "2023 年 2 月那页，结衣连袋子都还没拿到，已经决定回家路上买新作。2024 年 3 月的画把解释留给京子：听说数据没了。结衣趴在地上，一句话也没说。"
+        },
+        {
+          "id": "story_yui_game_diary_b5",
+          "type": "image",
+          "itemId": "CpADjk7v9nQ"
+        },
+        {
+          "id": "story_yui_game_diary_b6",
+          "type": "image",
+          "itemId": "C4clfS-v3rg"
+        },
+        {
+          "id": "story_yui_game_diary_b7",
+          "type": "note",
+          "text": "10 月 14 日，结衣回过头，招呼人回家玩游戏。23 日那张画把我们带到桌边：京子凑着看，结衣握着手柄，先发现道具用光了。画里始终没写游戏的名字。"
+        },
+        {
+          "id": "story_yui_game_diary_b8",
+          "type": "image",
+          "itemId": "DBIxHMeT-J1"
+        },
+        {
+          "id": "story_yui_game_diary_b9",
+          "type": "image",
+          "itemId": "DBgC4zizGhv"
+        }
+      ],
+      "tags": [
+        "船见结衣",
+        "岁纳京子",
+        "赤座灯里",
+        "游戏"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_one_more_chapter",
+      "title": "再读一章，还是下次再看？",
+      "description": "千岁读到打呵欠，灯里却能把书啪地合上。翻到年末，千夏一眼认出向日葵正在读的书，这才问出第一卷是从谁手里借来的。",
+      "coverItemId": "DD307MizDMl",
+      "blocks": [
+        {
+          "id": "story_one_more_chapter_b1",
+          "type": "note",
+          "text": "2023 年 3 月 13 日，千岁打着呵欠，自己道出了没睡够的原因：看书看晚了。一年后的 3 月 6 日，灯里倒很果断，一个「パタム」合上书，把后续留给下次。"
+        },
+        {
+          "id": "story_one_more_chapter_b2",
+          "type": "image",
+          "itemId": "CpxBRVpPD8W"
+        },
+        {
+          "id": "story_one_more_chapter_b3",
+          "type": "image",
+          "itemId": "C4NQcJcvD-s"
+        },
+        {
+          "id": "story_one_more_chapter_b4",
+          "type": "note",
+          "text": "8 月 1 日，千鹤捧着一本印有猫爪的书，越看越想要。9 月 22 日，真理手里那本是红封面，画着一只猫。她关心的是，什么时候才可以开始读？"
+        },
+        {
+          "id": "story_one_more_chapter_b5",
+          "type": "image",
+          "itemId": "C-KNTd9ymGQ"
+        },
+        {
+          "id": "story_one_more_chapter_b6",
+          "type": "image",
+          "itemId": "DAQPa6-zRag"
+        },
+        {
+          "id": "story_one_more_chapter_b7",
+          "type": "note",
+          "text": "12 月 21 日，向日葵才刚翻开一本书，千夏就认出来了。向日葵说只从樱子那儿借了第一卷。书名没有露出来，借书人的名字倒在最后一句里揭晓了。"
+        },
+        {
+          "id": "story_one_more_chapter_b8",
+          "type": "image",
+          "itemId": "DD307MizDMl"
+        }
+      ],
+      "tags": [
+        "阅读",
+        "池田姐妹",
+        "船见真理",
+        "古谷向日葵"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_sakurako_cookie_tray",
+      "title": "樱子想吃手工饼干",
+      "description": "樱子躺在垫子上，一点也不想动手。十一天后，她戴着隔热手套端出了烤盘，也给自己记下了一条心得。",
+      "coverItemId": "CbZ_ltZvYgw",
+      "blocks": [
+        {
+          "id": "story_sakurako_cookie_tray_b1",
+          "type": "note",
+          "text": "2022 年 3 月 10 日，樱子枕着垫子发愣。旁边的注解把她的心思写得明明白白：想吃手工饼干，又不想做。到了 11 日，向日葵已经系好围裙，手里拿着面粉和黄油，枫从旁边探出头来。"
+        },
+        {
+          "id": "story_sakurako_cookie_tray_b2",
+          "type": "image",
+          "itemId": "Ca9rLFdvQqr"
+        },
+        {
+          "id": "story_sakurako_cookie_tray_b3",
+          "type": "image",
+          "itemId": "CbAXEoVPmi2"
+        },
+        {
+          "id": "story_sakurako_cookie_tray_b4",
+          "type": "note",
+          "text": "3 月 21 日，系围裙的人换成了樱子。她一手戴着隔热手套端烤盘，一手拈起饼干往嘴里送。「今日所学」下面，樱子郑重署名：还是请向日葵做，更省事，也更好吃。"
+        },
+        {
+          "id": "story_sakurako_cookie_tray_b5",
+          "type": "image",
+          "itemId": "CbZ_ltZvYgw"
+        }
+      ],
+      "tags": [
+        "大室樱子",
+        "古谷向日葵",
+        "手工饼干"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_kyoko_kitchen_drawer",
+      "title": "京子找不到锅铲",
+      "description": "平底锅已经上火，锅铲却只在京子的脑袋上方出现。饭勺、锅铲和汤勺，在三篇日记里轮流当了一回主角。",
+      "coverItemId": "CVP3aWtFYfV",
+      "blocks": [
+        {
+          "id": "story_kyoko_kitchen_drawer_b1",
+          "type": "note",
+          "text": "2021 年 8 月 17 日，京子看着锅里，脑袋上方的气泡里画着一把有孔的锅铲。锅铲在哪儿呢？她已经举起了饭勺，决定先拿它顶一下。"
+        },
+        {
+          "id": "story_kyoko_kitchen_drawer_b2",
+          "type": "image",
+          "itemId": "CSt4KG0lB4w"
+        },
+        {
+          "id": "story_kyoko_kitchen_drawer_b3",
+          "type": "note",
+          "text": "10 月 14 日，有孔的锅铲总算出现在她手里了。京子举得高高的，惦记的是松饼终于能翻面。到了 2022 年 2 月 18 日，她又摆出一个亮相的架势，这回举的是一把汤勺：「找到了。」"
+        },
+        {
+          "id": "story_kyoko_kitchen_drawer_b4",
+          "type": "image",
+          "itemId": "CVP3aWtFYfV"
+        },
+        {
+          "id": "story_kyoko_kitchen_drawer_b5",
+          "type": "image",
+          "itemId": "CaKWPqovqAP"
+        }
+      ],
+      "tags": [
+        "岁纳京子",
+        "厨房",
+        "日用品"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_tomoko_after_the_finale",
+      "title": "友子把剧看完了",
+      "description": "一张纸巾和一部横过来的手机，足够交代友子正在看什么。八天后，手机还在手边，人却已经倒在了枕头旁。",
+      "coverItemId": "CXT63Yjv8_P",
+      "blocks": [
+        {
+          "id": "story_tomoko_after_the_finale_b1",
+          "type": "note",
+          "text": "2021 年 11 月 3 日，友子横拿着手机，眼睛一直盯着屏幕。空着的那只手举起纸巾擦泪。旁边的小字只交代了一件事：她正在看剧。"
+        },
+        {
+          "id": "story_tomoko_after_the_finale_b2",
+          "type": "image",
+          "itemId": "CXRK6lhPCkf"
+        },
+        {
+          "id": "story_tomoko_after_the_finale_b3",
+          "type": "note",
+          "text": "11 月 11 日，友子伸着赤脚躺下，把枕头抱在胸前。手机还在手边，「看完了……」几个字落在旁边。上方的箭头给这副模样起了名字：追完剧的失落。"
+        },
+        {
+          "id": "story_tomoko_after_the_finale_b4",
+          "type": "image",
+          "itemId": "CXT63Yjv8_P"
+        }
+      ],
+      "tags": [
+        "吉川友子",
+        "电视剧"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_sakurako_did_you_say",
+      "title": "樱子听见的那句话",
+      "description": "向日葵松了口气，樱子却听出了一个吓人的动词。七月的一句成语和十月的一场争论，各用两张日记才把回应说完。",
+      "coverItemId": "CSZYEzPFC3P",
+      "blocks": [
+        {
+          "id": "story_sakurako_did_you_say_b1",
+          "type": "note",
+          "text": "2021 年 7 月 29 日，向日葵手按胸口吁了一口气。「胸を撫で下ろす」是松了口气，樱子却问成「把胸削掉？」。8 月 9 日，同一句成语又写在画上，人物的位置却换了。手按胸口叹气的是樱子，这回轮到向日葵在下边抬头听。"
+        },
+        {
+          "id": "story_sakurako_did_you_say_b2",
+          "type": "image",
+          "itemId": "CR9C67rFTlP"
+        },
+        {
+          "id": "story_sakurako_did_you_say_b3",
+          "type": "image",
+          "itemId": "CSZYEzPFC3P"
+        },
+        {
+          "id": "story_sakurako_did_you_say_b4",
+          "type": "note",
+          "text": "10 月 16 日，两人争的是另一句话。樱子说自己头一回听说，向日葵两手一合，坚持自己讲过了。隔天，樱子一个人托着下巴，改了口风：好像也听说过。"
+        },
+        {
+          "id": "story_sakurako_did_you_say_b5",
+          "type": "image",
+          "itemId": "CVP3gdHFzc-"
+        },
+        {
+          "id": "story_sakurako_did_you_say_b6",
+          "type": "image",
+          "itemId": "CVS_JRPPFtU"
+        }
+      ],
+      "tags": [
+        "大室樱子",
+        "古谷向日葵",
+        "日语用语"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_akari_striped_hat",
+      "title": "灯里的条纹帽，从试戴到星空下的道谢",
+      "description": "灯里试帽子，绫乃转裙子，花子偏不让人看。等到红幕旁响起加油声，才知道三个人都有人惦记。再往后翻两个月，那顶帽子又出现了。",
+      "coverItemId": "ChMUUdlv3d-",
+      "blocks": [
+        {
+          "id": "story_akari_striped_hat_b1",
+          "type": "note",
+          "text": "5 月 12 日，灯里还穿着校服，把蓝白条纹帽戴给千夏看。接下来两天，绫乃转身问裙子会不会很怪，京子提议一起系蝴蝶结。轮到花子，她一把拢住衣服，叫樱子先别看。"
+        },
+        {
+          "id": "story_akari_striped_hat_b2",
+          "type": "image",
+          "itemId": "Cft-2DNPYM0"
+        },
+        {
+          "id": "story_akari_striped_hat_b3",
+          "type": "image",
+          "itemId": "Cft_2GevXnH"
+        },
+        {
+          "id": "story_akari_striped_hat_b4",
+          "type": "image",
+          "itemId": "CfuBob5v18W"
+        },
+        {
+          "id": "story_akari_striped_hat_b5",
+          "type": "note",
+          "text": "5 月 17 日，帽子配上了背带裙。结衣看一眼手机，说下一个就到；灯里握紧双手。第二天画的是红幕的另一边：向日葵、樱子和千夏探出头，喊的正是灯里、杉浦学姐和花子。"
+        },
+        {
+          "id": "story_akari_striped_hat_b6",
+          "type": "image",
+          "itemId": "CfuEzWzPSNY"
+        },
+        {
+          "id": "story_akari_striped_hat_b7",
+          "type": "image",
+          "itemId": "CfuHgQoPpNK"
+        },
+        {
+          "id": "story_akari_striped_hat_b8",
+          "type": "note",
+          "text": "7 月 24 日，又是那顶帽子、那条背带裙。这回灯里捧着花束，笑着向大家道谢。一周后，只看背影也认得出她：娱乐部四个人仰望星空，星星之间写着「みんなありがとう！」。"
+        },
+        {
+          "id": "story_akari_striped_hat_b9",
+          "type": "image",
+          "itemId": "ChMUUdlv3d-"
+        },
+        {
+          "id": "story_akari_striped_hat_b10",
+          "type": "image",
+          "itemId": "ChMUuN8vvpf"
+        }
+      ],
+      "tags": [
+        "赤座灯里",
+        "杉浦绫乃",
+        "大室花子",
+        "服装"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_sakurako_in_orbit",
+      "title": "樱子想到了宇宙，向日葵想到了樱子",
+      "description": "两张无对白的画，共用一小片星空。第二张只多了一个小小的身影，第一张的笑点就变了。",
+      "coverItemId": "Cg_nlvcvHAq",
+      "blocks": [
+        {
+          "id": "story_sakurako_in_orbit_b1",
+          "type": "note",
+          "text": "5 月 20 日，樱子张着嘴发愣。脑袋上方浮着一片紫色星空，左边是一颗带环的黄绿色行星，右边那颗是粉色的。"
+        },
+        {
+          "id": "story_sakurako_in_orbit_b2",
+          "type": "image",
+          "itemId": "Cgg-yNzPzx7"
+        },
+        {
+          "id": "story_sakurako_in_orbit_b3",
+          "type": "note",
+          "text": "6 月 1 日，发愣的换成了向日葵。把两页并排看，连星星的位置都一样。这一次，两颗行星中间多了个穿白色宇航服的人，头盔里露出来的是樱子的脸。"
+        },
+        {
+          "id": "story_sakurako_in_orbit_b4",
+          "type": "image",
+          "itemId": "Cg_nlvcvHAq"
+        },
+        {
+          "id": "story_sakurako_in_orbit_release",
+          "type": "note",
+          "text": "两年后，这两幅画又并排出现在《ゆるゆり Everyday》的[官方贴图宣传图](https://x.com/yryr_yhc/status/1776082344543199482)里。先找头顶的小行星，再找夹在中间的宇航员，就能分出两张。"
+        }
+      ],
+      "tags": [
+        "大室樱子",
+        "古谷向日葵",
+        "无字绘日记"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_mari_transport",
+      "title": "真理的纸飞机、纸箱电车和小方向盘",
+      "description": "真理抛出一架纸飞机，又把自己装进一节电车。等她坐上想象中的汽车，手里只要有个方向盘，喇叭声也能自己来。",
+      "coverItemId": "CmYmu5LvDoc",
+      "blocks": [
+        {
+          "id": "story_mari_transport_b1",
+          "type": "note",
+          "text": "8 月 17 日，真理刚把折好的纸飞机抛出去，一只脚还抬在半空。她追着飞机喊了声「飞吧！」。"
+        },
+        {
+          "id": "story_mari_transport_b2",
+          "type": "image",
+          "itemId": "Chadi_lvo0c"
+        },
+        {
+          "id": "story_mari_transport_b3",
+          "type": "note",
+          "text": "12 月 19 日，这次真理自己钻进了交通工具。她把画着车门和窗户的纸箱套在腰间，一步一步往前走，旁边写着电车行驶的「がたんごとん」。"
+        },
+        {
+          "id": "story_mari_transport_b4",
+          "type": "image",
+          "itemId": "CmYmu5LvDoc"
+        },
+        {
+          "id": "story_mari_transport_b5",
+          "type": "note",
+          "text": "来年 3 月 14 日，车厢也省下了。真理两腿一伸坐在地上，双手握着方向盘。画上的小红汽车和一声「嘀嘀！」，把余下的部分补全。"
+        },
+        {
+          "id": "story_mari_transport_b6",
+          "type": "image",
+          "itemId": "CpzWONYvGGP"
+        }
+      ],
+      "tags": [
+        "船见真理",
+        "游戏",
+        "拟声词"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_yoshikawa_houseplant",
+      "title": "吉川家的小盆栽",
+      "description": "十一月，友子拿给妹妹看的小绿叶只占画面的一角。到了来年一月，千夏手里多了一只喷雾瓶。",
+      "coverItemId": "CnOhmptPMFN",
+      "blocks": [
+        {
+          "id": "story_yoshikawa_houseplant_b1",
+          "type": "note",
+          "text": "11 月 24 日，友子双手捧着白色小花盆，千夏弯下腰凑近看，问姐姐是不是刚买的。友子给她的回答是：「很可爱吧。」"
+        },
+        {
+          "id": "story_yoshikawa_houseplant_b2",
+          "type": "image",
+          "itemId": "ClYMxm_vn4Z"
+        },
+        {
+          "id": "story_yoshikawa_houseplant_b3",
+          "type": "note",
+          "text": "1 月 9 日，千夏一手托起小盆栽，一手往叶片上喷水。她说的「葉水」就是给叶面喷雾。姐姐这回只在画外出现，送来一声谢谢。"
+        },
+        {
+          "id": "story_yoshikawa_houseplant_b4",
+          "type": "image",
+          "itemId": "CnOhmptPMFN"
+        }
+      ],
+      "tags": [
+        "吉川友子",
+        "吉川千夏",
+        "植物"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_march_cleanup",
+      "title": "收拾东西，连猫爪也借来用用",
+      "description": "三月末，灯里分垃圾，千夏举猫爪，樱子拎着两个大袋子跑过。连着翻三页，日本人形容忙碌的那双「猫爪」忽然有了模样。",
+      "coverItemId": "CqSQoTTPvYF",
+      "blocks": [
+        {
+          "id": "story_march_cleanup_b1",
+          "type": "note",
+          "text": "3 月 25 日，灯里穿着连体服，把一件紫色包装举给京子看，告诉她该放进哪个袋子。京子从画边应了一声。"
+        },
+        {
+          "id": "story_march_cleanup_b2",
+          "type": "image",
+          "itemId": "CqPoSlbPSyW"
+        },
+        {
+          "id": "story_march_cleanup_b3",
+          "type": "note",
+          "text": "第二天轮到千夏。日语说忙得人手不够，连猫爪也想借。千夏索性穿上黑白猫装，两手一弯，问的正是「需要猫爪帮忙吗？」"
+        },
+        {
+          "id": "story_march_cleanup_b4",
+          "type": "image",
+          "itemId": "CqSQoTTPvYF"
+        },
+        {
+          "id": "story_march_cleanup_b5",
+          "type": "note",
+          "text": "3 月 27 日画面一转，樱子一手提一个扎好的袋子，大步往前跑。终于有人报了个好消息：收拾得有点样子了！"
+        },
+        {
+          "id": "story_march_cleanup_b6",
+          "type": "image",
+          "itemId": "CqU9-spPvZc"
+        }
+      ],
+      "tags": [
+        "赤座灯里",
+        "吉川千夏",
+        "大室樱子",
+        "日语表达"
+      ],
+      "published": true,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "story_panda_and_tomato",
+      "title": "熊猫和番茄的背影",
+      "description": "结衣和京子把兜帽戴上，只看背影也分得清谁是谁。先把 12 月 18、19 日并排读，再翻到三年后，听听京子这次想做什么。",
+      "tags": [
+        "船见结衣",
+        "岁纳京子",
+        "睡衣"
+      ],
+      "coverItemId": "CYIR66vv9Tr",
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z",
+      "published": true,
+      "blocks": [
+        {
+          "id": "story_panda_and_tomato_b1",
+          "type": "note",
+          "text": "2021 年 12 月 18 日，左边一对熊猫耳朵，右边一片番茄叶。两团气从兜帽上方冒出来，整张画没有对白。第二天还是这两个背影，京子的手挨到了结衣的胳膊。她小声招呼一起玩，结衣应了一声。"
+        },
+        {
+          "id": "story_panda_and_tomato_b2",
+          "type": "image",
+          "itemId": "CYIRfrhPm0c"
+        },
+        {
+          "id": "story_panda_and_tomato_b3",
+          "type": "image",
+          "itemId": "CYIR66vv9Tr"
+        },
+        {
+          "id": "story_panda_and_tomato_b4",
+          "type": "note",
+          "text": "2022 年 12 月，京子从结衣身后凑上来约她待会儿看电影，结衣也答应了。2023 年 5 月 12 日，两人换成背靠背坐。这页没有人提议做什么，なもり给画配的只有「安心できる場所。」"
+        },
+        {
+          "id": "story_panda_and_tomato_b5",
+          "type": "image",
+          "itemId": "ClvaBgUv7MZ"
+        },
+        {
+          "id": "story_panda_and_tomato_b6",
+          "type": "image",
+          "itemId": "CsLepVsv4Vd"
+        },
+        {
+          "id": "story_panda_and_tomato_b7",
+          "type": "note",
+          "text": "2024 年 12 月 23 日，熊猫还是背对读者，番茄却转过头来，笑着提议吃披萨。和三年前那声轻轻的邀约对照，这回光看京子的表情就能听见她的语气。"
+        },
+        {
+          "id": "story_panda_and_tomato_b8",
+          "type": "image",
+          "itemId": "DD9GX_NzPwv"
+        }
+      ]
     }
   ],
   "itemTags": {

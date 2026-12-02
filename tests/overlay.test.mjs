@@ -108,8 +108,9 @@ describe('data/overlay.json 数据完整性', () => {
   const merged = applyPublicOverlay(publicData, overlay)
   const normalized = normalizeUserData(merged)
 
-  it('12 条本地故事线均已发布，并且可以打开每一幅插画', () => {
+  it('本地故事线均有三语旁白，并且可以打开每一幅插画', () => {
     const curated = new Set(overlay.storylines.map((story) => story.id))
+    const locales = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'storyline-locales.json'), 'utf8'))
     expect(curated.size).toBeGreaterThanOrEqual(12)
     const stories = normalized.storylines.filter((story) => curated.has(story.id))
     expect(stories).toHaveLength(curated.size)
@@ -120,6 +121,14 @@ describe('data/overlay.json 数据完整性', () => {
       expect(story.published).toBe(true)
       expect(story.title.trim().length).toBeGreaterThan(0)
       expect(story.blocks.length).toBeGreaterThanOrEqual(4)
+      const noteIds = story.blocks.filter((block) => block.type === 'note').map((block) => block.id).sort()
+      for (const lang of ['ja', 'en']) {
+        const copy = locales[story.id]?.[lang]
+        expect(copy?.title?.trim(), story.id + ' ' + lang).toBeTruthy()
+        expect(copy?.description?.trim(), story.id + ' ' + lang).toBeTruthy()
+        expect(Object.keys(copy.blocks).sort(), story.id + ' ' + lang).toEqual(noteIds)
+        for (const id of noteIds) expect(copy.blocks[id].trim(), id + ' ' + lang).toBeTruthy()
+      }
       if (story.coverItemId) expect(validIds.has(story.coverItemId)).toBe(true)
       for (const block of story.blocks) {
         if (block.type === 'image') {

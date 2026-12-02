@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00Z",
   "items": [
     {
       "id": "extra_namori-20th-nanamori-art-club",
@@ -36,6 +36,831 @@
         }
       ],
       "dateEnd": "2026-12-16"
+    },
+    {
+      "id": "extra_eiden-centenary-postcard",
+      "category": "collab-event",
+      "title": "叡山电车开业 100 周年贺卡",
+      "date": "2025-11-06",
+      "dateType": "announcement",
+      "series": "摇曳百合",
+      "thumb": "extras/official/eiden-centenary-postcard-thumb.webp",
+      "large": "extras/official/eiden-centenary-postcard.webp",
+      "description": "なもり为叡山电车开业百年绘制了这张贺卡。叡山电铁于 2025 年 11 月 6 日公布图稿，2026 年 1 月 10 日在八濑比叡山口站首发。",
+      "sourceUrl": "https://newscast.jp/smart/news/8268082",
+      "sourceLabel": "叡山电铁新闻稿",
+      "badge": "百周年贺卡",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社",
+      "imageSourceUrl": "https://newscast.jp/attachments/DWKF7yFTlkWDqQWCAqzK.jpg",
+      "additionalSources": [
+        {
+          "url": "https://eizandensha.co.jp/wp-content/uploads/sites/2/2025/11/news_2025.11.06.pdf",
+          "label": {
+            "zh": "铁路公司公告原件",
+            "ja": "叡山電鉄の発表資料",
+            "en": "Railway’s original notice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_gamers-sailor-idols-2024",
+      "title": "《大室家》× Gamers · 水手偶像主题海报",
+      "category": "collab-event",
+      "date": "2024-01-19",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/gamers-sailor-idols-2024-thumb.webp",
+      "large": "extras/official/gamers-sailor-idols-2024.webp",
+      "description": "Gamers 为《大室家 dear sisters》上映纪念店公布的活动横幅，主角是身着水手偶像演出服的大室三姐妹与古谷向日葵。活动于 2024 年 2 月 2 至 25 日在五家门店和网店举行。",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000005051.000016756.html",
+      "sourceLabel": "Gamers 活动公告",
+      "badge": "水手偶像联动",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/16756/5051/16756-5051-83e4ced8e81578ac06af886551812e3a-810x425.jpg",
+      "additionalSources": [
+        {
+          "url": "https://ohmuroke.com/news/?p=847",
+          "label": {
+            "zh": "电影官方公告",
+            "ja": "映画公式サイト",
+            "en": "Official film announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_yuruyuri-everyday-2024",
+      "category": "collab-event",
+      "title": "《摇曳百合》日常 LINE 贴图发行宣传画",
+      "date": "2024-04-05",
+      "dateType": "announcement",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-everyday-2024-thumb.webp",
+      "large": "extras/official/yuruyuri-everyday-2024.webp",
+      "description": "漫画官方账号于 2024 年 4 月 5 日发布了这张宣传画。なもり将此前发在社交平台上的插画重新整理为 LINE 贴图，这一版面选登了其中部分图案。",
+      "sourceUrl": "https://x.com/yryr_yhc/status/1776082344543199482",
+      "sourceLabel": "漫画官方账号",
+      "badge": "贴图发行宣传画",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社",
+      "imageSourceUrl": "https://pbs.twimg.com/media/GKXjSMYaYAAnqXh.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://store.line.me/stickershop/product/26097531/ja",
+          "label": {
+            "zh": "LINE 官方商店",
+            "ja": "LINE STORE",
+            "en": "LINE Store"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_sanrio-first-costumes-akari-kyoko",
+      "category": "sketch-making",
+      "title": "首轮三丽鸥联动服装稿 · 灯里与京子",
+      "date": "2023-08-15",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/sanrio-first-costumes-akari-kyoko-thumb.webp",
+      "large": "extras/official/sanrio-first-costumes-akari-kyoko.webp",
+      "description": "2023 年 8 月 15 日，なもり在当年联动的发帖下补发了上一轮的设计。第 1 张是灯里与京子的全身服装稿，对应 2021 年公开的八人联动主视觉。",
+      "sourceUrl": "https://x.com/_namori_/status/1691347903426781184/photo/1",
+      "sourceLabel": "なもり原帖",
+      "badge": "服装草稿",
+      "artCredit": "namori",
+      "copyright": "© なもり／一迅社 · © SANRIO CO., LTD.",
+      "imageSourceUrl": "https://pbs.twimg.com/media/F3jf8ZLaIAA2dRX.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000013.000072824.html",
+          "label": {
+            "zh": "首轮联动公告",
+            "ja": "初回コラボの発表",
+            "en": "First collaboration announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_sanrio-first-costumes-chinatsu-yui",
+      "category": "sketch-making",
+      "title": "首轮三丽鸥联动服装稿 · 千夏与结衣",
+      "date": "2023-08-15",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/sanrio-first-costumes-chinatsu-yui-thumb.webp",
+      "large": "extras/official/sanrio-first-costumes-chinatsu-yui.webp",
+      "description": "2023 年 8 月 15 日，なもり在当年联动的发帖下补发了上一轮的设计。第 2 张是千夏与结衣的全身服装稿，对应 2021 年公开的八人联动主视觉。",
+      "sourceUrl": "https://x.com/_namori_/status/1691347903426781184/photo/2",
+      "sourceLabel": "なもり原帖",
+      "badge": "服装草稿",
+      "artCredit": "namori",
+      "copyright": "© なもり／一迅社 · © SANRIO CO., LTD.",
+      "imageSourceUrl": "https://pbs.twimg.com/media/F3jf8ZQbQAAzbZZ.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000013.000072824.html",
+          "label": {
+            "zh": "首轮联动公告",
+            "ja": "初回コラボの発表",
+            "en": "First collaboration announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_sanrio-first-costumes-ayano-chitose",
+      "category": "sketch-making",
+      "title": "首轮三丽鸥联动服装稿 · 绫乃与千岁",
+      "date": "2023-08-15",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/sanrio-first-costumes-ayano-chitose-thumb.webp",
+      "large": "extras/official/sanrio-first-costumes-ayano-chitose.webp",
+      "description": "2023 年 8 月 15 日，なもり在当年联动的发帖下补发了上一轮的设计。第 3 张是绫乃与千岁的全身服装稿，对应 2021 年公开的八人联动主视觉。",
+      "sourceUrl": "https://x.com/_namori_/status/1691347903426781184/photo/3",
+      "sourceLabel": "なもり原帖",
+      "badge": "服装草稿",
+      "artCredit": "namori",
+      "copyright": "© なもり／一迅社 · © SANRIO CO., LTD.",
+      "imageSourceUrl": "https://pbs.twimg.com/media/F3jf8ZLbsAAMl0F.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000013.000072824.html",
+          "label": {
+            "zh": "首轮联动公告",
+            "ja": "初回コラボの発表",
+            "en": "First collaboration announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_sanrio-first-costumes-himawari-sakurako",
+      "category": "sketch-making",
+      "title": "首轮三丽鸥联动服装稿 · 向日葵与樱子",
+      "date": "2023-08-15",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/sanrio-first-costumes-himawari-sakurako-thumb.webp",
+      "large": "extras/official/sanrio-first-costumes-himawari-sakurako.webp",
+      "description": "2023 年 8 月 15 日，なもり在当年联动的发帖下补发了上一轮的设计。第 4 张是向日葵与樱子的全身服装稿，对应 2021 年公开的八人联动主视觉。",
+      "sourceUrl": "https://x.com/_namori_/status/1691347903426781184/photo/4",
+      "sourceLabel": "なもり原帖",
+      "badge": "服装草稿",
+      "artCredit": "namori",
+      "copyright": "© なもり／一迅社 · © SANRIO CO., LTD.",
+      "imageSourceUrl": "https://pbs.twimg.com/media/F3jf8ZOb0AAgvN-.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000013.000072824.html",
+          "label": {
+            "zh": "首轮联动公告",
+            "ja": "初回コラボの発表",
+            "en": "First collaboration announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_atre-spring-2021-rough-club",
+      "category": "sketch-making",
+      "title": "秋叶原 atré 春季便服草稿 · 娱乐部",
+      "date": "2021-03-17",
+      "dateType": "post",
+      "series": "摇曳百合 & 大室家",
+      "thumb": "extras/official/atre-spring-2021-rough-club-thumb.webp",
+      "large": "extras/official/atre-spring-2021-rough-club.webp",
+      "description": "なもり于 2021 年 3 月 17 日公开的秋叶原 atré 春季联动主视觉草稿。第 1 张画的是千夏、灯里、京子和结衣的便服、花朵和随身配件。",
+      "sourceUrl": "https://x.com/_namori_/status/1372117252640706561/photo/1",
+      "sourceLabel": "なもり原帖",
+      "badge": "主视觉草稿",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社",
+      "imageSourceUrl": "https://pbs.twimg.com/media/Ewq9WtVU8AIZwD5.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://www.atpress.ne.jp/news/248483",
+          "label": {
+            "zh": "一迅社官方发布",
+            "ja": "一迅社公式の告知",
+            "en": "Ichijinsha’s announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_atre-spring-2021-rough-council",
+      "category": "sketch-making",
+      "title": "秋叶原 atré 春季便服草稿 · 学生会",
+      "date": "2021-03-17",
+      "dateType": "post",
+      "series": "摇曳百合 & 大室家",
+      "thumb": "extras/official/atre-spring-2021-rough-council-thumb.webp",
+      "large": "extras/official/atre-spring-2021-rough-council.webp",
+      "description": "なもり于 2021 年 3 月 17 日公开的秋叶原 atré 春季联动主视觉草稿。第 2 张画的是樱子、绫乃、千岁和向日葵的便服、花朵和随身配件。",
+      "sourceUrl": "https://x.com/_namori_/status/1372117252640706561/photo/2",
+      "sourceLabel": "なもり原帖",
+      "badge": "主视觉草稿",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社",
+      "imageSourceUrl": "https://pbs.twimg.com/media/Ewq9WtUUcAImF9H.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://www.atpress.ne.jp/news/248483",
+          "label": {
+            "zh": "一迅社官方发布",
+            "ja": "一迅社公式の告知",
+            "en": "Ichijinsha’s announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_atre-spring-2021-rough-sisters",
+      "category": "sketch-making",
+      "title": "秋叶原 atré 春季便服草稿 · 大室三姐妹",
+      "date": "2021-03-17",
+      "dateType": "post",
+      "series": "摇曳百合 & 大室家",
+      "thumb": "extras/official/atre-spring-2021-rough-sisters-thumb.webp",
+      "large": "extras/official/atre-spring-2021-rough-sisters.webp",
+      "description": "なもり于 2021 年 3 月 17 日公开的秋叶原 atré 春季联动主视觉草稿。第 3 张画的是抚子、花子和樱子的便服、花朵和随身配件。",
+      "sourceUrl": "https://x.com/_namori_/status/1372117252640706561/photo/3",
+      "sourceLabel": "なもり原帖",
+      "badge": "主视觉草稿",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社",
+      "imageSourceUrl": "https://pbs.twimg.com/media/Ewq9WtWU8AAfa1r.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://www.atpress.ne.jp/news/248483",
+          "label": {
+            "zh": "一迅社官方发布",
+            "ja": "一迅社公式の告知",
+            "en": "Ichijinsha’s announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_atre-spring-2021-uniforms",
+      "category": "collab-event",
+      "title": "秋叶原 atré 春季联动 · 十一人校服全图",
+      "date": "2021-03-08",
+      "dateType": "post",
+      "series": "摇曳百合 & 大室家",
+      "thumb": "extras/official/atre-spring-2021-uniforms-thumb.webp",
+      "large": "extras/official/atre-spring-2021-uniforms.webp",
+      "description": "一迅社于 2021 年 3 月 8 日公布了なもり为秋叶原 atré 绘制的校服横幅，用于店内装饰和活动周边。官网另有以春季便服为主题的主视觉。",
+      "sourceUrl": "https://x.com/ichijinsha_info/status/1368875585804644360/photo/1",
+      "sourceLabel": "一迅社官方发布",
+      "badge": "联动制服插画",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社",
+      "imageSourceUrl": "https://pbs.twimg.com/media/Ev85Do_VIAAUB9m.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://x.com/_namori_/status/1368876053079355393",
+          "label": {
+            "zh": "なもり原帖",
+            "ja": "なもりの投稿",
+            "en": "Namori’s original post"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_omuro-manga-10000",
+      "category": "celebration",
+      "title": "《大室家》官方账号一万关注纪念绘",
+      "date": "2020-12-25",
+      "dateType": "post",
+      "series": "大室家",
+      "thumb": "extras/official/omuro-manga-10000-thumb.webp",
+      "large": "extras/official/omuro-manga-10000.webp",
+      "description": "2020 年 12 月 25 日，《大室家》漫画官方账号公开なもり专为关注人数突破一万绘制的贺图，画中是抚子、花子和樱子。",
+      "sourceUrl": "https://x.com/omrk_yhc/status/1342406391890251776/photo/1",
+      "sourceLabel": "漫画官方账号",
+      "badge": "纪念绘",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社",
+      "imageSourceUrl": "https://pbs.twimg.com/media/EqEvfmZUUAAB1QV.jpg?name=orig"
+    },
+    {
+      "id": "extra_sakurako-emiri-birthday-2023",
+      "category": "celebration",
+      "title": "加藤英美里绘 · 大室樱子生日贺图",
+      "date": "2023-09-07",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/sakurako-emiri-birthday-2023-thumb.webp",
+      "large": "extras/official/sakurako-emiri-birthday-2023.webp",
+      "description": "大室樱子的配音演员加藤英美里亲自执笔并签名。电影官网于 2023 年 9 月 7 日樱子生日当天公开了这张贺图。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=407",
+      "sourceLabel": "电影官方网站",
+      "badge": "加藤英美里绘",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2023/09/S__9658412.jpg"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-sakurako",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》迷你角色原画 · 大室樱子",
+      "date": "2023-12-07",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-sakurako-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-sakurako.webp",
+      "description": "电影官网于 2023 年 12 月 7 日公开三姐妹的迷你角色设定。这是大室樱子的全身原稿；同系列造型随后用于电影的官方头像。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=781",
+      "sourceLabel": "电影官方网站",
+      "badge": "角色原画",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2023/12/27f3ea4a453e9e7f4835c9766ba2f08c-1.jpg"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-nadeshiko",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》迷你角色原画 · 大室抚子",
+      "date": "2023-12-07",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-nadeshiko-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-nadeshiko.webp",
+      "description": "电影官网于 2023 年 12 月 7 日公开三姐妹的迷你角色设定。这是大室抚子的全身原稿；同系列造型随后用于电影的官方头像。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=781",
+      "sourceLabel": "电影官方网站",
+      "badge": "角色原画",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2023/12/91d1757f71ff602160935c04213e56aa.jpg"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-hanako",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》迷你角色原画 · 大室花子",
+      "date": "2023-12-07",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-hanako-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-hanako.webp",
+      "description": "电影官网于 2023 年 12 月 7 日公开三姐妹的迷你角色设定。这是大室花子的全身原稿；同系列造型随后用于电影的官方头像。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=781",
+      "sourceLabel": "电影官方网站",
+      "badge": "角色原画",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2023/12/313fecad213085b1d14cf67daf40a9b7.jpg"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-kokoro",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》制服头像 · 小川心",
+      "date": "2024-01-18",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-kokoro-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-kokoro.webp",
+      "description": "电影官网随《Comic 百合姬》发售公开的「dear sisters」时期头像。小川心身着校服，这一套早于同年 6 月的「dear friends」礼服系列。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=981",
+      "sourceLabel": "电影官方网站",
+      "badge": "制服头像",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2024/01/3d0c6f6b3b47f65f15ed4d40769fa06a-1.png"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-mirai",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》制服头像 · 相马未来",
+      "date": "2024-01-18",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-mirai-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-mirai.webp",
+      "description": "电影官网随《Comic 百合姬》发售公开的「dear sisters」时期头像。相马未来身着校服，这一套早于同年 6 月的「dear friends」礼服系列。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=981",
+      "sourceLabel": "电影官方网站",
+      "badge": "制服头像",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2024/01/230a63b240d4422d0c0941da01a70836.png"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-misaki",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》制服头像 · 高崎美咲",
+      "date": "2024-01-18",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-misaki-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-misaki.webp",
+      "description": "电影官网随《Comic 百合姬》发售公开的「dear sisters」时期头像。高崎美咲身着校服，这一套早于同年 6 月的「dear friends」礼服系列。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=981",
+      "sourceLabel": "电影官方网站",
+      "badge": "制服头像",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2024/01/1be997fd030572d2f3e98c4015c14b1e.png"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-himawari",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》制服头像 · 古谷向日葵",
+      "date": "2024-01-18",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-himawari-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-himawari.webp",
+      "description": "电影官网随《Comic 百合姬》发售公开的「dear sisters」时期头像。古谷向日葵身着校服，这一套早于同年 6 月的「dear friends」礼服系列。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=981",
+      "sourceLabel": "电影官方网站",
+      "badge": "制服头像",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2024/01/99fec774564ab3c597183bb4e62928cc.png"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-megumi",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》制服头像 · 园川惠",
+      "date": "2024-02-17",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-megumi-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-megumi.webp",
+      "description": "电影官网随《Comic 百合姬》发售公开的「dear sisters」时期头像。园川惠身着校服，这一套早于同年 6 月的「dear friends」礼服系列。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=1287",
+      "sourceLabel": "电影官方网站",
+      "badge": "制服头像",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2024/02/541a01ec16b9e3475c0907fcfd5d7d37.png"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-ai",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》制服头像 · 三轮蓝",
+      "date": "2024-02-17",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-ai-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-ai.webp",
+      "description": "电影官网随《Comic 百合姬》发售公开的「dear sisters」时期头像。三轮蓝身着校服，这一套早于同年 6 月的「dear friends」礼服系列。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=1287",
+      "sourceLabel": "电影官方网站",
+      "badge": "制服头像",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2024/02/358ba93a25c77eb78782e4e84450b7d4.png"
+    },
+    {
+      "id": "extra_dear-sisters-uniform-miho",
+      "category": "anime-visual",
+      "title": "《大室家 dear sisters》制服头像 · 八重野美穗",
+      "date": "2024-02-17",
+      "dateType": "announcement",
+      "series": "大室家",
+      "thumb": "extras/official/dear-sisters-uniform-miho-thumb.webp",
+      "large": "extras/official/dear-sisters-uniform-miho.webp",
+      "description": "电影官网随《Comic 百合姬》发售公开的「dear sisters」时期头像。八重野美穗身着校服，这一套早于同年 6 月的「dear friends」礼服系列。",
+      "sourceUrl": "https://ohmuroke.com/news/?p=1287",
+      "sourceLabel": "电影官方网站",
+      "badge": "制服头像",
+      "artCredit": "anime-promotion",
+      "copyright": "©なもり・一迅社／「大室家」製作委員会",
+      "imageSourceUrl": "https://ohmuroke.com/J1NiPxzj/wp-content/uploads/2024/02/8ed96245470b155302b24ab83edfd95d.png"
+    },
+    {
+      "id": "extra_akari-this-week-01",
+      "category": "anime-visual",
+      "title": "本周的灯里 01 · 存在感的烦恼",
+      "date": "2011-07-04",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-01-thumb.webp",
+      "large": "extras/official/akari-this-week-01.webp",
+      "description": "灯里跪坐着回想彰显存在感的办法。这是なもり为电视动画第一季官网绘制的每周插画，第 1 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/01.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_01.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-02",
+      "category": "anime-visual",
+      "title": "本周的灯里 02 · 午睡中的告白",
+      "date": "2011-07-12",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-02-thumb.webp",
+      "large": "extras/official/akari-this-week-02.webp",
+      "description": "在坐垫上小睡的灯里，梦中念着娱乐部伙伴们的名字。这是なもり为电视动画第一季官网绘制的每周插画，第 2 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/02.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_02.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-03",
+      "category": "anime-visual",
+      "title": "本周的灯里 03 · 忘了什么？",
+      "date": "2011-07-22",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-03-thumb.webp",
+      "large": "extras/official/akari-this-week-03.webp",
+      "description": "灯里拎着书包，忽然想起没向结衣做的那件事。这是なもり为电视动画第一季官网绘制的每周插画，第 3 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/03.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_03.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-04",
+      "category": "anime-visual",
+      "title": "本周的灯里 04 · 浴衣与西瓜",
+      "date": "2011-07-29",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-04-thumb.webp",
+      "large": "extras/official/akari-this-week-04.webp",
+      "description": "穿着西瓜图案浴衣的灯里，独自琢磨要不要折返。这是なもり为电视动画第一季官网绘制的每周插画，第 4 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/04.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_04.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-05",
+      "category": "anime-visual",
+      "title": "本周的灯里 05 · 千夏的反应",
+      "date": "2011-08-04",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-05-thumb.webp",
+      "large": "extras/official/akari-this-week-05.webp",
+      "description": "灯里穿着星星图案的上衣，千夏缩在身后。这是なもり为电视动画第一季官网绘制的每周插画，第 5 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/05.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_05.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-06",
+      "category": "anime-visual",
+      "title": "本周的灯里 06 · 千夏的画",
+      "date": "2011-08-12",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-06-thumb.webp",
+      "large": "extras/official/akari-this-week-06.webp",
+      "description": "千夏的画把灯里吓得连发髻都飞了起来。这是なもり为电视动画第一季官网绘制的每周插画，第 6 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/06.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_06.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-07",
+      "category": "anime-visual",
+      "title": "本周的灯里 07 · 新年第一惊",
+      "date": "2011-08-21",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-07-thumb.webp",
+      "large": "extras/official/akari-this-week-07.webp",
+      "description": "灯里身穿粉色和服，拿着纸条，受到新年里的第一场惊吓。这是なもり为电视动画第一季官网绘制的每周插画，第 7 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/07.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_07.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-08",
+      "category": "anime-visual",
+      "title": "本周的灯里 08 · 只剩虚线",
+      "date": "2011-08-27",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-08-thumb.webp",
+      "large": "extras/official/akari-this-week-08.webp",
+      "description": "灯里只剩虚线轮廓，担心这就是自己最后的戏份。这是なもり为电视动画第一季官网绘制的每周插画，第 8 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/08.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_08.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-09",
+      "category": "anime-visual",
+      "title": "本周的灯里 09 · 比幽灵还淡",
+      "date": "2011-09-02",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-09-thumb.webp",
+      "large": "extras/official/akari-this-week-09.webp",
+      "description": "灯里感叹幽灵的存在感竟然比自己还强。这是なもり为电视动画第一季官网绘制的每周插画，第 9 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/09.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_09.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-10",
+      "category": "anime-visual",
+      "title": "本周的灯里 10 · 等伴手礼",
+      "date": "2011-09-10",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-10-thumb.webp",
+      "large": "extras/official/akari-this-week-10.webp",
+      "description": "灯里穿着睡衣趴在枕头上，猜想着京子和结衣的伴手礼。这是なもり为电视动画第一季官网绘制的每周插画，第 10 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/10.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_10.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-11",
+      "category": "anime-visual",
+      "title": "本周的灯里 11 · 四个发髻",
+      "date": "2011-09-19",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-11-thumb.webp",
+      "large": "extras/official/akari-this-week-11.webp",
+      "description": "灯里伸手摸头，发现自己的发髻变成了四个。这是なもり为电视动画第一季官网绘制的每周插画，第 11 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/11.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_11.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_akari-this-week-12",
+      "category": "anime-visual",
+      "title": "本周的灯里 12 · 挥手道别",
+      "date": "2011-09-26",
+      "dateType": "post",
+      "series": "摇曳百合",
+      "thumb": "extras/official/akari-this-week-12-thumb.webp",
+      "large": "extras/official/akari-this-week-12.webp",
+      "description": "最后一期里，灯里穿着连帽衣挥手，盼着再次见面。这是なもり为电视动画第一季官网绘制的每周插画，第 12 期。",
+      "sourceUrl": "https://yuruyuri.com/1st/episode/12.html",
+      "sourceLabel": "动画第一季官网",
+      "badge": "本周的灯里",
+      "artCredit": "namori",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "imageSourceUrl": "https://yuruyuri.com/1st/episode/akari/akari_12.jpg",
+      "additionalSources": [
+        {
+          "url": "https://yuruyuri.com/blog/archives/1359",
+          "label": {
+            "zh": "官方 Fanbook 收录说明",
+            "ja": "ファンブック収録案内",
+            "en": "Official fanbook announcement"
+          }
+        }
+      ]
     },
     {
       "id": "extra_sanrio-2023-ensemble",
@@ -1297,6 +2122,748 @@
       "dateType": "exhibition"
     },
     {
+      "id": "extra_yurunamori-art-book",
+      "category": "art-book",
+      "title": "なもり首部画集《ゆるなもり》",
+      "date": "2013-08-02",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yurunamori-art-book-thumb.webp",
+      "large": "extras/official/yurunamori-art-book.webp",
+      "description": "2013 年 8 月 2 日，一迅社出版なもり的首部画集。全书 168 页，汇集《摇曳百合》商业插画与作者网站上发表的原创作品，多数页面附有手写评注。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807260",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication118/v4/20/85/25/208525ee-9f98-dc17-891d-ef8a11f15fbc/23708_121822990_001_001_artwork_20180718133711.jpg/1600x1600bb.jpg",
+      "badge": "画集",
+      "copyright": "©なもり／一迅社",
+      "isbn": "9784758072601",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1413646874",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ],
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_namori-ten-art-book",
+      "category": "art-book",
+      "title": "なもり画集第二册《なもり展》",
+      "date": "2019-01-31",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/namori-ten-art-book-thumb.webp",
+      "large": "extras/official/namori-ten-art-book.webp",
+      "description": "2019 年 1 月 31 日，一迅社出版なもり的第二部画集，以展览的形式编排《摇曳百合》插画，纪念原作连载十周年。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807851",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/19/55/1f/19551f58-c580-b4d3-3b08-915ba85a2178/23708_122074622_001_001_artwork_20190129115522.jpg/1600x1600bb.jpg",
+      "badge": "画集",
+      "copyright": "©なもり／一迅社",
+      "isbn": "9784758078511",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1450896827",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ],
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_yuruyuri-x-anniversary-book",
+      "category": "art-book",
+      "title": "《摇曳百合》十周年纪念本《ゆるゆりX》",
+      "date": "2019-06-28",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-x-anniversary-book-thumb.webp",
+      "large": "extras/official/yuruyuri-x-anniversary-book.webp",
+      "description": "2019 年 6 月 28 日出版，由《百合姬》编辑部编、なもり绘制封面。书中收录连载十年间的扉页，以及 45 位来宾的贺图与留言。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807956",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication113/v4/de/e0/06/dee00652-d798-3c5e-47e9-4b19c76728bd/23708_122385972_001_001_artwork_20190627121815.jpg/1600x1600bb.jpg",
+      "badge": "十周年纪念出版物",
+      "copyright": "©なもり／一迅社",
+      "isbn": "9784758079563",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1470354917",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ],
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_yuruyuri-anthology-tenth",
+      "category": "art-book",
+      "title": "《摇曳百合》十周年漫画选集",
+      "date": "2019-06-28",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-anthology-tenth-thumb.webp",
+      "large": "extras/official/yuruyuri-anthology-tenth.webp",
+      "description": "2019 年 6 月 28 日与纪念本《ゆるゆりX》同日出版。这册漫画选集收录 20 位作者的插画与短篇漫画，封面由なもり另绘。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807957",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/b3/5d/6f/b35d6f16-86d7-14af-06f1-1a9243a5d500/23708_122385973_001_001_artwork_20190627121815.jpg/1600x1600bb.jpg",
+      "badge": "十周年纪念出版物",
+      "copyright": "©なもり／一迅社",
+      "isbn": "9784758079570",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1470354922",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ],
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_yuruyuri-manga-fanbook",
+      "category": "art-book",
+      "title": "《摇曳百合》漫画 Fanbook",
+      "date": "2013-07-01",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-manga-fanbook-thumb.webp",
+      "large": "extras/official/yuruyuri-manga-fanbook.webp",
+      "description": "《百合姬》编辑部编纂的原作漫画资料书，一迅社于 2013 年 7 月 1 日出版，纸本为 A5 开本。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807258",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/bd/fa/ea/bdfaeaf6-bdb3-6fc5-1b3d-472517c1e162/23708_123849355_001_001_artwork_20210830140326.jpg/1600x1600bb.jpg",
+      "badge": "原作资料书",
+      "copyright": "©なもり／一迅社",
+      "isbn": "9784758072588",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1583529421",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_fuwanamori-rough-art",
+      "category": "art-book",
+      "title": "なもり草稿集《ふわなもり》",
+      "date": "2019-01-18",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/fuwanamori-rough-art-thumb.webp",
+      "large": "extras/official/fuwanamori-rough-art.webp",
+      "description": "这册草稿集最初在 2013 年的 Comic Market 84 发售，收录なもり的插画草稿与漫画分镜稿。一迅社于 2019 年 1 月 18 日发行电子版；这里展示电子版封面。",
+      "sourceUrl": "https://books.apple.com/jp/book/id1450778377",
+      "sourceLabel": "一迅社电子版（Apple Books）",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/1c/27/72/1c2772fb-d8ca-8866-4a52-bc184d9f2a72/23708_122073911_001_001_artwork_20190128122443.jpg/1600x1600bb.jpg",
+      "badge": "草稿集",
+      "copyright": "©なもり／一迅社",
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_yuruyuri-mini-fanbook-1",
+      "category": "art-book",
+      "title": "第 7 卷限定版附册《摇曳百合 Mini Fan Book》",
+      "date": "2011-07-28",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-mini-fanbook-1-thumb.webp",
+      "large": "extras/official/yuruyuri-mini-fanbook-1.webp",
+      "description": "2011 年 7 月 28 日随《摇曳百合》第 7 卷限定版发行。这是附册的封面；一迅社于 2021 年 8 月 31 日将附册单独发行电子版。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807146",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication125/v4/39/8e/ec/398eec99-541b-77ad-04ca-9be2e2933348/23708_123849357_001_001_artwork_20210830140326.jpg/1600x1600bb.jpg",
+      "badge": "特装附册",
+      "copyright": "©なもり／一迅社",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1583529389",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ],
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_yuruyuri-mini-fanbook-2",
+      "category": "art-book",
+      "title": "第 14 卷特装版附册《摇曳百合 Mini Fan Book 2》",
+      "date": "2016-01-18",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-mini-fanbook-2-thumb.webp",
+      "large": "extras/official/yuruyuri-mini-fanbook-2.webp",
+      "description": "なもり绘制的第二册迷你 Fanbook，最初随 2016 年 1 月 18 日发售的《摇曳百合》第 14 卷特装版附赠。独立电子版于 2021 年 8 月 31 日发行。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807521",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/f5/26/f7/f526f75b-bc7e-b117-0005-0032da17d858/23708_123849362_001_001_artwork_20210830140326.jpg/1600x1600bb.jpg",
+      "badge": "特装附册",
+      "copyright": "©なもり／一迅社",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1583529701",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ],
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_namori-yurihime-truth",
+      "category": "art-book",
+      "title": "なもり《百合姬》封面画集《truth》",
+      "date": "2014-02-18",
+      "dateType": "publication",
+      "series": "Comic 百合姬",
+      "thumb": "extras/official/namori-yurihime-truth-thumb.webp",
+      "large": "extras/official/namori-yurihime-truth.webp",
+      "description": "一迅社于 2014 年 2 月 18 日出版。なもり配合《摇曳百合》电视动画第二季，在《Comic 百合姬》封面连载了一段独立的插画故事；本书收录该系列与漫画结局。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807292",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/48/81/4c/48814ced-8d76-5ed1-4fb2-d66ef0f2624f/23708_122076288_001_001_artwork_20190121130110.jpg/1600x1600bb.jpg",
+      "badge": "画集",
+      "copyright": "©なもり／一迅社",
+      "isbn": "9784758072922",
+      "additionalSources": [
+        {
+          "url": "https://books.apple.com/jp/book/id1450133908",
+          "label": {
+            "zh": "一迅社电子版书影（Apple Books）",
+            "ja": "一迅社の電子版書影（Apple Books）",
+            "en": "Ichijinsha digital cover on Apple Books"
+          }
+        }
+      ],
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_yuruyuri-premium-book",
+      "category": "art-book",
+      "title": "《摇曳百合 Premium》",
+      "date": "2013-07-01",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-premium-book-thumb.webp",
+      "large": "extras/official/yuruyuri-premium-book.webp",
+      "description": "《百合姬》编辑部编纂的《摇曳百合》附周边出版物。2013 年 7 月 1 日与漫画 Fanbook 同日发行，A5 开本，另有独立书号。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75807259",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://m.media-amazon.com/images/P/4758072590.09.MAIN._SCRM_.jpg",
+      "badge": "原作资料书",
+      "copyright": "©なもり／一迅社",
+      "isbn": "9784758072595",
+      "additionalSources": [
+        {
+          "url": "https://www.amazon.co.jp/dp/4758072590",
+          "label": {
+            "zh": "日本亚马逊纸本书影",
+            "ja": "Amazon.co.jpの書影",
+            "en": "Print cover on Amazon Japan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_yuruyuri-san-hai-anime-fanbook",
+      "category": "art-book",
+      "title": "《摇曳百合 さん☆ハイ！》动画官方 Fanbook",
+      "date": "2016-02-27",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-san-hai-anime-fanbook-thumb.webp",
+      "large": "extras/official/yuruyuri-san-hai-anime-fanbook.webp",
+      "description": "2016 年 2 月 27 日出版的动画第三季官方资料书，B5 开本。书内收录动画插画、剧集指南，以及なもり专为本书新绘的插页和短篇漫画。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75801488",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://m.media-amazon.com/images/P/4758014884.09.MAIN._SCRM_.jpg",
+      "badge": "动画资料书",
+      "copyright": "©2015 なもり／一迅社・七森中ごらく部",
+      "isbn": "9784758014885",
+      "additionalSources": [
+        {
+          "url": "https://www.amazon.co.jp/dp/4758014884",
+          "label": {
+            "zh": "日本亚马逊纸本书影",
+            "ja": "Amazon.co.jpの書影",
+            "en": "Print cover on Amazon Japan"
+          }
+        },
+        {
+          "url": "https://yuruyuri.com/3hai/product/fanbook.php",
+          "label": {
+            "zh": "动画官方书籍介绍",
+            "ja": "TVアニメ公式サイトの書籍紹介",
+            "en": "Official anime fan book page"
+          }
+        }
+      ],
+      "artCredit": "anime-promotion"
+    },
+    {
+      "id": "extra_yuruyuri-tv-anime-illustrations",
+      "category": "art-book",
+      "title": "《摇曳百合》电视动画插画集",
+      "date": "2013-07-26",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-tv-anime-illustrations-thumb.webp",
+      "large": "extras/official/yuruyuri-tv-anime-illustrations.webp",
+      "description": "一迅社于 2013 年 7 月 26 日出版，收录电视动画第一、二季的逾百幅插画。动画角色设计中岛千明为这册画集新绘了封面。",
+      "sourceUrl": "https://data.ichijinsha.co.jp/detail/75801329",
+      "sourceLabel": "一迅社书目",
+      "imageSourceUrl": "https://static-data.ichijinsha.co.jp/u/cover/9784758013291.jpg",
+      "badge": "动画资料书",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "isbn": "9784758013291",
+      "artCredit": "anime-promotion"
+    },
+    {
+      "id": "extra_yuruyuri-first-anime-fanbook",
+      "category": "art-book",
+      "title": "《摇曳百合》电视动画第一季官方 Fanbook",
+      "date": "2011-11-28",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-first-anime-fanbook-thumb.webp",
+      "large": "extras/official/yuruyuri-first-anime-fanbook.webp",
+      "description": "2011 年 11 月 28 日发售，一迅社出版，B5 开本、144 页。封面由动画角色设计中岛千明新绘，书内另收なもり的插页与短篇漫画。",
+      "sourceUrl": "https://yuruyuri.com/blog/archives/1359",
+      "sourceLabel": "动画官方公告",
+      "imageSourceUrl": "https://static.ichijinsha.co.jp/data/book/img/book_img/img_75801248.jpg",
+      "badge": "动画资料书",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "isbn": "9784758012485",
+      "additionalSources": [
+        {
+          "url": "https://www.ichijinsha.co.jp/special/yuruyuri/",
+          "label": {
+            "zh": "一迅社原作专题书目",
+            "ja": "一迅社の『ゆるゆり』書籍一覧",
+            "en": "Ichijinsha’s YuruYuri book catalogue"
+          }
+        }
+      ],
+      "artCredit": "anime-promotion"
+    },
+    {
+      "id": "extra_yuruyuri-second-anime-fanbook",
+      "category": "art-book",
+      "title": "动画第二季官方 Fanbook《七森中メモリアル》",
+      "date": "2012-11-27",
+      "dateType": "publication",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-second-anime-fanbook-thumb.webp",
+      "large": "extras/official/yuruyuri-second-anime-fanbook.webp",
+      "description": "2012 年 11 月 27 日发行的动画第二季官方资料书。中岛千明新绘封面，书中收录动画插画、各话解说，以及太田雅彦导演的看点介绍。",
+      "sourceUrl": "https://yuruyuri.com/blog/archives/2197",
+      "sourceLabel": "动画官方公告",
+      "imageSourceUrl": "https://static.ichijinsha.co.jp/data/book/img/book_img/img_75801295.jpg",
+      "badge": "动画资料书",
+      "copyright": "©なもり／一迅社・七森中ごらく部",
+      "isbn": "9784758012959",
+      "additionalSources": [
+        {
+          "url": "https://www.ichijinsha.co.jp/special/yuruyuri/",
+          "label": {
+            "zh": "一迅社原作专题书目",
+            "ja": "一迅社の『ゆるゆり』書籍一覧",
+            "en": "Ichijinsha’s YuruYuri book catalogue"
+          }
+        }
+      ],
+      "artCredit": "anime-promotion"
+    },
+    {
+      "id": "extra_yuruyuri-2026-desk-calendar",
+      "category": "art-book",
+      "title": "《摇曳百合》2026 年桌历封面",
+      "date": "2025-10-31",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-2026-desk-calendar-thumb.webp",
+      "large": "extras/official/yuruyuri-2026-desk-calendar.webp",
+      "description": "一迅社于 2025 年 10 月 31 日开售的 2026 年桌历，含封面共 13 张，采用なもり为这套桌历新绘的插画。",
+      "sourceUrl": "https://www.ichijin-shop.jp/view/item/000000000675",
+      "sourceLabel": "一迅社官方商品页",
+      "imageSourceUrl": "https://makeshop-multi-images.akamaized.net/ichijinshop/shopimages/75/06/1_000000000675.jpg?1758102527",
+      "badge": "桌历封面",
+      "copyright": "©なもり／一迅社",
+      "artCredit": "namori"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-1",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 1 卷封绘",
+      "date": "2011-09-21",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-1-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-1.webp",
+      "description": "娱乐部的四个人在部室门口合影。波丽佳音发行的 TV 动画第 1 期 Blu-ray、DVD 第 1 卷收录第 1、2 话。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050121.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-2",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 2 卷封绘",
+      "date": "2011-10-19",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-2-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-2.webp",
+      "description": "娱乐部在沙滩上围着躺在沙里的灯里。波丽佳音发行的 TV 动画第 1 期 Blu-ray、DVD 第 2 卷收录第 3、4 话。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050122.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-3",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 3 卷封绘",
+      "date": "2011-11-16",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-3-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-3.webp",
+      "description": "娱乐部的身影出现在《米拉库》海报前。波丽佳音发行的 TV 动画第 1 期 Blu-ray、DVD 第 3 卷收录第 5、6 话。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050123.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-4",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 4 卷封绘",
+      "date": "2011-12-21",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-4-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-4.webp",
+      "description": "穿着和服的伙伴围在摆满年菜的矮桌边。波丽佳音发行的 TV 动画第 1 期 Blu-ray、DVD 第 4 卷收录第 7、8 话。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050124.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-5",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 5 卷封绘",
+      "date": "2012-01-18",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-5-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-5.webp",
+      "description": "京子用手遮着阳光向远处望，绫乃在身后拽着她的衣摆。波丽佳音发行的 TV 动画第 1 期 Blu-ray、DVD 第 5 卷收录第 9、10 话。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050125.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-6",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 6 卷封绘",
+      "date": "2012-02-15",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-6-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-6.webp",
+      "description": "穿动物连体睡衣的伙伴们在榻榻米上东倒西歪。波丽佳音发行的 TV 动画第 1 期 Blu-ray、DVD 第 6 卷收录第 11、12 话。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050126.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-1",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 1 卷封绘",
+      "date": "2012-09-19",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-1-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-1.webp",
+      "description": "灯里在座席旁闭着眼睛，身后的千夏比出 V 字手势，京子和结衣也探出了头。波丽佳音发行的 TV 动画第 2 期 Blu-ray、DVD 第 1 卷收录第 1、2 话。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_01.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050161.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-2",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 2 卷封绘",
+      "date": "2012-10-17",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-2-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-2.webp",
+      "description": "夕阳下，娱乐部四人提着书包在路上同行。波丽佳音发行的 TV 动画第 2 期 Blu-ray、DVD 第 2 卷收录第 3、4 话。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_02.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050162.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-3",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 3 卷封绘",
+      "date": "2012-11-21",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-3-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-3.webp",
+      "description": "房间里摊着稿纸，京子趴在地上继续画。波丽佳音发行的 TV 动画第 2 期 Blu-ray、DVD 第 3 卷收录第 5、6 话。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_03.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050163.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-4",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 4 卷封绘",
+      "date": "2012-12-19",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-4-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-4.webp",
+      "description": "墙上挂起圣诞装饰，千夏握着麦克风，京子在旁边摇着沙锤。波丽佳音发行的 TV 动画第 2 期 Blu-ray、DVD 第 4 卷收录第 7、8 话。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_04.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050164.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-5",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 5 卷封绘",
+      "date": "2013-01-16",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-5-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-5.webp",
+      "description": "一枚写着字的大骰子正往空中飞，围在桌旁的四名一年级生一齐抬头。波丽佳音发行的 TV 动画第 2 期 Blu-ray、DVD 第 5 卷收录第 9、10 话。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_05.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050165.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-6",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 6 卷封绘",
+      "date": "2013-02-20",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-6-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-6.webp",
+      "description": "娱乐部的四个人换上了幻想冒险故事的服装。波丽佳音发行的 TV 动画第 2 期 Blu-ray、DVD 第 6 卷收录第 11、12 话。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_06.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050166.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-1-reverse",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 1 卷双面封套反面",
+      "date": "2011-09-21",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-1-reverse-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-1-reverse.webp",
+      "description": "一张会议桌把学生会四人聚到了一起。这是第 1 卷随附的娱乐部与学生会双面封套的另一面。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000060054.jpg?size=6&order=5",
+      "badge": "双面封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-5-reverse",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 5 卷双面封套反面",
+      "date": "2012-01-18",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-5-reverse-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-5-reverse.webp",
+      "description": "灯里、千夏、樱子和向日葵把课桌拼在一起吃午饭。这是第 5 卷随附的娱乐部与学生会双面封套的另一面。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050125.jpg?size=6&order=2",
+      "badge": "双面封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s1-bd-6-reverse",
+      "category": "anime-visual",
+      "title": "《摇曳百合》影碟第 6 卷双面封套反面",
+      "date": "2012-02-15",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s1-bd-6-reverse-thumb.webp",
+      "large": "extras/official/yuruyuri-s1-bd-6-reverse.webp",
+      "description": "四位学生会成员身穿睡衣，在廊边靠在一起睡着了。这是第 6 卷随附的娱乐部与学生会双面封套的另一面。",
+      "sourceUrl": "https://yuruyuri.com/1st/bddvd/index.html",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050126.jpg?size=6&order=2",
+      "badge": "双面封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-1-reverse",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 1 卷双面封套反面",
+      "date": "2012-09-19",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-1-reverse-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-1-reverse.webp",
+      "description": "学生会四人从货架后面依次探头。这是第 1 卷随附的娱乐部与学生会双面封套的另一面。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_01.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050161.jpg?size=6&order=2",
+      "badge": "双面封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-2-reverse",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 2 卷双面封套反面",
+      "date": "2012-10-17",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-2-reverse-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-2-reverse.webp",
+      "description": "同一片晚霞下，行路的主角换成了学生会成员。这是第 2 卷随附的娱乐部与学生会双面封套的另一面。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_02.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050162.jpg?size=6&order=2",
+      "badge": "双面封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-s2-bd-3-reverse",
+      "category": "anime-visual",
+      "title": "《摇曳百合♪♪》影碟第 3 卷双面封套反面",
+      "date": "2012-11-21",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-s2-bd-3-reverse-thumb.webp",
+      "large": "extras/official/yuruyuri-s2-bd-3-reverse.webp",
+      "description": "绫乃坐在地板上向前伸出手，向日葵抱着本子站在她身后。这是第 3 卷随附的娱乐部与学生会双面封套的另一面。",
+      "sourceUrl": "https://yuruyuri.com/2nd/bddvd/bddvd_03.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050163.jpg?size=6&order=2",
+      "badge": "双面封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-nachuyachumi-2015-bd",
+      "category": "anime-visual",
+      "title": "《摇曳百合 夏日时光！》导演剪辑版影碟内封",
+      "date": "2015-02-18",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-nachuyachumi-2015-bd-thumb.webp",
+      "large": "extras/official/yuruyuri-nachuyachumi-2015-bd.webp",
+      "description": "八位伙伴穿着露营服装，在林间空地排成两排。2015 年 2 月 18 日发售的影碟在剧场版基础上加入了新镜头。",
+      "sourceUrl": "https://yuruyuri.com/ova/product/nachuyachumi.php",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050178.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© 2014 なもり／一迅社・七森中ごらく部"
+    },
+    {
+      "id": "extra_yuruyuri-10th-ova-2019-bd",
+      "category": "anime-visual",
+      "title": "十周年 OVA《摇曳百合、》蓝光封绘",
+      "date": "2019-11-13",
+      "dateType": "release",
+      "series": "摇曳百合",
+      "thumb": "extras/official/yuruyuri-10th-ova-2019-bd-thumb.webp",
+      "large": "extras/official/yuruyuri-10th-ova-2019-bd.webp",
+      "description": "灯里对着封面举起双手，四周点缀着黄色星星。纪念原作连载十周年的 OVA 于 2019 年 11 月 13 日推出一般发售版蓝光，附原声 CD。",
+      "sourceUrl": "https://yuruyuri.com/10th/product/bd/",
+      "sourceLabel": "《摇曳百合》动画官网",
+      "imageSourceUrl": "https://www.ponycanyon.co.jp/images/wcms/accessor/bin/jacket/PCXG000050624.jpg?size=6&order=1",
+      "badge": "影碟封绘",
+      "artCredit": "anime-promotion",
+      "copyright": "© 2019 なもり／一迅社・七森中ごらく部",
+      "additionalSources": [
+        {
+          "url": "https://www.ponycanyon.co.jp/visual/PCXG000050624",
+          "label": {
+            "zh": "波丽佳音发行资料",
+            "ja": "ポニーキャニオンの商品情報",
+            "en": "Pony Canyon release details"
+          }
+        }
+      ]
+    },
+    {
       "id": "extra_yy_vol_01",
       "category": "yuruyuri-manga",
       "title": "《摇曳百合》第 1 卷 单行本封面",
@@ -2286,17 +3853,36 @@
       "title": "猫咪布酱 ×《摇曳百合》联动插画",
       "date": "2023-05-16",
       "series": "摇曳百合",
-      "localSource": "2023-05-16-CsTw9ifvXaF-0.jpg",
-      "thumb": "extras/ig/thumb/2023-05-16-CsTw9ifvXaF-0.webp",
-      "large": "extras/ig/large/2023-05-16-CsTw9ifvXaF-0.webp",
-      "description": "娱乐部和学生会的八人簇拥着猫咪布酱，出现在 Creco 的预约宣传海报中。",
+      "thumb": "extras/official/buchan-hands-2023-full-thumb.webp",
+      "large": "extras/official/buchan-hands-2023-full.webp",
+      "description": "なもり为猫咪布酱联动绘制了娱乐部与学生会的八人合影。5 月预约宣传采用了半身构图，这里展示 Creco 于 9 月 21 日为 Hands 巡展公开的全身版本。",
       "authorNote": "ねこのぶーちゃん×ゆるゆりコラボ‼️\n現在コラボグッズ先行予約受付中ですー！꒰ʘᴥʘ꒱\n\nご存知の方もいらっしゃるかもですが、私「ねこのぶーちゃん」の大大大ファンでして🫶💓\nこれはたしか4年前…いや5年前か！？やっぱ4年前か…？\n高橋きの先生と一緒にご飯に行ったときに、「いつかコラボしたいね！」というお話になったのが今回の企画の始まりでした。\n2020年にリリースされた「ごらくぶーちゃん」LINEスタンプも、実はこの流れから生まれた企画だったり。\nスタンプ使ってくださってる方いらっしゃいますかー！？\n(なにそれ？って方ぜひ検索してみていただけたら嬉しいです！)\n私が最近1番使ってるのはジト目のちなつ。\n\nところで今回のコラボグッズ、すごいのがありますよね！\n………そう！ぬいぐるみね！！！！🧸\nごらくぶーちゃんスタンプからそのまま飛び出してきたような可愛さ…😭💖\n昨日一迅社へ行った時に初めて現物を見せてもらったのですが、現物の可愛さが想像以上すぎる。\nはやくかばんに入れて連れ歩きたいよ〜！\n\n以前アトレコラボのあとがきでも書かせていただいた通り、一迅社からぬいぐるみなどの立体グッズを作るのは本当に難しくて。\nそんな中今回のコラボでご一緒させていただいてるヒューネットさんが、価格を限界ギリギリまで抑えて実現できるようたくさん手を尽くしてくださったんです。\n一迅社で同じものを作るとしたら、お値段が本当に想像もつかない…。\n「ぬいぐるみ出せる？出せない？」って状況がしばらく続いて、はっきりGOが出たのが2022年夏のアトレコラボあとがきを投稿したちょっと後くらい。\n\n本音を言っちゃうと、\nぬいぐるみはもう2度と出ない可能性全然あるなと思うくらい手の届かないものだったので、サンプルの写真を見ても全然実感が湧かなかった…！\n現物見た時にやっと少し実感湧いたけど、まだまだ夢を見ているような感覚です。\nだってまさか、ごらく部だけじゃなく生徒会まで作っていただいたうえにぬいぐるみとマスコットまであるなんて、そんなこと……そんなこと現実に起きるの？夢？\nさらに七森中制服を着てくれてるぶーちゃんって、えぇ………？😭\n\n可愛くデザインしてくださった高橋きの先生、ヒューネットさん、そしてぬいぐるみが欲しいと言ってくださった皆さまには感謝しかないです。\nありがとうございます………！🥲✨\n\nぬいぐるみのお話ばっかりになっちゃいましたが今回はこのへんで！\n今度はコラボイラストについて書けたらと思っています！👋\n\n#ねこのぶーちゃん #ゆるゆり活動日記 #ゆるゆり #yuruyuri",
       "sourceLabel": "Instagram 原帖 (@namoridane)",
       "sourceUrl": "https://www.instagram.com/p/CsTw9ifvXaF/",
       "badge": "联动企划",
       "authorNoteZh": "猫咪布酱 ×《摇曳百合》联动‼️ 联动商品正在开放提前预订！꒰ʘᴥʘ꒱\n\n可能有人知道，我可是「ねこのぶーちゃん」（猫咪布酱）的超级超级超级大粉丝🫶💓 大概是四年前……不对，五年前！？果然是四年前……？我和高桥きの老师一起吃饭的时候，聊到“总有一天要合作一次啊！”这就是本次企划的起点。2020年推出的 LINE 贴图「ごらくぶーちゃん」其实也是这样来的。有人在用这套贴图吗——！？（没听说过的朋友，能去搜搜看我会很高兴！）最近我用得最多的是眯着眼斜看的千夏。\n\n话说，这次的联动周边里有个不得了的东西吧！……没错，就是布偶！！！！🧸 可爱得简直像从贴图里跳出来的一样……😭💖 昨天去一迅社时第一次看到实物，比我想象中的还可爱太多了。好想快点放进包里，走到哪里都带着呀～！\n\n以前在 atré 联动后记里也写过，要由一迅社制作布偶之类的立体周边实在太难了。这次合作的 HUNET 想尽办法，把价格压到极限才得以实现。要是一迅社自己做同样的东西，我根本不敢想会是什么价格……“布偶到底能不能出？”就这样悬了好一阵。真正拍板，大约是在我发完2022年夏天 atré 联动后记之后不久。\n\n老实说，这原本是遥不可及的事，我甚至觉得说不定永远都不会再出布偶了，所以见到样品照片也完全没有真实感……！看了实物才有了一点点感觉，但到现在还像在做梦。不光娱乐部，连学生会都做了，还同时有布偶和小挂偶，这种事……现实里会发生吗？是在做梦吗？还有穿着七森中校服的布酱，诶……？😭\n\n谢谢把它们设计得这么可爱的高桥きの老师，谢谢 HUNET，也谢谢所有说过想要布偶的各位。真的是感激不尽……！🥲✨\n\n不知不觉一直在聊布偶，这次先到这儿！下次想聊聊联动插图！👋",
       "dateType": "post",
-      "artCredit": "namori"
+      "artCredit": "namori",
+      "imageSourceUrl": "https://pbs.twimg.com/media/F6dQz_qboAAP8uX.jpg?name=orig",
+      "additionalSources": [
+        {
+          "url": "https://x.com/creco_tweet/status/1704797617140490707/photo/1",
+          "label": {
+            "zh": "Creco 完整版海报",
+            "ja": "Crecoの全身ビジュアル",
+            "en": "Creco’s full-length poster"
+          }
+        },
+        {
+          "url": "https://note.com/tantan_0502/n/n422b22e10fa4",
+          "label": {
+            "zh": "高桥きの的活动记录",
+            "ja": "高橋きのの開催記録",
+            "en": "Kino Takahashi’s event notes"
+          }
+        }
+      ],
+      "copyright": "©なもり・高橋きの／一迅社"
     },
     {
       "id": "extra_ig_2022-08-14-ChOiKBBvkSn-1",

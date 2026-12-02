@@ -12,6 +12,7 @@ const choiceFields: Record<string, Record<string, Words>> = {
   category: {
     'yuruyuri-manga': ['摇曳百合单行本封面','ゆるゆり単行本表紙','YuruYuri manga cover'],
     'oomuroke-manga': ['大室家单行本封面','大室家単行本表紙','Oomuro-ke manga cover'],
+    'art-book': ['画集与相关出版物','画集・関連刊行物','Art books & related publications'],
     'anime-visual': ['动画与电影','アニメ・映画','Anime and film'],
     'celebration': ['节日与贺图','記念・お祝い','Celebrations and greetings'],
     'collab-event': ['联动与展览','コラボ・展覧会','Collaborations and exhibitions'],

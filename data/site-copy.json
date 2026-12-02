@@ -894,6 +894,10 @@
       },
       "detail": {
         "readerEyebrow": "主题阅读",
+        "originalCaption": "なもり的原帖文字",
+        "originalLettering": "画内日文原文",
+        "instagramPost": "Instagram 原帖",
+        "translationContext": "译文与上下文",
         "notFoundTitle": "故事线不存在",
         "notFoundHint": "它可能已被删除，或链接里的 id 不正确。",
         "backToList": "返回故事线列表",
@@ -1176,7 +1180,7 @@
         "title": "本站更新",
         "reading": {
           "title": "界面与阅读",
-          "body": "更新了桌面和手机布局，提供浅色与深色主题。两季共 1,037 篇绘日记可逐日翻阅，另有 12 条主题故事线供连续阅读。"
+          "body": "桌面和手机均可使用浅色或深色主题，按日期阅读两季共 1,037 篇绘日记。25 条主题故事线把画中反复出现的对白、道具和作者的后续帖文编排在一起。"
         },
         "translations": {
           "title": "中文、日语与英语",
@@ -1277,6 +1281,7 @@
         "all": "全部收录",
         "yuruyuri-manga": "摇曳百合单行本封面",
         "oomuroke-manga": "大室家单行本封面",
+        "art-book": "画集与相关出版物",
         "anime-visual": "动画与剧场版视觉",
         "celebration": "新年与节庆贺图",
         "collab-event": "联动与画展视觉",
@@ -2270,6 +2275,10 @@
       },
       "detail": {
         "readerEyebrow": "テーマ別に読む",
+        "originalCaption": "なもりの投稿文",
+        "originalLettering": "絵の中のことば",
+        "instagramPost": "Instagramの元投稿",
+        "translationContext": "訳文・補足",
         "notFoundTitle": "ストーリーが見つかりません",
         "notFoundHint": "削除されたか、リンクの id が正しくない可能性があります。",
         "backToList": "ストーリー一覧に戻る",
@@ -2552,7 +2561,7 @@
         "title": "サイトの更新内容",
         "reading": {
           "title": "画面と読み方",
-          "body": "パソコンとスマートフォン向けの画面を見直し、ライトとダークのテーマを用意しました。2期分の絵日記1,037日分を日付順に読めるほか、12のテーマ別ストーリーも楽しめます。"
+          "body": "パソコンでもスマートフォンでも、ライトとダークのテーマで全2期・1,037日分の絵日記を日付順に読めます。25のテーマ別ストーリーでは、繰り返し登場する台詞や小道具、後日の投稿を一緒にたどれます。"
         },
         "translations": {
           "title": "中国語・日本語・英語",
@@ -2653,6 +2662,7 @@
         "all": "すべて",
         "yuruyuri-manga": "ゆるゆり表紙",
         "oomuroke-manga": "大室家表紙",
+        "art-book": "画集・関連刊行物",
         "anime-visual": "アニメ・劇場版",
         "celebration": "賀図・記念イラスト",
         "collab-event": "コラボ・展示会",
@@ -2671,7 +2681,8 @@
         "摇曳百合": "ゆるゆり",
         "大室家": "大室家",
         "摇曳百合 & 大室家": "ゆるゆり・大室家",
-        "创作手记": "制作ノート"
+        "创作手记": "制作ノート",
+        "Comic 百合姬": "コミック百合姫"
       },
       "mangaCover": {
         "title": "『{series}』第{volume}巻 表紙",
@@ -3658,6 +3669,10 @@
       },
       "detail": {
         "readerEyebrow": "Storyline · Reading",
+        "originalCaption": "Namori’s original caption",
+        "originalLettering": "Japanese text in the drawing",
+        "instagramPost": "Original Instagram post",
+        "translationContext": "Translation & context",
         "notFoundTitle": "Storyline not found",
         "notFoundHint": "It may have been deleted, or the id in the link is incorrect.",
         "backToList": "Back to storylines",
@@ -3940,7 +3955,7 @@
         "title": "Site updates",
         "reading": {
           "title": "Design and reading",
-          "body": "The refreshed desktop and mobile layouts offer light and dark themes. Read 1,037 daily entries across two seasons in date order, or follow one of 12 themed storylines."
+          "body": "Read all 1,037 diary entries across two seasons on desktop or mobile, in light or dark mode. The 25 themed storylines bring recurring lines and props together with Namori’s follow-up posts."
         },
         "translations": {
           "title": "Chinese, Japanese and English",
@@ -4041,6 +4056,7 @@
         "all": "All",
         "yuruyuri-manga": "YuruYuri Covers",
         "oomuroke-manga": "Oomuro-ke Covers",
+        "art-book": "Art books & related publications",
         "anime-visual": "Anime & Movies",
         "celebration": "Holiday & Greetings",
         "collab-event": "Collabs & Exhibitions",
@@ -4059,7 +4075,8 @@
         "摇曳百合": "YuruYuri",
         "大室家": "Oomuro-ke",
         "摇曳百合 & 大室家": "YuruYuri & Oomuro-ke",
-        "创作手记": "Artist’s notebook"
+        "创作手记": "Artist’s notebook",
+        "Comic 百合姬": "Comic Yuri Hime"
       },
       "mangaCover": {
         "title": "{series}, Volume {volume} Cover",

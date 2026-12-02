@@ -2778,6 +2778,13 @@ body,
   box-shadow: var(--shadow-sm);
 }
 
+.storyline-reader-note-card a,
+.storybook-narration a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .storyline-reader-dots {
   display: flex;
   align-items: center;

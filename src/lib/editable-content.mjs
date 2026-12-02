@@ -16,6 +16,7 @@ const locales = ['zh', 'ja', 'en']
 const artworkCategories = [
   'yuruyuri-manga',
   'oomuroke-manga',
+  'art-book',
   'anime-visual',
   'celebration',
   'collab-event',

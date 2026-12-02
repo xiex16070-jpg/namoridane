@@ -20,7 +20,7 @@ Find a record by title, ID or text, edit its fields and save. You can edit diary
 
 - Browse **1,037 picture diary entries** across two seasons by date, character or tag, or read them in order.
 - Read the **original Japanese text and its Chinese and English translations**. Scene notes and wordplay explanations are available in all three languages.
-- Follow **12 themed storylines** and explore **20 characters and 29 relationships**.
+- Follow **25 themed storylines** and explore **20 characters and 29 relationships**. Compare dialogue that recurs months apart or follow Namori’s posts from a diary drawing to a LINE sticker.
 - Browse **other artwork** from YuruYuri and Oomuro-ke, including manga covers, collaborations and film illustrations. The Yokohama exhibition celebrating 20 years of Namori’s career and her drawing for Ichijinsha’s 20th anniversary have separate entries with official sources and credits. [Artwork still being researched (Chinese)](docs/artwork-source-leads.zh-CN.md)
 - Browse on desktop or mobile with light and dark themes. Repository administrators can publish content updates from the online editor.
 

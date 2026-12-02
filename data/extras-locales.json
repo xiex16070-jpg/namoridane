@@ -233,13 +233,13 @@
   "extra_ig_2023-05-16-CsTw9ifvXaF-0": {
     "ja": {
       "title": "ねこのぶーちゃん×ゆるゆり コラボ告知イラスト",
-      "description": "ごらく部と生徒会のメンバーが、ぶーちゃんを囲んで集まる。Crecoのグッズ予約開始を知らせたイラスト。",
+      "description": "ねこのぶーちゃんとのコラボでなもりが描いた、ごらく部と生徒会の8人。5月の予約告知には上半身の絵柄を使用。ここでは9月21日にCrecoがハンズの巡回企画に向けて公開した全身版を掲載。",
       "badge": "コラボ告知",
       "sourceLabel": "Instagramの元投稿（@namoridane）"
     },
     "en": {
       "title": "Neko no Bū-chan × YuruYuri collaboration poster",
-      "description": "Members of the Amusement Club and student council gather around Bū-chan in the illustrated announcement for Creco’s preorder campaign.",
+      "description": "Namori drew all eight Amusement Club and student council members for the Neko no Bū-chan collaboration. The May preorder artwork showed them from the waist up. This full-length poster was published by Creco on September 21 for the Hands pop-up tour.",
       "badge": "Collaboration poster",
       "sourceLabel": "Original Instagram post (@namoridane)",
       "authorNote": "Neko no Bū-chan × YuruYuri!! Preorders are now open for the collaboration goods! ꒰ʘᴥʘ꒱\n\nSome of you might know this already, but I am a huge, HUGE fan of Neko no Bū-chan 🫶💓 Was it four years ago… or five!? Maybe it was four after all…? I was having a meal with Kino Takahashi and we said, “We should do a collaboration someday!” That was the start of this project. The Goraku Bū-chan LINE stickers that came out in 2020 actually grew out of that conversation, too. Is anyone using them!? (If you’re wondering what they are, I’d be so happy if you looked them up!) The one I’ve been using most lately is the side-eye Chinatsu.\n\nBy the way, there’s something pretty amazing in this batch of goods, isn’t there? …That’s right! The plushies!!!! 🧸 They’re so cute it looks as if they jumped straight out of the Goraku Bū-chan stickers… 😭💖 I got to see them in person for the first time yesterday at Ichijinsha and they’re even cuter than I imagined. I can’t wait to put one in my bag and take it everywhere!\n\nAs I wrote in my atré collaboration afterword, it’s really difficult for Ichijinsha to produce three-dimensional items like plush toys. HUNET, our partner on this collaboration, went to great lengths to make it happen and keep the price as low as they possibly could. I can’t imagine how much it would cost if Ichijinsha made the same thing… For quite a while we were stuck at “Can we make the plushies? Can’t we?” The final go-ahead came a little after I posted the summer 2022 atré afterword.\n\nTo be honest, plushies seemed so far out of reach that I thought we might never get to do them again. Even the sample photos didn’t make it feel real…! Seeing them in person finally made it sink in a little, but I still feel as if I’m dreaming. Not just the Amusement Club but the student council too, and we get both plush toys and little mascot charms? How… how is that a thing that happens in real life? Is this a dream? And Bū-chan’s wearing a Nanamori uniform?! What…? 😭\n\nI’m so grateful to Kino Takahashi for the adorable designs, to HUNET, and to all of you who asked for plush toys. Thank you so much…! 🥲✨\n\nI’ve gone on about plushies the whole time, so I’ll leave it here for now! I hope to write about the collaboration illustrations next time! 👋"
@@ -1677,6 +1677,986 @@
       "description": "The cover of Himawari Furutani’s single “恋はあまのじゃくですわ” in YuruYuri’s season 3 character song series. Pony Canyon released the CD on 2015-12-16 under catalogue number PCCG-70286.",
       "sourceLabel": "Official anime music catalogue",
       "badge": "Character song cover"
+    }
+  },
+  "extra_eiden-centenary-postcard": {
+    "ja": {
+      "title": "叡山電車開業100周年 お祝いポストカード",
+      "description": "叡山電車の開業100周年を祝ってなもりが描き下ろした一枚。2025年11月6日に絵柄が発表され、2026年1月10日に八瀬比叡山口駅で配布が始まった。",
+      "badge": "開業100周年",
+      "sourceLabel": "叡山電鉄の発表"
+    },
+    "en": {
+      "title": "Eizan Railway centenary postcard",
+      "description": "Namori drew this postcard for Eizan Railway’s hundredth anniversary. The railway unveiled it on November 6, 2025 and first handed it out at Yase-Hieizanguchi Station on January 10, 2026.",
+      "badge": "Centenary postcard",
+      "sourceLabel": "Eizan Electric Railway press release"
+    }
+  },
+  "extra_yuruyuri-everyday-2024": {
+    "ja": {
+      "title": "『ゆるゆり』日常LINEスタンプ 配信告知イラスト",
+      "description": "原作公式が2024年4月5日に公開した配信告知。なもりがSNSに投稿した絵をブラッシュアップしたLINEスタンプから、一部の絵柄をまとめている。",
+      "badge": "スタンプ告知",
+      "sourceLabel": "原作公式アカウント"
+    },
+    "en": {
+      "title": "YuruYuri everyday LINE stickers announcement",
+      "description": "The official manga account shared this announcement on April 5, 2024. It shows a selection of illustrations from Namori’s social posts reworked for the LINE sticker set.",
+      "badge": "Sticker announcement",
+      "sourceLabel": "Official manga account"
+    }
+  },
+  "extra_sanrio-first-costumes-akari-kyoko": {
+    "ja": {
+      "title": "初回サンリオコラボ衣装ラフ・あかりと京子",
+      "description": "2023年8月15日、なもりが前年までのコラボの衣装ラフを4枚公開した。1枚目はあかりと京子。2021年公開の8人のビジュアルと同じ衣装が描かれている。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "なもりの投稿"
+    },
+    "en": {
+      "title": "First Sanrio collaboration costume study — Akari and Kyoko",
+      "description": "On August 15, 2023, Namori returned to the Sanrio collaboration thread to share four costume sheets from the previous event. Sheet 1 shows Akari and Kyoko in the outfits from the eight-character visual unveiled in 2021.",
+      "badge": "Costume sketch",
+      "sourceLabel": "Namori’s original post"
+    }
+  },
+  "extra_sanrio-first-costumes-chinatsu-yui": {
+    "ja": {
+      "title": "初回サンリオコラボ衣装ラフ・ちなつと結衣",
+      "description": "2023年8月15日、なもりが前年までのコラボの衣装ラフを4枚公開した。2枚目はちなつと結衣。2021年公開の8人のビジュアルと同じ衣装が描かれている。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "なもりの投稿"
+    },
+    "en": {
+      "title": "First Sanrio collaboration costume study — Chinatsu and Yui",
+      "description": "On August 15, 2023, Namori returned to the Sanrio collaboration thread to share four costume sheets from the previous event. Sheet 2 shows Chinatsu and Yui in the outfits from the eight-character visual unveiled in 2021.",
+      "badge": "Costume sketch",
+      "sourceLabel": "Namori’s original post"
+    }
+  },
+  "extra_sanrio-first-costumes-ayano-chitose": {
+    "ja": {
+      "title": "初回サンリオコラボ衣装ラフ・綾乃と千歳",
+      "description": "2023年8月15日、なもりが前年までのコラボの衣装ラフを4枚公開した。3枚目は綾乃と千歳。2021年公開の8人のビジュアルと同じ衣装が描かれている。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "なもりの投稿"
+    },
+    "en": {
+      "title": "First Sanrio collaboration costume study — Ayano and Chitose",
+      "description": "On August 15, 2023, Namori returned to the Sanrio collaboration thread to share four costume sheets from the previous event. Sheet 3 shows Ayano and Chitose in the outfits from the eight-character visual unveiled in 2021.",
+      "badge": "Costume sketch",
+      "sourceLabel": "Namori’s original post"
+    }
+  },
+  "extra_sanrio-first-costumes-himawari-sakurako": {
+    "ja": {
+      "title": "初回サンリオコラボ衣装ラフ・向日葵と櫻子",
+      "description": "2023年8月15日、なもりが前年までのコラボの衣装ラフを4枚公開した。4枚目は向日葵と櫻子。2021年公開の8人のビジュアルと同じ衣装が描かれている。",
+      "badge": "衣装ラフ",
+      "sourceLabel": "なもりの投稿"
+    },
+    "en": {
+      "title": "First Sanrio collaboration costume study — Himawari and Sakurako",
+      "description": "On August 15, 2023, Namori returned to the Sanrio collaboration thread to share four costume sheets from the previous event. Sheet 4 shows Himawari and Sakurako in the outfits from the eight-character visual unveiled in 2021.",
+      "badge": "Costume sketch",
+      "sourceLabel": "Namori’s original post"
+    }
+  },
+  "extra_atre-spring-2021-rough-club": {
+    "ja": {
+      "title": "アトレ秋葉原 春の私服ラフ・ごらく部",
+      "description": "2021年3月17日になもりが公開したアトレ秋葉原コラボのキービジュアルラフ。1枚目にはちなつ、あかり、京子、結衣の私服と花、小物が描かれている。",
+      "badge": "キービジュアルラフ",
+      "sourceLabel": "なもりの投稿"
+    },
+    "en": {
+      "title": "Spring outfits for atré Akihabara — Amusement Club",
+      "description": "Namori shared three studies for the spring atré Akihabara visual on March 17, 2021. Sheet 1 pairs Chinatsu, Akari, Kyoko and Yui with spring clothes, flowers and accessories.",
+      "badge": "Key visual study",
+      "sourceLabel": "Namori’s original post"
+    }
+  },
+  "extra_atre-spring-2021-rough-council": {
+    "ja": {
+      "title": "アトレ秋葉原 春の私服ラフ・生徒会",
+      "description": "2021年3月17日になもりが公開したアトレ秋葉原コラボのキービジュアルラフ。2枚目には櫻子、綾乃、千歳、向日葵の私服と花、小物が描かれている。",
+      "badge": "キービジュアルラフ",
+      "sourceLabel": "なもりの投稿"
+    },
+    "en": {
+      "title": "Spring outfits for atré Akihabara — Student Council",
+      "description": "Namori shared three studies for the spring atré Akihabara visual on March 17, 2021. Sheet 2 pairs Sakurako, Ayano, Chitose and Himawari with spring clothes, flowers and accessories.",
+      "badge": "Key visual study",
+      "sourceLabel": "Namori’s original post"
+    }
+  },
+  "extra_atre-spring-2021-rough-sisters": {
+    "ja": {
+      "title": "アトレ秋葉原 春の私服ラフ・大室三姉妹",
+      "description": "2021年3月17日になもりが公開したアトレ秋葉原コラボのキービジュアルラフ。3枚目には撫子、花子、櫻子の私服と花、小物が描かれている。",
+      "badge": "キービジュアルラフ",
+      "sourceLabel": "なもりの投稿"
+    },
+    "en": {
+      "title": "Spring outfits for atré Akihabara — Ōmuro sisters",
+      "description": "Namori shared three studies for the spring atré Akihabara visual on March 17, 2021. Sheet 3 pairs Nadeshiko, Hanako and Sakurako with spring clothes, flowers and accessories.",
+      "badge": "Key visual study",
+      "sourceLabel": "Namori’s original post"
+    }
+  },
+  "extra_atre-spring-2021-uniforms": {
+    "ja": {
+      "title": "アトレ秋葉原 春のコラボ・制服姿の11人",
+      "description": "なもりが館内装飾やグッズのために描き下ろした制服姿の11人。春の私服を描いたキービジュアルに続き、一迅社が2021年3月8日に公開した。",
+      "badge": "制服コラボイラスト",
+      "sourceLabel": "一迅社公式の告知"
+    },
+    "en": {
+      "title": "Spring at atré Akihabara — eleven school uniforms",
+      "description": "Ichijinsha published this panoramic lineup on March 8, 2021. Namori drew the eleven uniformed figures for shop displays and merchandise alongside the spring event’s main illustration.",
+      "badge": "Uniform lineup",
+      "sourceLabel": "Ichijinsha’s announcement"
+    }
+  },
+  "extra_omuro-manga-10000": {
+    "ja": {
+      "title": "『大室家』公式アカウント 1万フォロワー記念",
+      "description": "2020年12月25日、『大室家』原作公式アカウントがフォロワー1万人突破を記念して公開。なもりが撫子、花子、櫻子を描き下ろした。",
+      "badge": "記念イラスト",
+      "sourceLabel": "原作公式アカウント"
+    },
+    "en": {
+      "title": "Ōmuro-ke manga account celebrates 10,000 followers",
+      "description": "The manga account posted Namori’s drawing of Nadeshiko, Hanako and Sakurako on December 25, 2020 to thank its first 10,000 followers.",
+      "badge": "Milestone illustration",
+      "sourceLabel": "Official manga account"
+    }
+  },
+  "extra_sakurako-emiri-birthday-2023": {
+    "ja": {
+      "title": "加藤英美里描きおろし 大室櫻子誕生日イラスト",
+      "description": "大室櫻子役の加藤英美里が自ら描き、サインを添えた誕生日イラスト。2023年9月7日に映画公式サイトで公開された。",
+      "badge": "加藤英美里・画",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Emiri Katō’s birthday drawing for Sakurako",
+      "description": "Emiri Katō, the voice of Sakurako Ōmuro, drew and signed this birthday illustration. The film website published it on Sakurako’s birthday, September 7, 2023.",
+      "badge": "Art by Emiri Katō",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-sakurako": {
+    "ja": {
+      "title": "映画『大室家』デフォルメイラスト・大室櫻子",
+      "description": "2023年12月7日、映画公式サイトが大室三姉妹のデフォルメイラストを公開。大室櫻子の全身絵で、同じ衣装が後日配布のSNSアイコンにも使われた。",
+      "badge": "キャラクターイラスト",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Ōmuro-ke chibi character art — Sakurako Ōmuro",
+      "description": "The film website introduced its chibi versions of the three sisters on December 7, 2023. This full-body drawing of Sakurako Ōmuro later appeared in the official avatar series.",
+      "badge": "Character illustration",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-nadeshiko": {
+    "ja": {
+      "title": "映画『大室家』デフォルメイラスト・大室撫子",
+      "description": "2023年12月7日、映画公式サイトが大室三姉妹のデフォルメイラストを公開。大室撫子の全身絵で、同じ衣装が後日配布のSNSアイコンにも使われた。",
+      "badge": "キャラクターイラスト",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Ōmuro-ke chibi character art — Nadeshiko Ōmuro",
+      "description": "The film website introduced its chibi versions of the three sisters on December 7, 2023. This full-body drawing of Nadeshiko Ōmuro later appeared in the official avatar series.",
+      "badge": "Character illustration",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-hanako": {
+    "ja": {
+      "title": "映画『大室家』デフォルメイラスト・大室花子",
+      "description": "2023年12月7日、映画公式サイトが大室三姉妹のデフォルメイラストを公開。大室花子の全身絵で、同じ衣装が後日配布のSNSアイコンにも使われた。",
+      "badge": "キャラクターイラスト",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Ōmuro-ke chibi character art — Hanako Ōmuro",
+      "description": "The film website introduced its chibi versions of the three sisters on December 7, 2023. This full-body drawing of Hanako Ōmuro later appeared in the official avatar series.",
+      "badge": "Character illustration",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-kokoro": {
+    "ja": {
+      "title": "『大室家 dear sisters』制服アイコン・小川こころ",
+      "description": "『コミック百合姫』の発売に合わせて公開された『dear sisters』期のSNSアイコン。小川こころの制服姿を描いたもので、後編公開時のドレス姿とは別の絵柄。",
+      "badge": "制服アイコン",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Dear Sisters school-uniform avatar — Kokoro Ogawa",
+      "description": "The film website shared this school-uniform portrait of Kokoro Ogawa to coincide with an issue of Comic Yuri Hime. It belongs to the Dear Sisters set, released before the dress portraits for Dear Friends in June.",
+      "badge": "Uniform avatar",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-mirai": {
+    "ja": {
+      "title": "『大室家 dear sisters』制服アイコン・相馬未来",
+      "description": "『コミック百合姫』の発売に合わせて公開された『dear sisters』期のSNSアイコン。相馬未来の制服姿を描いたもので、後編公開時のドレス姿とは別の絵柄。",
+      "badge": "制服アイコン",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Dear Sisters school-uniform avatar — Mirai Sōma",
+      "description": "The film website shared this school-uniform portrait of Mirai Sōma to coincide with an issue of Comic Yuri Hime. It belongs to the Dear Sisters set, released before the dress portraits for Dear Friends in June.",
+      "badge": "Uniform avatar",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-misaki": {
+    "ja": {
+      "title": "『大室家 dear sisters』制服アイコン・高崎みさき",
+      "description": "『コミック百合姫』の発売に合わせて公開された『dear sisters』期のSNSアイコン。高崎みさきの制服姿を描いたもので、後編公開時のドレス姿とは別の絵柄。",
+      "badge": "制服アイコン",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Dear Sisters school-uniform avatar — Misaki Takasaki",
+      "description": "The film website shared this school-uniform portrait of Misaki Takasaki to coincide with an issue of Comic Yuri Hime. It belongs to the Dear Sisters set, released before the dress portraits for Dear Friends in June.",
+      "badge": "Uniform avatar",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-himawari": {
+    "ja": {
+      "title": "『大室家 dear sisters』制服アイコン・古谷向日葵",
+      "description": "『コミック百合姫』の発売に合わせて公開された『dear sisters』期のSNSアイコン。古谷向日葵の制服姿を描いたもので、後編公開時のドレス姿とは別の絵柄。",
+      "badge": "制服アイコン",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Dear Sisters school-uniform avatar — Himawari Furutani",
+      "description": "The film website shared this school-uniform portrait of Himawari Furutani to coincide with an issue of Comic Yuri Hime. It belongs to the Dear Sisters set, released before the dress portraits for Dear Friends in June.",
+      "badge": "Uniform avatar",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-megumi": {
+    "ja": {
+      "title": "『大室家 dear sisters』制服アイコン・園川めぐみ",
+      "description": "『コミック百合姫』の発売に合わせて公開された『dear sisters』期のSNSアイコン。園川めぐみの制服姿を描いたもので、後編公開時のドレス姿とは別の絵柄。",
+      "badge": "制服アイコン",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Dear Sisters school-uniform avatar — Megumi Sonokawa",
+      "description": "The film website shared this school-uniform portrait of Megumi Sonokawa to coincide with an issue of Comic Yuri Hime. It belongs to the Dear Sisters set, released before the dress portraits for Dear Friends in June.",
+      "badge": "Uniform avatar",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-ai": {
+    "ja": {
+      "title": "『大室家 dear sisters』制服アイコン・三輪藍",
+      "description": "『コミック百合姫』の発売に合わせて公開された『dear sisters』期のSNSアイコン。三輪藍の制服姿を描いたもので、後編公開時のドレス姿とは別の絵柄。",
+      "badge": "制服アイコン",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Dear Sisters school-uniform avatar — Ai Miwa",
+      "description": "The film website shared this school-uniform portrait of Ai Miwa to coincide with an issue of Comic Yuri Hime. It belongs to the Dear Sisters set, released before the dress portraits for Dear Friends in June.",
+      "badge": "Uniform avatar",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_dear-sisters-uniform-miho": {
+    "ja": {
+      "title": "『大室家 dear sisters』制服アイコン・八重野美穂",
+      "description": "『コミック百合姫』の発売に合わせて公開された『dear sisters』期のSNSアイコン。八重野美穂の制服姿を描いたもので、後編公開時のドレス姿とは別の絵柄。",
+      "badge": "制服アイコン",
+      "sourceLabel": "映画公式サイト"
+    },
+    "en": {
+      "title": "Dear Sisters school-uniform avatar — Miho Yaeno",
+      "description": "The film website shared this school-uniform portrait of Miho Yaeno to coincide with an issue of Comic Yuri Hime. It belongs to the Dear Sisters set, released before the dress portraits for Dear Friends in June.",
+      "badge": "Uniform avatar",
+      "sourceLabel": "Official film website"
+    }
+  },
+  "extra_akari-this-week-01": {
+    "ja": {
+      "title": "今週のあかり 第1回・存在感の悩み",
+      "description": "正座して存在感を発揮する方法を思い返すあかり。 TVアニメ第1期公式サイトの週替わりイラスト第1回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 01 — Trying to stand out",
+      "description": "Akari kneels and tries to remember her plan for making her presence felt. Namori drew this card for installment 1 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-02": {
+    "ja": {
+      "title": "今週のあかり 第2回・お昼寝の寝言",
+      "description": "座布団で眠りながら、ごらく部のみんなの名前を呼ぶあかり。 TVアニメ第1期公式サイトの週替わりイラスト第2回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 02 — Talking in her sleep",
+      "description": "Asleep on a cushion, Akari murmurs the names of her Amusement Club friends. Namori drew this card for installment 2 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-03": {
+    "ja": {
+      "title": "今週のあかり 第3回・忘れもの？",
+      "description": "かばんを抱えたあかりが、結衣にし忘れたことを思い出す。 TVアニメ第1期公式サイトの週替わりイラスト第3回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 03 — Something forgotten?",
+      "description": "Schoolbag in hand, Akari remembers something she forgot to do for Yui. Namori drew this card for installment 3 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-04": {
+    "ja": {
+      "title": "今週のあかり 第4回・浴衣とスイカ",
+      "description": "スイカ柄の浴衣姿で、戻ろうかと迷うあかり。 TVアニメ第1期公式サイトの週替わりイラスト第4回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 04 — A watermelon yukata",
+      "description": "Akari wears a watermelon-patterned yukata as she wonders whether to turn back. Namori drew this card for installment 4 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-05": {
+    "ja": {
+      "title": "今週のあかり 第5回・ちなつの反応",
+      "description": "星柄の服を着たあかりの後ろで、ちなつがうずくまっている。 TVアニメ第1期公式サイトの週替わりイラスト第5回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 05 — Chinatsu’s reaction",
+      "description": "Akari wears a shirt with a star on it while Chinatsu curls up behind her. Namori drew this card for installment 5 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-06": {
+    "ja": {
+      "title": "今週のあかり 第6回・ちなつの絵",
+      "description": "ちなつの絵に仰天し、お団子まで飛び上がるあかり。 TVアニメ第1期公式サイトの週替わりイラスト第6回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 06 — Chinatsu’s drawing",
+      "description": "Chinatsu’s drawing gives Akari such a fright that her hair buns fly up. Namori drew this card for installment 6 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-07": {
+    "ja": {
+      "title": "今週のあかり 第7回・新年のひと騒動",
+      "description": "ピンクの着物のあかりが紙を手に、新年早々青ざめている。 TVアニメ第1期公式サイトの週替わりイラスト第7回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 07 — A New Year fright",
+      "description": "Holding a slip of paper in her pink kimono, Akari turns pale at the start of the new year. Namori drew this card for installment 7 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-08": {
+    "ja": {
+      "title": "今週のあかり 第8回・点線のあかり",
+      "description": "点線だけになったあかりが、これで出番は終わりなのかと驚く。 TVアニメ第1期公式サイトの週替わりイラスト第8回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 08 — Down to a dotted outline",
+      "description": "Reduced to a dotted outline, Akari wonders whether that really was her last appearance. Namori drew this card for installment 8 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-09": {
+    "ja": {
+      "title": "今週のあかり 第9回・幽霊よりも…",
+      "description": "あかりが、自分より幽霊のほうが存在感があったと嘆く。 TVアニメ第1期公式サイトの週替わりイラスト第9回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 09 — Upstaged by a ghost",
+      "description": "Akari laments that even a ghost had more presence than she did. Namori drew this card for installment 9 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-10": {
+    "ja": {
+      "title": "今週のあかり 第10回・おみやげ待ち",
+      "description": "パジャマ姿のあかりが枕に寝そべり、京子と結衣のおみやげを楽しみに待つ。 TVアニメ第1期公式サイトの週替わりイラスト第10回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 10 — Waiting for a souvenir",
+      "description": "In her pajamas, Akari rests on a pillow and wonders what Kyoko and Yui might bring her. Namori drew this card for installment 10 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-11": {
+    "ja": {
+      "title": "今週のあかり 第11回・四つのお団子",
+      "description": "頭に手をやったあかりが、お団子が四つに増えたことに気づく。 TVアニメ第1期公式サイトの週替わりイラスト第11回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 11 — Four hair buns",
+      "description": "Akari reaches up and discovers that she now has four hair buns. Namori drew this card for installment 11 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_akari-this-week-12": {
+    "ja": {
+      "title": "今週のあかり 第12回・手を振るあかり",
+      "description": "最終回ではフード付きの服を着たあかりが再会を願って手を振る。 TVアニメ第1期公式サイトの週替わりイラスト第12回。絵はなもり。",
+      "sourceLabel": "TVアニメ第1期公式サイト",
+      "badge": "今週のあかり"
+    },
+    "en": {
+      "title": "This Week’s Akari 12 — Waving goodbye",
+      "description": "In the final card, a smiling Akari waves goodbye and hopes to see everyone again. Namori drew this card for installment 12 of the first TV season’s weekly website series.",
+      "sourceLabel": "Official season one website",
+      "badge": "This Week’s Akari"
+    }
+  },
+  "extra_gamers-sailor-idols-2024": {
+    "ja": {
+      "title": "映画『大室家』×ゲーマーズ セーラーアイドルの告知ビジュアル",
+      "description": "映画公開記念ストアのために、セーラーアイドル衣装の大室三姉妹と古谷向日葵を描いた告知ビジュアル。2024年2月2日から25日まで、ゲーマーズ5店舗とオンラインショップで開催された。",
+      "sourceLabel": "ゲーマーズの開催案内",
+      "badge": "セーラーアイドル"
+    },
+    "en": {
+      "title": "Ōmuro-ke × Gamers — Sailor Idols",
+      "description": "Gamers published this event banner featuring the three Ōmuro sisters and Himawari Furutani in sailor-inspired idol costumes. Five shops and the online store hosted the Dear Sisters release event from February 2 to 25, 2024.",
+      "sourceLabel": "Gamers event announcement",
+      "badge": "Sailor idols"
+    }
+  },
+  "extra_yurunamori-art-book": {
+    "ja": {
+      "title": "なもり画集 ゆるなもり",
+      "description": "2013年8月2日発売。なもり初の画集で、『ゆるゆり』の商業イラストと自身のサイトで発表したオリジナル作品を全168ページに収めた。ほぼ全ページに直筆コメントが入る。",
+      "badge": "画集",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "Yurunamori, Namori’s first art book",
+      "description": "Ichijinsha published Namori’s first art book on August 2, 2013. Its 168 pages bring together commissioned YuruYuri illustrations and original work from her website, with handwritten comments on nearly every page.",
+      "badge": "Art book",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_namori-ten-art-book": {
+    "ja": {
+      "title": "なもり画集2 なもり展",
+      "description": "2019年1月31日発売。『ゆるゆり』連載10周年を迎えて刊行された、なもりの画集第2弾。作品を巡る展覧会に見立ててイラストを収録している。",
+      "badge": "画集",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "Namori Exhibition, Namori’s second art book",
+      "description": "Published by Ichijinsha on January 31, 2019, Namori’s second art book arranges YuruYuri illustrations as an exhibition marking ten years of the manga.",
+      "badge": "Art book",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-x-anniversary-book": {
+    "ja": {
+      "title": "ゆるゆり10周年記念本 ゆるゆりX",
+      "description": "2019年6月28日発売。百合姫編集部が編集し、なもりがカバーを担当。連載10年分の扉絵を振り返り、45名から寄せられたイラストやコメントを掲載した。",
+      "badge": "10周年記念本",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri X, the tenth-anniversary book",
+      "description": "Released on June 28, 2019, this anniversary volume was edited by the Yuri Hime editorial team and has a cover by Namori. It revisits ten years of chapter-opening art and features tributes from 45 contributors.",
+      "badge": "Tenth-anniversary book",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-anthology-tenth": {
+    "ja": {
+      "title": "ゆるゆりアンソロジー 10周年記念ver.",
+      "description": "記念本『ゆるゆりX』と同じ2019年6月28日に発売。20名が『ゆるゆり』を題材にイラストや短編漫画を寄せたアンソロジーで、カバーイラストはなもりが手がけた。",
+      "badge": "10周年記念本",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri Anthology, tenth-anniversary edition",
+      "description": "Ichijinsha released this anthology alongside YuruYuri X on June 28, 2019. Twenty guest artists contributed illustrations and short comics about the series. Namori drew the cover.",
+      "badge": "Tenth-anniversary book",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-manga-fanbook": {
+    "ja": {
+      "title": "ゆるゆりファンブック",
+      "description": "百合姫編集部が原作漫画をまとめたファンブック。A5判で、2013年7月1日に一迅社から発売された。",
+      "badge": "原作関連書籍",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri Fan Book for the manga",
+      "description": "The Yuri Hime editorial team compiled this guide to the original manga. Ichijinsha published the A5 print edition on July 1, 2013.",
+      "badge": "Manga companion",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_fuwanamori-rough-art": {
+    "ja": {
+      "title": "なもりラフ画集 ふわなもり",
+      "description": "コミックマーケット84で頒布された、なもりのラフ画とネームの本。掲載した書影は、一迅社が2019年1月18日に配信した電子版の表紙。",
+      "badge": "ラフ画集",
+      "sourceLabel": "一迅社の電子版（Apple Books）"
+    },
+    "en": {
+      "title": "Fuwanamori, Namori’s sketch collection",
+      "description": "First sold at Comic Market 84 in 2013, this collection gathers Namori’s rough illustrations and manga storyboards. The cover shown is from Ichijinsha’s digital edition, released on January 18, 2019.",
+      "badge": "Sketch collection",
+      "sourceLabel": "Ichijinsha digital edition on Apple Books"
+    }
+  },
+  "extra_yuruyuri-mini-fanbook-1": {
+    "ja": {
+      "title": "第7巻限定版付録『ゆるゆりミニFAN BOOK』",
+      "description": "2011年7月28日発売の『ゆるゆり』第7巻限定版に付いた小冊子の表紙。小冊子は2021年8月31日に一迅社から単独で電子配信された。",
+      "badge": "付録小冊子",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri Mini Fan Book, volume 7 bonus",
+      "description": "This booklet accompanied the limited edition of manga volume 7 on July 28, 2011. Ichijinsha later released it separately as an e-book on August 31, 2021.",
+      "badge": "Bonus booklet",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-mini-fanbook-2": {
+    "ja": {
+      "title": "第14巻特装版付録『ゆるゆり ミニFAN BOOK2』",
+      "description": "2016年1月18日発売の『ゆるゆり』第14巻特装版に付属した、なもりのミニファンブック第2弾。2021年8月31日に小冊子単独の電子版が配信された。",
+      "badge": "付録小冊子",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri Mini Fan Book 2, volume 14 bonus",
+      "description": "Namori’s second mini fan book came with the special edition of manga volume 14 on January 18, 2016. It was released as a standalone e-book on August 31, 2021.",
+      "badge": "Bonus booklet",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_namori-yurihime-truth": {
+    "ja": {
+      "title": "なもり百合姫表紙画集 truth",
+      "description": "2014年2月18日、一迅社より発売。TVアニメ『ゆるゆり』第2期に合わせて、なもりが『コミック百合姫』の表紙で展開した独立の物語を、最終回の漫画まで一冊に収めた。",
+      "badge": "画集",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "truth, Namori’s Comic Yuri Hime cover collection",
+      "description": "Published on February 18, 2014, this volume collects a standalone illustrated story Namori serialized on the covers of Comic Yuri Hime to coincide with the second season of the YuruYuri anime. It includes the concluding manga chapter.",
+      "badge": "Art book",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-premium-book": {
+    "ja": {
+      "title": "ゆるゆりプレミアム",
+      "description": "百合姫編集部が編んだグッズ付きのA5判書籍。漫画の『ゆるゆりファンブック』と同じ2013年7月1日に、別の書籍として発売された。",
+      "badge": "原作関連書籍",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri Premium",
+      "description": "An A5 publication with a bonus item, edited by the Yuri Hime team. Ichijinsha released it as a separate title on July 1, 2013, the same day as its YuruYuri manga fan book.",
+      "badge": "Manga companion",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-san-hai-anime-fanbook": {
+    "ja": {
+      "title": "ゆるゆり さん☆ハイ！ 公式ファンブック",
+      "description": "2016年2月27日発売のTVアニメ第3期公式ファンブック。B5判で、アニメの版権イラストや各話ガイドのほか、なもり描き下ろしのピンナップとショートコミックを収録。",
+      "badge": "アニメ関連書籍",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri San☆Hai! official anime fan book",
+      "description": "Released on February 27, 2016, this B5 guide to the third anime season includes licensed illustrations, an episode guide, and a new pin-up and short comic by Namori.",
+      "badge": "Anime companion",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-tv-anime-illustrations": {
+    "ja": {
+      "title": "TVアニメ ゆるゆり イラストレーションズ",
+      "description": "2013年7月26日発売。TVアニメ第1期・第2期のイラストを100点以上収めた画集で、カバーは両期のキャラクターデザインを担当した中島千明による描き下ろし。",
+      "badge": "アニメ関連書籍",
+      "sourceLabel": "一迅社の書籍情報"
+    },
+    "en": {
+      "title": "YuruYuri TV Anime Illustrations",
+      "description": "Published on July 26, 2013, this collection gathers more than 100 illustrations from the first two anime seasons. Character designer Chiaki Nakajima drew a new cover for the book.",
+      "badge": "Anime companion",
+      "sourceLabel": "Ichijinsha catalogue"
+    }
+  },
+  "extra_yuruyuri-first-anime-fanbook": {
+    "ja": {
+      "title": "TVアニメ ゆるゆり公式ファンブック",
+      "description": "2011年11月28日発売、一迅社刊。B5判・144ページ。キャラクターデザインの中島千明がカバーを描き下ろし、なもりはピンナップとショートコミックを寄せた。",
+      "badge": "アニメ関連書籍",
+      "sourceLabel": "TVアニメ公式告知"
+    },
+    "en": {
+      "title": "YuruYuri official fan book for the first anime season",
+      "description": "Ichijinsha published this 144-page B5 fan book on November 28, 2011. Character designer Chiaki Nakajima drew the cover, and Namori contributed a pin-up and a short comic.",
+      "badge": "Anime companion",
+      "sourceLabel": "Official anime announcement"
+    }
+  },
+  "extra_yuruyuri-second-anime-fanbook": {
+    "ja": {
+      "title": "TVアニメ ゆるゆり♪♪公式ファンブック 七森中メモリアル",
+      "description": "2012年11月27日発売のTVアニメ第2期公式ファンブック。中島千明がカバーを描き下ろし、版権イラストと太田雅彦監督の見どころ解説を交えた全話ガイドを掲載した。",
+      "badge": "アニメ関連書籍",
+      "sourceLabel": "TVアニメ公式告知"
+    },
+    "en": {
+      "title": "Nanamori Middle School Memorial, the YuruYuri♪♪ official fan book",
+      "description": "Released on November 27, 2012, the official second-season guide features a new cover by Chiaki Nakajima, licensed anime illustrations and an episode guide with commentary by director Masahiko Ohta.",
+      "badge": "Anime companion",
+      "sourceLabel": "Official anime announcement"
+    }
+  },
+  "extra_yuruyuri-2026-desk-calendar": {
+    "ja": {
+      "title": "「ゆるゆり」2026年卓上カレンダーの表紙",
+      "description": "一迅社オンラインショップで2025年10月31日に販売開始。表紙を含む全13枚の2026年版卓上カレンダーで、なもりの描き下ろしイラストを使用している。",
+      "sourceLabel": "一迅社オンラインショップ",
+      "badge": "カレンダー表紙"
+    },
+    "en": {
+      "title": "YuruYuri 2026 desk calendar cover",
+      "description": "Ichijinsha’s shop opened sales on October 31, 2025. The 2026 desk calendar has 13 sheets including the cover and features illustrations drawn for it by Namori.",
+      "sourceLabel": "Ichijinsha’s official shop",
+      "badge": "Calendar cover"
+    }
+  },
+  "extra_yuruyuri-s1-bd-1": {
+    "ja": {
+      "title": "『ゆるゆり』第1巻 ジャケット表面",
+      "description": "ごらく部の四人が部室の入口に集まった。ポニーキャニオン発売のTVアニメ第1期Blu-ray・DVD第1巻。第1話、第2話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 1 front cover",
+      "description": "The four Amusement Club members pose in the clubroom doorway. Pony Canyon released this volume with episodes 1 and 2 of season 1.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-2": {
+    "ja": {
+      "title": "『ゆるゆり』第2巻 ジャケット表面",
+      "description": "砂浜で、ごらく部の仲間が砂に埋まったあかりを囲む。ポニーキャニオン発売のTVアニメ第1期Blu-ray・DVD第2巻。第3話、第4話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 2 front cover",
+      "description": "The club gathers around Akari, buried in the sand at the beach. Pony Canyon released this volume with episodes 3 and 4 of season 1.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-3": {
+    "ja": {
+      "title": "『ゆるゆり』第3巻 ジャケット表面",
+      "description": "ミラクるんのポスターの前にごらく部の姿が並ぶ。ポニーキャニオン発売のTVアニメ第1期Blu-ray・DVD第3巻。第5話、第6話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 3 front cover",
+      "description": "The Amusement Club appears in front of a Mirakurun poster. Pony Canyon released this volume with episodes 5 and 6 of season 1.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-4": {
+    "ja": {
+      "title": "『ゆるゆり』第4巻 ジャケット表面",
+      "description": "晴れ着姿の仲間が、おせちの並ぶ座卓を囲む。ポニーキャニオン発売のTVアニメ第1期Blu-ray・DVD第4巻。第7話、第8話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 4 front cover",
+      "description": "The girls gather in kimono around a low table set with New Year dishes. Pony Canyon released this volume with episodes 7 and 8 of season 1.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-5": {
+    "ja": {
+      "title": "『ゆるゆり』第5巻 ジャケット表面",
+      "description": "遠くを見ようと手をかざす京子の上着を、後ろから綾乃がつかんでいる。ポニーキャニオン発売のTVアニメ第1期Blu-ray・DVD第5巻。第9話、第10話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 5 front cover",
+      "description": "Kyoko shades her eyes to see into the distance as Ayano catches hold of her shirt. Pony Canyon released this volume with episodes 9 and 10 of season 1.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-6": {
+    "ja": {
+      "title": "『ゆるゆり』第6巻 ジャケット表面",
+      "description": "動物の着ぐるみパジャマ姿で、みんなが畳に寝転がっている。ポニーキャニオン発売のTVアニメ第1期Blu-ray・DVD第6巻。第11話、第12話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 6 front cover",
+      "description": "Everyone sprawls across the tatami in animal pajamas. Pony Canyon released this volume with episodes 11 and 12 of season 1.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-1": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第1巻 ジャケット表面",
+      "description": "座席で目を閉じるあかりの後ろで、ちなつがピースサインを見せ、京子と結衣も顔をのぞかせる。ポニーキャニオン発売のTVアニメ第2期Blu-ray・DVD第1巻。第1話、第2話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 1 front cover",
+      "description": "Akari has her eyes closed while Chinatsu flashes a peace sign behind her and Kyoko and Yui lean into view. Pony Canyon released this volume with episodes 1 and 2 of season 2.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-2": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第2巻 ジャケット表面",
+      "description": "夕焼けの道を、かばんを持ったごらく部の四人が一緒に歩く。ポニーキャニオン発売のTVアニメ第2期Blu-ray・DVD第2巻。第3話、第4話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 2 front cover",
+      "description": "The four club members walk together with their school bags at sunset. Pony Canyon released this volume with episodes 3 and 4 of season 2.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-3": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第3巻 ジャケット表面",
+      "description": "室内に原稿用紙が広がり、京子が床に寝そべって描いている。ポニーキャニオン発売のTVアニメ第2期Blu-ray・DVD第3巻。第5話、第6話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 3 front cover",
+      "description": "Manuscript pages cover the floor as Kyoko lies on her stomach drawing. Pony Canyon released this volume with episodes 5 and 6 of season 2.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-4": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第4巻 ジャケット表面",
+      "description": "クリスマスの飾りの前でちなつがマイクを握り、京子がマラカスを振っている。ポニーキャニオン発売のTVアニメ第2期Blu-ray・DVD第4巻。第7話、第8話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 4 front cover",
+      "description": "Chinatsu takes the microphone and Kyoko shakes a maraca in front of Christmas decorations. Pony Canyon released this volume with episodes 7 and 8 of season 2.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-5": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第5巻 ジャケット表面",
+      "description": "文字入りの大きなサイコロを、机を囲む一年生四人がそろって見上げる。ポニーキャニオン発売のTVアニメ第2期Blu-ray・DVD第5巻。第9話、第10話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 5 front cover",
+      "description": "Four first-year students look up at a large die tumbling above the table. Pony Canyon released this volume with episodes 9 and 10 of season 2.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-6": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第6巻 ジャケット表面",
+      "description": "ごらく部の四人がファンタジーの冒険者に扮する。ポニーキャニオン発売のTVアニメ第2期Blu-ray・DVD第6巻。第11話、第12話を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 6 front cover",
+      "description": "The four Amusement Club members wear fantasy-adventure costumes. Pony Canyon released this volume with episodes 11 and 12 of season 2.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-1-reverse": {
+    "ja": {
+      "title": "『ゆるゆり』第1巻 リバーシブルジャケット裏面",
+      "description": "一つの机を囲んで、生徒会の四人が集まっている。第1巻に封入された「ごらく部＆生徒会」リバーシブルジャケットの裏面。",
+      "badge": "リバーシブルジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 1 reverse cover",
+      "description": "The four student council members gather around a table. The other side of volume 1’s reversible Amusement Club and student council jacket.",
+      "badge": "Reversible cover art",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-5-reverse": {
+    "ja": {
+      "title": "『ゆるゆり』第5巻 リバーシブルジャケット裏面",
+      "description": "あかり、ちなつ、櫻子、向日葵が教室で机を寄せて昼食をとっている。第5巻に封入された「ごらく部＆生徒会」リバーシブルジャケットの裏面。",
+      "badge": "リバーシブルジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 5 reverse cover",
+      "description": "Akari, Chinatsu, Sakurako and Himawari have pushed their classroom desks together for lunch. The other side of volume 5’s reversible Amusement Club and student council jacket.",
+      "badge": "Reversible cover art",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s1-bd-6-reverse": {
+    "ja": {
+      "title": "『ゆるゆり』第6巻 リバーシブルジャケット裏面",
+      "description": "パジャマ姿の生徒会の四人が縁側で寄り添って眠っている。第6巻に封入された「ごらく部＆生徒会」リバーシブルジャケットの裏面。",
+      "badge": "リバーシブルジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri · volume 6 reverse cover",
+      "description": "The four student council members sleep side by side on the veranda in their pajamas. The other side of volume 6’s reversible Amusement Club and student council jacket.",
+      "badge": "Reversible cover art",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-1-reverse": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第1巻 リバーシブルジャケット裏面",
+      "description": "棚の陰から生徒会の四人が順に顔を出す。第1巻に封入された「ごらく部＆生徒会」リバーシブルジャケットの裏面。",
+      "badge": "リバーシブルジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 1 reverse cover",
+      "description": "Four student council members peek out from behind shelves. The other side of volume 1’s reversible Amusement Club and student council jacket.",
+      "badge": "Reversible cover art",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-2-reverse": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第2巻 リバーシブルジャケット裏面",
+      "description": "同じ夕焼けの道を、こちらでは生徒会の面々が歩いている。第2巻に封入された「ごらく部＆生徒会」リバーシブルジャケットの裏面。",
+      "badge": "リバーシブルジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 2 reverse cover",
+      "description": "The reverse follows the student council along the same road at sunset. The other side of volume 2’s reversible Amusement Club and student council jacket.",
+      "badge": "Reversible cover art",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-s2-bd-3-reverse": {
+    "ja": {
+      "title": "『ゆるゆり♪♪』第3巻 リバーシブルジャケット裏面",
+      "description": "床に座った綾乃が前に手を伸ばし、その後ろに本を抱えた向日葵が立っている。第3巻に封入された「ごらく部＆生徒会」リバーシブルジャケットの裏面。",
+      "badge": "リバーシブルジャケット",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri♪♪ · volume 3 reverse cover",
+      "description": "Ayano reaches out from her seat on the floor while Himawari stands behind her holding a book. The other side of volume 3’s reversible Amusement Club and student council jacket.",
+      "badge": "Reversible cover art",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-nachuyachumi-2015-bd": {
+    "ja": {
+      "title": "『ゆるゆり なちゅやちゅみ！』ディレクターズカット版 デジパック装画",
+      "description": "キャンプ装備の八人が林の中で二列に並ぶ。2015年2月18日発売のBlu-ray・DVDには、劇場上映版に新作カットを加えたディレクターズカット版を収録。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri Nachuyachumi! · director’s cut inner cover",
+      "description": "Eight campers pose in a forest clearing. Released on February 18, 2015, the Blu-ray and DVD feature a director’s cut with new footage added to the theatrical version.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
+    }
+  },
+  "extra_yuruyuri-10th-ova-2019-bd": {
+    "ja": {
+      "title": "原作10周年記念OVA『ゆるゆり、』Blu-ray ジャケット",
+      "description": "黄色い星に囲まれたあかりが両手を上げる。原作連載10周年を記念したOVAの一般発売版Blu-rayは2019年11月13日発売。サウンドトラックCDを同梱。",
+      "badge": "映像ソフトの装画",
+      "sourceLabel": "アニメ『ゆるゆり』公式サイト"
+    },
+    "en": {
+      "title": "YuruYuri Ten · 10th-anniversary OVA Blu-ray cover",
+      "description": "Akari raises both hands amid yellow stars. The retail Blu-ray of the OVA celebrating the manga’s tenth anniversary was released on November 13, 2019, with a soundtrack CD.",
+      "badge": "Home-video cover",
+      "sourceLabel": "Official YuruYuri anime site"
     }
   }
 }

@@ -22,6 +22,7 @@ const PAGE_SIZE = 16
 export type ExtraCategory =
   | 'yuruyuri-manga'
   | 'oomuroke-manga'
+  | 'art-book'
   | 'anime-visual'
   | 'celebration'
   | 'collab-event'
@@ -73,6 +74,7 @@ const CATEGORY_ORDER: ('all' | ExtraCategory)[] = [
   'all',
   'yuruyuri-manga',
   'oomuroke-manga',
+  'art-book',
   'anime-visual',
   'celebration',
   'collab-event',
