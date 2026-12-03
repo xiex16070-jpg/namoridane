@@ -150,7 +150,7 @@ export function SearchBar({
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.nativeEvent.isComposing) return
+    if (event.isComposing) return
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       if (!open) {
@@ -185,7 +185,7 @@ export function SearchBar({
           aria-autocomplete="list"
           aria-activedescendant={showPanel && rows.length ? `${listId}-${active}` : undefined}
           onChange={(event) => {
-            onChange(event.target.value)
+            onChange(event.currentTarget.value)
             setOpen(true)
           }}
           onFocus={() => setOpen(true)}

@@ -21,8 +21,7 @@ import {
 } from '../data/relations'
 
 const BASE = import.meta.env.BASE_URL
-
-
+const relationDash: Partial<Record<RelationKind, string>> = { family: '8 2', club: '1 3', school: '4 4' }
 
 function edgeGeometry(
   ax: number,
@@ -300,7 +299,9 @@ export function RelationsView() {
                 style={{ '--kind-color': meta.color } as CSSProperties}
                 onClick={() => toggleKind(kind)}
               >
-                <span className={`relation-kind-line${kind === 'school' ? ' is-dashed' : ''}`} aria-hidden="true" />
+                <svg width="20" height="6" viewBox="0 0 20 6" aria-hidden="true">
+                  <path d="M1 3H19" fill="none" stroke="var(--kind-color)" strokeWidth="2" strokeLinecap="round" strokeDasharray={relationDash[kind]} />
+                </svg>
                 {meta.label[locale]}
               </button>
             )
@@ -318,7 +319,7 @@ export function RelationsView() {
       {viewMode === 'graph' ? (
         <div className="relations-stage-layout">
           <div className="panel relations-canvas-panel" ref={canvasRef} tabIndex={-1} aria-label={ui.graphView}>
-            <div className="relations-canvas-scroll" data-lenis-prevent>
+            <div className="relations-canvas-scroll">
               <svg
                 className="relations-svg"
                 viewBox={`0 0 ${layout.width} ${layout.height}`}
@@ -370,7 +371,7 @@ export function RelationsView() {
                 {layout.groups.map((f) => {
                   const dimmed = factionFilter !== 'all' && factionFilter !== f.id
                   return (
-                    <g key={f.id} className="relation-zone" opacity={dimmed ? 0.38 : 1} color={f.color}>
+                    <g key={f.id} className="relation-zone" opacity={dimmed ? 0.38 : 1} style={{ color: f.color }}>
                       <rect
                         x={f.zone.x}
                         y={f.zone.y}
@@ -399,7 +400,7 @@ export function RelationsView() {
                 })}
 
                 {/* 人物关系曲线 */}
-                <g filter={theme === 'dark' ? undefined : 'url(#relation-sketchy)'}>
+                <g>
                   {visibleEdges.map((rel) => {
                     const from = nodeMap.get(rel.from)
                     const to = nodeMap.get(rel.to)
@@ -440,16 +441,16 @@ export function RelationsView() {
                           stroke={meta.color}
                           strokeWidth={isEdgeSelected ? 3.2 : active ? 2.4 : 1.5}
                           strokeOpacity={dimmed ? 0.14 : active ? 0.92 : 0.45}
-                          strokeDasharray={rel.kind === 'school' ? '5 4' : undefined}
+                          strokeDasharray={relationDash[rel.kind]}
+                          strokeLinecap="round"
                           markerEnd={rel.directed ? `url(#arrow-${rel.kind})` : undefined}
                         />
-                        {active && (
+                        {isEdgeSelected && (
                           <path
-                            key={selectedEdge?.id ?? selectedNodeId}
+                            key={rel.id}
                             className="relation-trace"
                             d={d} pathLength="1" fill="none" stroke={meta.color}
                             strokeWidth="4" strokeLinecap="round" pointerEvents="none"
-                            style={{ '--trace-from': !rel.directed && rel.to === selectedNodeId ? -1 : 1 } as CSSProperties}
                           />
                         )}
                         <title>{edgeName}</title>
@@ -729,7 +730,11 @@ export function RelationsView() {
                 </div>
               </div>
             )}
-            <button className="btn btn-soft btn-sm relation-back" onClick={() => canvasRef.current?.focus()}>{ui.back}</button>
+            <button className="btn btn-soft btn-sm relation-back" onClick={() => {
+              const selected = canvasRef.current?.querySelector<SVGGElement>('[role="button"][aria-pressed="true"]')
+              const target = selected ?? canvasRef.current
+              target?.focus()
+            }}>{ui.back}</button>
           </aside>
         </div>
       ) : (

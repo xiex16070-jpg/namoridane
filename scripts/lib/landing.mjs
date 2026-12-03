@@ -29,8 +29,7 @@ export async function writeLandingData(directory, index, seed) {
     months[date?.month ?? 0].push(pick)
     last = pick
     if (annotation?.reviewed && (!latest || byDate(latest, pick) <= 0)) latest = pick
-    const year = item.publishedAt.slice(0, 4)
-    yearCounts[year] = (yearCounts[year] ?? 0) + 1
+    if (date?.year) yearCounts[date.year] = (yearCounts[date.year] ?? 0) + 1
     if (annotation?.tags.length) tagged++
     for (const id of annotation?.tags ?? []) tagUsage[id] = (tagUsage[id] ?? 0) + 1
   }

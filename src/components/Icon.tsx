@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import type { JSX } from 'preact'
 
 const PATHS: Record<string, JSX.Element> = {
   home: (

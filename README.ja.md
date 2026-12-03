@@ -12,7 +12,7 @@ Namori Diary は、なもりが Instagram に投稿した『ゆるゆり』の�
 
 ## オンライン管理画面
 
-サイトメニューの**管理者ログイン**から、このリポジトリの管理者用 GitHub fine-grained token でログインします。対象は `xiex16070-jpg/namoridane` のみにし、**Contents → Read and write** を選択してください。トークンは管理画面のメモリに保持され、画面を離れるか再読み込みすると再ログインが必要です。[管理画面を開く](https://xiex16070-jpg.github.io/namoridane/admin/)
+サイトメニューの**管理者ログイン**から、このリポジトリの管理者用 GitHub fine-grained token でログインします。対象は `xiex16070-jpg/namoridane` のみにし、**Contents → Read and write** を選択してください。**この端末でログイン状態を保持する**を選ぶと、ブラウザーがトークンを保存し、次回も利用できます。選択を外すと、保存期間は今のタブのセッション中に限られます。ログアウトすると保存したトークンが消去されます。[管理画面を開く](https://xiex16070-jpg.github.io/namoridane/admin/)
 
 タイトル、ID、本文で項目を探し、絵日記の情報や翻訳、イラストと出典、ストーリー、人物紹介、相関図、サイトの文章を編集できます。イラストの差し替えでは JPEG・PNG・WebP の元ファイルを保存し、サムネイルを生成します。保存すると `main` にコミットされ、ビルド成功後に GitHub Pages へ反映されます。
 
@@ -28,7 +28,7 @@ Namori Diary は、なもりが Instagram に投稿した『ゆるゆり』の�
 
 ## スクリーンショット
 
-以下は以前のバージョンを動かして撮影したスクリーンショットです。特記のないものは公開サイトのビルドを使っています。
+公開版で撮影した、デスクトップとスマートフォンの画面です。
 
 | ホーム | カレンダー |
 | --- | --- |
@@ -42,7 +42,7 @@ Namori Diary は、なもりが Instagram に投稿した『ゆるゆり』の�
 | --- | --- |
 | ![日付で探す](docs/screenshots/datefind.webp) | ![閲覧](docs/screenshots/reader.webp) |
 
-| キャラクター図鑑 | ストーリーライン（public の空状態） |
+| キャラクター図鑑 | ストーリー一覧 |
 | --- | --- |
 | ![キャラクター](docs/screenshots/characters.webp) | ![ストーリーライン](docs/screenshots/storylines.webp) |
 
@@ -50,7 +50,7 @@ Namori Diary は、なもりが Instagram に投稿した『ゆるゆり』の�
 | --- | --- | --- |
 | ![admin データ](docs/screenshots/admin-data.webp) | ![スマホ ホーム](docs/screenshots/mobile-home.webp) | ![スマホ カレンダー](docs/screenshots/mobile-calendar.webp) |
 
-> admin のスクリーンショットは書き戻しパネルのみで、メモ・日付校正の下書き・ローカルパスは含みません。
+> 管理用データ画面には、ローカル環境でリポジトリへの書き戻しを行う初期版の画面写真を使用しています。
 
 ---
 
@@ -74,7 +74,9 @@ npm run build:public # 管理者ログインを含む公開サイト -> dist/
 npm run preview      # 直前のビルドをプレビュー
 ```
 
-Node.js 18+ が必要です。
+ローカル開発とビルドには Node.js 24 を使用します。公開サイトとローカル管理画面には Preact 10 を採用しています。Vite でアプリをビルドし、公開用には各コーナー、絵日記、ストーリーごとに静的 HTML を生成します。
+
+GitHub Pages 用のビルドは `/namoridane/` 以下で、Cloudflare Pages 用のビルドはドメインのルートで公開できます。[Cloudflare の設定とローカルでの確認手順（中国語）](docs/cloudflare.zh-CN.md) · [リニューアルの参考資料とライセンスの調査（中国語）](docs/design-resource-review.zh-CN.md) · [刷新内容と性能比較（中国語）](docs/frontend-renovation.zh-CN.md) · [SNS用紹介文](docs/share-copy.md)
 
 `images/original/` にアーカイブがコミット済みのため、そのまま完全なサイトが生成されます。空のフォルダでも両方のビルドは成功し、取り込みコマンド付きの「画像はまだありません」空状態を表示します。
 

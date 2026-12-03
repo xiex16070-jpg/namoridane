@@ -92,7 +92,7 @@ function StorylineList() {
                 style={{ width: 200 }}
                 placeholder={t('storylines.list.titlePlaceholder')}
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={(e) => setTitle(e.currentTarget.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') create()
                 }}
@@ -252,7 +252,7 @@ function ShortcodeBuilder({
             className="input"
             placeholder={t('storylines.builder.titlePlaceholder')}
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => setTitle(e.currentTarget.value)}
           />
         </label>
         <label className="field">
@@ -262,7 +262,7 @@ function ShortcodeBuilder({
             rows={5}
             placeholder={'C5puFXYy0jP\nC6abcdEFGhI\nhttps://www.instagram.com/p/C7xyz12345/'}
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => setInput(e.currentTarget.value)}
           />
         </label>
 
@@ -668,14 +668,14 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
               <input
                 className="storyline-title-input"
                 value={story.title}
-                onChange={(e) => updateStoryline(story.id, { title: e.target.value })}
+                onChange={(e) => updateStoryline(story.id, { title: e.currentTarget.value })}
                 aria-label={t('storylines.detail.titleAria')}
               />
               <textarea
                 className="textarea storyline-desc-input"
                 placeholder={t('storylines.detail.descriptionPlaceholder')}
                 value={story.description}
-                onChange={(e) => updateStoryline(story.id, { description: e.target.value })}
+                onChange={(e) => updateStoryline(story.id, { description: e.currentTarget.value })}
               />
               <input
                 className="input"
@@ -684,7 +684,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                 value={story.tags.join(', ')}
                 onChange={(e) =>
                   updateStoryline(story.id, {
-                    tags: e.target.value
+                    tags: e.currentTarget.value
                       .split(/[,，]/)
                       .map((t) => t.trim())
                       .filter(Boolean),
@@ -695,7 +695,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                 <input
                   type="checkbox"
                   checked={Boolean(story.published)}
-                  onChange={(e) => updateStoryline(story.id, { published: e.target.checked })}
+                  onChange={(e) => updateStoryline(story.id, { published: e.currentTarget.checked })}
                 />
                 <span>{t('storylines.detail.publish')}</span>
               </label>
@@ -921,7 +921,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
                     className="textarea"
                     value={block.text ?? ''}
                     onChange={(e) => {
-                      const next = blocks.map((b) => (b.id === block.id ? { ...b, text: e.target.value } : b))
+                      const next = blocks.map((b) => (b.id === block.id ? { ...b, text: e.currentTarget.value } : b))
                       reorderStorylineBlocks(story.id, next)
                     }}
                     placeholder={t('storylines.block.notePlaceholder')}
@@ -947,7 +947,7 @@ function StorylineDetail({ id, readMode, initialPage }: { id: string; readMode: 
 
       {!IS_PUBLIC && (
         <div className="storyline-add-note">
-          <textarea className="textarea" placeholder={t('storylines.detail.addNotePlaceholder')} value={note} onChange={(e) => setNote(e.target.value)} />
+          <textarea className="textarea" placeholder={t('storylines.detail.addNotePlaceholder')} value={note} onChange={(e) => setNote(e.currentTarget.value)} />
           <button
             className="btn"
             disabled={!note.trim()}

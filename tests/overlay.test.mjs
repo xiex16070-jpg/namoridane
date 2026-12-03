@@ -3,6 +3,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { applyPublicOverlay, overlayFingerprint } from '../scripts/lib/overlay.mjs'
+import { localizeCatalogue } from '../src/data/catalogue-locales'
+import { effectiveDate } from '../src/lib/dates'
 import { normalizeUserData } from '../src/lib/storage'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -107,6 +109,34 @@ describe('data/overlay.json 数据完整性', () => {
   const overlay = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'overlay.json'), 'utf8'))
   const merged = applyPublicOverlay(publicData, overlay)
   const normalized = normalizeUserData(merged)
+
+  it('公开目录保留手写日期修正，两年的灯里生日注释均能按语言读取', () => {
+    for (const [id, iso] of [
+      ['CQi7_i7tqsa', '2021-06-24'], ['Cg_u1OGvH1Z', '2022-06-07'],
+      ['CRwKBIeNlFe', '2021-07-24'], ['ChMUUdlv3d-', '2022-07-24'],
+    ]) {
+      expect(effectiveDate({}, normalized.items[id])).toMatchObject({ iso, confirmed: true })
+    }
+    for (const id of ['CRwKBIeNlFe', 'ChMUUdlv3d-']) {
+      const slots = normalized.items[id].translation.slots
+      for (const [lang, birthday] of [['zh', /生日/], ['ja', /誕生日/], ['en', /birthday/i]]) {
+        expect(slots.find((slot) => slot.lang === lang)?.text, id + ' ' + lang).toMatch(birthday)
+      }
+    }
+  })
+
+  it('语言切换保留读者可打开的全部所属故事和原有图文顺序', () => {
+    for (const lang of ['zh', 'ja', 'en']) {
+      const stories = localizeCatalogue(normalized, lang).storylines
+      expect(stories.map((story) => story.id)).toEqual(normalized.storylines.map((story) => story.id))
+      for (const [index, story] of stories.entries()) {
+        const source = normalized.storylines[index]
+        expect(story.blocks.map((block) => [block.id, block.itemId])).toEqual(source.blocks.map((block) => [block.id, block.itemId]))
+      }
+      const shared = stories.filter((story) => story.blocks.some((block) => block.type === 'image' && block.itemId === 'ChMUUdlv3d-'))
+      expect(shared.map((story) => story.id)).toEqual(expect.arrayContaining(['story_atre_party_2022', 'story_diary_birthdays']))
+    }
+  })
 
   it('本地故事线均有三语旁白，并且可以打开每一幅插画', () => {
     const curated = new Set(overlay.storylines.map((story) => story.id))

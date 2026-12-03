@@ -32,7 +32,7 @@ import { effectiveDate, isValidYmd, publishedDate, suggestedDate } from '../lib/
 import { defaultCharacterTags } from '../lib/constants'
 import { currentPath, navigate, useRoute } from '../lib/router'
 import { translationPart } from '../lib/translation-part.mjs'
-import { loadDailyPicks, loadLanding, randomPublishedPick, type DailyPick, type LandingSummary } from '../lib/landing'
+import { embeddedLanding, embeddedPicks, loadDailyPicks, loadLanding, randomPublishedPick, type DailyPick, type LandingSummary } from '../lib/landing'
 import { IS_PUBLIC } from '../lib/appMode'
 import {
   THEME_KEY,
@@ -195,10 +195,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const route = useRoute()
   const standalone = IS_PUBLIC && !index && (route.name === 'home' || route.name === 'extras' || route.name === 'admin')
   const showHome = standalone && route.name === 'home'
-  const [landing, setLanding] = useState<LandingSummary | null>(null)
-  const [monthData, setMonthData] = useState<{ month: number; picks: DailyPick[] } | null>(null)
-  const [landingError, setLandingError] = useState<string | null>(null)
   const month = new Date().getMonth() + 1
+  const [landing, setLanding] = useState<LandingSummary | null>(() => showHome ? embeddedLanding() : null)
+  const [monthData, setMonthData] = useState<{ month: number; picks: DailyPick[] } | null>(() => {
+    const picks = showHome ? embeddedPicks(month) : null
+    return picks ? { month, picks } : null
+  })
+  const [landingError, setLandingError] = useState<string | null>(null)
   const dailyPicks = monthData?.month === month ? monthData.picks : null
   const [galleryTextNeeded, setGalleryTextNeeded] = useState(false)
   const [textAttempt, setTextAttempt] = useState(0)

@@ -286,11 +286,11 @@ export function ReviewView() {
             <img src={`${BASE}${editing.large}`} alt="" />
           </div>
           <div className="row" style={{ gap: 8, marginTop: 14, justifyContent: 'center' }}>
-            <input className="input num" style={{ width: 84 }} value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, '').slice(0, 4))} />
+            <input className="input num" style={{ width: 84 }} value={year} onChange={(e) => setYear(e.currentTarget.value.replace(/\D/g, '').slice(0, 4))} />
             <span className="faint">{t('common.year')}</span>
-            <input className="input num" style={{ width: 64 }} value={month} onChange={(e) => setMonth(e.target.value.replace(/\D/g, '').slice(0, 2))} />
+            <input className="input num" style={{ width: 64 }} value={month} onChange={(e) => setMonth(e.currentTarget.value.replace(/\D/g, '').slice(0, 2))} />
             <span className="faint">{t('common.month')}</span>
-            <input className="input num" style={{ width: 64 }} value={day} onChange={(e) => setDay(e.target.value.replace(/\D/g, '').slice(0, 2))} />
+            <input className="input num" style={{ width: 64 }} value={day} onChange={(e) => setDay(e.currentTarget.value.replace(/\D/g, '').slice(0, 2))} />
             <span className="faint">{t('common.day')}</span>
           </div>
           <p className="faint" style={{ textAlign: 'center', marginTop: 8 }}>

@@ -1,6 +1,8 @@
 # 依赖与构建产物
 node_modules/
 dist/
+dist-cloudflare/
+.wrangler/
 *.tsbuildinfo
 
 # 图片衍生结果与索引（由 npm run data 生成，不入库）

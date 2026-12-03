@@ -4,7 +4,8 @@ import { useStore } from '../state/store'
 import { Icon } from './Icon'
 import { SmartImage } from './SmartImage'
 import { formatShortDate } from '../lib/dates'
-import { openItem } from '../lib/router'
+import { rememberView } from '../lib/router'
+import { ArchiveLink } from './ArchiveLink'
 import { useI18n } from '../i18n'
 
 const BASE = import.meta.env.BASE_URL
@@ -29,19 +30,9 @@ export function ItemCard({
   const itemTags = (annotation?.tags ?? []).map((id) => tagMap.get(id)).filter(Boolean)
   const hasNote = Boolean(annotation?.note || annotation?.study?.memo)
 
-  return (
-    <figure
-      className={`item-card${selected ? ' selected' : ''}`}
-      onClick={(e) => {
-        if (selectable) {
-          e.preventDefault()
-          onToggleSelect?.(item.id)
-        } else {
-          openItem(item.id)
-        }
-      }}
-    >
-      <div
+  const contents = (
+    <>
+      <span
         className="item-media"
         style={{ aspectRatio: `${item.w || 1} / ${item.h || 1}` }}
       >
@@ -52,18 +43,11 @@ export function ItemCard({
           className="item-smart-img"
         />
         {selectable && (
-          <button
-            className={`select-check${selected ? ' on' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation()
-              onToggleSelect?.(item.id)
-            }}
-            aria-label={selected ? t('common.deselect') : t('common.select')}
-          >
+          <span aria-hidden="true" className={`select-check${selected ? ' on' : ''}`}>
             {selected && <Icon name="check" size={13} strokeWidth={2.4} />}
-          </button>
+          </span>
         )}
-        <div className="item-flags">
+        <span className="item-flags">
           {annotation?.favorite && (
             <span className="flag fav">
               <Icon name="heartFill" size={13} />
@@ -80,26 +64,39 @@ export function ItemCard({
               {itemTags.length}
             </span>
           )}
-        </div>
+        </span>
         {showDate && (
-          <figcaption className="item-caption">
+          <span className="item-caption">
             <span className="hand">{date.month} / {date.day}</span>
             <span className="item-year">{date.year}</span>
             {!date.confirmed && <span className="dot-warn" title={t('shell.card.datePending')} />}
-          </figcaption>
+          </span>
         )}
-      </div>
+      </span>
       {itemTags.length > 0 && (
-        <div className="item-tags">
+        <span className="item-tags">
           {itemTags.slice(0, 3).map((tag) => (
             <span key={tag!.id} className="tag-pill" style={{ ['--tag-color' as string]: tag!.color }}>
               {tag!.name}
             </span>
           ))}
           {itemTags.length > 3 && <span className="faint" style={{ fontSize: 10.5 }}>+{itemTags.length - 3}</span>}
-        </div>
+        </span>
       )}
       <span className="sr-only">{formatShortDate(item.publishedAt)}</span>
+    </>
+  )
+
+  return (
+    <figure className={`item-card${selected ? ' selected' : ''}`}>
+      {selectable ? (
+        <button type="button" className="item-card-action"
+          aria-label={`${selected ? t('common.deselect') : t('common.select')} · ${date.iso}`} aria-pressed={Boolean(selected)}
+          onClick={() => onToggleSelect?.(item.id)}>{contents}</button>
+      ) : (
+        <ArchiveLink className="item-card-action" to={`/item/${item.id}/`} onClick={rememberView}
+          aria-label={t('shell.card.imageAlt', { date: date.iso })}>{contents}</ArchiveLink>
+      )}
     </figure>
   )
 }

@@ -3,8 +3,8 @@ import { interpolate, type Locale } from './i18n/core'
 
 /** 本站维护者信息、项目定位与许可说明。 */
 export const SITE_CONFIG = {
-  siteUrl: 'https://xiex16070-jpg.github.io/namoridane/',
   ...copy.settings,
+  siteUrl: import.meta.env.VITE_PUBLIC_SITE_URL as string,
 } as const
 
 interface FooterLink {

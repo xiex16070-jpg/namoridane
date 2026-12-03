@@ -309,7 +309,7 @@ export function ExtrasView({ route }: { route: Route }) {
             <input
               value={query}
               onChange={(e) => {
-                setQuery(e.target.value)
+                setQuery(e.currentTarget.value)
                 setVisibleCount(PAGE_SIZE)
               }}
               placeholder={ui.searchPlaceholder}

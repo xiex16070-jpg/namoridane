@@ -1,6 +1,7 @@
 import { zh, type Messages } from './messages/zh'
 import { ja } from './messages/ja'
 import { en } from './messages/en'
+import { preferredLocale } from '../lib/first-edition.mjs'
 
 export type Locale = 'zh' | 'ja' | 'en'
 
@@ -33,18 +34,9 @@ export type MessageKey = LeafKeys<Messages>
 
 export type TranslateParams = Record<string, string | number>
 
-function normalizeLocale(code: string | undefined | null): Locale | null {
-  if (!code) return null
-  const lower = code.toLowerCase()
-  if (lower.startsWith('zh')) return 'zh'
-  if (lower.startsWith('ja')) return 'ja'
-  if (lower.startsWith('en')) return 'en'
-  return null
-}
-
-function readStoredLocale(): Locale | null {
+function readStoredLocale(): string | null {
   try {
-    return normalizeLocale(localStorage.getItem(STORAGE_KEY))
+    return localStorage.getItem(STORAGE_KEY)
   } catch {
     return null
   }
@@ -52,16 +44,8 @@ function readStoredLocale(): Locale | null {
 
 /** 默认跟随浏览器语言；无法匹配时回落中文 */
 export function detectLocale(): Locale {
-  const stored = readStoredLocale()
-  if (stored) return stored
-  if (typeof navigator !== 'undefined') {
-    const candidates = [...(navigator.languages ?? []), navigator.language]
-    for (const candidate of candidates) {
-      const matched = normalizeLocale(candidate)
-      if (matched) return matched
-    }
-  }
-  return 'zh'
+  const languages = typeof navigator === 'undefined' ? [] : [...(navigator.languages ?? []), navigator.language]
+  return preferredLocale(readStoredLocale(), languages)
 }
 
 let currentLocale: Locale = detectLocale()

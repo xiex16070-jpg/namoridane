@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { ArchiveLink } from './ArchiveLink'
 import { Icon } from './Icon'
 import { IconSwap } from './MotionPrimitives'
 import { LocaleSwitch } from './LocaleSwitch'
@@ -43,7 +43,9 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
   } = useStore()
   const { t, locale } = useI18n()
   const adminAuth = useAdminAuth()
-  const reduced = useReducedMotion()
+  const menuTrigger = useRef<HTMLButtonElement>(null)
+  const sidebarRef = useRef<HTMLElement>(null)
+  const mainRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const [term, setTerm] = useState(route.query.get('q') ?? '')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -102,11 +104,36 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
   }, [searchOpen])
   useEffect(() => {
     if (!mobileOpen) return
+    const sidebar = sidebarRef.current
+    if (!sidebar) return
+    const trigger = menuTrigger.current
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const first = sidebar.querySelector<HTMLButtonElement>('.sidebar-close')
+    first?.focus({ preventScroll: true })
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false)
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+        return
+      }
+      if (event.key !== 'Tab') return
+      const stops = Array.from(sidebar.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')).filter(el => el.getClientRects().length)
+      const target = event.shiftKey ? stops[stops.length - 1] : stops[0]
+      if (document.activeElement === (event.shiftKey ? stops[0] : stops[stops.length - 1])) {
+        event.preventDefault()
+        target?.focus()
+      }
     }
+    const desktop = window.matchMedia('(min-width: 761px)')
+    const dismiss = () => { if (desktop.matches) setMobileOpen(false) }
+    desktop.addEventListener('change', dismiss)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      desktop.removeEventListener('change', dismiss)
+      window.removeEventListener('keydown', onKey)
+      trigger?.focus({ preventScroll: true })
+    }
   }, [mobileOpen])
 
   const pendingCount = useMemo(
@@ -183,12 +210,16 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
 
   return (
     <div className={`app-shell${collapsed ? ' is-collapsed' : ''}`}>
+      <a className="archive-skip" href="#archive-main" onClick={(event) => {
+        event.preventDefault()
+        mainRef.current?.focus()
+      }}>{locale === 'ja' ? '本文へ移動' : locale === 'en' ? 'Skip to content' : '跳至正文'}</a>
       {mobileOpen && (
         <button className="mobile-nav-backdrop" onClick={() => setMobileOpen(false)} aria-label={t('shell.aria.closeNav')} />
       )}
-      <aside id="site-navigation" className={`sidebar${mobileOpen ? ' open' : ''}`} data-lenis-prevent>
+      <aside ref={sidebarRef} id="site-navigation" role={mobileOpen ? 'dialog' : undefined} aria-modal={mobileOpen || undefined} aria-label={t('shell.nav.browse')} className={`sidebar${mobileOpen ? ' open' : ''}`}>
         <div className="brand">
-          <a className="brand-home" href="#/">
+          <ArchiveLink className="brand-home" to="/" aria-label={t('shell.siteName')}>
             <div className="brand-mark">
               <img src={`${import.meta.env.BASE_URL}namori_icon.webp`} alt="" />
             </div>
@@ -196,7 +227,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
               <div className="brand-title">{t('shell.siteName')}</div>
               <div className="brand-sub">{t('shell.brandSub')}</div>
             </div>
-          </a>
+          </ArchiveLink>
           <button className="icon-btn close-icon-btn is-compact sidebar-close" onClick={() => setMobileOpen(false)} aria-label={t('shell.aria.closeNav')}>
             <Icon name="close" size={15} />
           </button>
@@ -209,22 +240,17 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
                 const isAdminItem = entry.path === '/admin'
                 const isActive = activePath === entry.path
                 return (
-                  <a
+                  <ArchiveLink
                     key={entry.path}
-                    href={`#${entry.path}`}
+                    to={entry.path}
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-label={entry.label}
                     className={`nav-item${isActive ? ' active' : ''}${isAdminItem && adminAuth.isAuthenticated ? ' is-admin-live' : ''}`}
                     title={isAdminItem && adminAuth.isAuthenticated && adminAuth.account ? `${entry.label} · @${adminAuth.account}` : entry.label}
-                    onPointerEnter={() => prefetchRoute(entry.path)}
-                    onFocus={() => prefetchRoute(entry.path)}
                     onClick={() => setMobileOpen(false)}
                   >
                     {isActive && (
-                      <motion.span
-                        layoutId="sidebar-active-pill"
-                        className="nav-active-pill"
-                        transition={{ type: 'spring', duration: 0.4, bounce: 0 }}
-                        aria-hidden="true"
-                      />
+                      <span className="nav-active-pill" aria-hidden="true" />
                     )}
                     <Icon name={isAdminItem && adminAuth.isAuthenticated ? 'shield' : entry.icon} className="nav-icon" size={17} />
                     <span className="nav-text">
@@ -237,7 +263,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
                     ) : typeof entry.count === 'number' && entry.count > 0 ? (
                       <span className="nav-badge">{entry.count > 999 ? `${Math.floor(entry.count / 100) / 10}k` : entry.count}</span>
                     ) : null}
-                  </a>
+                  </ArchiveLink>
                 )
               })}
             </div>
@@ -282,6 +308,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
         <header className="topbar">
           <button
             className="icon-btn mobile-menu"
+            ref={menuTrigger}
             onClick={() => setMobileOpen(true)}
             aria-label={t('shell.aria.openNav')}
             aria-expanded={mobileOpen}
@@ -300,7 +327,8 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
               ref={searchRef}
               value={term}
               placeholder={t('shell.search.placeholder')}
-              onChange={(e) => setTerm(e.target.value)}
+              aria-label={t('shell.search.placeholder')}
+              onChange={(e) => setTerm(e.currentTarget.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') submitSearch()
               }}
@@ -322,7 +350,8 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
                 autoFocus
                 value={term}
                 placeholder={t('shell.search.placeholder')}
-                onChange={(e) => setTerm(e.target.value)}
+                aria-label={t('shell.search.placeholder')}
+                onChange={(e) => setTerm(e.currentTarget.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     submitSearch()
@@ -375,22 +404,17 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
             <Icon name="info" />
           </button>
         </header>
-        <div className="content" role="main">
+        <div ref={mainRef} id="archive-main" className="content" role="main" tabIndex={-1}>
           {route.name !== 'home' && (
             <h1 className="sr-only">
               {t('shell.siteName')} · {pageTitle}
             </h1>
           )}
 
-          <motion.div
-            key={route.name === 'item' ? 'gallery' : `${route.name}:${route.param ?? ''}`}
-            className="view-stage"
-            initial={reduced ? false : { opacity: 0.78, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div key={route.name === 'item' || route.name === 'gallery' ? 'gallery' : `${route.name}:${route.param ?? ''}`}
+            className="view-stage" data-view={route.name}>
             {children}
-          </motion.div>
+          </div>
           <footer className="site-footer">
             <span className="site-footer-copy">{t('shell.footerCopy')}</span>
             {siteFooterLinks(locale).map((link) => (
@@ -431,24 +455,18 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
         ].map((entry) => {
           const isActive = activePath === entry.path
           return (
-            <a
+            <ArchiveLink
               key={entry.path}
-              href={`#${entry.path}`}
+              to={entry.path}
               className={isActive ? 'active' : ''}
               aria-current={isActive ? 'page' : undefined}
-              onPointerEnter={() => prefetchRoute(entry.path)}
             >
               {isActive && (
-                <motion.span
-                  layoutId="mobile-nav-pill"
-                  className="mobile-nav-pill"
-                  transition={{ type: 'spring', duration: 0.38, bounce: 0 }}
-                  aria-hidden="true"
-                />
+                <span className="mobile-nav-pill" aria-hidden="true" />
               )}
               <Icon name={entry.icon} size={19} />
               <span>{entry.label}</span>
-            </a>
+            </ArchiveLink>
           )
         })}
       </nav>

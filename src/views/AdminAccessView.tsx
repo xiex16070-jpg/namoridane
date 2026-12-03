@@ -172,11 +172,11 @@ export function AdminAccessView({ route }: { route?: Route }) {
               type={reveal ? 'text' : 'password'}
               autoComplete="current-password"
               placeholder={copy.tokenPlaceholder}
-              spellCheck={false}
+              spellcheck={false}
               autoCapitalize="none"
               value={token}
               required
-              onChange={(event) => setToken(event.target.value)}
+              onChange={(event) => setToken(event.currentTarget.value)}
               disabled={busy}
             />
             <button
@@ -194,7 +194,7 @@ export function AdminAccessView({ route }: { route?: Route }) {
             <input
               type="checkbox"
               checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
+              onChange={(e) => setRemember(e.currentTarget.checked)}
               disabled={busy}
             />
             <span>{copy.remember}</span>

@@ -38,7 +38,7 @@ it('preserves the public homepage counts, tag order and daily rotation across mo
       tagUses: 3,
       tagCount: 2,
       latest: { id: 'b' },
-      yearCounts: { 2024: 3 },
+      yearCounts: { 2023: 2 },
     })
     expect(summary.topTags.map((tag) => tag.id)).toEqual(['two', 'one'])
     expect(summary.monthCounts[0]).toBe(1)

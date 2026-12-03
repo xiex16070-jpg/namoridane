@@ -683,7 +683,7 @@ function ArchiveEditor({
             <input
               type="search"
               value={search}
-              onChange={(e) => changeSearch(e.target.value)}
+              onChange={(e) => changeSearch(e.currentTarget.value)}
               aria-label={tr('search')}
               placeholder={tr('search')}
             />
@@ -718,7 +718,7 @@ function ArchiveEditor({
                     if (e.key === 'Enter') create()
                   }}
                   onChange={(e) => {
-                    setNewId(e.target.value)
+                    setNewId(e.currentTarget.value)
                     setIdError(false)
                   }}
                 />
@@ -872,13 +872,13 @@ function ArchiveEditor({
                           {tr('commit')} ↗
                         </a>
                       )}
-                      <a
-                        href="https://github.com/xiex16070-jpg/namoridane/actions/workflows/deploy.yml"
+                      {commitUrl && <a
+                        href={`${commitUrl}/checks`}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         {tr('deployment')} ↗
-                      </a>
+                      </a>}
                     </div>
                   )}
                 </div>
@@ -921,7 +921,7 @@ function ArchiveEditor({
                     onDrop={(e) => {
                       e.preventDefault()
                       setDropActive(false)
-                      const file = e.dataTransfer.files?.[0]
+                      const file = e.dataTransfer?.files[0]
                       if (file) void replaceImage(file)
                     }}
                   >
@@ -937,8 +937,8 @@ function ArchiveEditor({
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         onChange={(e) => {
-                          const file = e.target.files?.[0]
-                          e.target.value = ''
+                          const file = e.currentTarget.files?.[0]
+                          e.currentTarget.value = ''
                           if (file) void replaceImage(file)
                         }}
                       />
@@ -957,12 +957,12 @@ function ArchiveEditor({
                     <span>{tr('rawLabel')}</span>
                     <textarea
                       className="input oe-json"
-                      spellCheck={false}
+                      spellcheck={false}
                       value={draft.raw}
                       onChange={(e) => {
                         setSaveError('')
                         setNotice(null)
-                        setDraft({ ...draft, raw: e.target.value })
+                        setDraft({ ...draft, raw: e.currentTarget.value })
                       }}
                     />
                   </label>

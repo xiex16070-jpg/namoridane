@@ -98,7 +98,7 @@ export function TagsView() {
                 className="input"
                 placeholder={t('adminOrg.tags.createPlaceholder')}
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => setName(e.currentTarget.value)}
                 onKeyDown={(e) => e.key === 'Enter' && create()}
               />
               <Select
@@ -129,7 +129,7 @@ export function TagsView() {
               <div className="dim-head">
                 {dimEditing === dim.id ? (
                   <div className="row">
-                    <input className="input" value={dimName} onChange={(e) => setDimName(e.target.value)} />
+                    <input className="input" value={dimName} onChange={(e) => setDimName(e.currentTarget.value)} />
                     <button
                       className="btn btn-sm btn-primary"
                       onClick={() => {
@@ -192,7 +192,7 @@ export function TagsView() {
                           <input
                             className="input"
                             value={editName}
-                            onChange={(e) => setEditName(e.target.value)}
+                            onChange={(e) => setEditName(e.currentTarget.value)}
                             onKeyDown={(e) => {
                               if (e.key === 'Enter') {
                                 updateTag(tag.id, { name: editName.trim() || tag.name })
@@ -315,7 +315,7 @@ export function TagsView() {
                 className="input"
                 placeholder={t('adminOrg.tags.customPlaceholder')}
                 value={newDim}
-                onChange={(e) => setNewDim(e.target.value)}
+                onChange={(e) => setNewDim(e.currentTarget.value)}
               />
               <button
                 className="btn btn-primary"

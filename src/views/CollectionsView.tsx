@@ -256,13 +256,13 @@ export function CollectionsView({ route }: { route: Route }) {
             className="input"
             placeholder={t('adminOrg.collections.createNamePlaceholder')}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setName(e.currentTarget.value)}
           />
           <input
             className="input"
             placeholder={t('adminOrg.collections.createDescPlaceholder')}
             value={desc}
-            onChange={(e) => setDesc(e.target.value)}
+            onChange={(e) => setDesc(e.currentTarget.value)}
           />
           <button
             className="btn btn-primary"
@@ -374,11 +374,11 @@ export function CollectionsView({ route }: { route: Route }) {
         >
           <div className="field" style={{ marginBottom: 12 }}>
             <div className="field-label">{t('adminOrg.collections.field.name')}</div>
-            <input className="input" value={editName} onChange={(e) => setEditName(e.target.value)} />
+            <input className="input" value={editName} onChange={(e) => setEditName(e.currentTarget.value)} />
           </div>
           <div className="field">
             <div className="field-label">{t('adminOrg.collections.field.description')}</div>
-            <textarea className="textarea" value={editDesc} onChange={(e) => setEditDesc(e.target.value)} />
+            <textarea className="textarea" value={editDesc} onChange={(e) => setEditDesc(e.currentTarget.value)} />
           </div>
         </Modal>
       )}
