@@ -53,11 +53,11 @@ export function Fields({ name, value, onChange, root = false }: Props) {
     )
   }
   if (typeof value === 'boolean') {
-    return <label className="oe-check"><input type="checkbox" checked={value} onChange={(e) => onChange(e.currentTarget.checked)} />{title}</label>
+    return <label className="oe-check"><input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} />{title}</label>
   }
   if (typeof value === 'number') {
     return <label className="oe-field"><span>{title}</span><input className="input" type="number" step="any" value={value}
-      onChange={(e) => { if (Number.isFinite(e.currentTarget.valueAsNumber)) onChange(e.currentTarget.valueAsNumber) }} /></label>
+      onChange={(e) => { if (Number.isFinite(e.target.valueAsNumber)) onChange(e.target.valueAsNumber) }} /></label>
   }
   if (typeof value === 'string') {
     const choices = choiceFields[name]
@@ -81,9 +81,9 @@ export function Fields({ name, value, onChange, root = false }: Props) {
     return <div className="oe-field">
       <label htmlFor={inputId}>{title}</label>
       {long ? <textarea id={inputId} className="input" rows={Math.min(10, Math.max(3, value.split('\n').length + 1))}
-        value={value} onChange={(e) => onChange(e.currentTarget.value)} /> :
+        value={value} onChange={(e) => onChange(e.target.value)} /> :
         <input id={inputId} className="input" type={['date', 'dateEnd'].includes(name) && (!value || /^\d{4}-\d{2}-\d{2}$/.test(value)) ? 'date' : 'text'}
-          value={value} onChange={(e) => onChange(e.currentTarget.value)} />}
+          value={value} onChange={(e) => onChange(e.target.value)} />}
     </div>
   }
 
@@ -134,7 +134,7 @@ export function Fields({ name, value, onChange, root = false }: Props) {
       })}
       {adding ? <div className="oe-add-field">
         {!sequence && <label className="oe-field"><span>{tr('fieldName')}</span><input className="input" autoFocus
-          value={newName} onChange={(e) => { setNewName(e.currentTarget.value); setError(false) }} /></label>}
+          value={newName} onChange={(e) => { setNewName(e.target.value); setError(false) }} /></label>}
         <div className="oe-field">
           <span>{tr('type')}</span>
           <Select

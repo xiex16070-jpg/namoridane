@@ -309,7 +309,6 @@ export async function loginToRepository(token: string, locale: () => Locale) {
     }))
   }
   async function latestDeploy(): Promise<AdminDeployStatus | null> {
-    if (import.meta.env.VITE_DEPLOY_TARGET === 'cloudflare') return null
     try {
       const data = await request<{
         workflow_runs?: { status: string; conclusion: string | null; updated_at: string; html_url: string }[]

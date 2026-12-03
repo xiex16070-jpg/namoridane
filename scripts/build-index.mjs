@@ -29,8 +29,6 @@ import { applyPublicOverlay, overlayFingerprint } from './lib/overlay.mjs'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 
-const outputRoot = process.env.NAMORI_CLOUDFLARE_STAGE || ROOT
-
 const args = process.argv.slice(2)
 const FORCE = args.includes('--force')
 const srcArg = args.find((a) => a.startsWith('--src='))
@@ -46,11 +44,11 @@ function resolveSourceDir() {
 }
 const SRC_DIR = resolveSourceDir()
 
-const OUT_THUMB = path.join(outputRoot, 'public', 'images', 'thumb')
-const OUT_LARGE = path.join(outputRoot, 'public', 'images', 'large')
-const OUT_ORIGINAL = path.join(outputRoot, 'public', 'images', 'original')
-const OUT_DATA = path.join(outputRoot, 'public', 'data')
-const CACHE_DIR = path.join(outputRoot, '.cache')
+const OUT_THUMB = path.join(ROOT, 'public', 'images', 'thumb')
+const OUT_LARGE = path.join(ROOT, 'public', 'images', 'large')
+const OUT_ORIGINAL = path.join(ROOT, 'public', 'images', 'original')
+const OUT_DATA = path.join(ROOT, 'public', 'data')
+const CACHE_DIR = path.join(ROOT, '.cache')
 const CACHE_FILE = path.join(CACHE_DIR, 'images.json')
 const OCR_FILE = path.join(ROOT, 'data', 'ocr.json')
 const SOURCE_NAMES_FILE = path.join(ROOT, 'data', 'source-names.json')
@@ -58,8 +56,8 @@ const POST_META_FILE = path.join(ROOT, 'data', 'post-meta.json')
 const PUBLIC_DATA_FILE = path.join(ROOT, 'data', 'public.json')
 const OVERLAY_FILE = path.join(ROOT, 'data', 'overlay.json')
 const EXTRAS_FILE = path.join(ROOT, 'data', 'extras.json')
-const OUT_EXTRAS_THUMB = path.join(outputRoot, 'public', 'extras', 'ig', 'thumb')
-const OUT_EXTRAS_LARGE = path.join(outputRoot, 'public', 'extras', 'ig', 'large')
+const OUT_EXTRAS_THUMB = path.join(ROOT, 'public', 'extras', 'ig', 'thumb')
+const OUT_EXTRAS_LARGE = path.join(ROOT, 'public', 'extras', 'ig', 'large')
 
 const MODE =
   (process.argv.find((arg) => arg.startsWith('--mode='))?.split('=')[1] ||
@@ -187,8 +185,8 @@ async function processOne(file, name, parsed, cached) {
   const outName = `${parsed.shortcode}${parsed.postIndex ? `-${parsed.postIndex}` : ''}`
   const thumbRel = `images/thumb/${outName}.webp`
   const largeRel = `images/large/${outName}.webp`
-  const thumbAbs = path.join(outputRoot, 'public', thumbRel)
-  const largeAbs = path.join(outputRoot, 'public', largeRel)
+  const thumbAbs = path.join(ROOT, 'public', thumbRel)
+  const largeAbs = path.join(ROOT, 'public', largeRel)
 
   if (!FORCE && cached && cached.thumb === thumbRel && cached.large === largeRel) {
     const [tOk, lOk] = await Promise.all([
@@ -306,8 +304,8 @@ async function buildExtrasAssets() {
   validateArtworkTranslations(manifest, locales)
   await Promise.all([OUT_EXTRAS_THUMB, OUT_EXTRAS_LARGE].map((dir) => fsp.mkdir(dir, { recursive: true })))
   const items = await pool(manifest.items, CONCURRENCY, async ({ localSource, ...item }) => {
-    const thumb = path.join(outputRoot, 'public', item.thumb)
-    const large = path.join(outputRoot, 'public', item.large)
+    const thumb = path.join(ROOT, 'public', item.thumb)
+    const large = path.join(ROOT, 'public', item.large)
     if (localSource) {
       const source = path.join(SRC_DIR, localSource)
       const original = await fsp.stat(source)

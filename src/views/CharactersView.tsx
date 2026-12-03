@@ -5,7 +5,6 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
-  type CSSProperties,
 } from 'react'
 import { useStore } from '../state/store'
 import { useAdminAuth } from '../state/adminAuth'
@@ -224,11 +223,11 @@ export function CharactersView({ route }: { route: Route }) {
                 key={tag.id}
                 id={`character-${tag.id}`}
                 className={`character-card${tag.id === highlightId ? ' is-highlight' : ''}`}
-                style={{ '--char-tint': tag.color } as CSSProperties}
+                style={{ '--char-tint': tag.color } as React.CSSProperties}
               >
                 <button
                   className="character-cover"
-                  style={{ '--char-tint': tag.color } as CSSProperties}
+                  style={{ '--char-tint': tag.color } as React.CSSProperties}
                   onClick={() => navigate(`/gallery?tag=${tag.id}`)}
                 >
                   {coverSrc ? (
@@ -523,7 +522,7 @@ function CharacterEditModal({
                   max={100}
                   step={1}
                   value={crop.x}
-                  onChange={(e) => patchCrop({ x: Number(e.currentTarget.value) })}
+                  onChange={(e) => patchCrop({ x: Number(e.target.value) })}
                 />
                 <span className="num">{Math.round(crop.x)}%</span>
               </label>
@@ -535,7 +534,7 @@ function CharacterEditModal({
                   max={100}
                   step={1}
                   value={crop.y}
-                  onChange={(e) => patchCrop({ y: Number(e.currentTarget.value) })}
+                  onChange={(e) => patchCrop({ y: Number(e.target.value) })}
                 />
                 <span className="num">{Math.round(crop.y)}%</span>
               </label>
@@ -547,7 +546,7 @@ function CharacterEditModal({
                   max={4}
                   step={crop.zoom < 2 ? 0.05 : 0.1}
                   value={crop.zoom}
-                  onChange={(e) => patchCrop({ zoom: Number(e.currentTarget.value) })}
+                  onChange={(e) => patchCrop({ zoom: Number(e.target.value) })}
                 />
                 <input
                   className="input cover-editor-number"
@@ -557,7 +556,7 @@ function CharacterEditModal({
                   step={0.05}
                   value={Number(crop.zoom.toFixed(2))}
                   onChange={(e) => {
-                    const next = Number(e.currentTarget.value)
+                    const next = Number(e.target.value)
                     if (Number.isFinite(next)) patchCrop({ zoom: Math.min(4, Math.max(1, next)) })
                   }}
                 />
@@ -589,11 +588,11 @@ function CharacterCreateModal({
       <div className="character-edit">
         <label className="field">
           <span className="field-label">{t('common.name')}</span>
-          <input className="input" value={name} placeholder={t('characters.create.namePlaceholder')} onChange={(e) => setName(e.currentTarget.value)} />
+          <input className="input" value={name} placeholder={t('characters.create.namePlaceholder')} onChange={(e) => setName(e.target.value)} />
         </label>
         <label className="field">
           <span className="field-label">{t('common.color')}</span>
-          <input type="color" className="input" style={{ height: 36 }} value={color} onChange={(e) => setColor(e.currentTarget.value)} />
+          <input type="color" className="input" style={{ height: 36 }} value={color} onChange={(e) => setColor(e.target.value)} />
         </label>
       </div>
       <div className="modal-foot">

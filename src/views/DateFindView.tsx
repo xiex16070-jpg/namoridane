@@ -480,7 +480,7 @@ export function DateFindView({ route }: { route: Route }) {
                 className="input"
                 placeholder={t('browse.datefind.storylinePlaceholder')}
                 value={newStoryline}
-                onChange={(e) => setNewStoryline(e.currentTarget.value)}
+                onChange={(e) => setNewStoryline(e.target.value)}
               />
               <button
                 className="btn btn-primary btn-sm"

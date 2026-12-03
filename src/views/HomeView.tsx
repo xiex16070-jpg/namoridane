@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
-import { ArchiveLink } from '../components/ArchiveLink'
+import { CausticsBackdrop } from '../components/CausticsBackdrop'
+import { HeroReveal, RollNumber } from '../components/MotionPrimitives'
 import { localizedTagName } from '../data/catalogue-locales'
 import { randomPublishedPick, type DailyPick, type LandingSummary } from '../lib/landing'
-import { dailyEdition } from '../lib/first-edition.mjs'
 import type { Tag } from '../types'
 import { parseISO, effectiveDate } from '../lib/dates'
 import { navigate, openItem } from '../lib/router'
@@ -24,13 +25,12 @@ export function HomeView() {
 function PublishedHome({ landing, picks }: { landing: LandingSummary; picks: DailyPick[] }) {
   const { t, locale } = useI18n()
   const { notify } = useStore()
-  const [chosen, setChosen] = useState<DailyPick | null>(() => {
-    const firstPick = document.getElementById('first-edition')?.dataset.chosenPick
-    return firstPick ? JSON.parse(firstPick) as DailyPick : null
-  })
-  const edition = dailyEdition(picks, new Date(), landing.latest)
-  const daily = chosen ?? edition.daily
-  const matches = edition.matches
+  const [chosen, setChosen] = useState<DailyPick | null>(null)
+  const today = new Date()
+  const day = today.getDate()
+  const matches = picks.filter((pick) => Number(pick.iso.slice(8)) === day)
+  const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + day
+  const daily = chosen ?? (matches.length ? matches[seed % matches.length] : landing.latest)
   const years = Object.keys(landing.yearCounts).sort()
   const topTags = landing.topTags.map((tag) => ({ ...tag, name: localizedTagName(tag, locale) }))
   const shuffle = async () => {
@@ -93,16 +93,6 @@ function LibraryHome() {
   const daily = (dailyId && items.find((i) => i.id === dailyId)) || dailyPick
   const dailyDate = daily ? effectiveDate(daily, annotations[daily.id]) : null
 
-  const yearCounts = useMemo(() => {
-    const counts: Record<string, number> = {}
-    for (const item of items) {
-      const { year } = effectiveDate(item, annotations[item.id])
-      if (!year) continue
-      counts[year] = (counts[year] ?? 0) + 1
-    }
-    return counts
-  }, [items, annotations])
-
   const stats = useMemo(() => {
     let tagged = 0
     let favorites = 0
@@ -116,7 +106,7 @@ function LibraryHome() {
       if (d.confirmed) confirmed++
       else pending++
     }
-    const years = Object.keys(yearCounts).sort()
+    const years = [...new Set(items.map((item) => item.publishedAt.slice(0, 4)))].sort()
     return {
       tagged,
       favorites,
@@ -126,7 +116,16 @@ function LibraryHome() {
       yearTo: years[years.length - 1],
       yearCount: years.length,
     }
-  }, [items, annotations, yearCounts])
+  }, [items, annotations])
+
+  const yearCounts = useMemo(() => {
+    const counts: Record<string, number> = {}
+    for (const item of items) {
+      const year = item.publishedAt.slice(0, 4)
+      counts[year] = (counts[year] ?? 0) + 1
+    }
+    return counts
+  }, [items])
 
   const topTags = useMemo(
     () =>
@@ -170,9 +169,23 @@ interface HomeContentProps {
 
 function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUses, topTags, collectionCount }: HomeContentProps) {
   const { t, locale } = useI18n()
+  const reduced = useReducedMotion()
   const dailyDate = daily ? parseISO(daily.iso || '0-0-0') : null
+  const todayYear = new Date().getFullYear()
   const yearMax = Math.max(1, ...Object.values(yearCounts))
   const extraQuickDesc = {
+    storylines:
+      locale === 'en'
+        ? 'Read themed multi-day arcs like a picture book'
+        : locale === 'ja'
+          ? 'テーマ別の連続エピソードを絵本感覚で読む'
+          : '按主题连载翻阅多日小故事与原作者注释',
+    extras:
+      locale === 'en'
+        ? 'Manga covers, anime visuals, greetings & exhibitions'
+        : locale === 'ja'
+          ? '単行本表紙・アニメ・記念イラスト・展示アーカイブ'
+          : '单行本封面、动画视觉图、贺图与纪念展别册',
     relations:
       locale === 'en'
         ? 'Interactive relationship map across all 20 characters'
@@ -180,82 +193,101 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
           ? '20人のつながりと共演回数を相関図でたどる'
           : '可视化浏览 20 位角色羁绊与绘日记共现次数',
   }
-  const headline = t('home.hero.title')
-  const titleLines = locale === 'en' ? null : headline.match(/^(.{1,8}?[、，])(.{1,9})$/u)
   const openHint = locale === 'en' ? 'View details' : locale === 'ja' ? '詳細・訳文' : '查看译文与详情'
 
   return (
-    <div className="home edition-home">
-      <section className={`edition-cover${daily && dailyDate ? '' : ' is-empty'}`} aria-labelledby="edition-title">
-        <div className="edition-intro">
-          <div className="edition-masthead">{t('home.hero.eyebrow')}</div>
-          <h1 id="edition-title">
-            <span className="sr-only">{t('home.hero.srTitle')}</span>
-            {titleLines ? <><span className="edition-title-line">{titleLines[1]}</span>{titleLines[2]}</> : headline}
-          </h1>
-          <p>{t('home.hero.lead', { count: count.toLocaleString(locale) })}</p>
-          <div className="edition-actions">
-            <ArchiveLink to="/reader" className="edition-read">
-              <Icon name="book" size={17} />{t('home.hero.startReading')}<Icon name="right" size={15} />
-            </ArchiveLink>
-            <ArchiveLink to="/calendar" className="edition-calendar">
-              <Icon name="calendar" size={16} />{t('home.hero.openCalendar')}
-            </ArchiveLink>
-          </div>
+    <div className="home">
+      <section className="hero">
+        <CausticsBackdrop variant="hero" />
+        <div className="hero-main">
+          <HeroReveal delay={0}>
+            <div className="page-eyebrow">{t('home.hero.eyebrow')}</div>
+          </HeroReveal>
+          <HeroReveal delay={0.07}>
+            <h1 className="hero-title">
+              <span className="sr-only">{t('home.hero.srTitle')}</span>
+              {t('home.hero.title')}
+            </h1>
+          </HeroReveal>
+          <HeroReveal delay={0.14}>
+            <p className="hero-lead">{t('home.hero.lead', { count })}</p>
+          </HeroReveal>
+          <HeroReveal delay={0.21}>
+            <div className="row row-wrap" style={{ gap: 10, marginTop: 22 }}>
+              <button
+                className="btn btn-primary btn-lg"
+                onPointerEnter={() => prefetchRoute('/reader')}
+                onFocus={() => prefetchRoute('/reader')}
+                onClick={() => navigate2('/reader')}
+              >
+                <Icon name="book" size={16} />
+                {t('home.hero.startReading')}
+              </button>
+              <button
+                className="btn btn-lg"
+                onPointerEnter={() => prefetchRoute('/calendar')}
+                onFocus={() => prefetchRoute('/calendar')}
+                onClick={() => navigate2('/calendar')}
+              >
+                <Icon name="calendar" size={16} />
+                {t('home.hero.openCalendar')}
+              </button>
+              <button
+                className="btn btn-lg btn-ghost"
+                onPointerEnter={() => prefetchRoute('/gallery')}
+                onFocus={() => prefetchRoute('/gallery')}
+                onClick={() => navigate2('/gallery')}
+              >
+                {t('home.hero.openGallery')}
+                <Icon name="right" size={14} />
+              </button>
+            </div>
+          </HeroReveal>
         </div>
         {daily && dailyDate && (
-          <div className="edition-desk">
-            <div className="edition-date">
+          <HeroReveal delay={0.1} className="daily">
+            <div className="daily-label">
               <span>{t('home.daily.label')}</span>
-              <time dateTime={daily.iso} aria-label={t('common.fullDate', { year: dailyDate.year, month: dailyDate.month, day: dailyDate.day })}>
-                <span aria-hidden="true">{String(dailyDate.month).padStart(2, '0')}<i>/</i>{String(dailyDate.day).padStart(2, '0')}</span>
-                <small aria-hidden="true">{dailyDate.year}</small>
-              </time>
-              <div className="edition-posted">{t('common.publishedOn', { date: daily.publishedAt })}</div>
-              {!IS_PUBLIC && daily.shortcode && <small>{daily.shortcode}</small>}
+              <span className="hand">
+                {t('common.fullDate', { year: dailyDate.year, month: dailyDate.month, day: dailyDate.day })}
+              </span>
             </div>
-            <button type="button" className="edition-art" aria-label={`${openHint} · ${daily.iso}`} onClick={() => openItem(daily.id)}>
-              <img key={daily.id} src={`${BASE}${daily.thumb}`}
-                srcSet={daily.thumb.startsWith('images/thumb/') ? `${BASE}${daily.thumb} 480w, ${BASE}${daily.thumb.replace('images/thumb/', 'images/large/')} 1400w` : undefined}
-                sizes="(max-width: 480px) 54vw, (max-width: 850px) 245px, 300px"
-                alt={t('home.daily.imageAlt', { date: daily.iso })} width="480" height="600" decoding="async" fetchPriority="high" />
-              <span className="edition-zoom" aria-hidden="true"><Icon name="expand" size={15} /></span>
+            <button className="daily-image" onClick={() => openItem(daily.id)}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={daily.id}
+                  src={`${BASE}${daily.thumb}`}
+                  alt={t('home.daily.imageAlt', { date: daily.iso })}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.03, rotate: 1.1 }}
+                  animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1, rotate: 0 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98, transition: { duration: 0.14 } }}
+                  transition={reduced ? { duration: 0.14 } : { type: 'spring', duration: 0.36, bounce: 0 }}
+                />
+              </AnimatePresence>
+              <span className="daily-open-hint" aria-hidden="true">
+                <Icon name="expand" size={12} />
+                {openHint}
+              </span>
             </button>
-            <button type="button" className="edition-shuffle" onClick={shuffle}>
-              <Icon name="shuffle" size={15} />{t('home.daily.shuffle')}
-            </button>
-          </div>
+            <div className="daily-foot">
+              <span className="faint">
+                {dailyDate.year !== todayYear
+                  ? t('home.daily.fromPastYear', { date: daily.publishedAt })
+                  : t('common.publishedOn', { date: daily.publishedAt })}
+                {!IS_PUBLIC && ` · ${daily.shortcode}`}
+              </span>
+              <button
+                className="btn btn-ghost btn-sm"
+                onClick={() => shuffle()}
+              >
+                <Icon name="shuffle" size={13} />
+                {t('home.daily.shuffle')}
+              </button>
+            </div>
+          </HeroReveal>
         )}
       </section>
 
-      {count > 0 && (
-        <section className="edition-index" aria-labelledby="edition-index-title">
-          <div className="edition-section-heading"><h2 id="edition-index-title">{t('home.quick.title')}</h2>
-            <ArchiveLink to="/gallery">{t('home.hero.openGallery')}<Icon name="right" size={14}/></ArchiveLink>
-          </div>
-          <div className="edition-links">
-            <ArchiveLink className="edition-entry" to="/storylines">
-              <span className="edition-entry-art edition-story-art" aria-hidden="true">
-                <img src={BASE + 'images/thumb/ChMUuN8vvpf.webp'} alt="" width="132" height="165" loading="lazy" />
-              </span>
-              <span className="edition-entry-name">{t('shell.nav.storylines')}</span><Icon className="edition-entry-arrow" name="right" size={17}/>
-            </ArchiveLink>
-            <ArchiveLink className="edition-entry" to="/extras">
-              <span className="edition-entry-art edition-extras-art" aria-hidden="true">
-                <img src={BASE + 'extras/official/atre-spring-2021-rough-club-thumb.webp'} alt="" width="166" height="132" loading="lazy" />
-              </span>
-              <span className="edition-entry-name">{t('shell.page.extras.title')}</span><Icon className="edition-entry-arrow" name="right" size={17}/>
-            </ArchiveLink>
-            <ArchiveLink className="edition-entry" to="/characters">
-              <span className="edition-entry-art edition-portrait-art" aria-hidden="true">
-                {['char_akaza_akari', 'char_toshinou_kyouko', 'char_funami_yui'].map(id =>
-                  <img key={id} src={BASE + 'characters/' + id + '.webp'} alt="" width="64" height="64" loading="lazy" />)}
-              </span>
-              <span className="edition-entry-name">{t('home.quick.characters.title')}</span><Icon className="edition-entry-arrow" name="right" size={17}/>
-            </ArchiveLink>
-          </div>
-        </section>
-      )}
       {!count && (
         <div className="excluded-banner">
           {IS_PUBLIC ? (
@@ -280,7 +312,7 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
         </div>
       )}
 
-      <section className="stat-grid edition-stats">
+      <section className="stat-grid">
         <StatCard
           icon="gallery"
           label={t('home.stats.total')}
@@ -332,7 +364,7 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
           <div className="panel-head">
             <h3>{t('home.years.title')}</h3>
             {!IS_PUBLIC && (
-              <button className="btn btn-ghost btn-sm" onClick={() => navigate('/stats')}>
+              <button className="btn btn-ghost btn-sm" onClick={() => navigate2('/stats')}>
                 {t('home.years.viewStats')}
                 <Icon name="right" size={13} />
               </button>
@@ -345,7 +377,7 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
                 <button
                   key={year}
                   className="year-bar"
-                  onClick={() => navigate(`/gallery?year=${year}`)}
+                  onClick={() => navigate2(`/gallery?year=${year}`)}
                   title={t('home.years.barTitle', { year, count })}
                 >
                   <span className="year-name num">{year}</span>
@@ -362,7 +394,7 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
               <div className="panel-head">
                 <h3>{t('home.topTags.title')}</h3>
                 {!IS_PUBLIC && (
-                  <button className="btn btn-ghost btn-sm" onClick={() => navigate('/tags')}>
+                  <button className="btn btn-ghost btn-sm" onClick={() => navigate2('/tags')}>
                     {t('home.topTags.manage')}
                   </button>
                 )}
@@ -373,7 +405,7 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
                     key={tag.id}
                     className="tag-pill"
                     style={{ ['--tag-color' as string]: tag.color, cursor: 'pointer' }}
-                    onClick={() => navigate(`/gallery?tag=${tag.id}`)}
+                    onClick={() => navigate2(`/gallery?tag=${tag.id}`)}
                   >
                     {tag.name}
                     <span style={{ opacity: 0.65 }}>{tag.uses}</span>
@@ -386,7 +418,7 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
 
         <div className="panel">
           <div className="panel-head">
-            <h3>{t('shell.nav.browse')}</h3>
+            <h3>{t('home.quick.title')}</h3>
           </div>
           <div className="quick-grid">
             <QuickCard
@@ -400,6 +432,24 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
               title={t('home.quick.gallery.title')}
               desc={t('home.quick.gallery.desc')}
               to="/gallery"
+            />
+            <QuickCard
+              icon="storyline"
+              title={t('shell.nav.storylines')}
+              desc={extraQuickDesc.storylines}
+              to="/storylines"
+            />
+            <QuickCard
+              icon="artwork"
+              title={t('shell.page.extras.title')}
+              desc={extraQuickDesc.extras}
+              to="/extras"
+            />
+            <QuickCard
+              icon="users"
+              title={t('home.quick.characters.title')}
+              desc={t('home.quick.characters.desc')}
+              to="/characters"
             />
             <QuickCard
               icon="network"
@@ -430,6 +480,10 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
   )
 }
 
+function navigate2(path: string) {
+  navigate(path)
+}
+
 function StatCard({
   icon,
   label,
@@ -452,7 +506,7 @@ function StatCard({
         <span className="stat-label">{label}</span>
       </div>
       <div className="stat-value num">
-        {value}
+        <RollNumber value={value} />
       </div>
       <div className="stat-hint">{hint}</div>
     </div>

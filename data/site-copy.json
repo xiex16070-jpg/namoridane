@@ -306,10 +306,10 @@
     },
     "home": {
       "hero": {
-        "eyebrow": "Namori · 水母绘日记 2021 — 2024",
+        "eyebrow": "Namori · 水母绘日记 2021 — 2025",
         "srTitle": "水母绘日记 · Namori Diary · ",
         "title": "把每一天，画成一页。",
-        "lead": "なもり在 Instagram 上画下的 {count} 篇日记。可以按日期翻页，也可以跟着角色，读完一段跨越数日的故事。",
+        "lead": "收录 Namori 老师发布在 Instagram 的 {count} 张手绘日记。在这里按日历翻阅、按角色与场景整理，也可以记录临摹拆解与出场人物。",
         "startReading": "开始翻阅",
         "openCalendar": "看日历",
         "openGallery": "进入图库"
@@ -742,7 +742,7 @@
         "notRecorded": "未记录",
         "fileName": "导入后文件名",
         "inferredDate": "推断日记日",
-        "footnote": "发布日期取自原帖。导入时，馆藏文件按发布日期命名。"
+        "footnote": "发布日期来自帖子元数据；文件名是导入时按发布日期重命名的，原始 CDN 文件名保留在上方。"
       },
       "study": {
         "intro": "把这张画拆成可模仿的步骤，记下构图、配色与线条的处理方式。",
@@ -859,7 +859,7 @@
     },
     "storylines": {
       "list": {
-        "sub": "有些故事，一张画讲不完。循着日期，把同一件事的前后几页连起来读。",
+        "sub": "把零散的画串成连续的故事。同一张图可以属于多条故事线，删除故事线不会影响图片本身。",
         "titlePlaceholder": "新故事线标题",
         "createEmpty": "新建空故事线",
         "buildByShortcode": "按 shortcode 建线",
@@ -1180,7 +1180,7 @@
         "title": "本站更新",
         "reading": {
           "title": "界面与阅读",
-          "body": "首页像一本翻开的画册，可以从当天的封绘读起，也可以按日期查找两季共 1,037 篇日记。41 条故事线串起跨日的情节、生日与联动幕后；打开一篇日记即可找到它所属的全部故事。"
+          "body": "桌面和手机均可使用浅色或深色主题，按日期阅读两季共 1,037 篇绘日记。41 条连续故事线把画中前后呼应的情节、道具、庆生日与作者的联动幕后编排在一起。"
         },
         "translations": {
           "title": "中文、日语与英语",
@@ -1188,7 +1188,7 @@
         },
         "relations": {
           "title": "角色图鉴与关系网",
-          "body": "关系网收录 20 位角色和 29 段关系。大室三姐妹与其他家庭分别标注。按下连线可查看两人的关系和共同出场的日记；也可以用键盘或列表浏览。"
+          "body": "整理了 20 位角色和 29 段关系。大室三姐妹单列，其他亲友标明各自的家庭关系。关系网可查看角色在绘日记中的共同出场。"
         },
         "extras": {
           "title": "其他画作与来源",
@@ -1687,10 +1687,10 @@
     },
     "home": {
       "hero": {
-        "eyebrow": "Namori Diary · 2021 — 2024",
+        "eyebrow": "Namori Diary · 2021 — 2025",
         "srTitle": "Namori Diary · ",
         "title": "毎日を、1ページの絵に。",
-        "lead": "なもり先生が Instagram に投稿した絵日記 {count} 枚。日付から一枚を開いたり、好きなキャラクターを選んで、何日にもわたるお話をたどったりできます。",
+        "lead": "Namori 先生が Instagram に投稿した手描き日記 {count} 枚を収録。カレンダーからめくったり、キャラクターや場面で整理したり、模写の分解や登場人物を書き留めることもできます。",
         "startReading": "めくりはじめる",
         "openCalendar": "カレンダーを見る",
         "openGallery": "ギャラリーへ"
@@ -2123,7 +2123,7 @@
         "notRecorded": "記録なし",
         "fileName": "取り込み後のファイル名",
         "inferredDate": "推定した日記日",
-        "footnote": "投稿日は元の投稿に基づきます。収録時に、ファイル名にその日付を付けています。"
+        "footnote": "投稿日は投稿メタデータによるものです。ファイル名は取り込み時に投稿日で付け直しており、元の CDN ファイル名は上に残しています。"
       },
       "study": {
         "intro": "この絵をまねできる手順に分解して、構図・配色・線の扱いを書き留めましょう。",
@@ -2240,7 +2240,7 @@
     },
     "storylines": {
       "list": {
-        "sub": "一枚では終わらない絵日記のお話。日付をたどりながら、出来事の始まりからその後までを続けて読めます。",
+        "sub": "ばらばらの絵を、ひとつの物語につなげましょう。同じ絵を複数のストーリーに入れられ、ストーリーを削除しても絵そのものは残ります。",
         "titlePlaceholder": "新しいストーリーのタイトル",
         "createEmpty": "空のストーリーを作成",
         "buildByShortcode": "shortcode から作成",
@@ -2561,7 +2561,7 @@
         "title": "サイトの更新内容",
         "reading": {
           "title": "画面と読み方",
-          "body": "トップページを開くと、その日と同じ日付の絵が表紙を飾ります。全2期・1,037枚の絵日記を日付から探せるほか、41本のストーリーで日をまたぐ出来事や誕生日、コラボの舞台裏をたどれます。それぞれの絵日記から関連するすべてのストーリーに移れます。"
+          "body": "パソコンでもスマートフォンでも、ライトとダークのテーマで全2期・1,037日分の絵日記を日付順に読めます。41本の連続ストーリーでは、日をまたいでつながる出来事や小道具、誕生日やイベント舞台裏の投稿をまとめてたどれます。"
         },
         "translations": {
           "title": "中国語・日本語・英語",
@@ -2569,7 +2569,7 @@
         },
         "relations": {
           "title": "登場人物と相関図",
-          "body": "相関図には20人の登場人物と29の関係を収録。大室三姉妹とほかの家族は区別して表示しています。線を選ぶと、二人の関係と一緒に登場した絵日記を確認できます。キーボード操作とリスト表示にも対応しています。"
+          "body": "20人の登場人物と29の関係を整理しました。大室三姉妹には専用の区画を設け、ほかの家族や親しい人たちもそれぞれの関係を明記しています。絵日記で一緒に登場した作品も確認できます。"
         },
         "extras": {
           "title": "イラストと出典",
@@ -3081,10 +3081,10 @@
     },
     "home": {
       "hero": {
-        "eyebrow": "Namori · Jellyfish Diary 2021 — 2024",
+        "eyebrow": "Namori · Jellyfish Diary 2021 — 2025",
         "srTitle": "Jellyfish Diary · Namori Diary · ",
         "title": "Turn every day into a page.",
-        "lead": "Browse {count} pages from Namori’s illustrated diary on Instagram. Pick a date, find a favorite character, or follow a story that unfolds across several entries.",
+        "lead": "A collection of {count} hand-drawn diary pages that Namori posted on Instagram. Flip through by calendar, sort by character and scene, and note down study breakdowns and the characters in each page.",
         "startReading": "Start browsing",
         "openCalendar": "View calendar",
         "openGallery": "Open gallery"
@@ -3517,7 +3517,7 @@
         "notRecorded": "Not recorded",
         "fileName": "Imported filename",
         "inferredDate": "Inferred diary date",
-        "footnote": "The publication date comes from the original post. Archive filenames use that date."
+        "footnote": "The post date comes from the post metadata. Filenames are renamed on import using the post date; the original CDN filename is kept above."
       },
       "study": {
         "intro": "Break this page into steps you can copy, noting composition, palette and linework.",
@@ -3634,7 +3634,7 @@
     },
     "storylines": {
       "list": {
-        "sub": "Some stories take more than one drawing. Follow the dated pages to see how each one unfolds.",
+        "sub": "Turn scattered drawings into an ongoing story. An image can belong to several storylines, and deleting a storyline never touches the images themselves.",
         "titlePlaceholder": "New storyline title",
         "createEmpty": "New empty storyline",
         "buildByShortcode": "Build from shortcodes",
@@ -3955,7 +3955,7 @@
         "title": "Site updates",
         "reading": {
           "title": "Design and reading",
-          "body": "The home page opens like a sketchbook, with a drawing from this date in the archive. Browse all 1,037 entries from two seasons by date, or read 41 stories about recurring events, birthdays and collaborations. Each diary page links to every story it belongs to."
+          "body": "Read all 1,037 diary entries across two seasons on desktop or mobile, in light or dark mode. The 41 continuous storylines connect multi-day arcs, recurring props, character birthdays, and Namori’s event follow-ups."
         },
         "translations": {
           "title": "Chinese, Japanese and English",
@@ -3963,7 +3963,7 @@
         },
         "relations": {
           "title": "Characters and relationships",
-          "body": "The map brings together 20 characters and 29 relationships. The three Ōmuro sisters and other families have their own labels. Select a line to see how two characters know each other and find their shared diary entries. The map also supports keyboard navigation and a list view."
+          "body": "Explore 20 characters and 29 relationships. The three Omuro sisters have their own group, and the map identifies relatives from other families and shows which characters appear together in the diary."
         },
         "extras": {
           "title": "Other artwork and sources",

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../state/store'
 import { Icon } from './Icon'
 import { CharacterAvatar } from './CharacterAvatar'
@@ -57,7 +57,7 @@ export function CharacterPicker({
     notify(t('shell.characterPicker.created', { name }), 'success')
   }
 
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       setActive((index) => (ordered.length ? (index < 0 ? 0 : (index + 1) % ordered.length) : -1))
@@ -91,7 +91,7 @@ export function CharacterPicker({
           ref={inputRef}
           value={query}
           placeholder={t('shell.characterPicker.placeholder')}
-          onChange={(event) => setQuery(event.currentTarget.value)}
+          onChange={(event) => setQuery(event.target.value)}
           onKeyDown={onKeyDown}
         />
         {query.trim() && (

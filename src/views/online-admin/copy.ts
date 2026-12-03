@@ -25,7 +25,7 @@ export const copy = {
   confirm: ['放弃当前条目未保存的修改？', 'この項目の未保存の変更を破棄しますか？', 'Discard the unsaved changes to this record?'],
   conflict: ['仓库里的版本已改变。当前草稿已保留，可先下载草稿，再重新读取最新版本。', 'リポジトリに新しい変更があります。下書きをダウンロードしてから最新版を読み込めます。', 'The repository has changed. Your draft is still here. Download it before reloading the latest version.'],
   download: ['下载草稿', '下書きをダウンロード', 'Download draft'],
-  deployment: ['查看此次提交的检查', 'このコミットのチェック', 'View checks for this commit'],
+  deployment: ['查看网站部署进度', '公開処理の進行状況', 'Track deployment'],
   newTranslations: ['新画作的日语与英语资料', '新しい作品の日本語・英語情報', 'Japanese and English text for the new artwork'],
   translationsRequired: ['请补齐日语和英语的标题、简介、来源名称及标签文字。', '日本語と英語のタイトル、説明、出典名、ラベルを入力してください。', 'Enter a title, description, source label and badge in Japanese and English.'],
   leave: ['离开管理页？此标签页会保留草稿，下次登录可以恢复。', '管理画面から移動しますか？下書きはこのタブに保存され、次のログイン時に復元できます。', 'Leave the editor? This tab will keep your draft for the next sign-in.'],

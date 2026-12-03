@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Route } from '../lib/router'
 import { navigate } from '../lib/router'
 import { useStore } from '../state/store'
@@ -182,23 +182,6 @@ export function GalleryView({ route }: { route: Route }) {
   }, [moreMonths, groupLimit])
   const visibleGroups = IS_PUBLIC ? groups.slice(0, groupLimit) : groups
 
-  // Keep the chosen drawing in the same place when its detail sheet closes.
-  const groupsRef = useRef<HTMLDivElement>(null)
-  const returnCard = useRef<{ href: string; top: number } | null>(null)
-  useLayoutEffect(() => {
-    const saved = returnCard.current
-    if (route.name !== 'gallery' || !saved) return
-    const frame = requestAnimationFrame(() => {
-      const card = groupsRef.current?.querySelector<HTMLAnchorElement>(`a[href="${CSS.escape(saved.href)}"]`)
-      if (card) {
-        card.focus({ preventScroll: true })
-        window.scrollBy({ top: card.getBoundingClientRect().top - saved.top, behavior: 'instant' })
-      }
-      returnCard.current = null
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [route.name])
-
   const toggleSelect = (id: string) => {
     setSelected((prev) => {
       const next = new Set(prev)
@@ -378,7 +361,7 @@ export function GalleryView({ route }: { route: Route }) {
           <input
             value={filter.keyword}
             placeholder={t('browse.gallery.searchPlaceholder')}
-            onChange={({ currentTarget: { value } }) => setFilter((f) => ({ ...f, keyword: value }))}
+            onChange={(e) => setFilter((f) => ({ ...f, keyword: e.target.value }))}
           />
         </div>
         <Select
@@ -557,12 +540,7 @@ export function GalleryView({ route }: { route: Route }) {
           />
         )
       ) : (
-        <div className="gallery-groups" ref={groupsRef} onClickCapture={(event) => {
-          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-          const card = (event.target as Element).closest<HTMLAnchorElement>('a.item-card-action')
-          const href = card?.getAttribute('href')
-          if (card && href) returnCard.current = { href, top: card.getBoundingClientRect().top }
-        }}>
+        <div className="gallery-groups">
           {visibleGroups.map((group) => (
             <section key={group.key} className="gallery-group">
               <div className="group-head">
@@ -882,7 +860,7 @@ export function GalleryView({ route }: { route: Route }) {
               className="input"
               placeholder={t('browse.gallery.newCollectionPlaceholder')}
               value={newCollection}
-              onChange={(e) => setNewCollection(e.currentTarget.value)}
+              onChange={(e) => setNewCollection(e.target.value)}
             />
             <button
               className="btn btn-primary"
@@ -941,7 +919,7 @@ export function GalleryView({ route }: { route: Route }) {
               className="input"
               placeholder={t('browse.gallery.newStorylinePlaceholder')}
               value={newStoryline}
-              onChange={(e) => setNewStoryline(e.currentTarget.value)}
+              onChange={(e) => setNewStoryline(e.target.value)}
             />
             <button
               className="btn btn-primary"

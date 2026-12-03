@@ -327,7 +327,7 @@ export function DataView() {
               tabIndex={-1}
               aria-label={t('adminData.import.aria')}
               onChange={(e) => {
-                const file = e.currentTarget.files?.[0]
+                const file = e.target.files?.[0]
                 if (file) handleFile(file)
               }}
             />
@@ -496,7 +496,7 @@ export function DataView() {
             tabIndex={-1}
             aria-label={t('adminData.settings.translations.importAria')}
             onChange={(e) => {
-              const file = e.currentTarget.files?.[0]
+              const file = e.target.files?.[0]
               if (file) handleTranslationFile(file)
             }}
           />

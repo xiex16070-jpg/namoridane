@@ -183,7 +183,7 @@ export function SearchView({ route }: { route: Route }) {
                 type="date"
                 className="input"
                 value={filter.from}
-                onChange={({ currentTarget: { value } }) => setFilter((f) => ({ ...f, from: value }))}
+                onChange={(e) => setFilter((f) => ({ ...f, from: e.target.value }))}
               />
             </div>
             <div className="field">
@@ -192,7 +192,7 @@ export function SearchView({ route }: { route: Route }) {
                 type="date"
                 className="input"
                 value={filter.to}
-                onChange={({ currentTarget: { value } }) => setFilter((f) => ({ ...f, to: value }))}
+                onChange={(e) => setFilter((f) => ({ ...f, to: e.target.value }))}
               />
             </div>
           </div>

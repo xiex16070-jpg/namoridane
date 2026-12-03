@@ -12,7 +12,7 @@ The site is based on the MIT-licensed source code of PayayaKamo/namoridane and i
 
 ## Online editor
 
-Open **Admin access** in the site menu. Sign in with a fine-grained GitHub token for an administrator of `xiex16070-jpg/namoridane`. Select only this repository and grant **Contents → Read and write**. **Stay signed in on this device** keeps the token in the browser across visits. Clear that option to keep it for the current tab session. Signing out clears the saved token. [Open the editor](https://xiex16070-jpg.github.io/namoridane/admin/)
+Open **Admin access** in the site menu. Sign in with a fine-grained GitHub token for an administrator of `xiex16070-jpg/namoridane`. Select only this repository and grant **Contents → Read and write**. The token stays in memory until you leave the editor or refresh. [Open the editor](https://xiex16070-jpg.github.io/namoridane/admin/)
 
 Find a record by title, ID or text, edit its fields and save. You can edit diary annotations and translations, artwork and its sources, stories, character profiles, relationships and site copy. For an artwork, choosing a JPEG, PNG or WebP preserves the original and creates a thumbnail. Saving commits the update to `main`. GitHub Pages publishes it after the build passes.
 
@@ -28,7 +28,7 @@ Find a record by title, ID or text, edit its fields and save. You can edit diary
 
 ## Screenshots
 
-These desktop and phone screenshots show the public edition of the archive.
+These screenshots are from earlier running versions of the site, using the public build unless noted.
 
 | Home | Calendar |
 | --- | --- |
@@ -42,7 +42,7 @@ These desktop and phone screenshots show the public edition of the archive.
 | --- | --- |
 | ![Find by date](docs/screenshots/datefind.webp) | ![Reader](docs/screenshots/reader.webp) |
 
-| Characters | Storyline catalogue |
+| Characters | Storylines (public empty state) |
 | --- | --- |
 | ![Characters](docs/screenshots/characters.webp) | ![Storylines](docs/screenshots/storylines.webp) |
 
@@ -50,7 +50,7 @@ These desktop and phone screenshots show the public edition of the archive.
 | --- | --- | --- |
 | ![Admin data](docs/screenshots/admin-data.webp) | ![Mobile home](docs/screenshots/mobile-home.webp) | ![Mobile calendar](docs/screenshots/mobile-calendar.webp) |
 
-> The admin data screenshot comes from an earlier local build and shows the panel for saving changes to the repository.
+> The admin screenshot only shows the write-back panel: no notes, date drafts or local paths.
 
 ---
 
@@ -74,9 +74,7 @@ npm run build:public # public site with admin access -> dist/
 npm run preview      # preview the last build
 ```
 
-Use Node.js 24 for local development and builds. The public site and the local editor run on Preact 10. Vite builds the application, and the public build generates static HTML for the archive sections, diary entries and storylines.
-
-The GitHub Pages build serves the archive under `/namoridane/`. A separate Cloudflare Pages build serves it at the root of a domain. [Cloudflare setup and local preview (Chinese)](docs/cloudflare.zh-CN.md) · [Review of the redesign resources (Chinese)](docs/design-resource-review.zh-CN.md) · [Renovation and measurements (Chinese)](docs/frontend-renovation.zh-CN.md) · [Social posts in three languages](docs/share-copy.md)
+Requires Node.js 18+.
 
 The committed archive in `images/original/` already produces a full site. With an empty folder both builds still succeed and the site shows a clear "No images yet" empty state with the import command.
 

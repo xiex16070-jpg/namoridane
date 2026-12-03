@@ -107,7 +107,7 @@ export function TagPicker({
           <input
             value={query}
             placeholder={t('shell.tagPicker.filterPlaceholder')}
-            onChange={(e) => setQuery(e.currentTarget.value)}
+            onChange={(e) => setQuery(e.target.value)}
             style={{ height: 32 }}
           />
         </div>
@@ -125,7 +125,7 @@ export function TagPicker({
             className="input"
             placeholder={t('shell.tagPicker.tagName')}
             value={newName}
-            onChange={(e) => setNewName(e.currentTarget.value)}
+            onChange={(e) => setNewName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && submitCreate()}
             autoFocus
           />

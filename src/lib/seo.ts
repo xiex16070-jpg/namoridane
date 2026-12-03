@@ -4,7 +4,7 @@ import type { Route } from './router'
 import { SITE_CONFIG } from '../site-config'
 import { adminDescription, adminLabel } from './admin-route'
 
-export const SITE_URL = SITE_CONFIG.siteUrl
+export const SITE_URL = 'https://xiex16070-jpg.github.io/namoridane/'
 export const OG_COVER = `${SITE_URL}og-cover.jpg`
 
 function ensureMeta(kind: 'name' | 'property', key: string): HTMLMetaElement {

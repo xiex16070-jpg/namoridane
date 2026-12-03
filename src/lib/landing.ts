@@ -1,5 +1,4 @@
 import type { Tag } from '../types'
-import { unpackMonth } from './first-edition.mjs'
 
 export interface DailyPick {
   id: string
@@ -25,27 +24,8 @@ async function readPublished<T>(file: string): Promise<T> {
   return response.json() as Promise<T>
 }
 
-export function embeddedLanding(): LandingSummary | null {
-  const data = document.getElementById('published-landing')?.textContent
-  if (!data) return null
-  try {
-    const summary = JSON.parse(data) as LandingSummary
-    return Array.isArray(summary?.monthCounts) && typeof summary.count === 'number' ? summary : null
-  } catch { return null }
-}
-
-export function embeddedPicks(month: number): DailyPick[] | null {
-  const data = document.getElementById(`published-days-${month}`)?.textContent
-  if (!data) return null
-  try { return unpackMonth(JSON.parse(data)) } catch { return null }
-}
-
 let summary: Promise<LandingSummary> | undefined
 export function loadLanding() {
-  if (!summary) {
-    const embedded = embeddedLanding()
-    if (embedded) summary = Promise.resolve(embedded)
-  }
   return (summary ??= readPublished<LandingSummary>('landing').catch((error) => {
     summary = undefined
     throw error
@@ -56,8 +36,7 @@ const months = new Map<number, Promise<DailyPick[]>>()
 export function loadDailyPicks(month: number) {
   let request = months.get(month)
   if (!request) {
-    const embedded = embeddedPicks(month)
-    request = (embedded ? Promise.resolve(embedded) : readPublished<DailyPick[]>(`days/${month}`)).catch((error) => {
+    request = readPublished<DailyPick[]>(`days/${month}`).catch((error) => {
       months.delete(month)
       throw error
     })

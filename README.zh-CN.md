@@ -12,7 +12,7 @@
 
 ## 在线管理
 
-打开站点菜单中的**管理员入口**，使用此仓库管理员的 GitHub 细粒度令牌登录。创建令牌时仅选择 `xiex16070-jpg/namoridane`，将 **Contents** 设为 **Read and write**。勾选**在此设备保持登录**，浏览器会保留令牌供下次访问；取消勾选时，令牌只在当前标签页会话中保存。退出登录会清除已保存的令牌。[打开管理后台](https://xiex16070-jpg.github.io/namoridane/admin/)
+打开站点菜单中的**管理员入口**，使用此仓库管理员的 GitHub 细粒度令牌登录。创建令牌时仅选择 `xiex16070-jpg/namoridane`，将 **Contents** 设为 **Read and write**。令牌保存在当前后台页面的内存中，刷新或离开后需要重新登录。[打开管理后台](https://xiex16070-jpg.github.io/namoridane/admin/)
 
 可按名称、ID 或正文找到条目，修改绘日记资料和译文、画作与出处、故事线、人物资料、关系以及网站文案。替换画作时可选择 JPEG、PNG 或 WebP，后台保留原始文件并生成缩略图。保存即提交到本站仓库的 `main` 分支，GitHub Pages 在构建通过后更新公开站。
 
@@ -28,7 +28,7 @@
 
 ## 界面截图
 
-以下截图来自本站公开构建，展示同一套画册界面在桌面和手机上的布局。
+以下截图来自项目早期运行版本，除注明外均为公开端。
 
 | 首页 | 画历 |
 | --- | --- |
@@ -42,7 +42,7 @@
 | --- | --- |
 | ![按日期查](docs/screenshots/datefind.webp) | ![翻阅](docs/screenshots/reader.webp) |
 
-| 角色图鉴 | 故事线目录 |
+| 角色图鉴 | 故事线（公开端空状态） |
 | --- | --- |
 | ![角色图鉴](docs/screenshots/characters.webp) | ![故事线](docs/screenshots/storylines.webp) |
 
@@ -50,7 +50,7 @@
 | --- | --- | --- |
 | ![管理端数据页](docs/screenshots/admin-data.webp) | ![手机首页](docs/screenshots/mobile-home.webp) | ![手机画历](docs/screenshots/mobile-calendar.webp) |
 
-> 管理端数据页沿用早期本机截图，展示把资料写回仓库的面板。
+> 管理端截图只保留写回面板，不含备注、日期校对草稿或本地路径。
 
 ---
 
@@ -74,9 +74,7 @@ npm run build:public # 含管理员入口的公开站 -> dist/
 npm run preview      # 预览上一次构建
 ```
 
-本地开发和构建使用 Node.js 24。公开站和本地管理端都使用 Preact 10，由 Vite 构建。公开版会为各栏目、每篇绘日记和每条故事线生成独立的静态 HTML。
-
-GitHub Pages 版本使用 `/namoridane/` 子路径，Cloudflare Pages 版本可部署到域名根路径。[Cloudflare 构建与本地预览](docs/cloudflare.zh-CN.md) · [改版参考资料与许可证评审](docs/design-resource-review.zh-CN.md) · [翻新记录与性能对照](docs/frontend-renovation.zh-CN.md) · [三语宣传文案](docs/share-copy.md)
+需要 Node.js 18+。
 
 `images/original/` 已提交完整图片归档，开箱即可生成完整站点；即使目录为空，两档构建也能通过，并显示带导入命令的「还没有图片」空状态。
 

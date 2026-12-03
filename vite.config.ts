@@ -2,8 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
-import preact from '@preact/preset-vite'
-import { siteDeployment } from './scripts/lib/site-deployment.mjs'
+import react from '@vitejs/plugin-react'
 import { applyReviewExport, sanitizePublicData, validateUserData } from './scripts/lib/public-data.mjs'
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
@@ -294,26 +293,24 @@ function adminTrashPlugin(): Plugin {
   }
 }
 
-const deployment = siteDeployment()
+// 公开构建部署在 GitHub Pages 子路径 /namoridane/，使用绝对 base，
+// 保证深链（/item/xxx/）直接打开或刷新时资源仍然从站点根加载。
+// 本地管理端与开发服务器仍使用根路径。
 export default defineConfig(({ command, mode }) => ({
-  base: mode === 'public' ? deployment.base : '/',
-  publicDir: process.env.NAMORI_CLOUDFLARE_STAGE ? path.join(process.env.NAMORI_CLOUDFLARE_STAGE, 'public') : 'public',
-  resolve: { alias: { 'react/jsx-dev-runtime': 'preact/jsx-dev-runtime' } },
+  base: mode === 'public' ? '/namoridane/' : '/',
   plugins: [
-    preact(),
+    react(),
     command === 'serve' && mode !== 'public' ? adminDataWritePlugin() : null,
     command === 'serve' && mode !== 'public' ? adminTrashPlugin() : null,
   ].filter(Boolean),
   define: {
-    'import.meta.env.VITE_DEPLOY_TARGET': JSON.stringify(process.env.NAMORI_DEPLOY_TARGET || 'github'),
-    'import.meta.env.VITE_PUBLIC_SITE_URL': JSON.stringify(deployment.siteUrl),
     __APP_MODE__: JSON.stringify(mode === 'public' ? 'public' : 'admin'),
     __APP_VERSION__: JSON.stringify(PKG.version ?? '0.0.0'),
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
   },
   build: {
     manifest: mode === 'public',
-    outDir: deployment.outDir,
+    outDir: 'dist',
     assetsDir: 'assets',
     chunkSizeWarningLimit: 900,
   },

@@ -440,7 +440,7 @@ export function ReaderView({ route }: { route: Route }) {
                 </button>
               </div>
             </div>
-            <div className="reader-note-body">
+            <div className="reader-note-body" data-lenis-prevent>
               {structuredSections.length > 0 ? (
                 <div className="translation-structured">
                   {structuredSections.map((sec, sIdx) => (

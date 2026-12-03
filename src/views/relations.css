@@ -299,8 +299,10 @@
 [data-theme='dark'] .relations-view .relation-kind-filter.active {
   color: color-mix(in srgb, var(--kind-color) 36%, var(--ink));
 }
+.relation-kind-line { width: 15px; height: 0; border-top: 2px solid var(--kind-color); }
+.relation-kind-line.is-dashed { border-top-style: dashed; }
+.relation-kind-filter:not(.active) .relation-kind-line { border-color: var(--muted); }
 .relation-node:focus-visible, .relation-edge:focus-visible { outline: none; opacity: 1; }
-.relation-kind-filter:not(.active) svg { opacity: .55; }
 .relation-node.is-linked .relation-node-tag { stroke: var(--ink-2); }
 .relations-view .relation-node.is-selected .relation-node-tag { fill: var(--ink); stroke: var(--ink); }
 .relations-view .relation-node.is-selected .relation-node-label { fill: var(--surface); }
@@ -327,7 +329,7 @@
   .relation-person-detail, .relation-edge-detail { animation: profile-arrival 240ms var(--ease-out); }
 }
 @keyframes trace-connection {
-  0% { stroke-dashoffset: 1; opacity: .95; }
+  0% { stroke-dashoffset: var(--trace-from); opacity: .95; }
   70% { stroke-dashoffset: 0; opacity: .9; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }

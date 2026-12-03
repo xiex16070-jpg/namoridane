@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../state/store'
 import { useAdminAuth } from '../state/adminAuth'
 import { navigate, closeItem, siteHref } from '../lib/router'
@@ -7,11 +7,9 @@ import { formatFullDate, formatMonthDay, weekdayLabel } from '../lib/dates'
 import { similarItems } from '../lib/filtering'
 import { studyFields, EMPTY_STUDY } from '../lib/constants'
 import { CharacterAvatar } from '../components/CharacterAvatar'
-import { ArchiveLink } from '../components/ArchiveLink'
 import { Icon } from '../components/Icon'
 import { IconSwap } from '../components/MotionPrimitives'
 import { Modal } from '../components/Modal'
-import { useDialogFocus } from '../lib/useDialogFocus'
 import { SmartImage } from '../components/SmartImage'
 import { DateEditor } from '../components/DateEditor'
 import { TagPicker, TagPill } from '../components/TagPicker'
@@ -29,8 +27,6 @@ const BASE = import.meta.env.BASE_URL
 type Tab = 'info' | 'translate' | 'study'
 
 export function DetailView({ itemId, showTranslation }: { itemId: string; showTranslation: boolean }) {
-  const dialog = useRef<HTMLDivElement>(null)
-  useDialogFocus(dialog, closeItem)
   const { t, locale } = useI18n()
   const { isAuthenticated: adminSignedIn } = useAdminAuth()
   const {
@@ -40,7 +36,6 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
     annotations,
     tagMap,
     collections,
-    storylines,
     getDate,
     toggleFavorite,
     setReviewStatus,
@@ -73,10 +68,6 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
   const [studyDraft, setStudyDraft] = useState<StudyNotes>(EMPTY_STUDY)
 
   const annotation = item ? annotations[item.id] : undefined
-  const relatedStories = useMemo(
-    () => storylines.filter((story) => story.blocks.some((block) => block.type === 'image' && block.itemId === itemId)),
-    [storylines, itemId],
-  )
   const date = item ? getDate(item) : null
   const reviewStatus = annotation?.excluded ? 'not_diary' : annotation?.reviewed ? 'diary' : 'pending'
   const itemTags = (annotation?.tags ?? []).map((id) => tagMap.get(id)).filter(Boolean)
@@ -151,8 +142,9 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName) || compareOpen || collectionOpen) return
-      if (e.defaultPrevented || document.querySelector('.modal[role="dialog"]')) return
-      if (e.key === 'ArrowLeft' && prevItem) {
+      if (e.key === 'Escape') {
+        closeItem()
+      } else if (e.key === 'ArrowLeft' && prevItem) {
         e.preventDefault()
         openAdjacentItem(prevItem.id, tab)
       } else if (e.key === 'ArrowRight' && nextItem) {
@@ -173,7 +165,7 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
   if (!item || !date) {
     return (
       <div className="detail-overlay">
-        <div className="detail-missing" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('detail.missing.title')}>
+        <div className="detail-missing">
           <p>{t('detail.missing.title')}</p>
           <button className="btn" onClick={closeItem}>
             {t('common.back')}
@@ -209,7 +201,7 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
 
   return (
     <div className="detail-overlay">
-      <div className="detail-shell" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={formatFullDate(date.iso || item.publishedAt)}>
+      <div className="detail-shell">
         <div className="detail-topbar">
           <button className="btn btn-sm exit-pill-btn" onClick={closeItem}>
             <Icon name="backArrow" size={14} />
@@ -280,7 +272,7 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
             </div>
           </div>
 
-          <aside className="detail-side">
+          <aside className="detail-side" data-lenis-prevent>
             {!IS_PUBLIC && annotation?.excluded && (
               <div className="excluded-notice">{t('detail.excluded.notice')}</div>
             )}
@@ -423,19 +415,6 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
                     )}
                   </section>
 
-                  {relatedStories.length > 0 && (
-                    <section className="detail-section">
-                      <div className="section-head"><h4>{t('shell.page.storylines.title')}</h4></div>
-                      <ul>
-                        {relatedStories.map((story) => (
-                          <li key={story.id}>
-                            <ArchiveLink to={`/storyline/${encodeURIComponent(story.id)}/`}>{story.title}</ArchiveLink>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  )}
-
                   {(annotation?.xiaohongshu || annotation?.wechat) && (
                     <section className="detail-section">
                       <div className="section-head">
@@ -553,7 +532,7 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
                           className="textarea"
                           placeholder={t('detail.note.placeholder')}
                           value={noteDraft}
-                          onChange={(e) => setNoteDraft(e.currentTarget.value)}
+                          onChange={(e) => setNoteDraft(e.target.value)}
                           onBlur={() => setNote(item.id, noteDraft)}
                         />
                       </section>
@@ -570,16 +549,16 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
                               className="input"
                               value={linkDrafts.xiaohongshu}
                               placeholder={t('detail.links.xiaohongshuPlaceholder')}
-                              onChange={({ currentTarget: { value } }) =>
-                                setLinkDrafts((drafts) => ({ ...drafts, xiaohongshu: value }))
+                              onChange={(e) =>
+                                setLinkDrafts((drafts) => ({ ...drafts, xiaohongshu: e.target.value }))
                               }
                               onPaste={(e) => {
-                                const text = e.clipboardData?.getData('text') ?? ''
+                                const text = e.clipboardData.getData('text')
                                 if (!extractShareUrl(text, 'xiaohongshu')) return
                                 e.preventDefault()
                                 saveLink('xiaohongshu', text)
                               }}
-                              onBlur={(e) => saveLink('xiaohongshu', e.currentTarget.value)}
+                              onBlur={(e) => saveLink('xiaohongshu', e.target.value)}
                               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
                             />
                             {linkDrafts.xiaohongshu && (
@@ -596,14 +575,14 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
                               className="input"
                               value={linkDrafts.wechat}
                               placeholder={t('detail.links.wechatPlaceholder')}
-                              onChange={({ currentTarget: { value } }) => setLinkDrafts((drafts) => ({ ...drafts, wechat: value }))}
+                              onChange={(e) => setLinkDrafts((drafts) => ({ ...drafts, wechat: e.target.value }))}
                               onPaste={(e) => {
-                                const text = e.clipboardData?.getData('text') ?? ''
+                                const text = e.clipboardData.getData('text')
                                 if (!extractShareUrl(text, 'wechat')) return
                                 e.preventDefault()
                                 saveLink('wechat', text)
                               }}
-                              onBlur={(e) => saveLink('wechat', e.currentTarget.value)}
+                              onBlur={(e) => saveLink('wechat', e.target.value)}
                               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
                             />
                             {linkDrafts.wechat && (
@@ -738,13 +717,13 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
                       <span>{t('detail.meta.fileName')}</span>
                       <span className="num meta-file">{item.file}</span>
                     </div>
-                    {item.inferredYear && item.inferredMonth && item.inferredDay ? <div className="meta-row">
+                    <div className="meta-row">
                       <span>{t('detail.meta.inferredDate')}</span>
                       <span className="num">
                         {item.inferredYear}-{String(item.inferredMonth).padStart(2, '0')}-
                         {String(item.inferredDay).padStart(2, '0')}
                       </span>
-                    </div> : null}
+                    </div>
                     <div className="faint" style={{ fontSize: 12, marginTop: 6 }}>
                       {t('detail.meta.footnote')}
                     </div>
@@ -772,7 +751,7 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
                         className="textarea"
                         placeholder={field.hint}
                         value={studyDraft[field.key]}
-                        onChange={({ currentTarget: { value } }) => setStudyDraft((s) => ({ ...s, [field.key]: value }))}
+                        onChange={(e) => setStudyDraft((s) => ({ ...s, [field.key]: e.target.value }))}
                         onBlur={saveStudy}
                       />
                     </label>
@@ -943,11 +922,11 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
           </div>
           <div className="row" style={{ justifyContent: 'flex-end', marginTop: 12 }}>
             <label className="toggle-row">
-              <input type="checkbox" checked={gray} onChange={(e) => setGray(e.currentTarget.checked)} />
+              <input type="checkbox" checked={gray} onChange={(e) => setGray(e.target.checked)} />
               {t('detail.compare.gray')}
             </label>
             <label className="toggle-row">
-              <input type="checkbox" checked={mirror} onChange={(e) => setMirror(e.currentTarget.checked)} />
+              <input type="checkbox" checked={mirror} onChange={(e) => setMirror(e.target.checked)} />
               {t('detail.compare.mirror')}
             </label>
           </div>
@@ -1215,7 +1194,7 @@ function TranslationPanel({
                 className="textarea"
                 rows={2}
                 value={inlineSource}
-                onChange={(e) => setInlineSource(e.currentTarget.value)}
+                onChange={(e) => setInlineSource(e.target.value)}
                 disabled={inlineSaving}
               />
             </label>
@@ -1225,7 +1204,7 @@ function TranslationPanel({
                 className="textarea"
                 rows={6}
                 value={inlineZh}
-                onChange={(e) => setInlineZh(e.currentTarget.value)}
+                onChange={(e) => setInlineZh(e.target.value)}
                 disabled={inlineSaving}
               />
             </label>
@@ -1258,7 +1237,7 @@ function TranslationPanel({
               className="textarea"
               rows={3}
               value={suggestion}
-              onChange={(e) => setSuggestion(e.currentTarget.value)}
+              onChange={(e) => setSuggestion(e.target.value)}
               placeholder={labels.placeholder}
             />
             <div className="row row-wrap" style={{ gap: 6 }}>
@@ -1347,7 +1326,7 @@ function TranslationPanel({
           className="textarea"
           placeholder={t('detail.translation.sourcePlaceholder')}
           value={source}
-          onChange={(e) => setSource(e.currentTarget.value)}
+          onChange={(e) => setSource(e.target.value)}
         />
       </label>
 
@@ -1386,8 +1365,8 @@ function TranslationPanel({
             className="textarea"
             placeholder={t('detail.translation.slotPlaceholder', { label: slot.label })}
             value={slot.text}
-            onChange={({ currentTarget: { value } }) =>
-              setSlots((prev) => prev.map((s, i) => (i === index ? { ...s, text: value } : s)))
+            onChange={(e) =>
+              setSlots((prev) => prev.map((s, i) => (i === index ? { ...s, text: e.target.value } : s)))
             }
           />
         </label>

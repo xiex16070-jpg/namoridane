@@ -60,22 +60,18 @@ const BASE_PATH = import.meta.env.BASE_URL.startsWith('/') ? import.meta.env.BAS
 
 export function parsePath(path: string): Route {
   const raw = path.replace(/^#/, '')
-  const delimiter = raw.indexOf('?')
-  const pathPart = delimiter < 0 ? raw : raw.slice(0, delimiter)
-  const queryPart = delimiter < 0 ? '' : raw.slice(delimiter + 1)
+  const [pathPart, queryPart = ''] = raw.split('?')
   const segments = pathPart.split('/').filter(Boolean)
   const first = (segments[0] || 'home') as RouteName
   const name = KNOWN.includes(first) ? first : 'home'
-  let param = segments[1] ?? ''
-  try { param = decodeURIComponent(param) } catch { /* A malformed shared URL still opens the site's missing-entry state. */ }
-  return { name, param, query: new URLSearchParams(queryPart) }
+  return { name, param: segments[1] ? decodeURIComponent(segments[1]) : '', query: new URLSearchParams(queryPart) }
 }
 
 /** 读取当前地址栏对应站内路径（去掉部署子路径，保留查询串） */
 export function currentPath(): string {
   const prefix = BASE_PATH.replace(/\/$/, '')
   let path = window.location.pathname
-  if (prefix && (path === prefix || path.startsWith(`${prefix}/`))) path = path.slice(prefix.length)
+  if (prefix && path.startsWith(prefix)) path = path.slice(prefix.length)
   if (!path.startsWith('/')) path = `/${path}`
   return `${path}${window.location.search}`
 }
@@ -109,7 +105,7 @@ export function migrateLegacyHash(): boolean {
   return true
 }
 
-if (typeof window !== 'undefined') migrateLegacyHash()
+migrateLegacyHash()
 
 export function navigate(path: string, replace = false): void {
   const target = pathToUrl(path)

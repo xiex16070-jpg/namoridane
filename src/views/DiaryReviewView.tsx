@@ -358,7 +358,7 @@ function ReviewStage({
               className="input num"
               value={year}
               placeholder={t('common.year')}
-              onChange={(e) => { setYear(e.currentTarget.value.replace(/\D/g, '').slice(0, 4)); setSource('manual') }}
+              onChange={(e) => { setYear(e.target.value.replace(/\D/g, '').slice(0, 4)); setSource('manual') }}
               aria-label={t('adminData.review.date.yearAria')}
             />
             <span>{t('common.year')}</span>
@@ -366,7 +366,7 @@ function ReviewStage({
               className="input num"
               value={month}
               placeholder={t('common.month')}
-              onChange={(e) => { setMonth(e.currentTarget.value.replace(/\D/g, '').slice(0, 2)); setSource('manual') }}
+              onChange={(e) => { setMonth(e.target.value.replace(/\D/g, '').slice(0, 2)); setSource('manual') }}
               aria-label={t('adminData.review.date.monthAria')}
             />
             <span>{t('common.month')}</span>
@@ -374,7 +374,7 @@ function ReviewStage({
               className="input num"
               value={day}
               placeholder={t('common.day')}
-              onChange={(e) => { setDay(e.currentTarget.value.replace(/\D/g, '').slice(0, 2)); setSource('manual') }}
+              onChange={(e) => { setDay(e.target.value.replace(/\D/g, '').slice(0, 2)); setSource('manual') }}
               aria-label={t('adminData.review.date.dayAria')}
             />
             <span>{t('common.day')}</span>

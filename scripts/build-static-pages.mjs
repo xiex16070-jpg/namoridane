@@ -6,21 +6,17 @@
  * 让不执行 JavaScript 的抓取器也能读到每张作品的信息。
  */
 import fs from 'node:fs'
-import { siteDeployment } from './lib/site-deployment.mjs'
-import { firstEdition } from './lib/first-edition.mjs'
 import { translationPart } from '../src/lib/translation-part.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const deployment = siteDeployment()
-const DIST = path.join(ROOT, deployment.outDir)
-const SITE_URL = deployment.siteUrl
+const DIST = path.join(ROOT, 'dist')
+const SITE_URL = 'https://xiex16070-jpg.github.io/namoridane/'
 const COVER = `${SITE_URL}og-cover.jpg`
 
-const messages = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site-copy.json'), 'utf8'))
-const { zh: copy, settings } = messages
-const ROUTES = ['gallery', 'calendar', 'datefind', 'reader', 'search', 'characters', 'relations', 'extras', 'stats', 'storylines', 'about'].map((dir) => ({
+const { zh: copy, settings } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site-copy.json'), 'utf8'))
+const ROUTES = ['gallery', 'calendar', 'reader', 'search', 'characters', 'relations', 'extras', 'stats', 'storylines', 'about'].map((dir) => ({
   dir,
   title: copy.shell.page[dir].title + ' · ' + copy.shell.siteTitle,
   description: copy.lib.seo.routes[dir].replaceAll('{ownerName}', () => settings.ownerName),
@@ -187,17 +183,12 @@ function main() {
 
   const items = Array.isArray(index.items) ? index.items : []
   const generatedAt = new Date().toISOString().slice(0, 10)
-  const itemById = new Map(items.map((item) => [item.id, item]))
-  const storyIndex = (seed.storylines ?? []).map((story) =>
-    `<li><a href="${deployment.base}storyline/${encodeURIComponent(story.id)}/">${escapeHtml(story.title)}</a></li>`,
-  ).join('')
 
   // GitHub Pages 深链直接打开时也能加载已发布的故事线。
   const storyRoutes = (seed.storylines ?? []).map((story) => {
     if (!/^[\w-]+$/.test(story.id)) throw new Error(`无法生成故事线路径：${story.id}`)
     return {
       dir: `storyline/${story.id}`,
-      story,
       title: `${story.title} · ${copy.shell.siteTitle}`,
       description: story.description || `按顺序翻阅「${story.title}」中的绘日记。`,
     }
@@ -215,21 +206,12 @@ function main() {
       imageHeight: 630,
       type: 'website',
     })
-    let body = '<p>启用 JavaScript 可使用此栏目的交互功能。</p>'
-    if (route.dir === 'storylines') body = `<ol>${storyIndex}</ol>`
-    if (route.story) {
-      body = route.story.blocks.map((block) => {
-        if (block.type === 'note') return `<p>${escapeHtml(block.text)}</p>`
-        const item = itemById.get(block.itemId)
-        if (!item) return ''
-        const { label } = normalizeDate(annotations[item.id], item)
-        return `<figure><a href="${deployment.base}item/${encodeURIComponent(item.id)}/"><img loading="lazy" width="240" src="${deployment.base}${escapeHtml(item.thumb)}" alt="${escapeHtml(label)} 绘日记"></a><figcaption>${escapeHtml(label)}</figcaption></figure>`
-      }).join('')
-    }
-    page = replaceNoscript(page, `<main class="print-edition"><h1>${escapeHtml(route.title)}</h1><p>${escapeHtml(route.description)}</p>${body}<a href="${deployment.base}">${escapeHtml(copy.shell.siteTitle)}</a></main>`)
+    page = replaceNoscript(
+      page,
+      `<h1>${escapeHtml(route.title)}</h1><p>${escapeHtml(route.description)}</p><p>本站浏览需要启用 JavaScript。</p>`,
+    )
     const name = route.dir.split('/')[0]
-    const view = { storylines: 'Storyline', storyline: 'Storyline', datefind: 'DateFind' }[name]
-      ?? name[0].toUpperCase() + name.slice(1)
+    const view = name === 'storylines' || name === 'storyline' ? 'Storyline' : name[0].toUpperCase() + name.slice(1)
     page = preloadViews(page, manifest, [view])
     writeFile(path.join(DIST, route.dir, 'index.html'), preloadData(page, routeData(name)))
   }
@@ -260,11 +242,11 @@ function main() {
     })
     page = replaceNoscript(
       page,
-      `<main class="print-edition"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>` +
-        `<figure><a href="${deployment.base}${escapeHtml(item.original)}"><img src="${deployment.base}${escapeHtml(item.thumb)}" alt="${escapeHtml(`Namori 水母绘日记 ${date.iso} 手绘插画`)}" /></a></figure>` +
-        `<p>收录于 <a href="${deployment.base}">${escapeHtml(copy.shell.siteTitle)}</a>` +
+      `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>` +
+        `<p><img src="${escapeHtml(thumb)}" alt="${escapeHtml(`Namori 水母绘日记 ${date.iso} 手绘插画`)}" /></p>` +
+        `<p>收录于 <a href="${SITE_URL}">${escapeHtml(copy.shell.siteTitle)}</a>` +
         (item.permalink ? ` · <a href="${escapeHtml(item.permalink)}">Instagram 原帖</a>` : '') +
-        '</p></main>',
+        '</p><p>本站浏览需要启用 JavaScript。</p>',
     )
     page = insertJsonLd(page, {
       '@context': 'https://schema.org',
@@ -304,16 +286,9 @@ function main() {
   })
   writeFile(path.join(DIST, 'admin', 'index.html'), preloadData(adminPage, ['landing']))
   const home = replaceNoscript(template,
-    `<main class="print-edition"><h1>${escapeHtml(copy.shell.siteTitle)}</h1><p>${escapeHtml(copy.home.hero.lead.replace('{count}', String(items.length)))}</p><h2>${escapeHtml(copy.shell.page.storylines.title)}</h2><ol>${storyIndex}</ol></main>`,
+    `<main><h1>${escapeHtml(copy.shell.siteTitle)}</h1><p>${escapeHtml(copy.lib.seo.routes.home)}</p><p>本站浏览需要启用 JavaScript。</p></main>`,
   )
-  const landing = fs.readFileSync(path.join(DIST, 'data', 'landing.json'), 'utf8').replaceAll('<', '\\u003c')
-  const monthRows = Array.from({ length: 12 }, (_, i) =>
-    JSON.parse(fs.readFileSync(path.join(DIST, 'data', 'days', `${i + 1}.json`), 'utf8')))
-  const homeTemplate = home.replace('</head>', () => `<script id="published-landing" type="application/json">${landing}</script>\n</head>`)
-  writeFile(templatePath, firstEdition(homeTemplate, {
-    dist: DIST, base: deployment.base, messages, landing: JSON.parse(landing), monthRows,
-    stylesheet: manifest['index.html'].css[0],
-  }))
+  writeFile(templatePath, preloadData(home, ['landing']))
 
   // sitemap：首页 + 主要页面 + 每张作品
   const urls = [
@@ -348,18 +323,8 @@ ${urls.join('\n')}
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`,
   )
 
-  if (process.env.NAMORI_DEPLOY_TARGET === 'cloudflare') {
-    const title = escapeHtml(copy.shell.siteTitle)
-    writeFile(path.join(DIST, '404.html'), `<!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>404 · ${title}</title>
-<style>body{margin:12vh auto;max-width:36rem;padding:0 1.5rem;font:1.1rem/1.75 system-ui,sans-serif;color:#342a37;background:#fffaf5}a{color:#834154}</style>
-<main><h1>404</h1><p>找不到这个页面。<br><span lang="ja">ページが見つかりません。</span><br><span lang="en">Page not found.</span></p>
-<p><a href="/">${title}</a></p></main></html>`)
-  } else {
-    // GitHub Pages 兼容旧链接，由客户端路由接管。
-    writeFile(path.join(DIST, '404.html'), template)
-  }
+  // GitHub Pages 的未知路径回退：返回应用外壳，由客户端路由接管
+  fs.copyFileSync(templatePath, path.join(DIST, '404.html'))
 
   console.log(`[pages] ${items.length} 个作品页、${ROUTES.length} 个栏目页、${storyRoutes.length} 条故事线、sitemap 与 404.html 已生成`)
 }

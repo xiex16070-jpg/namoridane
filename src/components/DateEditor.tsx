@@ -47,21 +47,21 @@ export function DateEditor({ item, compact }: { item: DiaryItem; compact?: boole
         <input
           className="input num"
           value={year}
-          onChange={(e) => setYear(e.currentTarget.value.replace(/\D/g, '').slice(0, 4))}
+          onChange={(e) => setYear(e.target.value.replace(/\D/g, '').slice(0, 4))}
           aria-label={t('shell.dateEditor.year')}
         />
           <span className="faint">{t('shell.dateEditor.year')}</span>
         <input
           className="input num"
           value={month}
-          onChange={(e) => setMonth(e.currentTarget.value.replace(/\D/g, '').slice(0, 2))}
+          onChange={(e) => setMonth(e.target.value.replace(/\D/g, '').slice(0, 2))}
           aria-label={t('shell.dateEditor.month')}
         />
         <span className="faint">{t('shell.dateEditor.month')}</span>
         <input
           className="input num"
           value={day}
-          onChange={(e) => setDay(e.currentTarget.value.replace(/\D/g, '').slice(0, 2))}
+          onChange={(e) => setDay(e.target.value.replace(/\D/g, '').slice(0, 2))}
           aria-label={t('shell.dateEditor.day')}
         />
         <span className="faint">{t('shell.dateEditor.day')}</span>
