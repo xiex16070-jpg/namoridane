@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-17T17:42:15.972Z",
+  "updatedAt": "2026-12-03T07:13:38.108Z",
   "dimensions": [
     {
       "id": "character",
@@ -800,7 +800,7 @@
     },
     "CQgXnzZNW72": {
       "tags": [
-        "char_oomuro_sakurako",
+        "char_sugiura_ayano",
         "char_ikeda_chitose",
         "char_toshinou_kyouko"
       ],
@@ -808,7 +808,7 @@
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T15:36:40.564Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2021,
         "month": 6,
@@ -825,13 +825,13 @@
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T15:36:44.748Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2021,
         "month": 6,
-        "day": 2,
+        "day": 24,
         "confirmed": true,
-        "source": "inferred"
+        "source": "manual"
       }
     },
     "CQldDd6trm3": {
@@ -1884,13 +1884,13 @@
     },
     "CS_y7VmFnj7": {
       "tags": [
-        "char_oomuro_sakurako"
+        "char_toshinou_kyouko"
       ],
       "favorite": false,
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T15:45:34.196Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2021,
         "month": 8,
@@ -2474,14 +2474,14 @@
     },
     "CUXlH7wP_o8": {
       "tags": [
-        "char_toshinou_kyouko",
+        "char_yoshikawa_chinatsu",
         "char_akaza_akari"
       ],
       "favorite": false,
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T15:49:31.531Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2021,
         "month": 9,
@@ -2632,14 +2632,14 @@
     },
     "CUyVC9bPQoa": {
       "tags": [
-        "char_nishigaki_nana",
+        "char_kitamiya_hatsumi",
         "char_minamino_tsubasa"
       ],
       "favorite": false,
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T17:20:39.056Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2021,
         "month": 10,
@@ -3463,14 +3463,14 @@
     },
     "CYGw3OGFxp6": {
       "tags": [
-        "char_nishigaki_nana",
+        "char_minamino_tsubasa",
         "char_kitamiya_hatsumi"
       ],
       "favorite": false,
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T17:20:49.012Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2021,
         "month": 11,
@@ -11919,13 +11919,13 @@
     },
     "CqKfTeNPOSC": {
       "tags": [
-        "char_ikeda_chitose"
+        "char_ikeda_chizuru"
       ],
       "favorite": false,
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T16:55:57.979Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2023,
         "month": 3,
@@ -13923,13 +13923,13 @@
     },
     "C52s9M1Sqdy": {
       "tags": [
-        "char_funami_mari"
+        "char_furutani_kaede"
       ],
       "favorite": false,
       "reviewed": true,
       "excluded": false,
       "note": "",
-      "updatedAt": "2026-11-17T17:04:33.825Z",
+      "updatedAt": "2026-12-03T07:13:38.108Z",
       "date": {
         "year": 2024,
         "month": 4,
