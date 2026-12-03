@@ -1,0 +1,481 @@
+/* ============================================================
+   水母绘日记 · 高阶去 AI 味美术质感与物理交互工艺层 (Craft Layer)
+   融合 Hallmark (纸质预算 / 暗色平等 / 去眉标套路)、
+   Jakub's Skills (多层透明微阴影 / 同心圆角 / 纯中性图片内描边 / 0.96 按压 / 滚动隔离)、
+   Taste Skill (水母焦散水光舞台 / picture-develops 显影舒展) 与
+   Diagram Design (手绘 SVG 连线与编辑部斜体注记)。
+   ============================================================ */
+
+:root {
+  /* Hallmark texture.md：全站唯一纸张颗粒家族，静态不漂移，正文区不干扰阅读 */
+  --texture-opacity: 0.044;
+
+  /* Jakub surfaces.md：轻透三层阴影环（1px 接触边 + 微抬升 + 极轻环境深度） */
+  --shadow-border:
+    0 0 0 1px oklch(0.28 0.02 45 / 0.065),
+    0 1px 2px -1px oklch(0.28 0.02 45 / 0.06),
+    0 3px 10px 0 oklch(0.28 0.02 45 / 0.042);
+  --shadow-border-hover:
+    0 0 0 1px oklch(0.28 0.02 45 / 0.11),
+    0 4px 12px -2px oklch(0.28 0.02 45 / 0.085),
+    0 10px 24px -4px oklch(0.28 0.02 45 / 0.055);
+
+  /* Jakub surfaces.md：纯中性 1px 内描边，杜绝画作边缘偏色镶边 */
+  --image-outline: oklch(0 0 0 / 0.075);
+
+  /* Jakub & Taste Skill 精确动效曲线（无过冲弹跳） */
+  --ease-settle: cubic-bezier(0.2, 0, 0, 1);
+  --ease-develop: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  --texture-opacity: 0.036;
+  /* Hallmark dark-mode.md + Jakub surfaces.md：暗色去发光重投影，改用明度阶梯 + 1px 洁净白环 */
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.085);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.16), 0 8px 24px -8px oklch(0 0 0 / 0.42);
+  --image-outline: oklch(1 0 0 / 0.11);
+}
+
+/* ------------------------------------------------------------
+   1. Hallmark & Jakub 全局排版、抗锯齿与视口稳固底线
+   ------------------------------------------------------------ */
+html {
+  overflow-x: clip;
+  scroll-padding-block-start: 74px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: clip;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+/* 暗色模式光学字重补偿：防止深底白字产生光学加粗眩光 */
+[data-theme='dark'] body {
+  font-weight: 380;
+}
+
+/* Hallmark texture.md：离散细纸颗粒覆盖全站画纸背景（暗色改用极微弱亮粒） */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--texture-opacity);
+  background-size: 200px 200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.26 0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+[data-theme='dark'] body::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.96 0 0 0 0 0.94 0 0 0 8 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* 标题与正文精细折行 + 等宽数字 + 字体自适应下划线 */
+h1,
+h2,
+.hero-title,
+.page-title,
+.about-title,
+.storyline-hero-title {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.hero-lead,
+.page-sub,
+.about-lead,
+.character-bio,
+.translation-body,
+.about-policy-body,
+.storybook-next-desc {
+  text-wrap: pretty;
+}
+
+.num,
+.stat-value,
+.nav-badge,
+.cal-day-num,
+.reader-count,
+.year-count,
+.year-name {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.18em;
+}
+
+button,
+a,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 聚焦环即时响应（不滞后淡入） */
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
+  transition: none !important;
+}
+
+/* 移动端输入防 iOS 自动缩放 */
+@media (max-width: 720px) {
+  .input,
+  .textarea,
+  .top-search input,
+  .mobile-search-bar input {
+    font-size: 16px;
+  }
+}
+
+/* ------------------------------------------------------------
+   2. 去 AI 味核心：重塑全站眉标（告别大写追踪英文药丸模板）
+   ------------------------------------------------------------ */
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin-bottom: 8px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-hand);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  line-height: 1.4;
+}
+
+.page-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 68%, transparent);
+  flex: none;
+}
+
+.brand-sub {
+  font-family: var(--font-hand);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------
+   3. Taste Skill 水母焦散水波纹舞台（Home Hero & About Head）
+   ------------------------------------------------------------ */
+.hero,
+.about-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.about-head {
+  padding: clamp(22px, 3.2vw, 36px) clamp(20px, 3vw, 34px);
+  border-radius: 24px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  background: var(--surface);
+  margin-bottom: 24px;
+}
+
+.caustics-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0.9;
+}
+
+.caustics-backdrop.is-about {
+  opacity: 0.78;
+}
+
+[data-theme='dark'] .caustics-backdrop {
+  opacity: 0.72;
+}
+
+.caustics-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 540ms var(--ease-settle);
+}
+
+.caustics-canvas.is-ready {
+  opacity: 1;
+}
+
+/* 保证 Hero 与 About 内部前景位于水波纹之上 */
+.hero > :not(.caustics-backdrop),
+.about-head > :not(.caustics-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------
+   4. Jakub 三层微阴影、同心圆角与图片纯中性 1px 内描边
+   ------------------------------------------------------------ */
+.card,
+.panel,
+.stat-card,
+.about-policy-card,
+.about-link,
+.about-fact,
+.character-card,
+.storyline-card,
+.collection-card,
+.extra-card {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+}
+
+/* 首页 Hero 外壳与内部每日手账卡片严格同心圆角 */
+.hero {
+  border: 1px solid transparent;
+  border-radius: 26px;
+  box-shadow: var(--shadow-border);
+}
+
+.daily {
+  border-radius: 20px;
+  padding: 12px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  background: color-mix(in srgb, var(--surface) 94%, var(--bg));
+}
+
+.daily-image {
+  border-radius: 10px;
+}
+
+.daily-image img,
+.item-media img,
+.character-cover img,
+.storyline-cover img,
+.extra-cover img,
+.cal-thumb img {
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+}
+
+/* 瀑布流卡片同心圆角 */
+.item-media {
+  border-radius: 14px;
+  box-shadow: var(--shadow-border);
+}
+
+/* 角色 / 故事线 / 别册卡片（外圆角 20px、内图齐边） */
+.character-card,
+.storyline-card,
+.extra-card,
+.about-policy-card {
+  border-radius: 20px;
+}
+
+.panel {
+  border-radius: 22px;
+}
+
+/* 弹层与面板滚动隔离：防止滚到底部带动底页滚动 */
+.modal-body,
+.detail-side,
+.reader-note-body,
+.search-dropdown,
+.cselect-menu,
+.sidebar,
+.relations-canvas-scroll,
+.relation-list-compact,
+.oe-list {
+  overscroll-behavior: contain;
+}
+
+/* ------------------------------------------------------------
+   5. Jakub 精确按压反馈（scale 0.96）与精细指针悬停隔离
+   ------------------------------------------------------------ */
+.btn:not(:disabled):active,
+.icon-btn:not(:disabled):active,
+.chip:not(:disabled):active,
+.quick-card:not(:disabled):active,
+.nav-item:not(:disabled):active {
+  transform: scale(0.96);
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat-card:hover,
+  .about-policy-card:hover,
+  .about-link:hover,
+  .character-card:hover,
+  .storyline-card:hover,
+  .collection-card:hover,
+  .extra-card:hover {
+    box-shadow: var(--shadow-border-hover);
+  }
+
+  .item-card:hover .item-media {
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+
+/* 触屏设备不粘滞悬停态 */
+@media (hover: none) {
+  .item-card:hover .item-media,
+  .character-card:hover,
+  .storyline-card:hover,
+  .about-link:hover,
+  .about-policy-card:hover,
+  .btn:hover:not(:disabled),
+  .chip:hover {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   6. 共享 layoutId 导航滑块 & IconSwap 容器
+   ------------------------------------------------------------ */
+.nav-item {
+  position: relative;
+  isolation: isolate;
+}
+
+.nav-item.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.nav-active-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
+  pointer-events: none;
+}
+
+.mobile-bottom-nav a {
+  position: relative;
+  isolation: isolate;
+}
+
+.mobile-nav-pill {
+  position: absolute;
+  inset: 4px 6px;
+  z-index: -1;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+
+.icon-swap-box {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  min-width: 17px;
+  min-height: 17px;
+}
+
+.icon-swap-layer {
+  display: inline-grid;
+  place-items: center;
+}
+
+/* ------------------------------------------------------------
+   7. Taste Skill picture-develops 灵感：画作载入温润显影舒展
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .smart-img > img {
+    opacity: 0;
+    transform: scale(1.032);
+    filter: brightness(1.035) saturate(0.92);
+    transition:
+      opacity 420ms var(--ease-settle),
+      transform 620ms var(--ease-develop),
+      filter 520ms var(--ease-settle);
+  }
+
+  .smart-img.is-loaded > img {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* 暗色模式下收起多余背景柔晕，保持夜间书桌深邃清透 */
+[data-theme='dark'] .about-head,
+[data-theme='dark'] .hero {
+  background: var(--surface);
+}
+
+/* ------------------------------------------------------------
+   8. Diagram Design 关系网手绘批注与遮罩标签样式
+   ------------------------------------------------------------ */
+.relation-edge-mask-rect {
+  fill: var(--surface);
+  stroke-width: 1.25;
+  filter: drop-shadow(0 2px 6px rgba(70, 58, 55, 0.08));
+}
+
+[data-theme='dark'] .relation-edge-mask-rect {
+  filter: none;
+}
+
+.relation-edge-mask-text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.relation-editorial-callout {
+  fill: var(--muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+/* 全屏与无障碍降级 */
+@media (prefers-reduced-motion: reduce) {
+  .caustics-canvas {
+    transition: none;
+  }
+
+  .smart-img > img {
+    transform: none !important;
+    filter: none !important;
+    transition: opacity 150ms ease-out;
+  }
+}

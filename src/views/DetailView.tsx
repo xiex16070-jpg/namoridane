@@ -8,6 +8,7 @@ import { similarItems } from '../lib/filtering'
 import { studyFields, EMPTY_STUDY } from '../lib/constants'
 import { CharacterAvatar } from '../components/CharacterAvatar'
 import { Icon } from '../components/Icon'
+import { IconSwap } from '../components/MotionPrimitives'
 import { Modal } from '../components/Modal'
 import { SmartImage } from '../components/SmartImage'
 import { DateEditor } from '../components/DateEditor'
@@ -271,7 +272,7 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
             </div>
           </div>
 
-          <aside className="detail-side">
+          <aside className="detail-side" data-lenis-prevent>
             {!IS_PUBLIC && annotation?.excluded && (
               <div className="excluded-notice">{t('detail.excluded.notice')}</div>
             )}
@@ -322,7 +323,9 @@ export function DetailView({ itemId, showTranslation }: { itemId: string; showTr
                     className={`btn${annotation?.favorite ? ' btn-primary' : ''}`}
                     onClick={() => toggleFavorite([item.id])}
                   >
-                    <Icon name={annotation?.favorite ? 'heartFill' : 'heart'} size={15} />
+                    <IconSwap iconKey={annotation?.favorite ? 'fav' : 'unfav'}>
+                      <Icon name={annotation?.favorite ? 'heartFill' : 'heart'} size={15} />
+                    </IconSwap>
                     {annotation?.favorite ? t('detail.actions.favorited') : t('detail.actions.favorite')}
                   </button>
                   <button className="btn" onClick={() => setCollectionOpen(true)}>

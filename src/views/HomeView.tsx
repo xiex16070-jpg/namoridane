@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
+import { CausticsBackdrop } from '../components/CausticsBackdrop'
+import { HeroReveal, RollNumber } from '../components/MotionPrimitives'
 import { localizedTagName } from '../data/catalogue-locales'
 import { randomPublishedPick, type DailyPick, type LandingSummary } from '../lib/landing'
 import type { Tag } from '../types'
@@ -166,7 +169,7 @@ interface HomeContentProps {
 
 function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUses, topTags, collectionCount }: HomeContentProps) {
   const { t, locale } = useI18n()
-  const [shuffled, setShuffled] = useState(false)
+  const reduced = useReducedMotion()
   const dailyDate = daily ? parseISO(daily.iso || '0-0-0') : null
   const todayYear = new Date().getFullYear()
   const yearMax = Math.max(1, ...Object.values(yearCounts))
@@ -195,45 +198,54 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
   return (
     <div className="home">
       <section className="hero">
+        <CausticsBackdrop variant="hero" />
         <div className="hero-main">
-          <div className="page-eyebrow">{t('home.hero.eyebrow')}</div>
-          <h1 className="hero-title">
-            <span className="sr-only">{t('home.hero.srTitle')}</span>
-            {t('home.hero.title')}
-          </h1>
-          <p className="hero-lead">{t('home.hero.lead', { count })}</p>
-          <div className="row row-wrap" style={{ gap: 10, marginTop: 22 }}>
-            <button
-              className="btn btn-primary btn-lg"
-              onPointerEnter={() => prefetchRoute('/reader')}
-              onFocus={() => prefetchRoute('/reader')}
-              onClick={() => navigate2('/reader')}
-            >
-              <Icon name="book" size={16} />
-              {t('home.hero.startReading')}
-            </button>
-            <button
-              className="btn btn-lg"
-              onPointerEnter={() => prefetchRoute('/calendar')}
-              onFocus={() => prefetchRoute('/calendar')}
-              onClick={() => navigate2('/calendar')}
-            >
-              <Icon name="calendar" size={16} />
-              {t('home.hero.openCalendar')}
-            </button>
-            <button
-              className="btn btn-lg btn-ghost"
-              onPointerEnter={() => prefetchRoute('/gallery')}
-              onFocus={() => prefetchRoute('/gallery')}
-              onClick={() => navigate2('/gallery')}
-            >
-              {t('home.hero.openGallery')}
-              <Icon name="right" size={14} />
-            </button>
-          </div>
+          <HeroReveal delay={0}>
+            <div className="page-eyebrow">{t('home.hero.eyebrow')}</div>
+          </HeroReveal>
+          <HeroReveal delay={0.07}>
+            <h1 className="hero-title">
+              <span className="sr-only">{t('home.hero.srTitle')}</span>
+              {t('home.hero.title')}
+            </h1>
+          </HeroReveal>
+          <HeroReveal delay={0.14}>
+            <p className="hero-lead">{t('home.hero.lead', { count })}</p>
+          </HeroReveal>
+          <HeroReveal delay={0.21}>
+            <div className="row row-wrap" style={{ gap: 10, marginTop: 22 }}>
+              <button
+                className="btn btn-primary btn-lg"
+                onPointerEnter={() => prefetchRoute('/reader')}
+                onFocus={() => prefetchRoute('/reader')}
+                onClick={() => navigate2('/reader')}
+              >
+                <Icon name="book" size={16} />
+                {t('home.hero.startReading')}
+              </button>
+              <button
+                className="btn btn-lg"
+                onPointerEnter={() => prefetchRoute('/calendar')}
+                onFocus={() => prefetchRoute('/calendar')}
+                onClick={() => navigate2('/calendar')}
+              >
+                <Icon name="calendar" size={16} />
+                {t('home.hero.openCalendar')}
+              </button>
+              <button
+                className="btn btn-lg btn-ghost"
+                onPointerEnter={() => prefetchRoute('/gallery')}
+                onFocus={() => prefetchRoute('/gallery')}
+                onClick={() => navigate2('/gallery')}
+              >
+                {t('home.hero.openGallery')}
+                <Icon name="right" size={14} />
+              </button>
+            </div>
+          </HeroReveal>
         </div>
         {daily && dailyDate && (
-          <div className="daily">
+          <HeroReveal delay={0.1} className="daily">
             <div className="daily-label">
               <span>{t('home.daily.label')}</span>
               <span className="hand">
@@ -241,12 +253,17 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
               </span>
             </div>
             <button className="daily-image" onClick={() => openItem(daily.id)}>
-              <img
-                key={daily.id}
-                className={shuffled ? 'daily-new-sheet' : undefined}
-                src={`${BASE}${daily.thumb}`}
-                alt={t('home.daily.imageAlt', { date: daily.iso })}
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={daily.id}
+                  src={`${BASE}${daily.thumb}`}
+                  alt={t('home.daily.imageAlt', { date: daily.iso })}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.03, rotate: 1.1 }}
+                  animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1, rotate: 0 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98, transition: { duration: 0.14 } }}
+                  transition={reduced ? { duration: 0.14 } : { type: 'spring', duration: 0.36, bounce: 0 }}
+                />
+              </AnimatePresence>
               <span className="daily-open-hint" aria-hidden="true">
                 <Icon name="expand" size={12} />
                 {openHint}
@@ -261,16 +278,13 @@ function HomeContent({ count, daily, shuffle, stats, yearCounts, tagCount, tagUs
               </span>
               <button
                 className="btn btn-ghost btn-sm"
-                onClick={() => {
-                  setShuffled(true)
-                  shuffle()
-                }}
+                onClick={() => shuffle()}
               >
                 <Icon name="shuffle" size={13} />
                 {t('home.daily.shuffle')}
               </button>
             </div>
-          </div>
+          </HeroReveal>
         )}
       </section>
 
@@ -491,7 +505,9 @@ function StatCard({
         </span>
         <span className="stat-label">{label}</span>
       </div>
-      <div className="stat-value num">{value}</div>
+      <div className="stat-value num">
+        <RollNumber value={value} />
+      </div>
       <div className="stat-hint">{hint}</div>
     </div>
   )

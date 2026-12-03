@@ -3,6 +3,7 @@ import { useStore } from '../state/store'
 import { useI18n } from '../i18n'
 import { localeTag } from '../i18n/core'
 import { Icon } from '../components/Icon'
+import { CausticsBackdrop } from '../components/CausticsBackdrop'
 import { siteHref } from '../lib/router'
 import { SITE_CONFIG, siteAttributionNote, siteContactLinks, sitePositioning } from '../site-config'
 
@@ -75,6 +76,7 @@ export function AboutView() {
   return (
     <div className="about">
       <header className="about-head">
+        <CausticsBackdrop variant="about" />
         <div className="page-eyebrow">{t('about.eyebrow')}</div>
         <h1 className="about-title">{t('about.title')}</h1>
         <p className="about-lead">{t('about.lead')}</p>

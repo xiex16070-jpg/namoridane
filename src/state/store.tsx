@@ -413,12 +413,39 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer)
   }, [data, persist])
 
+  const themeInitializedRef = useRef(false)
+
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem(THEME_KEY, theme)
-    document
-      .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#161314' : '#fbf8f4')
+    const applyTheme = () => {
+      document.documentElement.dataset.theme = theme
+      localStorage.setItem(THEME_KEY, theme)
+      document
+        .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+        ?.setAttribute('content', theme === 'dark' ? '#161314' : '#fbf8f4')
+    }
+
+    if (!themeInitializedRef.current) {
+      themeInitializedRef.current = true
+      applyTheme()
+      return
+    }
+
+    // Jakub better-motion：切换亮暗色瞬间屏蔽全局 CSS 过渡，避免各元素不同步变色产生拖影
+    const style = document.createElement('style')
+    style.appendChild(document.createTextNode('*,*::before,*::after{transition:none !important}'))
+    document.head.appendChild(style)
+    applyTheme()
+    void document.body.offsetHeight
+    let raf1 = 0
+    let raf2 = 0
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => style.remove())
+    })
+    return () => {
+      cancelAnimationFrame(raf1)
+      cancelAnimationFrame(raf2)
+      style.remove()
+    }
   }, [theme])
 
   const notify = useCallback((text: string, tone: Tone = 'default') => {

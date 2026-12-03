@@ -24,13 +24,13 @@ const BASE = import.meta.env.BASE_URL
 
 
 
-function edgePath(
+function edgeGeometry(
   ax: number,
   ay: number,
   bx: number,
   by: number,
   curve = 0,
-): string {
+): { d: string; midX: number; midY: number } {
   const dx = bx - ax
   const dy = by - ay
   const length = Math.hypot(dx, dy) || 1
@@ -43,11 +43,14 @@ function edgePath(
   const startY = ay + (28 * (cy - ay)) / startLength
   const endX = bx - (29 * (bx - cx)) / endLength
   const endY = by - (29 * (by - cy)) / endLength
-  return `M ${startX} ${startY} Q ${cx} ${cy} ${endX} ${endY}`
+  // 二次贝塞尔曲线 t=0.5 中点坐标，用于放置不透明纸底遮罩标签
+  const midX = 0.25 * startX + 0.5 * cx + 0.25 * endX
+  const midY = 0.25 * startY + 0.5 * cy + 0.25 * endY
+  return { d: `M ${startX} ${startY} Q ${cx} ${cy} ${endX} ${endY}`, midX, midY }
 }
 
 export function RelationsView() {
-  const { tags, characters, characterCovers, confirmedDiaryItems, annotations } = useStore()
+  const { tags, characters, characterCovers, confirmedDiaryItems, annotations, theme } = useStore()
   const { isAuthenticated: adminSignedIn } = useAdminAuth()
   const { locale } = useI18n()
   const route = useRoute()
@@ -315,7 +318,7 @@ export function RelationsView() {
       {viewMode === 'graph' ? (
         <div className="relations-stage-layout">
           <div className="panel relations-canvas-panel" ref={canvasRef} tabIndex={-1} aria-label={ui.graphView}>
-            <div className="relations-canvas-scroll">
+            <div className="relations-canvas-scroll" data-lenis-prevent>
               <svg
                 className="relations-svg"
                 viewBox={`0 0 ${layout.width} ${layout.height}`}
@@ -324,6 +327,11 @@ export function RelationsView() {
                 aria-label={ui.title}
               >
                 <defs>
+                  {/* Diagram Design primitive-sketchy：仅作用于亮色模式图形与连线，绝不过滤文字 */}
+                  <filter id="relation-sketchy" x="-2%" y="-2%" width="104%" height="104%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" />
+                    <feDisplacementMap in="SourceGraphic" scale="1.25" />
+                  </filter>
                   {(Object.keys(RELATION_KIND_META) as RelationKind[]).map((kind) => (
                     <marker
                       key={kind}
@@ -345,7 +353,20 @@ export function RelationsView() {
                   ))}
                 </defs>
 
-                {/* 阵营柔和分区底色 */}
+                {/* Diagram Design 编辑部斜体手记批注（固定留白角） */}
+                {!compact && (
+                  <g aria-hidden="true">
+                    <text x={layout.width - 18} y={24} textAnchor="end" className="relation-editorial-callout">
+                      {locale === 'en'
+                        ? 'Select a character or bond to trace shared diary moments'
+                        : locale === 'ja'
+                          ? '人物・線を選ぶと共演絵日記をたどれます'
+                          : '点选人物或连线，溯源绘日记共演时刻'}
+                    </text>
+                  </g>
+                )}
+
+                {/* 阵营柔和分区底色（图形层可套用手绘微抖滤镜，文字位于滤镜外保持锐利） */}
                 {layout.groups.map((f) => {
                   const dimmed = factionFilter !== 'all' && factionFilter !== f.id
                   return (
@@ -360,6 +381,7 @@ export function RelationsView() {
                         stroke={f.color}
                         strokeOpacity={factionFilter === f.id ? 0.8 : 0.25}
                         strokeWidth={factionFilter === f.id ? 2 : 1}
+                        filter={theme === 'dark' ? undefined : 'url(#relation-sketchy)'}
                       />
                       <rect x={f.zone.x + 12} y={f.zone.y + 13} width="4" height="15" rx="2" fill="currentColor" />
                       <text
@@ -377,62 +399,91 @@ export function RelationsView() {
                 })}
 
                 {/* 人物关系曲线 */}
-                {visibleEdges.map((rel) => {
-                  const from = nodeMap.get(rel.from)
-                  const to = nodeMap.get(rel.to)
-                  if (!from || !to) return null
-                  const d = edgePath(from.x, from.y, to.x, to.y, rel.curve ?? 0)
-                  const meta = RELATION_KIND_META[rel.kind]
-                  const isEdgeSelected = selectedEdgeId === rel.id
-                  const isConnected =
-                    !selectedEdge &&
-                    (rel.from === selectedNodeId || rel.to === selectedNodeId)
-                  const active = isEdgeSelected || isConnected
-                  const dimmed = Boolean(selectedEdge ? !isEdgeSelected : selectedNodeId && !isConnected)
-                  const label = rel.label[locale]
-                  const edgeName = `${nameOf(rel.from)} · ${nameOf(rel.to)} — ${label}`
+                <g filter={theme === 'dark' ? undefined : 'url(#relation-sketchy)'}>
+                  {visibleEdges.map((rel) => {
+                    const from = nodeMap.get(rel.from)
+                    const to = nodeMap.get(rel.to)
+                    if (!from || !to) return null
+                    const { d } = edgeGeometry(from.x, from.y, to.x, to.y, rel.curve ?? 0)
+                    const meta = RELATION_KIND_META[rel.kind]
+                    const isEdgeSelected = selectedEdgeId === rel.id
+                    const isConnected =
+                      !selectedEdge &&
+                      (rel.from === selectedNodeId || rel.to === selectedNodeId)
+                    const active = isEdgeSelected || isConnected
+                    const dimmed = Boolean(selectedEdge ? !isEdgeSelected : selectedNodeId && !isConnected)
+                    const label = rel.label[locale]
+                    const edgeName = `${nameOf(rel.from)} · ${nameOf(rel.to)} — ${label}`
 
-                  return (
-                    <g
-                      key={rel.id}
-                      className={`relation-edge${active ? ' is-active' : ''}${dimmed ? ' is-dim' : ''}`}
-                      role="button"
-                      tabIndex={0}
-                      aria-pressed={isEdgeSelected}
-                      aria-label={edgeName}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault()
-                          selectEdge(rel.id, rel.from)
-                        }
-                      }}
-                      onClick={() => selectEdge(rel.id, rel.from)}
-                    >
-                      {/* 透明加粗点击热区 */}
-                      <path d={d} fill="none" stroke="transparent" strokeWidth="14" />
-                      <path
-                        className="relation-path"
-                        d={d}
-                        fill="none"
-                        stroke={meta.color}
-                        strokeWidth={isEdgeSelected ? 3.2 : active ? 2.4 : 1.5}
-                        strokeOpacity={dimmed ? 0.16 : active ? 0.92 : 0.48}
-                        strokeDasharray={rel.kind === 'school' ? '5 4' : undefined}
-                        markerEnd={rel.directed ? `url(#arrow-${rel.kind})` : undefined}
-                      />
-                      {active && (
+                    return (
+                      <g
+                        key={rel.id}
+                        className={`relation-edge${active ? ' is-active' : ''}${dimmed ? ' is-dim' : ''}`}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={isEdgeSelected}
+                        aria-label={edgeName}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            selectEdge(rel.id, rel.from)
+                          }
+                        }}
+                        onClick={() => selectEdge(rel.id, rel.from)}
+                      >
+                        {/* 透明加粗点击热区 */}
+                        <path d={d} fill="none" stroke="transparent" strokeWidth="14" />
                         <path
-                          key={selectedEdge?.id ?? selectedNodeId}
-                          className="relation-trace"
-                          d={d} pathLength="1" fill="none" stroke={meta.color}
-                          strokeWidth="4" strokeLinecap="round" pointerEvents="none"
-                          style={{ '--trace-from': !rel.directed && rel.to === selectedNodeId ? -1 : 1 } as CSSProperties}
+                          className="relation-path"
+                          d={d}
+                          fill="none"
+                          stroke={meta.color}
+                          strokeWidth={isEdgeSelected ? 3.2 : active ? 2.4 : 1.5}
+                          strokeOpacity={dimmed ? 0.14 : active ? 0.92 : 0.45}
+                          strokeDasharray={rel.kind === 'school' ? '5 4' : undefined}
+                          markerEnd={rel.directed ? `url(#arrow-${rel.kind})` : undefined}
                         />
-                      )}
-                      <title>{edgeName}</title>
+                        {active && (
+                          <path
+                            key={selectedEdge?.id ?? selectedNodeId}
+                            className="relation-trace"
+                            d={d} pathLength="1" fill="none" stroke={meta.color}
+                            strokeWidth="4" strokeLinecap="round" pointerEvents="none"
+                            style={{ '--trace-from': !rel.directed && rel.to === selectedNodeId ? -1 : 1 } as CSSProperties}
+                          />
+                        )}
+                        <title>{edgeName}</title>
+                      </g>
+                    )
+                  })}
+                </g>
+
+                {/* Diagram Design 不透明纸底关系遮罩标签（位于手绘滤镜外，选中连线时清晰浮现、不穿线） */}
+                {selectedEdge && (() => {
+                  const from = nodeMap.get(selectedEdge.from)
+                  const to = nodeMap.get(selectedEdge.to)
+                  if (!from || !to) return null
+                  const { midX, midY } = edgeGeometry(from.x, from.y, to.x, to.y, selectedEdge.curve ?? 0)
+                  const meta = RELATION_KIND_META[selectedEdge.kind]
+                  const pillText = selectedEdge.label[locale]
+                  const estWidth = Math.min(200, Math.max(66, pillText.length * (locale === 'en' ? 7.2 : 12.2) + 22))
+                  return (
+                    <g pointerEvents="none" aria-hidden="true">
+                      <rect
+                        x={midX - estWidth / 2}
+                        y={midY - 12}
+                        width={estWidth}
+                        height={24}
+                        rx={12}
+                        className="relation-edge-mask-rect"
+                        stroke={meta.color}
+                      />
+                      <text x={midX} y={midY + 4} textAnchor="middle" className="relation-edge-mask-text">
+                        {pillText}
+                      </text>
                     </g>
                   )
-                })}
+                })()}
 
                 {/* 人物节点 */}
                 {layout.nodes.map((node) => {

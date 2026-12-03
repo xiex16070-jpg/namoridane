@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Icon } from './Icon'
+import { IconSwap } from './MotionPrimitives'
 import { LocaleSwitch } from './LocaleSwitch'
 import { useStore } from '../state/store'
 import { useAdminAuth } from '../state/adminAuth'
@@ -41,6 +43,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
   } = useStore()
   const { t, locale } = useI18n()
   const adminAuth = useAdminAuth()
+  const reduced = useReducedMotion()
   const searchRef = useRef<HTMLInputElement>(null)
   const [term, setTerm] = useState(route.query.get('q') ?? '')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -183,7 +186,7 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
       {mobileOpen && (
         <button className="mobile-nav-backdrop" onClick={() => setMobileOpen(false)} aria-label={t('shell.aria.closeNav')} />
       )}
-      <aside id="site-navigation" className={`sidebar${mobileOpen ? ' open' : ''}`}>
+      <aside id="site-navigation" className={`sidebar${mobileOpen ? ' open' : ''}`} data-lenis-prevent>
         <div className="brand">
           <a className="brand-home" href="#/">
             <div className="brand-mark">
@@ -204,16 +207,25 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
               <div className="nav-label">{group.label}</div>
               {group.items.map((entry) => {
                 const isAdminItem = entry.path === '/admin'
+                const isActive = activePath === entry.path
                 return (
                   <a
                     key={entry.path}
                     href={`#${entry.path}`}
-                    className={`nav-item${activePath === entry.path ? ' active' : ''}${isAdminItem && adminAuth.isAuthenticated ? ' is-admin-live' : ''}`}
+                    className={`nav-item${isActive ? ' active' : ''}${isAdminItem && adminAuth.isAuthenticated ? ' is-admin-live' : ''}`}
                     title={isAdminItem && adminAuth.isAuthenticated && adminAuth.account ? `${entry.label} · @${adminAuth.account}` : entry.label}
                     onPointerEnter={() => prefetchRoute(entry.path)}
                     onFocus={() => prefetchRoute(entry.path)}
                     onClick={() => setMobileOpen(false)}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="sidebar-active-pill"
+                        className="nav-active-pill"
+                        transition={{ type: 'spring', duration: 0.4, bounce: 0 }}
+                        aria-hidden="true"
+                      />
+                    )}
                     <Icon name={isAdminItem && adminAuth.isAuthenticated ? 'shield' : entry.icon} className="nav-icon" size={17} />
                     <span className="nav-text">
                       {isAdminItem && adminAuth.isAuthenticated && adminAuth.account
@@ -239,7 +251,9 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
             aria-label={collapsed ? t('shell.sidebar.expand') : t('shell.sidebar.collapse')}
             aria-pressed={collapsed}
           >
-            <Icon name={collapsed ? 'right' : 'left'} className="nav-icon" size={17} />
+            <IconSwap iconKey={collapsed ? 'right' : 'left'}>
+              <Icon name={collapsed ? 'right' : 'left'} className="nav-icon" size={17} />
+            </IconSwap>
             <span className="nav-text">{collapsed ? t('shell.sidebar.expand') : t('shell.sidebar.collapse')}</span>
           </button>
         </div>
@@ -256,7 +270,9 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
           )}
           <LocaleSwitch />
           <button className="btn btn-soft btn-sm" onClick={toggleTheme} title={t('shell.theme.toggle')}>
-            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
+            <IconSwap iconKey={theme}>
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
+            </IconSwap>
             <span>{theme === 'dark' ? t('shell.theme.switchToLight') : t('shell.theme.switchToDark')}</span>
           </button>
         </div>
@@ -342,7 +358,9 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
             title={theme === 'dark' ? t('shell.theme.switchToLight') : t('shell.theme.switchToDark')}
             aria-label={t('shell.theme.toggle')}
           >
-            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+            <IconSwap iconKey={theme}>
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+            </IconSwap>
           </button>
           <button className="icon-btn" onClick={openRandom} title={t('shell.random')} aria-label={t('shell.random')}>
             <Icon name="dice" />
@@ -364,9 +382,15 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
             </h1>
           )}
 
-          <div key={route.name === 'item' ? 'gallery' : `${route.name}:${route.param ?? ''}`} className="view-stage">
+          <motion.div
+            key={route.name === 'item' ? 'gallery' : `${route.name}:${route.param ?? ''}`}
+            className="view-stage"
+            initial={reduced ? false : { opacity: 0.78, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
             {children}
-          </div>
+          </motion.div>
           <footer className="site-footer">
             <span className="site-footer-copy">{t('shell.footerCopy')}</span>
             {siteFooterLinks(locale).map((link) => (
@@ -404,18 +428,29 @@ export function Layout({ route, children, onShowShortcuts }: { route: Route; chi
           { path: '/gallery', label: t('shell.nav.gallery'), icon: 'gallery' },
           { path: '/extras', label: t('shell.page.extras.title'), icon: 'artwork' },
           { path: '/characters', label: t('shell.nav.characters'), icon: 'users' },
-        ].map((entry) => (
-          <a
-            key={entry.path}
-            href={`#${entry.path}`}
-            className={activePath === entry.path ? 'active' : ''}
-            aria-current={activePath === entry.path ? 'page' : undefined}
-            onPointerEnter={() => prefetchRoute(entry.path)}
-          >
-            <Icon name={entry.icon} size={19} />
-            <span>{entry.label}</span>
-          </a>
-        ))}
+        ].map((entry) => {
+          const isActive = activePath === entry.path
+          return (
+            <a
+              key={entry.path}
+              href={`#${entry.path}`}
+              className={isActive ? 'active' : ''}
+              aria-current={isActive ? 'page' : undefined}
+              onPointerEnter={() => prefetchRoute(entry.path)}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="mobile-nav-pill"
+                  className="mobile-nav-pill"
+                  transition={{ type: 'spring', duration: 0.38, bounce: 0 }}
+                  aria-hidden="true"
+                />
+              )}
+              <Icon name={entry.icon} size={19} />
+              <span>{entry.label}</span>
+            </a>
+          )
+        })}
       </nav>
     </div>
   )

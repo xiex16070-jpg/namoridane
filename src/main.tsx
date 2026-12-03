@@ -7,6 +7,7 @@ import { I18nProvider } from './i18n'
 import './styles.css'
 import './styles-views.css'
 import './styles-gentle.css'
+import './styles-craft.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

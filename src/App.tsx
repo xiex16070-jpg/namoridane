@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { MotionConfig } from 'motion/react'
 import { useRoute } from './lib/router'
 import { useStore } from './state/store'
 import { useI18n } from './i18n'
@@ -9,6 +10,7 @@ import { Modal, Toasts } from './components/Modal'
 import { Icon } from './components/Icon'
 import { ErrorBoundary, UnhandledRejectionBanner } from './components/ErrorBoundary'
 import { StorageBanner } from './components/StorageBanner'
+import { SmoothScroll } from './components/SmoothScroll'
 import { HomeView } from './views/HomeView'
 import { warmCommonRoutesOnIdle } from './lib/prefetch'
 
@@ -186,7 +188,8 @@ export default function App() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user" transition={{ type: 'spring', duration: 0.32, bounce: 0 }}>
+      <SmoothScroll disabled={route.name === 'reader' || route.name === 'item' || shortcutsOpen} />
       <Layout route={route} onShowShortcuts={() => setShortcutsOpen(true)}>
         {loading ? (
           <ViewFallback />
@@ -209,7 +212,7 @@ export default function App() {
       <Toasts toasts={toasts} onDismiss={dismissToast} />
       {!IS_PUBLIC && <StorageBanner />}
       <UnhandledRejectionBanner />
-    </>
+    </MotionConfig>
   )
 }
 

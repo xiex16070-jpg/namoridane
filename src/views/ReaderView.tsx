@@ -10,6 +10,7 @@ import type { Route } from '../lib/router'
 import { navigate, openItem } from '../lib/router'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
+import { IconSwap } from '../components/MotionPrimitives'
 import { SmartImage } from '../components/SmartImage'
 import { hasTranslation } from '../lib/filtering'
 import { parseStructuredZh } from '../lib/translation-format'
@@ -358,7 +359,9 @@ export function ReaderView({ route }: { route: Route }) {
           {safeIndex + 1} / {ordered.length}
         </span>
         <button className="icon-btn" onClick={() => toggleFavorite([item.id])} title={t('browse.reader.favorite')}>
-          <Icon name={ann?.favorite ? 'heartFill' : 'heart'} size={17} />
+          <IconSwap iconKey={ann?.favorite ? 'fav' : 'unfav'}>
+            <Icon name={ann?.favorite ? 'heartFill' : 'heart'} size={17} />
+          </IconSwap>
         </button>
         <button className="icon-btn" onClick={toggleFullscreen} title={t('browse.reader.fullscreen')}>
           <Icon name="expand" size={17} />
@@ -437,7 +440,7 @@ export function ReaderView({ route }: { route: Route }) {
                 </button>
               </div>
             </div>
-            <div className="reader-note-body">
+            <div className="reader-note-body" data-lenis-prevent>
               {structuredSections.length > 0 ? (
                 <div className="translation-structured">
                   {structuredSections.map((sec, sIdx) => (
