@@ -84,7 +84,11 @@ function updateSiteSchema(html) {
   return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (_, text) => {
     const schema = JSON.parse(text)
     const updates = {
-      website: { name: copy.shell.siteTitle, description: copy.lib.seo.routes.home },
+      website: {
+        name: copy.shell.siteTitle,
+        description: copy.lib.seo.routes.home,
+        isBasedOn: settings.originalRepository,
+      },
       publisher: { name: settings.ownerName, url: settings.githubProfile, sameAs: [settings.githubRepository] },
       namori: { sameAs: [settings.namoriInstagram] },
       webpage: { name: copy.lib.seo.homeTitle, description: copy.lib.seo.routes.home },

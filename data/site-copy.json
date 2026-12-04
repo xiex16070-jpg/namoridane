@@ -1311,8 +1311,16 @@
           "id": "repository",
           "href": "{githubRepository}",
           "icon": "layers",
-          "label": "本站仓库",
-          "desc": "本站的源码与收录数据",
+          "label": "本站公开仓库",
+          "desc": "GitHub Pages 版本的公开源码与归档数据",
+          "external": true
+        },
+        {
+          "id": "originalRepository",
+          "href": "{originalRepository}",
+          "icon": "github",
+          "label": "原作者仓库 · PayayaKamo/namoridane",
+          "desc": "原始开源项目，MIT 许可证基础源码出处",
           "external": true
         },
         {
@@ -1330,10 +1338,10 @@
           {
             "id": "positioning",
             "icon": "spark",
-            "badge": "非营利同好档案",
-            "title": "项目来源与维护",
-            "body": "本站基于 PayayaKamo/namoridane 的 MIT 开源代码开发，现由 {ownerName}（@{githubHandle}）独立维护。本站已停止与原项目同步，后续更新由本站仓库发布。",
-            "linkLabel": "查看原始开源项目",
+            "badge": "非营利同好档案 · GitHub Pages 公开版",
+            "title": "项目来源与版本说明",
+            "body": "本站为托管在 GitHub Pages 的公开开源版本，基于原作者 PayayaKamo/namoridane 的 MIT 开源代码二次开发，现由 {ownerName}（@{githubHandle}）独立维护。本站已停止与原项目同步，当前版本的源码与数据在公开仓库持续发布；另设有独立维护的 Cloudflare 线上版本（yuruyuri.date，其仓库不再对外公开）。",
+            "linkLabel": "访问原作者仓库 · PayayaKamo/namoridane",
             "linkHref": "{originalRepository}"
           },
           {
@@ -1341,7 +1349,7 @@
             "icon": "layers",
             "badge": "MIT License · 仅限源码",
             "title": "代码开源许可与二次创作",
-            "body": "站点源代码采用 MIT 许可证（Copyright © 2026 PayayaKamo）。使用、修改或再分发源码时需保留原始版权与许可声明。",
+            "body": "本站公开版源代码沿用 MIT 许可证（Copyright © 2026 PayayaKamo）。使用、修改或再分发源码时需保留原始版权与许可声明。",
             "linkLabel": "查看仓库 LICENSE 全文",
             "linkHref": "{licenseUrl}"
           },
@@ -1363,8 +1371,13 @@
           "external": true
         },
         {
-          "label": "站点仓库",
+          "label": "本站仓库",
           "href": "{githubRepository}",
+          "external": true
+        },
+        {
+          "label": "原作者仓库 (PayayaKamo)",
+          "href": "{originalRepository}",
           "external": true
         },
         {
@@ -2705,8 +2718,16 @@
           "id": "repository",
           "href": "{githubRepository}",
           "icon": "layers",
-          "label": "サイトのリポジトリ",
-          "desc": "サイトのソースコードとアーカイブデータ",
+          "label": "公開リポジトリ",
+          "desc": "GitHub Pages 版のソースコードとアーカイブデータ",
+          "external": true
+        },
+        {
+          "id": "originalRepository",
+          "href": "{originalRepository}",
+          "icon": "github",
+          "label": "原作者リポジトリ · PayayaKamo/namoridane",
+          "desc": "元のオープンソース版（MIT ライセンス）",
           "external": true
         },
         {
@@ -2724,10 +2745,10 @@
           {
             "id": "positioning",
             "icon": "spark",
-            "badge": "非営利ファンアーカイブ",
-            "title": "サイトの成り立ちと運営",
-            "body": "このサイトは MIT ライセンスの PayayaKamo/namoridane をもとに開発され、現在は {ownerName}（@{githubHandle}）が独立して運営しています。元のプロジェクトとの同期は終了し、更新は当サイトのリポジトリで管理しています。",
-            "linkLabel": "元のオープンソースプロジェクトを見る",
+            "badge": "非営利ファンアーカイブ · GitHub Pages 公開版",
+            "title": "サイトの成り立ちとバージョン説明",
+            "body": "当サイトは GitHub Pages で公開しているオープンソース版です。原作者 PayayaKamo/namoridane の MIT ライセンスコードをもとに {ownerName}（@{githubHandle}）が独自に保守しています。元のプロジェクトとの同期は終了しており、別途独立運営する Cloudflare 版（yuruyuri.date・リポジトリ非公開）もあります。",
+            "linkLabel": "原作者リポジトリを見る · PayayaKamo/namoridane",
             "linkHref": "{originalRepository}"
           },
           {
@@ -2735,7 +2756,7 @@
             "icon": "layers",
             "badge": "MIT License（コードのみ）",
             "title": "ソースコードの利用条件",
-            "body": "サイトのソースコードは MIT License（Copyright © 2026 PayayaKamo）で公開されています。コードの利用や再配布の際には、元の著作権表示とライセンス条文を保持してください。",
+            "body": "当公開版のソースコードは MIT License（Copyright © 2026 PayayaKamo）で公開されています。コードの利用や再配布の際には、元の著作権表示とライセンス条文を保持してください。",
             "linkLabel": "LICENSE 全文を見る",
             "linkHref": "{licenseUrl}"
           },
@@ -2757,8 +2778,13 @@
           "external": true
         },
         {
-          "label": "リポジトリ",
+          "label": "公開リポジトリ",
           "href": "{githubRepository}",
+          "external": true
+        },
+        {
+          "label": "原作者リポジトリ (PayayaKamo)",
+          "href": "{originalRepository}",
           "external": true
         },
         {
@@ -4099,8 +4125,16 @@
           "id": "repository",
           "href": "{githubRepository}",
           "icon": "layers",
-          "label": "Site repository",
-          "desc": "Source code and archive data for this site",
+          "label": "Public site repository",
+          "desc": "Public source code & archive data for the GitHub Pages edition",
+          "external": true
+        },
+        {
+          "id": "originalRepository",
+          "href": "{originalRepository}",
+          "icon": "github",
+          "label": "Original author repo · PayayaKamo/namoridane",
+          "desc": "Upstream MIT-licensed open-source project",
           "external": true
         },
         {
@@ -4118,10 +4152,10 @@
           {
             "id": "positioning",
             "icon": "spark",
-            "badge": "Nonprofit fan archive",
-            "title": "Project origins and maintenance",
-            "body": "This site is based on the MIT-licensed PayayaKamo/namoridane project. It is now independently maintained by {ownerName} (@{githubHandle}). Syncing with the original project has ended. Updates come from this site’s own repository.",
-            "linkLabel": "View the original open-source project",
+            "badge": "Nonprofit fan archive · GitHub Pages",
+            "title": "Project origins and editions",
+            "body": "This is the public open-source GitHub Pages edition, forked from PayayaKamo/namoridane (MIT License) and independently maintained by {ownerName} (@{githubHandle}). Syncing with the original project has ended; a separate Cloudflare edition (yuruyuri.date) is also maintained in a private repository.",
+            "linkLabel": "Visit original repo · PayayaKamo/namoridane",
             "linkHref": "{originalRepository}"
           },
           {
@@ -4129,7 +4163,7 @@
             "icon": "layers",
             "badge": "MIT License (Code Only)",
             "title": "Source code license",
-            "body": "The site source code is released under the MIT License (Copyright © 2026 PayayaKamo). Forking, modifying, derivative development, public deployment and sharing of the code are permitted provided the original MIT copyright notice is retained.",
+            "body": "The public edition’s source code is released under the MIT License (Copyright © 2026 PayayaKamo). Forking, modifying, derivative development, public deployment and sharing of the code are permitted provided the original MIT copyright notice is retained.",
             "linkLabel": "View LICENSE file",
             "linkHref": "{licenseUrl}"
           },
@@ -4153,6 +4187,11 @@
         {
           "label": "Repository",
           "href": "{githubRepository}",
+          "external": true
+        },
+        {
+          "label": "Original Repo (PayayaKamo)",
+          "href": "{originalRepository}",
           "external": true
         },
         {
